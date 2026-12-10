@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Neon Defender — jogo de nave com ondas, chefões, upgrades e bombas. Instale como aplicativo e jogue em tela cheia.">
+<meta name="theme-color" content="#050814">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Neon Defender">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<title>Jogo Complexo — Neon Defender</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050814; --bg2:#0a0f24; --panel:#0e1533; --panel2:#131b42;
+  --line:#232c5e; --text:#eef2ff; --muted:#9aa6d6; --cyan:#00e5ff; --pink:#ff2d78; --lime:#a6ff00; --yellow:#ffd60a; --red:#ff4757;
+  --radius:18px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#0b1026; --bg2:#0a0f24; --panel:#111838; --panel2:#16204d; --text:#eef2ff; --muted:#aab6e6; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Rajdhani',system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:44px;min-width:44px}
+a{color:var(--cyan)}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:6px 0 12px}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(28px,6vw,52px);line-height:.9;margin:0;letter-spacing:.02em;text-transform:uppercase}
+h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
+.subtitle{color:var(--muted);font-size:17px;font-weight:600;line-height:1.3;margin-top:8px;max-width:560px}
+.badge{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill b{color:var(--yellow)}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.hud-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-height:64px}
+.hud-card small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hud-card strong{font-family:'Orbitron',sans-serif;font-size:20px;line-height:1}
+.bar{height:7px;background:#1a2252;border-radius:999px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .2s}
+#hpBar{background:var(--lime)} #shieldBar{background:var(--cyan)}
+.game-shell{position:relative;background:#03040d;border:1px solid #26306a;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.06)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/620;background:radial-gradient(ellipse at 50% 20%,#121a44 0%,#050814 55%,#02030a 100%);touch-action:none}
+.overlay{position:absolute;z-index:6;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,5,18,.82);backdrop-filter:blur(6px);text-align:center;overflow-y:auto}
+.overlay.hidden{display:none}
+.overlay-box{max-width:560px;width:100%}
+.overlay h2{font-family:'Orbitron',sans-serif;font-size:clamp(26px,5vw,42px);margin:0 0 8px;line-height:1;text-transform:uppercase}
+.overlay p{color:#c7cff5;font-size:17px;line-height:1.45;margin:8px auto 16px;max-width:480px}
+.btn{appearance:none;border:0;border-radius:999px;padding:0 22px;font-family:'Rajdhani',sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--cyan);color:#001018;box-shadow:0 0 24px rgba(0,229,255,.45)}
+.btn-pink{background:var(--pink);color:white}
+.btn-ghost{background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.18)}
+.btn-yellow{background:var(--yellow);color:#1a1400}
+.controls-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(min-width:640px){.controls-row{grid-template-columns:repeat(5,1fr)}}
+.controls-row .btn{flex:1;width:100%;padding:0 10px;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.upgrades{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px;text-align:left}
+@media(min-width:640px){.upgrades{grid-template-columns:repeat(3,1fr)}}
+.up-card{background:#0f173d;border:1px solid #2a377a;border-radius:16px;padding:14px;cursor:pointer;color:white;text-align:left;width:100%}
+.up-card:hover{border-color:var(--cyan)}
+.up-card b{font-family:'Orbitron',sans-serif;font-size:14px;display:block;margin-bottom:6px}
+.up-card span{color:#b9c3ef;font-size:14px;line-height:1.35;display:block}
+.up-icon{font-size:26px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,1fr)}.hud-card:nth-child(4),.hud-card:nth-child(5){grid-column:span 1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.card ul{margin:0;padding-left:18px;color:#c2cbf2;line-height:1.55;font-size:15.5px}
+.kbd{background:#1c2658;border:1px solid #35408a;border-bottom-width:3px;border-radius:6px;padding:1px 6px;font-weight:700;color:white;font-size:13px;white-space:nowrap}
+.legend{display:flex;flex-direction:column;gap:9px}
+.legend-row{display:flex;gap:10px;align-items:center;font-size:15px;color:#c2cbf2}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 12px currentColor}
+.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 14px;border-radius:999px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase;pointer-events:none;opacity:0;transition:.25s;white-space:nowrap;z-index:5}
+.toast.show{opacity:1}
+@media(max-width:640px){.overlay{justify-content:flex-start;padding-top:16px}.overlay h2{font-size:24px}.overlay p{font-size:14.5px;line-height:1.35;margin:6px auto 10px}}
+
+/* ===== Celular: controles touch + layout adaptado ===== */
+.touch-controls{display:none;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:8px}
+body.has-touch .touch-controls{display:flex}
+@media(max-width:760px){.touch-controls{display:flex}}
+.joystick{width:118px;height:118px;border-radius:50%;background:rgba(10,16,44,.45);border:1.5px solid rgba(0,229,255,.4);position:relative;touch-action:none;flex-shrink:0}
+.joy-knob{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(0,229,255,.9),rgba(0,130,175,.8));border:2px solid rgba(255,255,255,.55);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none}
+.touch-actions{display:flex;flex-direction:row;gap:12px;align-items:center}
+.tbtn{position:relative;width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,255,255,.4);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;touch-action:none;padding:0;-webkit-user-select:none;user-select:none}
+.tbtn:active{transform:scale(.92)}
+.tbtn .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.tbtn-bomb{background:rgba(255,214,10,.9);color:#241c00}
+.tbtn-dash{background:rgba(0,110,150,.55)}
+.tbtn .cnt{position:absolute;top:0;right:0;min-width:26px;height:26px;border-radius:999px;background:var(--pink);color:#fff;border:2px solid rgba(255,255,255,.65);font-size:14px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.game-shell:fullscreen{border-radius:0;border:0;background:#000}
+.game-shell:fullscreen canvas{width:100%;height:100%}
+@media(max-width:760px){
+  .wrap{padding:8px 8px 20px}
+  .topbar{margin:2px 0 8px;align-items:center;flex-wrap:wrap}
+  .topbar h1{font-size:23px;line-height:1}
+  .topbar h1 br{display:none}
+  .subtitle{display:none}
+  .badge{flex-direction:row;gap:6px;width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .pill{font-size:11px;padding:5px 9px}
+  .hud{grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:6px}
+  .hud-card{min-height:0;padding:6px 8px;border-radius:10px}
+  .hud-card small{font-size:9px;letter-spacing:.07em}
+  .hud-card strong{font-size:15px}
+  .hud-card:nth-child(1){grid-column:span 3}
+  .hud-card:nth-child(2){grid-column:span 3}
+  .hud-card:nth-child(3){grid-column:span 2}
+  .hud-card:nth-child(4){grid-column:span 2}
+  .hud-card:nth-child(5){grid-column:span 2}
+  .hud-card>div{font-size:10px !important;margin-top:2px !important}
+  .bar{height:5px;margin-top:4px}
+  .game-shell{border-radius:14px}
+  .controls-row{grid-template-columns:repeat(3,1fr);margin-top:8px}
+  .controls-row #dashBtn,.controls-row #bombBtn{display:none}
+  .controls-row .btn{height:48px;font-size:11.5px;padding:0 4px;letter-spacing:.02em}
+  .grid{margin-top:10px}
+  .up-card{min-height:60px}
+}
+.footer-note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:14px;line-height:1.4}
+
+/* ===== Instalar como app (PWA) ===== */
+.install-card{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.install-card img{width:52px;height:52px;border-radius:12px;flex-shrink:0;box-shadow:0 0 18px rgba(0,229,255,.35)}
+.install-card h3{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:2px 0 8px}
+.install-card p{color:#c2cbf2;line-height:1.5;font-size:15.5px;margin:0}
+.install-text{flex:1;min-width:0}
+.install-steps{margin:8px 0 0;padding-left:20px;color:#c2cbf2;line-height:1.6;font-size:15.5px}
+.install-steps[hidden]{display:none}
+.install-btn{height:48px;flex-shrink:0;align-self:center}
+.install-btn[hidden]{display:none}
+@media(max-width:640px){.install-card{flex-wrap:wrap}.install-btn{width:100%}}
+.install-banner{position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;display:none;align-items:center;gap:12px;background:rgba(10,16,44,.97);border:1px solid rgba(0,229,255,.45);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.install-banner.show{display:flex}
+.install-banner img{width:44px;height:44px;border-radius:10px;flex-shrink:0}
+.install-banner .b-text{flex:1;min-width:0}
+.install-banner .b-text strong{display:block;font-size:15.5px;line-height:1.2}
+.install-banner .b-text span{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.install-banner .btn{height:44px;padding:0 16px;font-size:13.5px;flex-shrink:0}
+.install-banner .btn[hidden]{display:none}
+.banner-close{appearance:none;background:transparent;border:0;color:var(--muted);font-size:17px;cursor:pointer;padding:6px;min-width:36px;min-height:36px;flex-shrink:0;line-height:1}
+/* ===== Aberto como app instalado (standalone) ===== */
+@media (display-mode: standalone){
+  #installSection,#installBanner{display:none !important}
+  .wrap{padding-top:10px}
+  .subtitle{display:none}
+  .footer-note{display:none}
+}
+html.standalone #installSection,html.standalone #installBanner{display:none !important}
+html.standalone .footer-note{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>Neon<br><span>Defender</span></h1>
+      <p class="subtitle">Jogo complexo de nave com ondas, chefões, upgrades e bombas. Sobreviva o máximo que conseguir.</p>
+    </div>
+    <div class="badge">
+      <div class="pill">Recorde <b id="bestScore">0</b></div>
+      <div class="pill" id="fpsPill">Onda 1 • Nível 1</div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-card"><small>❤️ Vida</small><strong id="hpText">100</strong><div class="bar"><i id="hpBar" style="width:100%"></i></div></div>
+    <div class="hud-card"><small>🛡️ Escudo</small><strong id="shieldText">0</strong><div class="bar"><i id="shieldBar" style="width:0%"></i></div></div>
+    <div class="hud-card"><small>⭐ Pontos</small><strong id="scoreText">0</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Combo x<span id="comboText">1</span></div></div>
+    <div class="hud-card"><small>👾 Inimigos</small><strong id="enemiesText">0</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Restantes na onda</div></div>
+    <div class="hud-card"><small>💣 Bombas / ⚡ Dash</small><strong><span id="bombText">3</span> / <span id="dashText">Pronto</span></strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Use com sabedoria</div></div>
+  </div>
+
+  <div class="game-shell" id="shell">
+    <canvas id="game" width="900" height="620"></canvas>
+    <div class="toast" id="toast">Onda 1</div>
+
+    <!-- START -->
+    <div class="overlay" id="startOverlay">
+      <div class="overlay-box">
+        <div style="font-size:36px;line-height:1">🚀</div>
+        <h2>Pronto pra batalha?</h2>
+        <p>Mova com <span class="kbd">WASD</span> / setas. <b>No celular:</b> use o joystick virtual ou arraste o dedo — a nave voa acima do seu dedo pra você enxergar. O tiro é automático, e os botões grandes de ⚡ Dash e 💣 Bomba ficam no painel logo abaixo da batalha. A cada 5 ondas vem um <b style="color:#ff2d78">CHEFÃO</b>.</p>
+        <button class="btn btn-primary" id="startBtn" style="height:54px;font-size:17px;padding:0 30px">▶ Começar jogo</button>
+        <p style="font-size:13px;margin-top:10px">Dica no celular: toque em ⛶ Tela cheia pra jogar maior</p>
+      </div>
+    </div>
+
+    <!-- UPGRADES -->
+    <div class="overlay hidden" id="upgradeOverlay">
+      <div class="overlay-box" style="max-width:680px">
+        <h2 style="font-size:28px">Onda vencida! 🎉</h2>
+        <p>Escolha 1 upgrade para ficar mais forte na próxima onda:</p>
+        <div class="upgrades" id="upgradesList"></div>
+      </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div class="overlay hidden" id="overOverlay">
+      <div class="overlay-box">
+        <div style="font-size:40px">💥</div>
+        <h2>Fim de jogo</h2>
+        <p id="finalStats">Você fez 0 pontos.</p>
+        <button class="btn btn-pink" id="restartBtn" style="height:52px">↻ Jogar de novo</button>
+        <button class="btn btn-ghost" id="menuBtn" style="height:52px;margin-left:8px">Menu</button>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="overlay-box">
+        <h2>Pausado</h2>
+        <p>Respire. Quando estiver pronto, continue de onde parou.</p>
+        <button class="btn btn-primary" id="resumeBtn" style="height:52px">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- CONTROLES TOUCH (celular) -->
+    <div class="touch-controls" id="touchControls">
+      <div class="joystick" id="joystick" role="button" aria-label="Joystick virtual para mover a nave"><div class="joy-knob" id="joyKnob"></div></div>
+      <div class="touch-actions">
+        <button class="tbtn tbtn-bomb" id="touchBomb" aria-label="Usar bomba">💣<span class="lbl">Bomba</span><span class="cnt" id="touchBombCount">3</span></button>
+        <button class="tbtn tbtn-dash" id="touchDash" aria-label="Usar dash">⚡<span class="lbl">Dash</span></button>
+      </div>
+    </div>
+
+  <div class="controls-row">
+    <button class="btn btn-ghost" id="dashBtn">⚡ Dash</button>
+    <button class="btn btn-yellow" id="bombBtn">💣 Bomba</button>
+    <button class="btn btn-ghost" id="pauseBtn">⏸ Pausar</button>
+    <button class="btn btn-ghost" id="soundBtn">🔊 Som: Ligado</button>
+    <button class="btn btn-ghost" id="fsBtn">⛶ Tela cheia</button>
+  </div>
+
+  <!-- INSTALAR COMO APP (PWA) -->
+  <section class="install-card" id="installSection" aria-label="Instalar o Neon Defender como aplicativo">
+    <img src="assets/icon-192.png" alt="Ícone do Neon Defender: nave neon azul sobre o espaço" width="52" height="52">
+    <div class="install-text">
+      <h3>📲 Instale o Neon Defender</h3>
+      <p id="installHint">Instale o jogo como aplicativo: ele ganha ícone na sua tela inicial e abre em tela cheia, sem a barra do navegador. Onde o navegador permite, ele também fica guardado no aparelho pra jogar offline.</p>
+      <ol class="install-steps" id="iosSteps" hidden>
+        <li>Toque no botão <b>Compartilhar</b> do Safari (o quadrado com a seta pra cima)</li>
+        <li>Toque em <b>Adicionar à Tela de Início</b></li>
+        <li>Confirme em <b>Adicionar</b> — o ícone do Neon Defender aparece na tela inicial</li>
+      </ol>
+      <ol class="install-steps" id="androidSteps" hidden>
+        <li>Toque no menu <b>⋮</b> do Chrome, no canto superior direito</li>
+        <li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>)</li>
+        <li>Confirme em <b>Instalar</b> — pronto, o jogo vira um app na tela inicial</li>
+      </ol>
+      <ol class="install-steps" id="desktopSteps" hidden>
+        <li>Na barra de endereços do Chrome ou Edge, clique no ícone de <b>instalar</b> (monitor com seta)</li>
+        <li>Ou abra o menu <b>⋮</b> do navegador e escolha <b>Instalar Neon Defender</b></li>
+        <li>Confirme — o jogo abre numa janela própria, como um programa</li>
+      </ol>
+    </div>
+    <button class="btn btn-primary install-btn" id="installBtn" hidden>⬇ Instalar app</button>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎮 Como jogar</h3>
+      <ul>
+        <li><b>Mover:</b> <span class="kbd">W A S D</span> ou setas — no celular, arraste o dedo na tela</li>
+        <li><b>Dash:</b> <span class="kbd">Shift</span> — impulso rápido com 1,6s de recarga, você fica invencível durante</li>
+        <li><b>No celular:</b> joystick virtual no canto esquerdo move a nave; botões grandes de Dash e Bomba no canto direito; ou arraste o dedo na tela (a nave voa acima do dedo)</li>
+        <li><b>Bomba:</b> <span class="kbd">E</span> — explode todos os inimigos na tela</li>
+        <li><b>Pausar:</b> <span class="kbd">P</span> ou botão Pausar</li>
+        <li><b>Combo:</b> destrua inimigos sem tomar dano para multiplicar os pontos até x8</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>👾 Inimigos & itens</h3>
+      <div class="legend">
+        <div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> — lento, básico &nbsp;•&nbsp; <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> — rápido, em zigue-zague</div>
+        <div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> — muita vida &nbsp;•&nbsp; <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> — atira em você</div>
+        <div class="legend-row"><span class="dot" style="background:#ff4757;color:#ff4757;width:20px;height:20px"></span><b>Chefão</b> a cada 5 ondas — tiro em leque e muita vida</div>
+        <div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido (8s) &nbsp; 💣 +1 Bomba — caem dos inimigos destruídos</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">Feito para jogar no navegador, no PC e no celular. Seu recorde fica salvo só nesta sessão de jogo.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+var W=900,H=620;
+function computeWorld(){
+  var portrait=window.innerHeight>window.innerWidth;
+  var nw=(window.innerWidth<=760&&portrait)?560:900;
+  var nh=(nw===560)?780:620;
+  if(nw!==W||nh!==H){ var ow=W,oh=H; W=nw; H=nh; canvas.style.aspectRatio=W+' / '+H;
+    if(typeof player!=='undefined'&&player){ player.x=player.x/ow*W; player.y=player.y/oh*H; }
+    if(typeof stars!=='undefined'){ stars.forEach(function(s){ if(s.x>W)s.x=Math.random()*W; if(s.y>H)s.y=Math.random()*H; }); }
+  }
+}
+function resize(){ computeWorld(); var r=canvas.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.max(2,Math.round(r.width*d)); canvas.height=Math.max(2,Math.round(r.width*d*(H/W))); }
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',function(){ setTimeout(resize,140); });
+document.addEventListener('fullscreenchange',function(){ setTimeout(resize,90); });
+
+var hpText=document.getElementById('hpText'), shieldText=document.getElementById('shieldText'), scoreText=document.getElementById('scoreText'), comboText=document.getElementById('comboText'), enemiesText=document.getElementById('enemiesText'), bombText=document.getElementById('bombText'), dashText=document.getElementById('dashText'), hpBar=document.getElementById('hpBar'), shieldBar=document.getElementById('shieldBar'), bestScoreEl=document.getElementById('bestScore'), fpsPill=document.getElementById('fpsPill'), toast=document.getElementById('toast');
+
+var audioCtx=null, soundOn=true;
+function beep(freq,dur,type,vol){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'square'; o.frequency.value=freq; g.gain.value=vol||0.04; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.08)); o.stop(audioCtx.currentTime+(dur||0.08)); }catch(e){} }
+
+var state='menu'; // menu, playing, upgrade, paused, over
+var keys={}, touch={active:false,x:0,y:0};
+var joy={active:false,dx:0,dy:0,id:null};
+var stars=[]; for(var i=0;i<140;i++) stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+0.3,v:Math.random()*0.6+0.15});
+
+var player={x:450,y:530,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0};
+var bullets=[], ebullets=[], enemies=[], particles=[], powerups=[], floats=[];
+var score=0,best=0,combo=1,comboTimer=0,wave=1,toSpawn=0,spawnTimer=0,shake=0,flash=0, timeAlive=0;
+
+var UPGRADES=[
+ {icon:'🔫',name:'Dano +25%',desc:'Suas balas causam mais dano em todos os inimigos.',apply:function(p){p.damage*=1.25}},
+ {icon:'⚡',name:'Cadência +20%',desc:'Atire mais rápido e limpe a tela antes de ser cercado.',apply:function(p){p.fireRate*=0.82}},
+ {icon:'🚀',name:'Velocidade +15%',desc:'Nave mais rápida para desviar melhor.',apply:function(p){p.speed*=1.15}},
+ {icon:'❤️',name:'Vida Máxima +25',desc:'Aumenta a vida máxima e cura 25 agora.',apply:function(p){p.maxHp+=25;p.hp=Math.min(p.maxHp,p.hp+25)}},
+ {icon:'🛡️',name:'Escudo +40',desc:'Ganha 40 de escudo que absorve dano antes da vida.',apply:function(p){p.shield=Math.min(100,p.shield+40)}},
+ {icon:'✨',name:'Tiro Duplo / Triplo',desc:'+1 projétil por tiro (máx. 5). Espalha o dano.',apply:function(p){p.multishot=Math.min(5,p.multishot+1)}},
+ {icon:'💣',name:'+2 Bombas',desc:'Ganha 2 bombas extras para emergências.',apply:function(p){p.bombs+=2}},
+ {icon:'🧲',name:'Ímã de Itens',desc:'Power-ups são atraídos de mais longe.',apply:function(p){p.magnet+=70}},
+];
+
+function resetGame(){
+ player={x:W/2,y:H-90,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0};
+ bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[];
+ score=0; combo=1; comboTimer=0; wave=0; toSpawn=0; spawnTimer=0; shake=0; flash=0; timeAlive=0;
+ nextWave();
+}
+function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},1800); }
+function nextWave(){
+ wave++; toSpawn = wave%5===0 ? 1 : (6+wave*3); spawnTimer=0;
+ showToast(wave%5===0 ? '⚠ CHEFÃO — ONDA '+wave : 'ONDA '+wave);
+ fpsPill.textContent='Onda '+wave+' • Nível '+Math.ceil(wave/2);
+}
+function spawnEnemy(){
+ var isBoss = wave%5===0;
+ var type, x=Math.random()*(W-80)+40;
+ if(isBoss) type='boss';
+ else { var r=Math.random(); if(wave<2) type=r<0.75?'drone':'dart'; else if(r<0.38) type='drone'; else if(r<0.62) type='dart'; else if(r<0.82) type='shooter'; else type='tank'; }
+ var base={x:x,y:-40,t:0,flash:0,shootCd:800+Math.random()*800};
+ if(type==='drone') Object.assign(base,{type:type,r:16,hp:22+wave*3,maxHp:22+wave*3,speed:1.1+wave*0.06,score:10,color:'#ff2d78'});
+ if(type==='dart') Object.assign(base,{type:type,r:13,hp:16+wave*2,maxHp:16+wave*2,speed:2.3+wave*0.08,score:15,color:'#ffd60a',phase:Math.random()*6});
+ if(type==='tank') Object.assign(base,{type:type,r:28,hp:95+wave*12,maxHp:95+wave*12,speed:0.65,score:30,color:'#a6ff00'});
+ if(type==='shooter') Object.assign(base,{type:type,r:18,hp:42+wave*5,maxHp:42+wave*5,speed:1.0,score:25,color:'#b388ff'});
+ if(type==='boss') Object.assign(base,{type:type,r:52,hp:650+wave*90,maxHp:650+wave*90,speed:0.55,score:300,color:'#ff4757',shootCd:500});
+ enemies.push(base); toSpawn--;
+}
+function explode(x,y,color,n){ for(var i=0;i<(n||14);i++){ var a=Math.random()*Math.PI*2,s=Math.random()*3.2+0.6; particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:Math.random()*0.03+0.015,color:color,size:Math.random()*3+1.5}); } }
+function addFloat(x,y,txt,color){ floats.push({x:x,y:y,txt:txt,color:color||'#fff',life:1}); }
+function dropPowerup(x,y){ var r=Math.random(); if(r>0.22) return; var kinds=['heart','shield','rapid','bomb']; var k=kinds[Math.floor(Math.random()*kinds.length)]; powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
+function damagePlayer(dmg){
+ if(player.dashTime>0 || performance.now()<player.invUntil) return;
+ if(player.shield>0){ var absorbed=Math.min(player.shield,dmg); player.shield-=absorbed; dmg-=absorbed; }
+ if(dmg>0) player.hp-=dmg;
+ combo=1; comboTimer=0; shake=Math.max(shake,7); flash=0.25; beep(110,0.15,'sawtooth',0.06);
+ if(player.hp<=0){ player.hp=0; gameOver(); }
+}
+function gameOver(){
+ state='over'; explode(player.x,player.y,'#00e5ff',50); beep(70,0.5,'sawtooth',0.08);
+ if(score>best) best=score; bestScoreEl.textContent=best;
+ document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>onda '+wave+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>Recorde da sessão: '+best+' pontos.';
+ document.getElementById('overOverlay').classList.remove('hidden');
+}
+function useBomb(){
+ if(state!=='playing'||player.bombs<=0) return; player.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
+ enemies.slice().forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
+ enemies=[]; ebullets=[]; showToast('💣 BOMBA!');
+}
+function useDash(){
+ if(state!=='playing'||player.dashCd>0) return; player.dashCd=1600; player.dashTime=220; beep(520,0.08,'sine',0.05);
+}
+function openUpgrades(){
+ state='upgrade';
+ var pool=UPGRADES.slice(); var picks=[];
+ for(var i=0;i<3;i++){ var idx=Math.floor(Math.random()*pool.length); picks.push(pool.splice(idx,1)[0]); }
+ var list=document.getElementById('upgradesList'); list.innerHTML='';
+ picks.forEach(function(u){
+   var b=document.createElement('button'); b.className='up-card';
+   b.innerHTML='<div class="up-icon">'+u.icon+'</div><b>'+u.name+'</b><span>'+u.desc+'</span>';
+   b.onclick=function(){ u.apply(player); document.getElementById('upgradeOverlay').classList.add('hidden'); state='playing'; nextWave(); beep(880,0.12,'sine',0.05); };
+   list.appendChild(b);
+ });
+ document.getElementById('upgradeOverlay').classList.remove('hidden');
+}
+
+function update(dt,now){
+ stars.forEach(function(s){ s.y+=s.v*(dt/16); if(s.y>H){s.y=0;s.x=Math.random()*W} });
+ if(state!=='playing') return;
+ timeAlive+=dt;
+ // movement
+ var dx=0,dy=0;
+ if(keys['arrowleft']||keys['a']) dx-=1; if(keys['arrowright']||keys['d']) dx+=1;
+ if(keys['arrowup']||keys['w']) dy-=1; if(keys['arrowdown']||keys['s']) dy+=1;
+ if(joy.active){ dx+=joy.dx; dy+=joy.dy; }
+ var sp=player.speed*(player.dashTime>0?2.7:1);
+ if(touch.active && !joy.active){
+   var yOff = W<900?88:34;
+   var tx=touch.x-player.x, ty=(touch.y-yOff)-player.y, td=Math.hypot(tx,ty);
+   if(td>5){ var step=Math.min(td, sp*2.1*(dt/16)); player.x+=tx/td*step; player.y+=ty/td*step; }
+ } else {
+   var len=Math.hypot(dx,dy); if(len>1){ dx/=len; dy/=len; }
+   if(len>0.01){ player.x+=dx*sp*(dt/16); player.y+=dy*sp*(dt/16); }
+ }
+ player.x=Math.max(player.r,Math.min(W-player.r,player.x));
+ player.y=Math.max(player.r,Math.min(H-player.r,player.y));
+ if(player.dashCd>0) player.dashCd-=dt; if(player.dashTime>0) player.dashTime-=dt;
+ if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=1; }
+ // shooting
+ var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate;
+ if(now-player.lastShot>rate){
+   player.lastShot=now;
+   for(var i=0;i<player.multishot;i++){ var off=(i-(player.multishot-1)/2)*11; bullets.push({x:player.x+off,y:player.y-18,vx:off*0.03,vy:-8.2,r:4,dmg:player.damage}); }
+   beep(760,0.03,'square',0.015);
+ }
+ // spawn
+ if(toSpawn>0){ spawnTimer-=dt; if(spawnTimer<=0){ spawnEnemy(); spawnTimer= wave%5===0?100: Math.max(320,900-wave*45); } }
+ else if(enemies.length===0 && state==='playing'){ openUpgrades(); }
+ // bullets
+ bullets=bullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return b.y>-20 && b.x>-20 && b.x<W+20; });
+ ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
+ // enemies
+ enemies.forEach(function(e){
+   e.t+=dt; if(e.flash>0)e.flash-=dt;
+   if(e.type==='dart'){ e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
+   else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; }
+   else if(e.type==='shooter'){ if(e.y<150) e.y+=e.speed*(dt/16); else e.x+=Math.sin(e.t/700)*0.7; }
+   else e.y+=e.speed*(dt/16);
+   if(e.type==='shooter'||e.type==='boss'){
+     e.shootCd-=dt;
+     if(e.shootCd<=0 && e.y>0){
+       e.shootCd= e.type==='boss'?620:1250;
+       if(e.type==='boss'){ for(var a=-2;a<=2;a++) ebullets.push({x:e.x,y:e.y+e.r,vx:a*1.15,vy:3.4,r:5,dmg:12}); }
+       else { var ang=Math.atan2(player.y-e.y,player.x-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(ang)*3.1,vy:Math.sin(ang)*3.1,r:5,dmg:10}); }
+     }
+   }
+   // collision with player
+   var d=Math.hypot(e.x-player.x,e.y-player.y);
+   if(d<e.r+player.r-4){ damagePlayer(e.type==='boss'?25:16); explode(e.x,e.y,e.color,14); e.hp=0; }
+ });
+ enemies=enemies.filter(function(e){ return e.y<H+60 && e.hp>0 || e.hp>0; });
+ // bullet vs enemy
+ bullets.forEach(function(b){
+   enemies.forEach(function(e){
+     if(b.dead) return; var d=Math.hypot(b.x-e.x,b.y-e.y);
+     if(d<e.r+b.r){ b.dead=true; e.hp-=b.dmg; e.flash=70; explode(b.x,b.y,e.color,3);
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); dropPowerup(e.x,e.y); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ player.bombs++; showToast('Chefão destruído! +1 bomba'); } }
+     }
+   });
+ });
+ bullets=bullets.filter(function(b){return !b.dead});
+ enemies=enemies.filter(function(e){return e.hp>0});
+ // enemy bullets vs player
+ ebullets.forEach(function(b){ var d=Math.hypot(b.x-player.x,b.y-player.y); if(d<b.r+player.r-3){ b.dead=true; damagePlayer(b.dmg); explode(player.x,player.y,'#ff4757',8);} });
+ ebullets=ebullets.filter(function(b){return !b.dead});
+ // powerups
+ powerups.forEach(function(p){ p.t+=dt; var d=Math.hypot(p.x-player.x,p.y-player.y); if(d<player.magnet){ p.x+=(player.x-p.x)/d*2.6*(dt/16); p.y+=(player.y-p.y)/d*2.6*(dt/16);} else p.y+=p.vy*(dt/16);
+   if(d<player.r+p.r+4){ p.dead=true;
+     if(p.kind==='heart'){ player.hp=Math.min(player.maxHp,player.hp+25); addFloat(player.x,player.y-30,'+25 ❤️','#a6ff00'); }
+     if(p.kind==='shield'){ player.shield=Math.min(100,player.shield+35); addFloat(player.x,player.y-30,'+Escudo','#00e5ff'); }
+     if(p.kind==='rapid'){ player.rapidUntil=now+8000; addFloat(player.x,player.y-30,'TIRO RÁPIDO!','#ffd60a'); }
+     if(p.kind==='bomb'){ player.bombs++; addFloat(player.x,player.y-30,'+1 Bomba','#ffd60a'); }
+     beep(990,0.1,'sine',0.05);
+   }
+ });
+ powerups=powerups.filter(function(p){return !p.dead && p.y<H+30});
+ particles.forEach(function(p){ p.x+=p.vx*(dt/16); p.y+=p.vy*(dt/16); p.life-=p.decay*(dt/16); });
+ particles=particles.filter(function(p){return p.life>0});
+ floats.forEach(function(f){ f.y-=0.7*(dt/16); f.life-=0.016*(dt/16); });
+ floats=floats.filter(function(f){return f.life>0});
+ if(shake>0) shake*=0.88; if(flash>0) flash-=0.02;
+ // HUD
+ hpText.textContent=Math.ceil(player.hp); shieldText.textContent=Math.ceil(player.shield);
+ hpBar.style.width=(player.hp/player.maxHp*100)+'%'; hpBar.style.background= player.hp<30?'#ff4757': player.hp<55?'#ffd60a':'#a6ff00';
+ shieldBar.style.width=player.shield+'%';
+ scoreText.textContent=score; comboText.textContent=''+Math.floor(combo*10)/10;
+ enemiesText.textContent=enemies.length+toSpawn; bombText.textContent=player.bombs;
+ dashText.textContent= player.dashCd>0 ? (player.dashCd/1000).toFixed(1)+'s' : 'Pronto';
+ if(touchBombCountEl) touchBombCountEl.textContent=player.bombs;
+ if(touchDashEl) touchDashEl.style.opacity= player.dashCd>0 ? '0.45' : '1';
+}
+
+function draw(){
+ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle='#050814'; ctx.fillRect(0,0,canvas.width,canvas.height);
+ var scaleX=canvas.width/W, scaleY=canvas.height/H;
+ ctx.save(); ctx.scale(scaleX,scaleY);
+ if(shake>0.4) ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+ // stars
+ ctx.fillStyle='#fff'; stars.forEach(function(s){ ctx.globalAlpha=0.35+s.s/3; ctx.fillRect(s.x,s.y,s.s,s.s*2.2); }); ctx.globalAlpha=1;
+ // powerups
+ powerups.forEach(function(p){ var em=p.kind==='heart'?'❤️':p.kind==='shield'?'🛡️':p.kind==='rapid'?'⭐':'💣'; ctx.font='22px sans-serif'; ctx.textAlign='center'; ctx.fillText(em,p.x,p.y+7); ctx.beginPath(); ctx.arc(p.x,p.y,p.r+4+Math.sin(p.t/180)*2,0,7); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.stroke(); });
+ // enemies
+ enemies.forEach(function(e){
+   ctx.save(); ctx.translate(e.x,e.y);
+   ctx.fillStyle= e.flash>0?'#ffffff':e.color; ctx.shadowColor=e.color; ctx.shadowBlur=16;
+   if(e.type==='drone'){ ctx.beginPath(); ctx.moveTo(0,e.r); ctx.lineTo(-e.r,-e.r*0.6); ctx.lineTo(0,-e.r*0.2); ctx.lineTo(e.r,-e.r*0.6); ctx.closePath(); ctx.fill(); }
+   else if(e.type==='dart'){ ctx.beginPath(); ctx.moveTo(0,e.r); ctx.lineTo(-e.r*0.7,-e.r); ctx.lineTo(e.r*0.7,-e.r); ctx.closePath(); ctx.fill(); }
+   else if(e.type==='tank'){ ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#0a2a00'; ctx.beginPath(); ctx.arc(0,0,e.r*0.55,0,7); ctx.fill(); }
+   else if(e.type==='shooter'){ ctx.rotate(Math.PI/4); ctx.fillRect(-e.r*0.75,-e.r*0.75,e.r*1.5,e.r*1.5); }
+   else { ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#2b0006'; ctx.beginPath(); ctx.arc(0,0,e.r*0.62,0,7); ctx.fill(); ctx.fillStyle='#ffd60a'; ctx.beginPath(); ctx.arc(-16,-6,6,0,7); ctx.arc(16,-6,6,0,7); ctx.fill(); }
+   ctx.restore();
+   // hp bar
+   if(e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle=e.type==='boss'?'#ff4757':'#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); }
+ });
+ // bullets
+ ctx.fillStyle='#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=10;
+ bullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
+ ctx.fillStyle='#ff6b81'; ctx.shadowColor='#ff2d78';
+ ebullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
+ ctx.shadowBlur=0;
+ // player
+ if(state!=='over' && player){
+   ctx.save(); ctx.translate(player.x,player.y);
+   if(player.dashTime>0){ ctx.globalAlpha=0.65; }
+   // engine flame
+   ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.moveTo(-6,16); ctx.lineTo(0,26+Math.random()*8); ctx.lineTo(6,16); ctx.fill();
+   ctx.fillStyle= performance.now()<player.invUntil?'#fff':'#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=18;
+   ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-7,-4); ctx.lineTo(-20,14); ctx.lineTo(-8,11); ctx.lineTo(-5,18); ctx.lineTo(5,18); ctx.lineTo(8,11); ctx.lineTo(20,14); ctx.lineTo(7,-4); ctx.closePath(); ctx.fill();
+   ctx.fillStyle='#eafcff'; ctx.beginPath(); ctx.arc(0,-6,5,0,7); ctx.fill();
+   ctx.restore();
+   if(player.shield>0){ ctx.beginPath(); ctx.arc(player.x,player.y,30+Math.sin(performance.now()/200)*2,0,7); ctx.strokeStyle='rgba(0,229,255,.55)'; ctx.lineWidth=2; ctx.stroke(); }
+   if(performance.now()<player.rapidUntil){ ctx.fillStyle='#ffd60a'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center'; ctx.fillText('⭐ TIRO RÁPIDO '+Math.ceil((player.rapidUntil-performance.now())/1000)+'s',player.x,player.y-36); }
+ }
+ // particles & floats
+ particles.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); }); ctx.globalAlpha=1;
+ floats.forEach(function(f){ ctx.globalAlpha=Math.max(0,f.life); ctx.fillStyle=f.color; ctx.font='bold 16px Rajdhani'; ctx.textAlign='center'; ctx.fillText(f.txt,f.x,f.y); }); ctx.globalAlpha=1;
+ if(flash>0){ ctx.fillStyle='rgba(255,40,80,'+flash+')'; ctx.fillRect(-20,-20,W+40,H+40); }
+ ctx.restore();
+}
+
+var last=performance.now();
+function loop(now){ var dt=Math.min(34,now-last); last=now; update(dt,now); draw(); if(touchControlsEl){ var onNow=state==='playing'; if(touchControlsEl.classList.contains('on')!==onNow) touchControlsEl.classList.toggle('on',onNow); } requestAnimationFrame(loop); }
+resize(); setTimeout(resize,60); requestAnimationFrame(loop);
+
+// controls
+window.addEventListener('keydown',function(e){ var k=e.key.toLowerCase(); keys[k]=true; if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)||e.key===' ') e.preventDefault(); if(k==='shift') useDash(); if(k==='e') useBomb(); if(k==='p') togglePause(); if(e.key===' ') keys[' ']=true; });
+window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
+function canvasPos(e){ var r=canvas.getBoundingClientRect(); var t=(e.targetTouches&&e.targetTouches[0])||(e.touches&&e.touches[0]); var cx=t?t.clientX:e.clientX, cy=t?t.clientY:e.clientY; return {x:(cx-r.left)/r.width*W, y:(cy-r.top)/r.height*H}; }
+canvas.addEventListener('touchstart',function(e){ e.preventDefault(); var p=canvasPos(e); touch.active=true; touch.x=p.x; touch.y=p.y; },{passive:false});
+canvas.addEventListener('touchmove',function(e){ e.preventDefault(); var p=canvasPos(e); touch.x=p.x; touch.y=p.y; },{passive:false});
+canvas.addEventListener('touchend',function(){ touch.active=false; });
+canvas.addEventListener('mousedown',function(e){ var p=canvasPos(e); touch.active=true; touch.x=p.x; touch.y=p.y; });
+window.addEventListener('mousemove',function(e){ if(touch.active && e.buttons) { var p=canvasPos(e); touch.x=p.x; touch.y=p.y; } });
+window.addEventListener('mouseup',function(){ touch.active=false; });
+
+function startGame(){ document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('upgradeOverlay').classList.add('hidden'); resetGame(); state='playing'; beep(660,0.1,'sine',0.05); }
+function togglePause(){ if(state==='playing'){ state='paused'; document.getElementById('pauseOverlay').classList.remove('hidden'); } else if(state==='paused'){ state='playing'; document.getElementById('pauseOverlay').classList.add('hidden'); } }
+document.getElementById('startBtn').onclick=startGame;
+document.getElementById('restartBtn').onclick=startGame;
+document.getElementById('menuBtn').onclick=function(){ document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('startOverlay').classList.remove('hidden'); state='menu'; };
+document.getElementById('resumeBtn').onclick=togglePause;
+document.getElementById('pauseBtn').onclick=togglePause;
+document.getElementById('dashBtn').onclick=useDash;
+document.getElementById('bombBtn').onclick=useBomb;
+document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent= soundOn?'🔊 Som: Ligado':'🔇 Som: Desligado'; if(soundOn) beep(880,0.08,'sine',0.05); };
+
+// ===== controles touch (celular) =====
+var touchControlsEl=document.getElementById('touchControls');
+var touchBombCountEl=document.getElementById('touchBombCount');
+var touchDashEl=document.getElementById('touchDash');
+var joyEl=document.getElementById('joystick'), knobEl=document.getElementById('joyKnob');
+if(('ontouchstart' in window)||navigator.maxTouchPoints>0||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)) document.body.classList.add('has-touch');
+function joySet(e){ var r=joyEl.getBoundingClientRect(); var cx=r.left+r.width/2, cy=r.top+r.height/2; var ox=e.clientX-cx, oy=e.clientY-cy; var max=r.width/2-12; var d=Math.hypot(ox,oy); if(d>max){ ox=ox/d*max; oy=oy/d*max; } joy.dx=ox/max; joy.dy=oy/max; knobEl.style.transform='translate(calc(-50% + '+ox+'px), calc(-50% + '+oy+'px))'; }
+function joyReset(){ joy.active=false; joy.dx=0; joy.dy=0; joy.id=null; knobEl.style.transform='translate(-50%,-50%)'; }
+joyEl.addEventListener('pointerdown',function(e){ e.preventDefault(); joy.active=true; joy.id=e.pointerId; try{ joyEl.setPointerCapture(e.pointerId); }catch(err){} joySet(e); });
+joyEl.addEventListener('pointermove',function(e){ if(joy.active&&e.pointerId===joy.id) joySet(e); });
+joyEl.addEventListener('pointerup',joyReset);
+joyEl.addEventListener('pointercancel',joyReset);
+function bindAction(id,fn){ var el=document.getElementById(id); if(!el) return; var lastTap=0; function h(e){ if(e&&e.preventDefault) e.preventDefault(); var n=Date.now(); if(n-lastTap<400) return; lastTap=n; fn(); } el.addEventListener('pointerdown',h); el.addEventListener('touchstart',h,{passive:false}); el.addEventListener('click',h); }
+bindAction('touchDash',useDash);
+bindAction('touchBomb',useBomb);
+document.getElementById('fsBtn').onclick=function(){ var el=document.getElementById('shell'); try{ if(document.fullscreenElement){ document.exitFullscreen(); } else if(el.requestFullscreen){ el.requestFullscreen(); } else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); } }catch(err){} setTimeout(resize,140); };
+})();
+</script>
+
+<!-- AVISO DE INSTALACAO (aparece 1x por sessao, so quando da pra instalar) -->
+<div class="install-banner" id="installBanner" role="dialog" aria-label="Instalar o Neon Defender como aplicativo">
+  <img src="assets/icon-192.png" alt="" width="44" height="44">
+  <div class="b-text">
+    <strong>Instale o Neon Defender</strong>
+    <span>Ícone na tela inicial, tela cheia e abertura rápida.</span>
+  </div>
+  <button class="btn btn-primary" id="bannerInstallBtn" hidden>Instalar</button>
+  <button class="btn btn-ghost" id="bannerStepsBtn" hidden>Como instalar</button>
+  <button class="banner-close" id="bannerCloseBtn" aria-label="Fechar aviso de instalação">✕</button>
+</div>
+
+<script>
+/* ===== PWA: service worker offline + instalacao ===== */
+(function(){
+"use strict";
+var isStandalone=false;
+try{ isStandalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true; }catch(e){}
+if(isStandalone) document.documentElement.classList.add('standalone');
+
+/* Service worker real na RAIZ do app (sw.js): como ele mora na raiz, o
+   escopo padrao dele e a propria raiz e ele controla a pagina inicial —
+   e isso que libera a instalacao e o cache offline no Chrome. Cacheia a
+   pagina, o manifesto e os icones. O registro vai em try/catch — sem
+   HTTPS ou sem suporte, falha em silencio. */
+try{
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+  }
+}catch(e){}
+
+/* Instalacao: botao real quando o navegador oferece (beforeinstallprompt);
+   senao, passo a passo da plataforma. Some tudo no modo standalone. */
+var section=document.getElementById('installSection');
+var installBtn=document.getElementById('installBtn');
+var hint=document.getElementById('installHint');
+var banner=document.getElementById('installBanner');
+var bannerInstallBtn=document.getElementById('bannerInstallBtn');
+var bannerStepsBtn=document.getElementById('bannerStepsBtn');
+var bannerDismissed=false; /* so nesta sessao — nada fica salvo */
+var deferredPrompt=null;
+
+var ua=navigator.userAgent||'';
+var isIOS=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+var isAndroid=/android/i.test(ua);
+
+function showSteps(){
+  var id=isIOS?'iosSteps':(isAndroid?'androidSteps':'desktopSteps');
+  ['iosSteps','androidSteps','desktopSteps'].forEach(function(s){
+    var el=document.getElementById(s); if(el) el.hidden=(s!==id);
+  });
+}
+function hideInstallUI(){
+  if(section) section.style.display='none';
+  if(banner) banner.classList.remove('show');
+}
+function maybeShowBanner(){
+  if(isStandalone||bannerDismissed||!banner) return;
+  if(deferredPrompt||isIOS) banner.classList.add('show');
+}
+function refreshInstallUI(){
+  if(isStandalone){ hideInstallUI(); return; }
+  if(deferredPrompt){
+    if(installBtn) installBtn.hidden=false;
+    if(bannerInstallBtn) bannerInstallBtn.hidden=false;
+    if(bannerStepsBtn) bannerStepsBtn.hidden=true;
+    if(hint) hint.textContent='Toque em Instalar app e o Neon Defender entra na sua tela inicial, abrindo em tela cheia como um aplicativo.';
+  } else {
+    showSteps();
+    if(bannerStepsBtn) bannerStepsBtn.hidden=false;
+  }
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  deferredPrompt=e;
+  refreshInstallUI();
+  maybeShowBanner();
+});
+function doInstall(){
+  if(!deferredPrompt){ scrollToSteps(); return; }
+  var p=deferredPrompt; deferredPrompt=null;
+  try{
+    var showInstaller=p['prompt'];
+    if(showInstaller) showInstaller.call(p);
+    if(p.userChoice&&p.userChoice.then) p.userChoice.then(function(choice){
+      if(choice&&choice.outcome==='accepted') hideInstallUI();
+      refreshInstallUI();
+    });
+  }catch(e){}
+  if(banner) banner.classList.remove('show');
+}
+function scrollToSteps(){
+  if(banner) banner.classList.remove('show');
+  showSteps();
+  if(section) section.scrollIntoView({behavior:'smooth',block:'center'});
+}
+if(installBtn) installBtn.addEventListener('click',doInstall);
+if(bannerInstallBtn) bannerInstallBtn.addEventListener('click',doInstall);
+if(bannerStepsBtn) bannerStepsBtn.addEventListener('click',scrollToSteps);
+var closeBtn=document.getElementById('bannerCloseBtn');
+if(closeBtn) closeBtn.addEventListener('click',function(){ bannerDismissed=true; if(banner) banner.classList.remove('show'); });
+window.addEventListener('appinstalled',function(){ deferredPrompt=null; hideInstallUI(); });
+
+refreshInstallUI();
+if(isIOS&&!isStandalone) setTimeout(maybeShowBanner,1500);
+})();
+</script>
+</body>
+</html>
