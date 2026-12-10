@@ -226,6 +226,29 @@ html.standalone .footer-note{display:none}
 .menu-summary{margin-top:14px;background:rgba(166,255,0,.1);border:1px solid rgba(166,255,0,.45);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15.5px;color:#eaffd0}
 .menu-summary b{color:var(--lime)}
 #coopBox[hidden]{display:none}
+/* ===== NOVO: Hangar, Desafio do Dia, Chefão, Drone, Fusão, Co-op Link ===== */
+.hangar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}
+@media(max-width:560px){.hangar-grid{grid-template-columns:1fr}}
+.ship-card{background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:12px;cursor:pointer;color:#fff;text-align:left;width:100%;font-family:'Rajdhani',sans-serif}
+.ship-card.selected{border-color:var(--lime);background:#16224f}
+.ship-card.locked{opacity:.75}
+.ship-card b{font-family:'Orbitron',sans-serif;font-size:14px;display:block}
+.ship-card span{color:#b9c3ef;font-size:13.5px;line-height:1.35;display:block}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.color-dot{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.color-dot.selected{border-color:#fff;box-shadow:0 0 0 2px var(--lime)}
+.upg-row{display:flex;justify-content:space-between;align-items:center;background:#0f173d;border:1px solid #2a377a;border-radius:12px;padding:10px 12px;margin-top:8px;text-align:left}
+.upg-row b{font-family:'Orbitron',sans-serif;font-size:13px}
+.upg-row span{color:#b9c3ef;font-size:13px;display:block}
+.buy-btn{background:var(--yellow);color:#1a1400;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.buy-btn:disabled{opacity:.45}
+#bossSpeech{position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:8;max-width:88%;background:rgba(20,4,20,.92);border:1px solid var(--pink);border-radius:16px;padding:12px 16px;text-align:center;display:none}
+#bossSpeech.show{display:block}
+#bossSpeech .bs-name{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.12em;color:#ff8fb3;text-transform:uppercase}
+#bossSpeech .bs-text{font-weight:800;font-size:17px;line-height:1.3;margin-top:4px}
+#fusionHud{position:absolute;top:118px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(60,20,0,.88);border:1px solid var(--yellow);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;display:none}
+#fusionHud.show{display:block}
+.daily-note{font-size:13px;color:#c7cff5;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.4);border-radius:10px;padding:8px 10px;margin-top:8px;text-align:left;line-height:1.4}
 </style>
 </head>
 <body>
@@ -252,6 +275,7 @@ html.standalone .footer-note{display:none}
     <div class="inside-actions">
       <button class="ibtn" id="dashBtnIn" aria-label="Dash">⚡<span class="txt"> Dash</span></button>
       <button class="ibtn yellow" id="bombBtnIn" aria-label="Bomba">💣<span class="txt"> Bomba</span> <span id="bombMini">3</span></button>
+      <button class="ibtn" id="healBtnIn" aria-label="Raio de cura no amigo" title="Raio de cura (Q) — cura o amigo próximo">💚<span class="txt"> Curar</span></button>
       <button class="ibtn" id="voiceBtnIn" aria-label="Chat de voz" title="Chat de voz">🎙️</button>
       <button class="ibtn" id="pauseBtnIn" aria-label="Pausar">⏸</button>
       <button class="ibtn" id="fsBtnIn" aria-label="Tela cheia">⛶</button>
@@ -267,6 +291,8 @@ html.standalone .footer-note{display:none}
     <div class="toast" id="toast">Onda 1</div>
     <div id="stageBanner" aria-hidden="true"><div class="sb-galaxy" id="sbGalaxy">Galáxia 1</div><div class="sb-name" id="sbName">Nebulosa Azul</div><div class="sb-phase" id="sbPhase">Fase 1 de 5</div></div>
     <div id="coopBanner" role="status"></div>
+    <div id="bossSpeech" role="status"><div class="bs-name" id="bossSpeechName">👑 Chefão</div><div class="bs-text" id="bossSpeechText"></div></div>
+    <div id="fusionHud">⚡ FUSÃO ATIVA</div>
 
     <!-- START -->
     <div class="overlay" id="startOverlay">
@@ -288,6 +314,17 @@ html.standalone .footer-note{display:none}
             <b>Modo Campanha</b>
             <span>Por <b>estágios</b>: cada galáxia tem <b>5 fases</b> e a última é o <b style="color:#ff6b9d">chefão grandão</b> — maior, com mais vida e dano mais forte. Venceu? Fecha a galáxia e parte pra próxima, com visual novo e chefão ainda pior.</span>
           </button>
+          <button class="mode-card" id="modeDiarioBtn" aria-pressed="false" style="grid-column:1/-1">
+            <span class="mc-badge">✓ Selecionado</span>
+            <div class="mc-icon">📅</div>
+            <b>Desafio do Dia</b>
+            <span id="dailyDesc">Uma galáxia diferente todo dia, igual pra todo mundo. Veja quem vai mais longe hoje!</span>
+            <span class="daily-note" id="dailyInfo">Carregando desafio de hoje…</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:center">
+          <button class="btn btn-yellow" id="hangarBtn" style="height:46px">🛠️ Abrir Hangar — <span id="menuCoins">0</span> 🪙</button>
+          <span style="font-size:13px;color:var(--muted);font-weight:700" id="menuShipLabel">Nave: Interceptor</span>
         </div>
         <div class="menu-step">2 • Como você quer jogar?</div>
         <div class="style-row" role="group" aria-label="Jogar sozinho ou em dupla">
@@ -325,6 +362,23 @@ html.standalone .footer-note{display:none}
       </div>
     </div>
 
+    <!-- HANGAR: progresso salvo, naves, cores e melhorias permanentes -->
+    <div class="overlay hidden" id="hangarOverlay">
+      <div class="overlay-box" style="max-width:680px;text-align:left">
+        <h2 style="text-align:center">🛠️ Hangar</h2>
+        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Recorde salvo: <b id="hangarBest">0</b> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13.5px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
+        <div class="menu-step" style="margin-top:6px">Suas naves — cada uma com arma e habilidade própria</div>
+        <div class="hangar-grid" id="shipList"></div>
+        <div class="menu-step">Cor da nave</div>
+        <div class="color-row" id="colorList"></div>
+        <div class="menu-step">Melhorias permanentes (valem pra sempre)</div>
+        <div id="permList"></div>
+        <div class="menu-step">Companheiro</div>
+        <div class="upg-row"><div><b>🤖 Drone companheiro</b><span id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn">Comprar</button></div>
+        <div style="text-align:center;margin-top:16px"><button class="btn btn-primary" id="hangarCloseBtn" style="height:48px">✓ Voltar ao menu</button></div>
+      </div>
+    </div>
+
     <!-- GAME OVER -->
     <div class="overlay hidden" id="overOverlay">
       <div class="overlay-box">
@@ -358,7 +412,7 @@ html.standalone .footer-note{display:none}
           <button class="btn btn-ghost" id="fsBtn">⛶ Tela cheia</button>
         </div>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova muda o visual, deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova muda o visual, deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 12s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 💣 +1 Bomba</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -492,6 +546,32 @@ function phaseOf(w){ return ((w-1)%PHASES_PER_GALAXY)+1; }
 function isBossWave(w){ return phaseOf(w)===PHASES_PER_GALAXY; }
 function themeOf(w){ var g=galaxyOf(w); var t=GALAXY_THEMES[(g-1)%GALAXY_THEMES.length]; var cycle=Math.floor((g-1)/GALAXY_THEMES.length); return {name:t.name+(cycle>0?' '+(cycle+1):''), color:t.color, bg:t.bg}; }
 function modeLabel(){ return gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : ('Onda '+wave); }
+/* ===== PROGRESSO SALVO + NAVES + HANGAR + DESAFIO DO DIA ===== */
+var SHIPS=[
+ {id:'interceptor',name:'⚡ Interceptor',desc:'Rápida, tiro duplo desde o início. Ideal pra desviar e atacar sem parar.',speed:1.18,dmg:0.85,rate:0.9,shots:2,hp:0,shield:0,cost:0,ability:'Tiro duplo + velocidade'},
+ {id:'titan',name:'🛡️ Titã',desc:'Lenta e pesada, tiro forte e escudo inicial. Aguenta porrada do chefão.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:300,ability:'Tiro forte + escudo'},
+ {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, dash recarrega rápido e ímã maior. Ótima com o drone.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:180,ability:'Dash rápido + ímã'},
+ {id:'nova',name:'🌟 Nova',desc:'Tiro triplo espalhado e dano alto. A nave dos recordes.',speed:0.95,dmg:1.1,rate:1.05,shots:3,hp:15,shield:10,cost:600,ability:'Tiro triplo'}
+];
+var SHIP_COLORS=[
+ {id:'cyan',name:'Ciano',hex:'#00e5ff',cost:0},{id:'pink',name:'Rosa',hex:'#ff2d78',cost:80},{id:'lime',name:'Lima',hex:'#a6ff00',cost:80},{id:'gold',name:'Ouro',hex:'#ffd60a',cost:150},{id:'violet',name:'Violeta',hex:'#b388ff',cost:150}
+];
+var PERM_DEFS=[
+ {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano por nível (máx. 5)',base:120},
+ {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima por nível (máx. 5)',base:120},
+ {id:'rate',name:'⚡ Cadência permanente',desc:'Atire 7% mais rápido por nível (máx. 5)',base:140}
+];
+var SAVE_KEY='neonDefenderSaveV2';
+var save={coins:0,best:0,ship:'interceptor',color:'cyan',unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0},drone:false,daily:{}};
+try{ var raw=localStorage.getItem(SAVE_KEY); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ save.coins=p.coins|0; save.best=p.best|0; if(p.ship)save.ship=p.ship; if(p.color)save.color=p.color; if(Array.isArray(p.unlockedShips))save.unlockedShips=p.unlockedShips; if(Array.isArray(p.unlockedColors))save.unlockedColors=p.unlockedColors; if(p.perm)save.perm={dmg:p.perm.dmg|0,hp:p.perm.hp|0,rate:p.perm.rate|0}; save.drone=!!p.drone; if(p.daily)save.daily=p.daily; } } }catch(e){}
+function persistSave(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){} }
+function shipDef(){ for(var i=0;i<SHIPS.length;i++) if(SHIPS[i].id===save.ship) return SHIPS[i]; return SHIPS[0]; }
+function colorHex(){ for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===save.color) return SHIP_COLORS[i].hex; return '#00e5ff'; }
+function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dailySeed(){ var k=todayKey(),h=0; for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0; return h; }
+function dailyInfo(){ var s=dailySeed(); var th=GALAXY_THEMES[s%GALAXY_THEMES.length]; var mods=['Inimigos 15% mais rápidos, moedas em dobro!','Muitos Dardos hoje — reflexo em dia!','Chefão com ponto fraco maior hoje. Aproveite!','Escudo inicial +30 no Desafio de hoje.']; return {theme:th,mod:mods[s%mods.length],speedMul:(s%4===0?1.15:1),doubleCoins:(s%4===0)}; }
+var runCoins=0, drone={x:400,y:480,lastShot:0,angle:0}, healCd=0, healBeam=0, linkShieldT=0;
+var BOSS_LINES=['Vocês ousaram entrar no meu setor? Vão virar poeira estelar!','Meu núcleo é minha força… se conseguirem acertar!','Ninguém passa da minha galáxia. NINGUÉM!','Preparem-se: vou mudar meu ataque… agora!'];
 var stageBannerTimer=null;
 function showStageBanner(){
  var b=document.getElementById('stageBanner'); if(!b) return;
@@ -522,7 +602,12 @@ var UPGRADES=[
 ];
 
 function resetGame(){
- player={x:W/2,y:H-90,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0,downed:false};
+ var sd=shipDef();
+ var baseHp=100+sd.hp+save.perm.hp*15;
+ player={x:W/2,y:H-90,r:16,hp:baseHp,maxHp:baseHp,shield:sd.shield,speed:4.6*sd.speed,damage:12*sd.dmg*(1+save.perm.dmg*0.08),fireRate:160*sd.rate*Math.pow(0.93,save.perm.rate),lastShot:0,multishot:sd.shots,bombs:3,dashCd:0,dashTime:0,magnet:sd.id==='phantom'?150:90,rapidUntil:0,invUntil:0,downed:false,fusionUntil:0,lastWeapon:'',lastWeaponAt:0,healCdUntil:0};
+ if(gameMode==='diario' && dailySeed()%4===3) player.shield+=30;
+ runCoins=0; drone.x=W/2-46; drone.y=H-90; drone.lastShot=0; healBeam=0;
+ best=save.best||best;
  remote.hp=100; remote.maxHp=100; remote.shield=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=H-90; remote.lastShot=0;
  revive.progress=0; revive.target=null;
  bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[];
@@ -530,9 +615,37 @@ function resetGame(){
  nextWave();
 }
 function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},1800); }
+var bossSpeechTimer=null;
+function showBossSpeech(boss){
+ var el=document.getElementById('bossSpeech'); if(!el) return;
+ var g=boss&&boss.bossGalaxy?boss.bossGalaxy:galaxyOf(wave);
+ document.getElementById('bossSpeechName').textContent='👑 Chefão da Galáxia '+g+' diz:';
+ document.getElementById('bossSpeechText').textContent='“'+BOSS_LINES[(g-1)%BOSS_LINES.length]+'” Acerte o ponto brilhante amarelo — é o ponto fraco dele (dano x3)!';
+ el.classList.add('show');
+ if(bossSpeechTimer) clearTimeout(bossSpeechTimer);
+ bossSpeechTimer=setTimeout(function(){ el.classList.remove('show'); },3800);
+}
+function bossWeakPos(e){ var d=e.r*0.62; return {x:e.x+Math.cos(e.weakAngle)*d, y:e.y+Math.sin(e.weakAngle)*d}; }
+function useHealRay(){
+ if(state!=='playing') return;
+ if(!coop.enabled||!coop.connected||!remote.active){ showToast('💚 Raio de cura só funciona em dupla, com o amigo por perto'); return; }
+ if(performance.now()<(player.healCdUntil||0)){ showToast('💚 Raio recarregando…'); return; }
+ var other = player; var targetPos = remote;
+ var dist=Math.hypot(player.x-remote.x,player.y-remote.y);
+ if(dist>260){ showToast('💚 Chegue mais perto do amigo pra curar (raio)'); return; }
+ player.healCdUntil=performance.now()+8000; healBeam=450;
+ if(coop.isHost){ if(remote.downed){ showToast('💚 Use o revive de perto — o raio não levanta quem caiu'); } else { remote.hp=Math.min(remote.maxHp,remote.hp+28); addFloat(remote.x,remote.y-34,'+28 💚 CURA','#a6ff00'); showToast('💚 Raio de cura enviado!'); beep(880,0.15,'sine',0.05);} }
+ else { if(coop.conn){ try{ coop.conn.send({t:'heal'}); }catch(e){} } showToast('💚 Raio de cura enviado!'); beep(880,0.15,'sine',0.05); }
+}
 function nextWave(){
  wave++; bossSpawned=false; spawnTimer=0;
- if(gameMode==='campanha'){
+ if(gameMode==='diario'){
+   toSpawn = wave%5===0 ? 1 : (6+wave*3);
+   var di=dailyInfo();
+   showToast(wave%5===0 ? '⚠ CHEFÃO DO DIA — ONDA '+wave : '📅 DESAFIO '+todayKey()+' • ONDA '+wave+' — '+di.theme.name);
+   fpsPill.textContent='Desafio do Dia '+todayKey()+' • Onda '+wave+' • '+di.mod;
+   var pd0=document.getElementById('pauseDots'); if(pd0) pd0.innerHTML='';
+ } else if(gameMode==='campanha'){
    var g=galaxyOf(wave), ph=phaseOf(wave);
    if(isBossWave(wave)) toSpawn = 1 + (g-1)*2; /* o chefao + escolta nas galaxias mais avancadas */
    else toSpawn = 6+wave*3;
@@ -568,12 +681,15 @@ function spawnEnemy(){
    } else {
      Object.assign(base,{type:type,r:52,hp:650+wave*90,maxHp:650+wave*90,speed:0.55,score:300,color:'#ff4757',shootCd:500,contactDmg:25,bulletDmg:12});
    }
+   base.weakAngle=Math.random()*Math.PI*2; base.phase=1; base.said=false;
+   showBossSpeech(base);
  }
  enemies.push(base); toSpawn--;
 }
 function explode(x,y,color,n){ for(var i=0;i<(n||14);i++){ var a=Math.random()*Math.PI*2,s=Math.random()*3.2+0.6; particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:Math.random()*0.03+0.015,color:color,size:Math.random()*3+1.5}); } }
 function addFloat(x,y,txt,color){ floats.push({x:x,y:y,txt:txt,color:color||'#fff',life:1}); }
-function dropPowerup(x,y){ var r=Math.random(); if(r>0.22) return; var kinds=['heart','shield','rapid','bomb']; var k=kinds[Math.floor(Math.random()*kinds.length)]; powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
+function dropPowerup(x,y){ var r=Math.random(); if(r>0.30) return; var kinds=['heart','shield','rapid','bomb','laser','triple','coin']; var k=kinds[Math.floor(Math.random()*kinds.length)]; powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
+function gainCoins(n){ var m=(gameMode==='diario'&&dailyInfo().doubleCoins)?2:1; runCoins+=n*m; save.coins+=n*m; persistSave(); var mc=document.getElementById('menuCoins'); if(mc) mc.textContent=save.coins; }
 function damagePlayer(dmg){
  if(player.downed) return;
  if(player.dashTime>0 || performance.now()<player.invUntil) return;
@@ -603,7 +719,10 @@ function gameOver(){
  state='over'; explode(player.x,player.y,'#00e5ff',50); beep(70,0.5,'sawtooth',0.08);
  if(coop.enabled && coop.isHost && coop.conn && coop.connected){ try{ coop.conn.send({t:'over',score:score,wave:wave}); }catch(e){} }
  if(score>best) best=score; bestScoreEl.textContent=best;
- document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>'+(gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+'), fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : ('onda '+wave))+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>Recorde da sessão: '+best+' pontos.';
+ if(score>(save.best||0)){ save.best=score; }
+ if(gameMode==='diario'){ var tk=todayKey(); var prev=save.daily[tk]||0; if(score>prev) save.daily[tk]=score; }
+ persistSave(); renderHangar();
+ document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>'+(gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+'), fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : gameMode==='diario' ? ('onda '+wave+' do Desafio do Dia') : ('onda '+wave))+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>🪙 Moedas nesta partida: <b style="color:#ffd60a">'+runCoins+'</b> (total no Hangar: '+save.coins+')<br>🏆 Recorde salvo: '+save.best+' pontos.'+(gameMode==='diario'?'<br>📅 Seu melhor hoje: '+(save.daily[todayKey()]||0)+' pontos — compare com sua dupla!':'');
  document.getElementById('overOverlay').classList.remove('hidden');
 }
 function useBomb(){
@@ -643,7 +762,7 @@ function openUpgrades(){
    if(dEl) dEl.innerHTML=phaseDotsHTML(wave,galaxyDone);
  } else {
    if(eEl) eEl.textContent='🎉';
-   if(tEl) tEl.textContent='Onda vencida! 🎉';
+   if(tEl) tEl.textContent= gameMode==='diario' ? 'Onda do Desafio vencida! 🎉' : 'Onda vencida! 🎉';
    if(sEl) sEl.textContent='Escolha 1 upgrade para ficar mais forte na próxima onda:';
    if(dEl) dEl.innerHTML='';
  }
@@ -683,13 +802,37 @@ function update(dt,now){
  player.y=Math.max(player.r,Math.min(H-player.r,player.y));
  if(player.dashCd>0) player.dashCd-=dt; if(player.dashTime>0) player.dashTime-=dt;
  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=1; }
- // shooting
- var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate;
+ // shooting — com FUSÃO: laser + tiro triplo/rápido vira arma especial por 12s
+ var fused = now<(player.fusionUntil||0);
+ var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate; if(fused) rate*=0.6;
  if(now-player.lastShot>rate && !player.downed && !(coop.enabled && !coop.isHost)){
    player.lastShot=now;
-   for(var i=0;i<player.multishot;i++){ var off=(i-(player.multishot-1)/2)*11; bullets.push({x:player.x+off,y:player.y-18,vx:off*0.03,vy:-8.2,r:4,dmg:player.damage}); }
-   beep(760,0.03,'square',0.015);
+   var shots = fused ? Math.max(3,player.multishot) : player.multishot;
+   var bdmg = fused ? player.damage*1.9 : player.damage;
+   var brad = fused ? 6 : 4;
+   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*11; bullets.push({x:player.x+off,y:player.y-18,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused}); }
+   beep(fused?980:760,0.03,'square',0.015);
  }
+ // DRONE companheiro: segue, atira no inimigo mais perto e busca itens
+ if(save.drone && !player.downed && !(coop.enabled && !coop.isHost)){
+   drone.angle+=dt*0.002;
+   var seek=null, seekD=1e9;
+   powerups.forEach(function(pp){ var dd=Math.hypot(pp.x-player.x,pp.y-player.y); if(dd<170 && dd<seekD){ seekD=dd; seek=pp; } });
+   var tx2 = seek? seek.x : player.x-52, ty2 = seek? seek.y : player.y+6+Math.sin(drone.angle)*8;
+   drone.x+=(tx2-drone.x)*0.08*(dt/16); drone.y+=(ty2-drone.y)*0.08*(dt/16);
+   if(seek && Math.hypot(seek.x-drone.x,seek.y-drone.y)<20){ /* drone recolhe: puxa o item pro jogador */ seek.x=player.x; seek.y=player.y; }
+   if(now-drone.lastShot>420 && enemies.length){
+     var ne=null, nd=1e9; enemies.forEach(function(en){ var dd2=Math.hypot(en.x-drone.x,en.y-drone.y); if(dd2<nd){nd=dd2;ne=en;} });
+     if(ne){ drone.lastShot=now; var ang2=Math.atan2(ne.y-drone.y,ne.x-drone.x); bullets.push({x:drone.x,y:drone.y,vx:Math.cos(ang2)*7,vy:Math.sin(ang2)*7,r:3,dmg:player.damage*0.45,drone:true}); }
+   }
+ }
+ // Co-op LINK: naves perto = escudo em dupla (regenera escudo dos dois)
+ if(coop.enabled && coop.isHost && remote.active && !player.downed && !remote.downed){
+   var linkD=Math.hypot(player.x-remote.x,player.y-remote.y);
+   if(linkD<150){ player.shield=Math.min(100,player.shield+dt*0.006); remote.shield=Math.min(100,(remote.shield||0)+dt*0.006); }
+ }
+ if(healBeam>0) healBeam-=dt;
+ var fHud=document.getElementById('fusionHud'); if(fHud){ var fOn=now<(player.fusionUntil||0); if(fHud.classList.contains('show')!==fOn) fHud.classList.toggle('show',fOn); if(fOn) fHud.textContent='⚡ FUSÃO ATIVA — Laser + Triplo • '+Math.ceil(((player.fusionUntil||0)-now)/1000)+'s'; }
  // spawn (so anfitriao/solo: o convidado recebe os inimigos ja prontos do anfitriao)
  if(coop.enabled && !coop.isHost){ /* convidado nao spawna nem abre upgrades */ }
  else if(toSpawn>0){ spawnTimer-=dt; if(spawnTimer<=0){ spawnEnemy(); spawnTimer= wave%5===0?100: Math.max(320,900-wave*45); } }
@@ -701,18 +844,21 @@ function update(dt,now){
  enemies.forEach(function(e){
    if(coop.enabled && !coop.isHost) return; /* convidado: posicoes vem do anfitriao */
    e.t+=dt; if(e.flash>0)e.flash-=dt;
-   if(e.type==='dart'){ e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
-   else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; }
+   var spdMul = gameMode==='diario' ? dailyInfo().speedMul : 1;
+   if(e.type==='dart'){ e.y+=e.speed*spdMul*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
+   else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; e.weakAngle+=dt*0.0009; var frac=e.hp/e.maxHp; var nph= frac<0.33?3:(frac<0.66?2:1); if(nph!==(e.phase||1)){ e.phase=nph; showToast(nph===2?'👑 Chefão mudou de ataque! Leque mais rápido!':'👑 Chefão ENFURECIDO! Ataque final!'); beep(140,0.3,'sawtooth',0.07); if(nph===3){ for(var mi=0;mi<3;mi++) enemies.push({x:e.x+(mi-1)*70,y:e.y+40,t:0,flash:0,shootCd:9999,contactDmg:12,bulletDmg:8,type:'drone',r:14,hp:22+wave*3,maxHp:22+wave*3,speed:1.2,score:10,color:'#ff2d78'}); } } }
    else if(e.type==='shooter'){ if(e.y<150) e.y+=e.speed*(dt/16); else e.x+=Math.sin(e.t/700)*0.7; }
    else e.y+=e.speed*(dt/16);
    if(e.type==='shooter'||e.type==='boss'){
      e.shootCd-=dt;
      if(e.shootCd<=0 && e.y>0){
        e.shootCd= e.type==='boss' ? (gameMode==='campanha' ? Math.max(380,640-(e.bossGalaxy||1)*45) : 620) : 1250;
+       if(e.type==='boss' && e.phase===2) e.shootCd*=0.72;
+       if(e.type==='boss' && e.phase===3) e.shootCd*=0.55;
        if(e.type==='boss'){
          /* Campanha: o leque de tiros cresce com a galaxia (5, 7, 9...) e,
             da galaxia 3 em diante, ele tambem solta um tiro mirado em voce */
-         var fan = gameMode==='campanha' ? (1+(e.bossGalaxy||1)) : 2;
+         var fan = gameMode==='campanha' ? (1+(e.bossGalaxy||1)) : 2; if(e.phase===3) fan+=1;
          for(var a=-fan;a<=fan;a++) ebullets.push({x:e.x,y:e.y+e.r,vx:a*1.05,vy:3.4,r:5,dmg:e.bulletDmg||12});
          if(gameMode==='campanha' && (e.bossGalaxy||1)>=3){ var bang=Math.atan2(player.y-e.y,player.x-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(bang)*3.6,vy:Math.sin(bang)*3.6,r:6,dmg:(e.bulletDmg||12)+3}); }
        }
@@ -734,8 +880,10 @@ function update(dt,now){
    if(coop.enabled && !coop.isHost) return; /* convidado: impacto resolvido pelo anfitriao */
    enemies.forEach(function(e){
      if(b.dead) return; var d=Math.hypot(b.x-e.x,b.y-e.y);
-     if(d<e.r+b.r){ b.dead=true; e.hp-=b.dmg; e.flash=70; explode(b.x,b.y,e.color,3);
-       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); dropPowerup(e.x,e.y); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ player.bombs++; showToast(gameMode==='campanha' ? '👑 Chefão da galáxia destruído! +1 bomba' : 'Chefão destruído! +1 bomba'); } }
+     if(d<e.r+b.r){ b.dead=true; var dmg=b.dmg; var weakHit=false;
+       if(e.type==='boss' && e.weakAngle!==undefined){ var wp=bossWeakPos(e); var wRad=(gameMode==='diario'&&dailySeed()%4===2)?20:14; if(Math.hypot(b.x-wp.x,b.y-wp.y)<wRad+b.r){ dmg*=3; weakHit=true; } }
+       e.hp-=dmg; e.flash=70; explode(b.x,b.y,weakHit?'#ffd60a':e.color,weakHit?10:3); if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a');
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); dropPowerup(e.x,e.y); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:3)); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ player.bombs++; showToast(gameMode==='campanha' ? '👑 Chefão da galáxia destruído! +1 bomba' : 'Chefão destruído! +1 bomba'); } }
      }
    });
  });
@@ -749,8 +897,17 @@ function update(dt,now){
    if(d<player.r+p.r+4){ p.dead=true;
      if(p.kind==='heart'){ player.hp=Math.min(player.maxHp,player.hp+25); addFloat(player.x,player.y-30,'+25 ❤️','#a6ff00'); }
      if(p.kind==='shield'){ player.shield=Math.min(100,player.shield+35); addFloat(player.x,player.y-30,'+Escudo','#00e5ff'); }
-     if(p.kind==='rapid'){ player.rapidUntil=now+8000; addFloat(player.x,player.y-30,'TIRO RÁPIDO!','#ffd60a'); }
      if(p.kind==='bomb'){ player.bombs++; addFloat(player.x,player.y-30,'+1 Bomba','#ffd60a'); }
+     if(p.kind==='coin'){ gainCoins(10); addFloat(player.x,player.y-30,'+10 🪙','#ffd60a'); }
+     if(p.kind==='rapid'||p.kind==='laser'||p.kind==='triple'){
+       var isWeapon=true;
+       if(p.kind==='rapid'){ player.rapidUntil=now+8000; addFloat(player.x,player.y-30,'TIRO RÁPIDO!','#ffd60a'); }
+       if(p.kind==='laser'){ addFloat(player.x,player.y-30,'LASER!','#ff6b81'); }
+       if(p.kind==='triple'){ addFloat(player.x,player.y-30,'TIRO TRIPLO!','#00e5ff'); }
+       /* FUSÃO: dois itens de arma diferentes em até 10s = arma especial por 12s */
+       if(player.lastWeapon && player.lastWeapon!==p.kind && now-(player.lastWeaponAt||0)<10000){ player.fusionUntil=now+12000; showToast('⚡ FUSÃO! '+player.lastWeapon.toUpperCase()+' + '+p.kind.toUpperCase()+' = arma especial por 12s!'); beep(1200,0.2,'sine',0.06); player.lastWeapon=''; }
+       else { player.lastWeapon=p.kind; player.lastWeaponAt=now; }
+     }
      beep(990,0.1,'sine',0.05);
    }
  });
@@ -796,7 +953,7 @@ function update(dt,now){
          ghp:remote.hp, gmax:remote.maxHp, gsh:remote.shield, gdown:remote.downed, gbombs:remote.bombs,
          rev:revive.progress/3000, revT:revive.target,
          score:score, wave:wave, toSpawn:toSpawn, hostState:state,
-         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash};}),
+         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash,wa:e.weakAngle||0,ph:e.phase||1};}),
          bu:bullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};}),
          eb:ebullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};})
        }); }catch(e){} }
@@ -820,6 +977,7 @@ function update(dt,now){
  var gm=document.getElementById('galaxyMini'), gmt=document.getElementById('galaxyMiniText');
  if(gm&&gmt){
    if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
+   else if(gameMode==='diario'){ gmt.textContent='📅 Desafio • Onda '+wave+(wave%5===0?' • 👑 Chefão':''); gm.classList.toggle('bossphase',wave%5===0); }
    else { gmt.textContent='♾️ Onda '+wave+(wave%5===0?' • 👑 Chefão':''); gm.classList.toggle('bossphase',wave%5===0); }
  }
  var fp2=document.getElementById('fpsPill2'); if(fp2) fp2.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)) : (''+wave);
@@ -860,7 +1018,7 @@ function draw(){
  // stars
  ctx.fillStyle='#fff'; stars.forEach(function(s){ ctx.globalAlpha=0.35+s.s/3; ctx.beginPath(); ctx.arc(s.x,s.y,Math.max(0.7,s.s*0.8),0,7); ctx.fill(); }); ctx.globalAlpha=1;
  // powerups
- powerups.forEach(function(p){ var em=p.kind==='heart'?'❤️':p.kind==='shield'?'🛡️':p.kind==='rapid'?'⭐':'💣'; ctx.font='22px sans-serif'; ctx.textAlign='center'; ctx.fillText(em,p.x,p.y+7); ctx.beginPath(); ctx.arc(p.x,p.y,p.r+4+Math.sin(p.t/180)*2,0,7); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.stroke(); });
+ powerups.forEach(function(p){ var em=p.kind==='heart'?'❤️':p.kind==='shield'?'🛡️':p.kind==='rapid'?'⭐':p.kind==='laser'?'🔆':p.kind==='triple'?'🔱':p.kind==='coin'?'🪙':'💣'; ctx.font='22px sans-serif'; ctx.textAlign='center'; ctx.fillText(em,p.x,p.y+7); ctx.beginPath(); ctx.arc(p.x,p.y,p.r+4+Math.sin(p.t/180)*2,0,7); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.stroke(); });
  // enemies
  enemies.forEach(function(e){
    ctx.save(); ctx.translate(e.x,e.y);
@@ -873,6 +1031,7 @@ function draw(){
      if(gameMode==='campanha'){ ctx.save(); ctx.rotate(e.t/1400); ctx.fillStyle=e.flash>0?'#ffffff':e.color; for(var sp=0;sp<8;sp++){ ctx.rotate(Math.PI/4); ctx.beginPath(); ctx.moveTo(0,-e.r-14); ctx.lineTo(-9,-e.r*0.72); ctx.lineTo(9,-e.r*0.72); ctx.closePath(); ctx.fill(); } ctx.restore(); }
      ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#2b0006'; ctx.beginPath(); ctx.arc(0,0,e.r*0.62,0,7); ctx.fill(); ctx.fillStyle='#ffd60a'; var eo=e.r*0.3; ctx.beginPath(); ctx.arc(-eo,-e.r*0.12,e.r*0.11,0,7); ctx.arc(eo,-e.r*0.12,e.r*0.11,0,7); ctx.fill(); }
    ctx.restore();
+   if(e.type==='boss' && e.weakAngle!==undefined){ var wp2=bossWeakPos(e); var pr=11+Math.sin(performance.now()/150)*3; ctx.save(); ctx.beginPath(); ctx.arc(wp2.x,wp2.y,pr+7,0,7); ctx.fillStyle='rgba(255,214,10,.25)'; ctx.fill(); ctx.beginPath(); ctx.arc(wp2.x,wp2.y,pr,0,7); ctx.fillStyle='#ffd60a'; ctx.shadowColor='#ffd60a'; ctx.shadowBlur=18; ctx.fill(); ctx.fillStyle='#7a4d00'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText('◎',wp2.x,wp2.y+4); ctx.restore(); }
    // hp bar
    if(e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle=e.type==='boss'?'#ff4757':'#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); }
  });
@@ -888,8 +1047,7 @@ function draw(){
    ctx.fillStyle='#ff4757'; ctx.fillRect(bx,by,bw*Math.max(0,bossNow.hp/bossNow.maxHp),9);
  }
  // bullets
- ctx.fillStyle='#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=10;
- bullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
+ bullets.forEach(function(b){ ctx.fillStyle=b.fused?'#ffd60a':(b.drone?'#b388ff':colorHex()); ctx.shadowColor=ctx.fillStyle; ctx.shadowBlur=10; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
  ctx.fillStyle='#ff6b81'; ctx.shadowColor='#ff2d78';
  ebullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
  ctx.shadowBlur=0;
@@ -900,10 +1058,14 @@ function draw(){
    if(player.downed){ ctx.globalAlpha=0.4; }
    // engine flame
    ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.moveTo(-6,16); ctx.lineTo(0,26+Math.random()*8); ctx.lineTo(6,16); ctx.fill();
-   ctx.fillStyle= performance.now()<player.invUntil?'#fff':'#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=18;
+   ctx.fillStyle= performance.now()<player.invUntil?'#fff':colorHex(); ctx.shadowColor=colorHex(); ctx.shadowBlur=18;
    ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-7,-4); ctx.lineTo(-20,14); ctx.lineTo(-8,11); ctx.lineTo(-5,18); ctx.lineTo(5,18); ctx.lineTo(8,11); ctx.lineTo(20,14); ctx.lineTo(7,-4); ctx.closePath(); ctx.fill();
    ctx.fillStyle='#eafcff'; ctx.beginPath(); ctx.arc(0,-6,5,0,7); ctx.fill();
    ctx.restore();
+   // DRONE companheiro desenhado
+   if(save.drone && state==='playing'){ ctx.save(); ctx.translate(drone.x,drone.y); ctx.fillStyle='#cfd8ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=10; ctx.beginPath(); ctx.arc(0,0,9,0,7); ctx.fill(); ctx.fillStyle='#0a1440'; ctx.beginPath(); ctx.arc(0,-1,4,0,7); ctx.fill(); ctx.strokeStyle='rgba(0,229,255,.7)'; ctx.beginPath(); ctx.arc(0,0,13+Math.sin(performance.now()/200)*1.5,0,7); ctx.stroke(); ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🤖',0,-16); ctx.restore(); }
+   // LINK de escudo em dupla + RAIO de cura
+   if(coop.enabled && remote.active && state==='playing'){ var ld2=Math.hypot(player.x-remote.x,player.y-remote.y); if(ld2<150 && !player.downed && !remote.downed){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.55)'; ctx.lineWidth=2; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc((player.x+remote.x)/2,(player.y+remote.y)/2,ld2/2+26,0,7); ctx.strokeStyle='rgba(166,255,0,.28)'; ctx.stroke(); ctx.fillStyle='#a6ff00'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🛡️ ESCUDO EM DUPLA', (player.x+remote.x)/2, Math.min(player.y,remote.y)-44); ctx.restore(); } if(healBeam>0){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.9)'; ctx.lineWidth=4; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=12; ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.restore(); } }
    if(player.shield>0){ ctx.beginPath(); ctx.arc(player.x,player.y,30+Math.sin(performance.now()/200)*2,0,7); ctx.strokeStyle='rgba(0,229,255,.55)'; ctx.lineWidth=2; ctx.stroke(); }
    if(performance.now()<player.rapidUntil){ ctx.fillStyle='#ffd60a'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center'; ctx.fillText('⭐ TIRO RÁPIDO '+Math.ceil((player.rapidUntil-performance.now())/1000)+'s',player.x,player.y-36); }
  }
@@ -948,7 +1110,7 @@ function loop(now){ var dt=Math.min(34,now-last); last=now; update(dt,now); draw
 resize(); setTimeout(resize,60); requestAnimationFrame(loop);
 
 // controls
-window.addEventListener('keydown',function(e){ var k=e.key.toLowerCase(); keys[k]=true; if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)||e.key===' ') e.preventDefault(); if(k==='shift') useDash(); if(k==='e') useBomb(); if(k==='p') togglePause(); if(e.key===' ') keys[' ']=true; });
+window.addEventListener('keydown',function(e){ var k=e.key.toLowerCase(); keys[k]=true; if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)||e.key===' ') e.preventDefault(); if(k==='shift') useDash(); if(k==='e') useBomb(); if(k==='q') useHealRay(); if(k==='p') togglePause(); if(e.key===' ') keys[' ']=true; });
 window.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
 function canvasPos(e){ var r=canvas.getBoundingClientRect(); var t=(e.targetTouches&&e.targetTouches[0])||(e.touches&&e.touches[0]); var cx=t?t.clientX:e.clientX, cy=t?t.clientY:e.clientY; return {x:(cx-r.left)/r.width*W, y:(cy-r.top)/r.height*H}; }
 canvas.addEventListener('touchstart',function(e){ e.preventDefault(); var p=canvasPos(e); touch.active=true; touch.x=p.x; touch.y=p.y; },{passive:false});
@@ -959,7 +1121,7 @@ window.addEventListener('mousemove',function(e){ if(touch.active && e.buttons) {
 window.addEventListener('mouseup',function(){ touch.active=false; });
 
 function openFullscreen(){ try{ var el=document.getElementById('shell'); if(!document.fullscreenElement){ if(el.requestFullscreen) el.requestFullscreen().catch(function(){}); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); } }catch(e){} setTimeout(resize,160); }
-function startGame(){ if(playStyle==='solo'){ coop.enabled=false; remote.active=false; } openFullscreen(); document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('upgradeOverlay').classList.add('hidden'); document.getElementById('pauseOverlay').classList.add('hidden'); resetGame(); state='playing'; beep(660,0.1,'sine',0.05); }
+function startGame(){ if(playStyle==='solo'){ coop.enabled=false; remote.active=false; } openFullscreen(); document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('upgradeOverlay').classList.add('hidden'); document.getElementById('pauseOverlay').classList.add('hidden'); var ho=document.getElementById('hangarOverlay'); if(ho) ho.classList.add('hidden'); resetGame(); state='playing'; beep(660,0.1,'sine',0.05); }
 /* ===== Menu inicial: selecao de modo (Principal/Campanha) e estilo (Sozinho/Multiplayer) ===== */
 /* Re-rotula HUD e Pause na hora, conforme o modo: no Principal so aparece
    "Onda N" — galaxia/fase e os pontinhos sao exclusivos da Campanha */
@@ -975,22 +1137,40 @@ function refreshModeLabels(){
  var pd=document.getElementById('pauseDots'); if(pd) pd.innerHTML= gameMode==='campanha' ? phaseDotsHTML(wave,false) : '';
 }
 function updateMenuUI(){
- var isC=gameMode==='campanha', isCoop=playStyle==='coop';
- var mp=document.getElementById('modePrincipalBtn'), mc=document.getElementById('modeCampanhaBtn'), sb=document.getElementById('soloBtn'), cb=document.getElementById('coopBtn'), sum=document.getElementById('menuSummary'), start=document.getElementById('startBtn'), box=document.getElementById('coopBox');
- if(mp){ mp.classList.toggle('selected',!isC); mp.setAttribute('aria-pressed',String(!isC)); }
+ var isC=gameMode==='campanha', isD=gameMode==='diario', isCoop=playStyle==='coop';
+ var mp=document.getElementById('modePrincipalBtn'), mc=document.getElementById('modeCampanhaBtn'), md=document.getElementById('modeDiarioBtn'), sb=document.getElementById('soloBtn'), cb=document.getElementById('coopBtn'), sum=document.getElementById('menuSummary'), start=document.getElementById('startBtn'), box=document.getElementById('coopBox');
+ if(mp){ mp.classList.toggle('selected',gameMode==='principal'); mp.setAttribute('aria-pressed',String(gameMode==='principal')); }
  if(mc){ mc.classList.toggle('selected',isC); mc.setAttribute('aria-pressed',String(isC)); }
+ if(md){ md.classList.toggle('selected',isD); md.setAttribute('aria-pressed',String(isD)); var di=dailyInfo(); var dInfo=document.getElementById('dailyInfo'); if(dInfo) dInfo.innerHTML='📅 Hoje ('+todayKey()+'): <b>'+di.theme.name+'</b> — '+di.mod+'<br>Seu melhor hoje: <b>'+(save.daily[todayKey()]||0)+' pts</b>'; }
+ var mCoins=document.getElementById('menuCoins'); if(mCoins) mCoins.textContent=save.coins;
+ var mShip=document.getElementById('menuShipLabel'); if(mShip) mShip.textContent='Nave: '+shipDef().name+' • '+shipDef().ability;
  if(sb){ sb.classList.toggle('selected',!isCoop); sb.setAttribute('aria-pressed',String(!isCoop)); }
  if(cb){ cb.classList.toggle('selected',isCoop); cb.setAttribute('aria-pressed',String(isCoop)); }
  if(box) box.hidden=!isCoop;
  if(start) start.style.display=isCoop?'none':'';
- if(start) start.textContent='▶ Jogar sozinho — '+(isC?'Modo Campanha':'Modo Principal');
- if(sum) sum.innerHTML='Selecionado: <b>'+(isC?'🌌 Modo Campanha':'♾️ Modo Principal')+'</b> • <b>'+(isCoop?'👥 Multiplayer (2 jogadores)':'👤 Sozinho')+'</b>'+(isCoop?'<br><span style="font-size:13px;color:#c7cff5;font-weight:600">No multiplayer, vale o modo escolhido por quem criar a sala.</span>':'');
+ if(start) start.textContent='▶ Jogar sozinho — '+(isC?'Modo Campanha':isD?'Desafio do Dia':'Modo Principal');
+ if(sum) sum.innerHTML='Selecionado: <b>'+(isC?'🌌 Modo Campanha':isD?'📅 Desafio do Dia':'♾️ Modo Principal')+'</b> • <b>'+(isCoop?'👥 Multiplayer (2 jogadores)':'👤 Sozinho')+'</b>'+(isCoop?'<br><span style="font-size:13px;color:#c7cff5;font-weight:600">No multiplayer, vale o modo escolhido por quem criar a sala.</span>':'');
  refreshModeLabels();
 }
 function selectMode(m){ gameMode=m; updateMenuUI(); beep(700,0.05,'sine',0.03); }
 function selectStyle(s){ playStyle=s; updateMenuUI(); beep(700,0.05,'sine',0.03); }
 var mpB=document.getElementById('modePrincipalBtn'); if(mpB) mpB.onclick=function(){ selectMode('principal'); };
 var mcB=document.getElementById('modeCampanhaBtn'); if(mcB) mcB.onclick=function(){ selectMode('campanha'); };
+var mdB=document.getElementById('modeDiarioBtn'); if(mdB) mdB.onclick=function(){ selectMode('diario'); };
+/* ===== HANGAR: render + compras (progresso salvo neste aparelho) ===== */
+function renderHangar(){
+ var hc=document.getElementById('hangarCoins'); if(hc) hc.textContent=save.coins+' 🪙';
+ var hb=document.getElementById('hangarBest'); if(hb) hb.textContent=save.best;
+ var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts ('+todayKey()+')';
+ var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('button'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.innerHTML='<b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b><span>'+s.desc+'</span><span style="margin-top:5px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+s.cost+' 🪙 — toque pra desbloquear')+'</span>'; b.onclick=function(){ if(owned){ save.ship=s.id; } else if(save.coins>=s.cost){ save.coins-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name); } else { showToast('🪙 Moedas insuficientes — faltam '+(s.cost-save.coins)); return; } persistSave(); renderHangar(); updateMenuUI(); beep(880,0.1,'sine',0.05); }; sl.appendChild(b); }); }
+ var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(save.color===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ save.color=c.id; } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); save.color=c.id; } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
+ var pl=document.getElementById('permList'); if(pl){ pl.innerHTML=''; PERM_DEFS.forEach(function(def){ var lvl=save.perm[def.id]||0; var cost=lvl>=5?null:def.base*(lvl+1); var row=document.createElement('div'); row.className='upg-row'; row.innerHTML='<div><b>'+def.name+' — Nv. '+lvl+'/5</b><span>'+def.desc+'</span></div>'; var btn=document.createElement('button'); btn.className='buy-btn'; btn.textContent=cost?('Melhorar • '+cost+' 🪙'):'MÁXIMO ✓'; btn.disabled=!cost||save.coins<cost; btn.onclick=function(){ if(!cost||save.coins<cost) return; save.coins-=cost; save.perm[def.id]=lvl+1; persistSave(); renderHangar(); updateMenuUI(); showToast('⬆️ '+def.name+' agora é nível '+(lvl+1)+' — vale pra sempre!'); }; row.appendChild(btn); pl.appendChild(row); }); }
+ var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='Desbloquear • 200 🪙'; db.disabled=save.coins<200; db.onclick=function(){ if(save.coins<200) return; save.coins-=200; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
+ var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
+}
+var hgB=document.getElementById('hangarBtn'); if(hgB) hgB.onclick=function(){ renderHangar(); document.getElementById('hangarOverlay').classList.remove('hidden'); };
+var hgC=document.getElementById('hangarCloseBtn'); if(hgC) hgC.onclick=function(){ document.getElementById('hangarOverlay').classList.add('hidden'); };
+renderHangar();
 var soB=document.getElementById('soloBtn'); if(soB) soB.onclick=function(){ selectStyle('solo'); };
 var coB=document.getElementById('coopBtn'); if(coB) coB.onclick=function(){ selectStyle('coop'); };
 updateMenuUI();
@@ -1001,6 +1181,7 @@ document.getElementById('menuBtn').onclick=function(){ document.getElementById('
 document.getElementById('resumeBtn').onclick=togglePause;
 document.getElementById('pauseBtn').onclick=togglePause;
 var pbIn=document.getElementById('pauseBtnIn'); if(pbIn) pbIn.onclick=togglePause;
+var hlIn=document.getElementById('healBtnIn'); if(hlIn) hlIn.onclick=useHealRay;
 var dbIn=document.getElementById('dashBtnIn'); if(dbIn) dbIn.onclick=useDash;
 var bbIn=document.getElementById('bombBtnIn'); if(bbIn) bbIn.onclick=useBomb;
 document.getElementById('dashBtn').onclick=function(){ togglePause(); useDash(); };
@@ -1085,7 +1266,8 @@ function onCoopData(data){
   if(!data || !data.t) return;
   if(data.t==='pos' && coop.isHost){ remote.x=data.x*W; remote.y=data.y*H; }
   else if(data.t==='bomb' && coop.isHost){ useRemoteBomb(); }
-  else if(data.t==='start' && !coop.isHost){ if(data.mode==='campanha'||data.mode==='principal'){ gameMode=data.mode; updateMenuUI(); } startCoopGame(); }
+  else if(data.t==='heal' && coop.isHost){ if(!player.downed){ player.hp=Math.min(player.maxHp,player.hp+28); addFloat(player.x,player.y-34,'+28 💚 CURA DO AMIGO','#a6ff00'); healBeam=450; showToast('💚 Seu amigo te curou com o raio!'); } }
+  else if(data.t==='start' && !coop.isHost){ if(data.mode==='campanha'||data.mode==='principal'||data.mode==='diario'){ gameMode=data.mode; updateMenuUI(); } startCoopGame(); }
   else if(data.t==='msg'){ showToast(data.txt); }
   else if(data.t==='over' && !coop.isHost){ guestGameOver(data); }
   else if(data.t==='state' && !coop.isHost){
@@ -1102,7 +1284,7 @@ function onCoopData(data){
       else { showToast(data.wave%5===0?'⚠ CHEFÃO — ONDA '+data.wave:'ONDA '+data.wave); var fp2b=document.getElementById('fpsPill'); if(fp2b) fp2b.textContent='Onda '+data.wave+' • Nível '+Math.ceil(data.wave/2)+' • Modo Principal'; }
     }
     else wave=data.wave;
-    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:99999}; });
+    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:99999,weakAngle:e.wa||0,phase:e.ph||1}; });
     bullets=data.bu.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
     ebullets=data.eb.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
   }
