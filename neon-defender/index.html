@@ -56,6 +56,22 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 .hud-mini-score{text-align:right;background:rgba(5,8,20,.72);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 10px;font-family:'Orbitron',sans-serif;font-size:12px;line-height:1;white-space:nowrap}
 .hud-mini-score span{color:var(--yellow)}
 .hud-mini-enemies span{color:#fff}
+.hud-mini-galaxy{border-color:rgba(0,229,255,.4)}
+.hud-mini-galaxy span{color:var(--cyan)}
+.hud-mini-galaxy.bossphase{border-color:rgba(255,45,120,.65)}
+.hud-mini-galaxy.bossphase span{color:#ff6b9d}
+#stageBanner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(.96);z-index:8;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;max-width:92%}
+#stageBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#stageBanner .sb-galaxy{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(26px,6.5vw,44px);letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 0 26px var(--cyan),0 2px 18px rgba(0,0,0,.8);line-height:1.05}
+#stageBanner .sb-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(14px,3.4vw,20px);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+#stageBanner .sb-phase{color:#dfe6ff;font-weight:700;font-size:15px;margin-top:8px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.phase-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.phase-dots i{width:22px;height:8px;border-radius:99px;background:#232c5e;display:block}
+.phase-dots i.done{background:var(--lime)}
+.phase-dots i.now{background:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,.8)}
+.phase-dots i.bossdot{width:30px}
+.phase-dots i.bossdot.now{background:var(--pink);box-shadow:0 0 10px rgba(255,45,120,.9)}
+.phase-dots i.bossdot.done{background:#ff8fb3}
 .inside-actions{position:absolute;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:7;display:flex;gap:7px;align-items:center}
 .inside-actions .ibtn{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(8,12,32,.82);color:#fff;border-radius:999px;height:38px;min-width:38px;padding:0 11px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:13px;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;backdrop-filter:blur(6px)}
 .inside-actions .ibtn:active{transform:scale(.94)}
@@ -168,6 +184,48 @@ html.standalone .footer-note{display:none}
 .overlay{overflow-y:auto}
 #pauseOverlay .overlay-box{max-width:720px;max-height:100%;overflow-y:auto;padding:6px 2px 10px}
 #pauseOverlay h2{font-size:30px}
+/* ===== Multiplayer cooperativo (PeerJS/WebRTC) ===== */
+.coop-box{margin-top:16px;background:rgba(10,16,44,.72);border:1px solid #2a377a;border-radius:16px;padding:14px;text-align:left}
+.coop-box h3{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.06em;margin:0 0 6px;text-transform:uppercase;color:var(--cyan)}
+.coop-box p{font-size:14.5px !important;margin:4px 0 10px !important}
+.coop-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.coop-row .btn{height:46px;font-size:13.5px;padding:0 16px}
+.coop-code-input{flex:1;min-width:130px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(5,8,20,.85);color:#fff;font-family:'Orbitron',sans-serif;font-size:17px;letter-spacing:.25em;text-transform:uppercase;text-align:center;padding:0 12px}
+.coop-code-input::placeholder{letter-spacing:.05em;font-size:13px;text-transform:none;font-family:'Rajdhani',sans-serif}
+.coop-mycode{font-family:'Orbitron',sans-serif;font-size:30px;letter-spacing:.3em;color:var(--yellow);text-align:center;padding:8px 0 2px}
+.coop-status{font-size:14px;font-weight:700;color:#c7cff5;min-height:20px;margin-top:8px;text-align:center}
+.coop-status.ok{color:var(--lime)} .coop-status.err{color:#ff6b81}
+.voice-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.voice-row .btn{height:42px;font-size:13px;padding:0 14px}
+#partnerHud{display:none}
+#partnerHud.show{display:flex}
+.life-row.partner b{color:#ff8fb3}
+#coopBanner{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(20,4,14,.85);border:1px solid var(--pink);color:#fff;padding:9px 16px;border-radius:14px;font-weight:800;font-size:14.5px;letter-spacing:.03em;text-align:center;pointer-events:none;max-width:92%;display:none}
+#coopBanner.show{display:block}
+#coopBanner .revbar{height:7px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:6px;overflow:hidden}
+#coopBanner .revbar i{display:block;height:100%;background:var(--lime);width:0%}
+.inside-actions .ibtn.voice-on{background:rgba(166,255,0,.85);color:#122400;border-color:rgba(255,255,255,.4)}
+/* ===== Menu inicial: seleção de modo e de estilo (solo / dupla) ===== */
+.menu-step{font-family:'Orbitron',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;text-align:left}
+.mode-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.mode-grid{grid-template-columns:1fr 1fr}}
+.mode-card{position:relative;background:#0f173d;border:2px solid #2a377a;border-radius:16px;padding:14px 14px 12px;cursor:pointer;color:#fff;text-align:left;width:100%;font-family:'Rajdhani',sans-serif}
+.mode-card:hover{border-color:#4a5cc4}
+.mode-card .mc-icon{font-size:26px;line-height:1;margin-bottom:6px}
+.mode-card b{font-family:'Orbitron',sans-serif;font-size:15.5px;display:block;margin-bottom:5px;letter-spacing:.02em}
+.mode-card span{color:#b9c3ef;font-size:14px;line-height:1.4;display:block}
+.mode-card .mc-badge{position:absolute;top:10px;right:10px;background:var(--lime);color:#122400;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;display:none;text-transform:uppercase}
+.mode-card.selected{border-color:var(--lime);background:#16224f;box-shadow:0 0 0 1px var(--lime),0 0 22px rgba(166,255,0,.22)}
+.mode-card.selected .mc-badge{display:block}
+.mode-card.selected.campaign{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 22px rgba(0,229,255,.25)}
+.mode-card.selected.campaign .mc-badge{background:var(--cyan);color:#001018}
+.style-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.style-btn{appearance:none;background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:12px;cursor:pointer;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15.5px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25}
+.style-btn small{color:#b9c3ef;font-weight:600;font-size:12.5px}
+.style-btn.selected{border-color:var(--pink);background:#2a1030;box-shadow:0 0 0 1px var(--pink),0 0 18px rgba(255,45,120,.25)}
+.menu-summary{margin-top:14px;background:rgba(166,255,0,.1);border:1px solid rgba(166,255,0,.45);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15.5px;color:#eaffd0}
+.menu-summary b{color:var(--lime)}
+#coopBox[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -180,8 +238,13 @@ html.standalone .footer-note{display:none}
         <div class="life-row hp"><span class="ico">❤️</span><div class="bar"><i id="hpBar" style="width:100%"></i></div><b id="hpText">100</b></div>
         <div class="life-row shield"><span class="ico">🛡️</span><div class="bar"><i id="shieldBar" style="width:0%"></i></div><b id="shieldText">0</b></div>
       </div>
+      <div class="hud-life" id="partnerHud" aria-label="Vida do amigo">
+        <div class="life-row partner"><span class="ico">🩷</span><div class="bar"><i id="partnerHpBar" style="width:100%;background:#ff2d78"></i></div><b id="partnerHpText">100</b></div>
+        <div class="life-row partner" style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffb3c9;padding-top:2px;padding-bottom:2px"><span id="partnerLabel">AMIGO</span></div>
+      </div>
       <div class="hud-right">
         <div class="hud-mini-score">⭐ <span id="scoreMini">0</span></div>
+        <div class="hud-mini-score hud-mini-galaxy" id="galaxyMini"><span id="galaxyMiniText">♾️ Onda 1</span></div>
         <div class="hud-mini-score hud-mini-enemies">👾 <span id="enemiesMini">0</span> restantes</div>
       </div>
     </div>
@@ -189,6 +252,7 @@ html.standalone .footer-note{display:none}
     <div class="inside-actions">
       <button class="ibtn" id="dashBtnIn" aria-label="Dash">⚡<span class="txt"> Dash</span></button>
       <button class="ibtn yellow" id="bombBtnIn" aria-label="Bomba">💣<span class="txt"> Bomba</span> <span id="bombMini">3</span></button>
+      <button class="ibtn" id="voiceBtnIn" aria-label="Chat de voz" title="Chat de voz">🎙️</button>
       <button class="ibtn" id="pauseBtnIn" aria-label="Pausar">⏸</button>
       <button class="ibtn" id="fsBtnIn" aria-label="Tela cheia">⛶</button>
     </div>
@@ -201,22 +265,62 @@ html.standalone .footer-note{display:none}
       </div>
     </div>
     <div class="toast" id="toast">Onda 1</div>
+    <div id="stageBanner" aria-hidden="true"><div class="sb-galaxy" id="sbGalaxy">Galáxia 1</div><div class="sb-name" id="sbName">Nebulosa Azul</div><div class="sb-phase" id="sbPhase">Fase 1 de 5</div></div>
+    <div id="coopBanner" role="status"></div>
 
     <!-- START -->
     <div class="overlay" id="startOverlay">
       <div class="overlay-box">
         <div style="font-size:36px;line-height:1">🚀</div>
         <h2>Pronto pra batalha?</h2>
-        <p>Mova com <span class="kbd">WASD</span> / setas. <b>No celular:</b> use o joystick virtual dentro da tela ou arraste o dedo. O tiro é automático. Durante o jogo, <b>vida, pontos e 👾 inimigos restantes ficam no topo, pequenos, dentro da tela</b> — se ainda restam inimigos, a onda não acabou, é só esperar os próximos entrarem. Recorde e instruções aparecem só no <b>⏸ Pause</b>. A cada 5 ondas vem um <b style="color:#ff2d78">CHEFÃO</b>.</p>
-        <button class="btn btn-primary" id="startBtn" style="height:54px;font-size:17px;padding:0 30px">▶ Começar em tela cheia</button>
+        <p style="margin-bottom:2px">Mova com <span class="kbd">WASD</span> / setas. <b>No celular:</b> joystick virtual ou arraste o dedo. O tiro é automático. Escolha abaixo <b>o modo</b> e <b>como quer jogar</b> — a seleção fica marcada antes de começar.</p>
+        <div class="menu-step">1 • Escolha o modo de jogo</div>
+        <div class="mode-grid" role="group" aria-label="Escolha o modo de jogo">
+          <button class="mode-card selected" id="modePrincipalBtn" aria-pressed="true">
+            <span class="mc-badge">✓ Selecionado</span>
+            <div class="mc-icon">♾️</div>
+            <b>Modo Principal</b>
+            <span>O clássico de hoje: <b>ondas infinitas</b>, uma atrás da outra, cada vez mais difíceis, com chefão a cada 5 ondas. Jogue até onde aguentar e busque o recorde de pontos.</span>
+          </button>
+          <button class="mode-card campaign" id="modeCampanhaBtn" aria-pressed="false">
+            <span class="mc-badge">✓ Selecionado</span>
+            <div class="mc-icon">🌌</div>
+            <b>Modo Campanha</b>
+            <span>Por <b>estágios</b>: cada galáxia tem <b>5 fases</b> e a última é o <b style="color:#ff6b9d">chefão grandão</b> — maior, com mais vida e dano mais forte. Venceu? Fecha a galáxia e parte pra próxima, com visual novo e chefão ainda pior.</span>
+          </button>
+        </div>
+        <div class="menu-step">2 • Como você quer jogar?</div>
+        <div class="style-row" role="group" aria-label="Jogar sozinho ou em dupla">
+          <button class="style-btn selected" id="soloBtn" aria-pressed="true">👤 Sozinho<small>Só você contra as ondas</small></button>
+          <button class="style-btn" id="coopBtn" aria-pressed="false">👥 Multiplayer<small>2 jogadores online, com voz e revive</small></button>
+        </div>
+        <div class="menu-summary" id="menuSummary">Selecionado: <b>Modo Principal</b> • <b>Sozinho</b></div>
+        <button class="btn btn-primary" id="startBtn" style="height:54px;font-size:17px;padding:0 30px;margin-top:14px">▶ Jogar sozinho — Modo Principal</button>
+        <div class="coop-box" id="coopBox" hidden>
+          <h3>👥 Jogar junto — 2 jogadores online</h3>
+          <p>Um de vocês <b>cria a sala</b> e passa o código de 4 letras pro outro <b>entrar</b>. Vocês jogam a mesma partida, com <b>chat de voz</b> 🎙️ e <b>revive</b>: quem cair fica no chão (🆘) e o outro precisa <b>voar até ele e ficar pertinho por 3 segundos</b> pra curar e trazer de volta. Se os dois caírem, é fim de jogo. Conexão direta entre os celulares (PeerJS/WebRTC), sem servidor pago.</p>
+          <div class="coop-row">
+            <button class="btn btn-pink" id="createRoomBtn">＋ Criar sala</button>
+            <input class="coop-code-input" id="joinCodeInput" maxlength="4" placeholder="Código da sala" autocomplete="off" autocapitalize="characters">
+            <button class="btn btn-ghost" id="joinRoomBtn">Entrar na sala</button>
+          </div>
+          <div class="coop-mycode" id="myCodeBox" hidden></div>
+          <div class="voice-row">
+            <button class="btn btn-ghost" id="voiceToggleBtn">🎙️ Voz: desligada</button>
+            <span style="font-size:13px;color:var(--muted);font-weight:600">Ligue a voz antes ou durante a partida. O navegador vai pedir permissão do microfone.</span>
+          </div>
+          <div class="coop-status" id="coopStatus">Modo solo pronto. Ou crie/entre numa sala pra jogar em dupla.</div>
+        </div>
       </div>
     </div>
 
-    <!-- UPGRADES -->
+    <!-- UPGRADES / FIM DE FASE E DE GALÁXIA -->
     <div class="overlay hidden" id="upgradeOverlay">
       <div class="overlay-box" style="max-width:680px">
-        <h2 style="font-size:28px">Onda vencida! 🎉</h2>
-        <p>Escolha 1 upgrade para ficar mais forte na próxima onda:</p>
+        <div style="font-size:34px;line-height:1" id="upgradeEmoji">🎉</div>
+        <h2 style="font-size:28px" id="upgradeTitle">Fase vencida! 🎉</h2>
+        <p id="upgradeSub">Escolha 1 upgrade para ficar mais forte na próxima fase:</p>
+        <div class="phase-dots" id="upgradeDots" aria-hidden="true"></div>
         <div class="upgrades" id="upgradesList"></div>
       </div>
     </div>
@@ -239,7 +343,7 @@ html.standalone .footer-note{display:none}
         <p style="margin-bottom:4px">Todas as informações da partida estão aqui. Durante o jogo, vida, pontos e inimigos restantes ficam visíveis no topo.</p>
         <div class="pause-stats">
           <div class="hud-card"><small>⭐ Pontos</small><strong id="scoreText">0</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Combo x<span id="comboText">1</span></div></div>
-          <div class="hud-card"><small>🌊 Onda / Nível</small><strong id="fpsPill2">1</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px" id="fpsPill">Onda 1 • Nível 1</div></div>
+          <div class="hud-card"><small id="pauseModeLabel">🌊 Onda / Nível</small><strong id="fpsPill2">1</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px" id="fpsPill">Onda 1 • Modo Principal</div><div class="phase-dots" id="pauseDots" style="justify-content:flex-start" aria-hidden="true"></div></div>
           <div class="hud-card"><small>🏆 Recorde</small><strong id="bestScore">0</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Nesta sessão</div></div>
           <div class="hud-card"><small>👾 Inimigos</small><strong id="enemiesText">0</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Restantes na onda</div></div>
           <div class="hud-card"><small>💣 Bombas</small><strong id="bombText">3</strong><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px">Tecla E</div></div>
@@ -254,7 +358,7 @@ html.standalone .footer-note{display:none}
           <button class="btn btn-ghost" id="fsBtn">⛶ Tela cheia</button>
         </div>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li>A cada 5 ondas vem um <b>CHEFÃO</b></li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova muda o visual, deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 💣 +1 Bomba</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -318,6 +422,7 @@ html.standalone .footer-note{display:none}
   <p class="footer-note">Feito para jogar no navegador, no PC e no celular. Seu recorde fica salvo só nesta sessão de jogo.</p>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -359,9 +464,51 @@ var keys={}, touch={active:false,x:0,y:0};
 var joy={active:false,dx:0,dy:0,id:null};
 var stars=[]; for(var i=0;i<140;i++) stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+0.3,v:Math.random()*0.6+0.15});
 
-var player={x:450,y:530,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0};
+var player={x:450,y:530,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0,downed:false};
 var bullets=[], ebullets=[], enemies=[], particles=[], powerups=[], floats=[];
+/* ===== Estado do cooperativo (definido no bloco multiplayer no fim do script) ===== */
+var coop={enabled:false,isHost:false,peer:null,conn:null,remoteId:null,connected:false,voiceOn:false,localStream:null,call:null,lastSend:0,lastState:0,started:false};
+var remote={x:200,y:530,r:16,hp:100,maxHp:100,shield:0,bombs:3,downed:false,active:false,lastShot:0};
+var revive={progress:0,target:null};
 var score=0,best=0,combo=1,comboTimer=0,wave=1,toSpawn=0,spawnTimer=0,shake=0,flash=0, timeAlive=0;
+/* ===== Modos de jogo (menu inicial) =====
+   gameMode 'principal': ondas infinitas, como sempre foi (chefao a cada 5 ondas).
+   gameMode 'campanha': estagios — cada galaxia tem 5 fases, a 5a e o chefao
+   grandao daquele estagio; cada galaxia tem nome, cor propria e um chefao
+   maior, com mais vida e mais dano que o da anterior.
+   Nos dois modos, 'wave' continua sendo o contador sequencial (1,2,3...):
+   na campanha, galaxia = ceil(wave/5) e fase = ((wave-1)%5)+1. */
+var gameMode='principal', playStyle='solo';
+var PHASES_PER_GALAXY=5, bossSpawned=false;
+var GALAXY_THEMES=[
+ {name:'Nebulosa Azul', color:'#00e5ff', bg:'#0a1440'},
+ {name:'Setor Carmesim', color:'#ff2d78', bg:'#2b0a1e'},
+ {name:'Fronteira Esmeralda', color:'#a6ff00', bg:'#0d2410'},
+ {name:'Abismo Violeta', color:'#b388ff', bg:'#1c0d33'},
+ {name:'Núcleo Dourado', color:'#ffd60a', bg:'#2b1d05'}
+];
+function galaxyOf(w){ return Math.floor((w-1)/PHASES_PER_GALAXY)+1; }
+function phaseOf(w){ return ((w-1)%PHASES_PER_GALAXY)+1; }
+function isBossWave(w){ return phaseOf(w)===PHASES_PER_GALAXY; }
+function themeOf(w){ var g=galaxyOf(w); var t=GALAXY_THEMES[(g-1)%GALAXY_THEMES.length]; var cycle=Math.floor((g-1)/GALAXY_THEMES.length); return {name:t.name+(cycle>0?' '+(cycle+1):''), color:t.color, bg:t.bg}; }
+function modeLabel(){ return gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : ('Onda '+wave); }
+var stageBannerTimer=null;
+function showStageBanner(){
+ var b=document.getElementById('stageBanner'); if(!b) return;
+ var g=galaxyOf(wave), th=themeOf(wave);
+ document.getElementById('sbGalaxy').textContent='Galáxia '+g;
+ document.getElementById('sbGalaxy').style.textShadow='0 0 26px '+th.color+',0 2px 18px rgba(0,0,0,.8)';
+ var nm=document.getElementById('sbName'); nm.textContent=th.name; nm.style.color=th.color;
+ document.getElementById('sbPhase').textContent='Fase 1 de '+PHASES_PER_GALAXY+' — no fim te espera o chefão desta galáxia 👑';
+ b.classList.add('show');
+ if(stageBannerTimer) clearTimeout(stageBannerTimer);
+ stageBannerTimer=setTimeout(function(){ b.classList.remove('show'); },2600);
+}
+function phaseDotsHTML(w,done){
+ var g='', ph=phaseOf(w);
+ for(var i=1;i<=PHASES_PER_GALAXY;i++){ var cls=i<ph||done?'done':(i===ph?'now':''); if(i===PHASES_PER_GALAXY) cls+=' bossdot'; g+='<i class="'+cls+'"></i>'; }
+ return g;
+}
 
 var UPGRADES=[
  {icon:'🔫',name:'Dano +25%',desc:'Suas balas causam mais dano em todos os inimigos.',apply:function(p){p.damage*=1.25}},
@@ -375,56 +522,132 @@ var UPGRADES=[
 ];
 
 function resetGame(){
- player={x:W/2,y:H-90,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0};
+ player={x:W/2,y:H-90,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0,downed:false};
+ remote.hp=100; remote.maxHp=100; remote.shield=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=H-90; remote.lastShot=0;
+ revive.progress=0; revive.target=null;
  bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[];
  score=0; combo=1; comboTimer=0; wave=0; toSpawn=0; spawnTimer=0; shake=0; flash=0; timeAlive=0;
  nextWave();
 }
 function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},1800); }
 function nextWave(){
- wave++; toSpawn = wave%5===0 ? 1 : (6+wave*3); spawnTimer=0;
- showToast(wave%5===0 ? '⚠ CHEFÃO — ONDA '+wave : 'ONDA '+wave);
- fpsPill.textContent='Onda '+wave+' • Nível '+Math.ceil(wave/2);
+ wave++; bossSpawned=false; spawnTimer=0;
+ if(gameMode==='campanha'){
+   var g=galaxyOf(wave), ph=phaseOf(wave);
+   if(isBossWave(wave)) toSpawn = 1 + (g-1)*2; /* o chefao + escolta nas galaxias mais avancadas */
+   else toSpawn = 6+wave*3;
+   if(ph===1) showStageBanner();
+   if(isBossWave(wave)) showToast('👑 CHEFÃO DA GALÁXIA '+g+' — ele é grandão e bate forte!');
+   else showToast('🌌 GALÁXIA '+g+' • FASE '+ph+'/'+PHASES_PER_GALAXY);
+   fpsPill.textContent='Galáxia '+g+' ('+themeOf(wave).name+') • Fase '+ph+' de '+PHASES_PER_GALAXY+(isBossWave(wave)?' • 👑 CHEFÃO':'');
+ } else {
+   toSpawn = wave%5===0 ? 1 : (6+wave*3);
+   showToast(wave%5===0 ? '⚠ CHEFÃO — ONDA '+wave : 'ONDA '+wave);
+   fpsPill.textContent='Onda '+wave+' • Nível '+Math.ceil(wave/2)+' • Modo Principal';
+ }
+ var pd=document.getElementById('pauseDots'); if(pd){ pd.innerHTML = gameMode==='campanha' ? phaseDotsHTML(wave,false) : ''; }
 }
 function spawnEnemy(){
- var isBoss = wave%5===0;
+ var bossWaveNow = gameMode==='campanha' ? isBossWave(wave) : (wave%5===0);
  var type, x=Math.random()*(W-80)+40;
- if(isBoss) type='boss';
+ if(bossWaveNow && !bossSpawned){ type='boss'; bossSpawned=true; x=W/2; }
  else { var r=Math.random(); if(wave<2) type=r<0.75?'drone':'dart'; else if(r<0.38) type='drone'; else if(r<0.62) type='dart'; else if(r<0.82) type='shooter'; else type='tank'; }
- var base={x:x,y:-40,t:0,flash:0,shootCd:800+Math.random()*800};
+ var base={x:x,y:-40,t:0,flash:0,shootCd:800+Math.random()*800,contactDmg:16,bulletDmg:10};
  if(type==='drone') Object.assign(base,{type:type,r:16,hp:22+wave*3,maxHp:22+wave*3,speed:1.1+wave*0.06,score:10,color:'#ff2d78'});
  if(type==='dart') Object.assign(base,{type:type,r:13,hp:16+wave*2,maxHp:16+wave*2,speed:2.3+wave*0.08,score:15,color:'#ffd60a',phase:Math.random()*6});
- if(type==='tank') Object.assign(base,{type:type,r:28,hp:95+wave*12,maxHp:95+wave*12,speed:0.65,score:30,color:'#a6ff00'});
+ if(type==='tank') Object.assign(base,{type:type,r:28,hp:95+wave*12,maxHp:95+wave*12,speed:0.65,score:30,color:'#a6ff00',contactDmg:20});
  if(type==='shooter') Object.assign(base,{type:type,r:18,hp:42+wave*5,maxHp:42+wave*5,speed:1.0,score:25,color:'#b388ff'});
- if(type==='boss') Object.assign(base,{type:type,r:52,hp:650+wave*90,maxHp:650+wave*90,speed:0.55,score:300,color:'#ff4757',shootCd:500});
+ if(type==='boss'){
+   if(gameMode==='campanha'){
+     /* Chefao de ESTAGIO: grandao de verdade, e cada galaxia o deixa maior,
+        com muito mais vida e dano bem mais forte que o anterior */
+     var g=galaxyOf(wave);
+     var br=Math.min(88, 58+(g-1)*7);
+     var bhp=Math.round((750+wave*80)*(1+(g-1)*0.45));
+     Object.assign(base,{type:type,r:br,hp:bhp,maxHp:bhp,speed:0.5,score:300*g,color:themeOf(wave).color==='#ffd60a'?'#ff4757':themeOf(wave).color,shootCd:500,contactDmg:28+(g-1)*7,bulletDmg:13+(g-1)*4,bossGalaxy:g});
+   } else {
+     Object.assign(base,{type:type,r:52,hp:650+wave*90,maxHp:650+wave*90,speed:0.55,score:300,color:'#ff4757',shootCd:500,contactDmg:25,bulletDmg:12});
+   }
+ }
  enemies.push(base); toSpawn--;
 }
 function explode(x,y,color,n){ for(var i=0;i<(n||14);i++){ var a=Math.random()*Math.PI*2,s=Math.random()*3.2+0.6; particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:Math.random()*0.03+0.015,color:color,size:Math.random()*3+1.5}); } }
 function addFloat(x,y,txt,color){ floats.push({x:x,y:y,txt:txt,color:color||'#fff',life:1}); }
 function dropPowerup(x,y){ var r=Math.random(); if(r>0.22) return; var kinds=['heart','shield','rapid','bomb']; var k=kinds[Math.floor(Math.random()*kinds.length)]; powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
 function damagePlayer(dmg){
+ if(player.downed) return;
  if(player.dashTime>0 || performance.now()<player.invUntil) return;
  if(player.shield>0){ var absorbed=Math.min(player.shield,dmg); player.shield-=absorbed; dmg-=absorbed; }
  if(dmg>0) player.hp-=dmg;
  combo=1; comboTimer=0; shake=Math.max(shake,7); flash=0.25; beep(110,0.15,'sawtooth',0.06);
- if(player.hp<=0){ player.hp=0; gameOver(); }
+ if(player.hp<=0){
+   player.hp=0;
+   /* Co-op: nao morre de vez — fica caido esperando o amigo voar ate ele e curar (revive) */
+   if(coop.enabled && coop.connected && remote.active && !remote.downed){ player.downed=true; explode(player.x,player.y,'#ff2d78',30); showToast('🆘 VOCÊ CAIU! Seu amigo precisa te curar'); beep(140,0.5,'sawtooth',0.08); }
+   else gameOver();
+ }
+}
+function damageRemote(dmg){
+ /* So o anfitriao chama: dano na nave do amigo (convidado) */
+ if(!remote.active || remote.downed) return;
+ if(remote.shield>0){ var absorbed=Math.min(remote.shield,dmg); remote.shield-=absorbed; dmg-=absorbed; }
+ if(dmg>0) remote.hp-=dmg;
+ if(remote.hp<=0){
+   remote.hp=0;
+   if(!player.downed){ remote.downed=true; explode(remote.x,remote.y,'#ff2d78',30); showToast('🆘 SEU AMIGO CAIU! Voe até ele e fique perto pra curar'); beep(140,0.5,'sawtooth',0.08); }
+   else gameOver();
+ }
 }
 function gameOver(){
+ if(state==='over') return;
  state='over'; explode(player.x,player.y,'#00e5ff',50); beep(70,0.5,'sawtooth',0.08);
+ if(coop.enabled && coop.isHost && coop.conn && coop.connected){ try{ coop.conn.send({t:'over',score:score,wave:wave}); }catch(e){} }
  if(score>best) best=score; bestScoreEl.textContent=best;
- document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>onda '+wave+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>Recorde da sessão: '+best+' pontos.';
+ document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>'+(gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+'), fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : ('onda '+wave))+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>Recorde da sessão: '+best+' pontos.';
  document.getElementById('overOverlay').classList.remove('hidden');
 }
 function useBomb(){
- if(state!=='playing'||player.bombs<=0) return; player.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
+ if(state!=='playing') return;
+ /* Convidado: a bomba e resolvida pelo anfitriao (ele e a autoridade da partida) */
+ if(coop.enabled && !coop.isHost){ if(coop.conn && coop.connected){ try{ coop.conn.send({t:'bomb'}); }catch(e){} } return; }
+ if(player.bombs<=0) return; player.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
  enemies.slice().forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
  enemies=[]; ebullets=[]; showToast('💣 BOMBA!');
+}
+function useRemoteBomb(){
+ /* Bomba pedida pelo convidado: resolvida pelo anfitriao */
+ if(state!=='playing'||!remote.active||remote.bombs<=0) return; remote.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
+ enemies.slice().forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
+ enemies=[]; ebullets=[]; showToast('💣 BOMBA DO AMIGO!');
 }
 function useDash(){
  if(state!=='playing'||player.dashCd>0) return; player.dashCd=1600; player.dashTime=220; beep(520,0.08,'sine',0.05);
 }
 function openUpgrades(){
+ if(coop.enabled && !coop.isHost) return; /* convidado: quem escolhe o upgrade e o anfitriao */
  state='upgrade';
+ /* Titulo da tela conforme o modo e o que acabou de ser vencido */
+ var tEl=document.getElementById('upgradeTitle'), sEl=document.getElementById('upgradeSub'), eEl=document.getElementById('upgradeEmoji'), dEl=document.getElementById('upgradeDots');
+ var galaxyDone = gameMode==='campanha' && isBossWave(wave);
+ if(gameMode==='campanha'){
+   var g=galaxyOf(wave), ph=phaseOf(wave);
+   if(galaxyDone){
+     if(eEl) eEl.textContent='👑';
+     if(tEl) tEl.textContent='Galáxia '+g+' concluída! 🎉';
+     if(sEl) sEl.innerHTML='Você destruiu o <b>chefão da '+themeOf(wave).name+'</b> e fechou o estágio! Escolha 1 upgrade — a <b>Galáxia '+(g+1)+' ('+themeOf(wave+PHASES_PER_GALAXY).name+')</b> vem aí, com inimigos mais duros e um chefão ainda maior e mais forte.';
+   } else {
+     if(eEl) eEl.textContent='🎉';
+     if(tEl) tEl.textContent='Fase '+ph+' vencida! 🎉';
+     if(sEl) sEl.innerHTML='Galáxia '+g+' • '+themeOf(wave).name+'. Escolha 1 upgrade para ficar mais forte na próxima fase:'+(ph===PHASES_PER_GALAXY-1?' <b style="color:#ff6b9d">A próxima é a fase do CHEFÃO — se prepare!</b>':'');
+   }
+   if(dEl) dEl.innerHTML=phaseDotsHTML(wave,galaxyDone);
+ } else {
+   if(eEl) eEl.textContent='🎉';
+   if(tEl) tEl.textContent='Onda vencida! 🎉';
+   if(sEl) sEl.textContent='Escolha 1 upgrade para ficar mais forte na próxima onda:';
+   if(dEl) dEl.innerHTML='';
+ }
+ if(coop.enabled && coop.isHost && coop.conn){ try{ coop.conn.send({t:'msg',txt:'🎉 '+(gameMode==='campanha' ? (galaxyDone?'Galáxia concluída! ':'Fase vencida! ') : 'Onda vencida! ')+'O anfitrião está escolhendo o upgrade…'}); }catch(e){} }
  var pool=UPGRADES.slice(); var picks=[];
  for(var i=0;i<3;i++){ var idx=Math.floor(Math.random()*pool.length); picks.push(pool.splice(idx,1)[0]); }
  var list=document.getElementById('upgradesList'); list.innerHTML='';
@@ -446,8 +669,9 @@ function update(dt,now){
  if(keys['arrowleft']||keys['a']) dx-=1; if(keys['arrowright']||keys['d']) dx+=1;
  if(keys['arrowup']||keys['w']) dy-=1; if(keys['arrowdown']||keys['s']) dy+=1;
  if(joy.active){ dx+=joy.dx; dy+=joy.dy; }
+ if(player.downed){ dx=0; dy=0; } /* caido: nao se move, espera o resgate */
  var sp=player.speed*(player.dashTime>0?2.7:1);
- if(touch.active && !joy.active){
+ if(touch.active && !joy.active && !player.downed){
    var yOff = W<900?88:34;
    var tx=touch.x-player.x, ty=(touch.y-yOff)-player.y, td=Math.hypot(tx,ty);
    if(td>5){ var step=Math.min(td, sp*2.1*(dt/16)); player.x+=tx/td*step; player.y+=ty/td*step; }
@@ -461,19 +685,21 @@ function update(dt,now){
  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=1; }
  // shooting
  var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate;
- if(now-player.lastShot>rate){
+ if(now-player.lastShot>rate && !player.downed && !(coop.enabled && !coop.isHost)){
    player.lastShot=now;
    for(var i=0;i<player.multishot;i++){ var off=(i-(player.multishot-1)/2)*11; bullets.push({x:player.x+off,y:player.y-18,vx:off*0.03,vy:-8.2,r:4,dmg:player.damage}); }
    beep(760,0.03,'square',0.015);
  }
- // spawn
- if(toSpawn>0){ spawnTimer-=dt; if(spawnTimer<=0){ spawnEnemy(); spawnTimer= wave%5===0?100: Math.max(320,900-wave*45); } }
+ // spawn (so anfitriao/solo: o convidado recebe os inimigos ja prontos do anfitriao)
+ if(coop.enabled && !coop.isHost){ /* convidado nao spawna nem abre upgrades */ }
+ else if(toSpawn>0){ spawnTimer-=dt; if(spawnTimer<=0){ spawnEnemy(); spawnTimer= wave%5===0?100: Math.max(320,900-wave*45); } }
  else if(enemies.length===0 && state==='playing'){ openUpgrades(); }
  // bullets
  bullets=bullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return b.y>-20 && b.x>-20 && b.x<W+20; });
  ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
  // enemies
  enemies.forEach(function(e){
+   if(coop.enabled && !coop.isHost) return; /* convidado: posicoes vem do anfitriao */
    e.t+=dt; if(e.flash>0)e.flash-=dt;
    if(e.type==='dart'){ e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
    else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; }
@@ -482,29 +708,41 @@ function update(dt,now){
    if(e.type==='shooter'||e.type==='boss'){
      e.shootCd-=dt;
      if(e.shootCd<=0 && e.y>0){
-       e.shootCd= e.type==='boss'?620:1250;
-       if(e.type==='boss'){ for(var a=-2;a<=2;a++) ebullets.push({x:e.x,y:e.y+e.r,vx:a*1.15,vy:3.4,r:5,dmg:12}); }
-       else { var ang=Math.atan2(player.y-e.y,player.x-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(ang)*3.1,vy:Math.sin(ang)*3.1,r:5,dmg:10}); }
+       e.shootCd= e.type==='boss' ? (gameMode==='campanha' ? Math.max(380,640-(e.bossGalaxy||1)*45) : 620) : 1250;
+       if(e.type==='boss'){
+         /* Campanha: o leque de tiros cresce com a galaxia (5, 7, 9...) e,
+            da galaxia 3 em diante, ele tambem solta um tiro mirado em voce */
+         var fan = gameMode==='campanha' ? (1+(e.bossGalaxy||1)) : 2;
+         for(var a=-fan;a<=fan;a++) ebullets.push({x:e.x,y:e.y+e.r,vx:a*1.05,vy:3.4,r:5,dmg:e.bulletDmg||12});
+         if(gameMode==='campanha' && (e.bossGalaxy||1)>=3){ var bang=Math.atan2(player.y-e.y,player.x-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(bang)*3.6,vy:Math.sin(bang)*3.6,r:6,dmg:(e.bulletDmg||12)+3}); }
+       }
+       else { var txp=player.x,typ=player.y; if(coop.enabled && remote.active && !remote.downed && Math.hypot(remote.x-e.x,remote.y-e.y)<Math.hypot(player.x-e.x,player.y-e.y)){ txp=remote.x; typ=remote.y; } var ang=Math.atan2(typ-e.y,txp-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(ang)*3.1,vy:Math.sin(ang)*3.1,r:5,dmg:10}); }
      }
    }
    // collision with player
    var d=Math.hypot(e.x-player.x,e.y-player.y);
-   if(d<e.r+player.r-4){ damagePlayer(e.type==='boss'?25:16); explode(e.x,e.y,e.color,14); e.hp=0; }
+   if(d<e.r+player.r-4){ damagePlayer(e.contactDmg||16); explode(e.x,e.y,e.color,14); e.hp=0; }
+   // collision with remote player (co-op, so no anfitriao)
+   if(coop.enabled && remote.active && !remote.downed && e.hp>0){
+     var d2=Math.hypot(e.x-remote.x,e.y-remote.y);
+     if(d2<e.r+remote.r-4){ damageRemote(e.contactDmg||16); explode(e.x,e.y,e.color,14); e.hp=0; }
+   }
  });
  enemies=enemies.filter(function(e){ return e.y<H+60 && e.hp>0 || e.hp>0; });
  // bullet vs enemy
  bullets.forEach(function(b){
+   if(coop.enabled && !coop.isHost) return; /* convidado: impacto resolvido pelo anfitriao */
    enemies.forEach(function(e){
      if(b.dead) return; var d=Math.hypot(b.x-e.x,b.y-e.y);
      if(d<e.r+b.r){ b.dead=true; e.hp-=b.dmg; e.flash=70; explode(b.x,b.y,e.color,3);
-       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); dropPowerup(e.x,e.y); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ player.bombs++; showToast('Chefão destruído! +1 bomba'); } }
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); dropPowerup(e.x,e.y); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ player.bombs++; showToast(gameMode==='campanha' ? '👑 Chefão da galáxia destruído! +1 bomba' : 'Chefão destruído! +1 bomba'); } }
      }
    });
  });
  bullets=bullets.filter(function(b){return !b.dead});
  enemies=enemies.filter(function(e){return e.hp>0});
  // enemy bullets vs player
- ebullets.forEach(function(b){ var d=Math.hypot(b.x-player.x,b.y-player.y); if(d<b.r+player.r-3){ b.dead=true; damagePlayer(b.dmg); explode(player.x,player.y,'#ff4757',8);} });
+ ebullets.forEach(function(b){ if(coop.enabled && !coop.isHost) return; var d=Math.hypot(b.x-player.x,b.y-player.y); if(d<b.r+player.r-3){ b.dead=true; damagePlayer(b.dmg); explode(player.x,player.y,'#ff4757',8);} if(!b.dead && coop.enabled && remote.active && !remote.downed){ var d3=Math.hypot(b.x-remote.x,b.y-remote.y); if(d3<b.r+remote.r-3){ b.dead=true; damageRemote(b.dmg); explode(remote.x,remote.y,'#ff4757',8);} } });
  ebullets=ebullets.filter(function(b){return !b.dead});
  // powerups
  powerups.forEach(function(p){ p.t+=dt; var d=Math.hypot(p.x-player.x,p.y-player.y); if(d<player.magnet){ p.x+=(player.x-p.x)/d*2.6*(dt/16); p.y+=(player.y-p.y)/d*2.6*(dt/16);} else p.y+=p.vy*(dt/16);
@@ -522,6 +760,55 @@ function update(dt,now){
  floats.forEach(function(f){ f.y-=0.7*(dt/16); f.life-=0.016*(dt/16); });
  floats=floats.filter(function(f){return f.life>0});
  if(shake>0) shake*=0.88; if(flash>0) flash-=0.02;
+ /* ===== Co-op: tiro do amigo, revive e sincronizacao (anfitriao manda no jogo) ===== */
+ if(coop.enabled && coop.connected && remote.active){
+   if(coop.isHost){
+     // tiro automatico da nave do amigo
+     if(!remote.downed && now-remote.lastShot>rate){
+       remote.lastShot=now;
+       for(var ri=0;ri<player.multishot;ri++){ var roff=(ri-(player.multishot-1)/2)*11; bullets.push({x:remote.x+roff,y:remote.y-18,vx:roff*0.03,vy:-8.2,r:4,dmg:player.damage}); }
+     }
+     // REVIVE: quem esta vivo precisa ficar pertinho (95px) do amigo caido por 3s
+     var rTarget=null;
+     if(player.downed && !remote.downed) rTarget='host';
+     else if(remote.downed && !player.downed) rTarget='guest';
+     if(player.downed && remote.downed){ revive.progress=0; revive.target=null; gameOver(); }
+     else if(rTarget){
+       var dPos = rTarget==='host' ? player : remote;
+       var rPos = rTarget==='host' ? remote : player;
+       var rd=Math.hypot(dPos.x-rPos.x,dPos.y-rPos.y);
+       revive.target=rTarget;
+       if(rd<95){
+         revive.progress+=dt;
+         if(revive.progress>=3000){
+           revive.progress=0; revive.target=null;
+           if(rTarget==='host'){ player.downed=false; player.hp=50; player.invUntil=now+2500; addFloat(player.x,player.y-34,'REVIVIDO! ❤️','#a6ff00'); }
+           else { remote.downed=false; remote.hp=50; addFloat(remote.x,remote.y-34,'REVIVIDO! ❤️','#a6ff00'); }
+           showToast('❤️ Revive completo! De volta à batalha com 50 de vida'); beep(990,0.18,'sine',0.06);
+         }
+       } else revive.progress=Math.max(0,revive.progress-dt*0.6);
+     } else { revive.progress=0; revive.target=null; }
+     // broadcast do estado ~20x/s (posicoes normalizadas: cada tela tem seu W/H)
+     if(now-coop.lastState>50){
+       coop.lastState=now;
+       if(coop.conn){ try{ coop.conn.send({t:'state',
+         hx:player.x/W, hy:player.y/H, hhp:player.hp, hmax:player.maxHp, hsh:player.shield, hdown:player.downed,
+         ghp:remote.hp, gmax:remote.maxHp, gsh:remote.shield, gdown:remote.downed, gbombs:remote.bombs,
+         rev:revive.progress/3000, revT:revive.target,
+         score:score, wave:wave, toSpawn:toSpawn, hostState:state,
+         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash};}),
+         bu:bullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};}),
+         eb:ebullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};})
+       }); }catch(e){} }
+     }
+   } else {
+     // convidado: manda a propria posicao ~20x/s
+     if(now-coop.lastSend>50){
+       coop.lastSend=now;
+       if(coop.conn){ try{ coop.conn.send({t:'pos',x:player.x/W,y:player.y/H}); }catch(e){} }
+     }
+   }
+ }
  // HUD
  hpText.textContent=Math.ceil(player.hp); shieldText.textContent=Math.ceil(player.shield);
  hpBar.style.width=(player.hp/player.maxHp*100)+'%'; hpBar.style.background= player.hp<30?'#ff4757': player.hp<55?'#ffd60a':'#a6ff00';
@@ -530,9 +817,21 @@ function update(dt,now){
  var sm=document.getElementById('scoreMini'); if(sm) sm.textContent=score;
  var em=document.getElementById('enemiesMini'); if(em) em.textContent=enemies.length+toSpawn;
  var bm=document.getElementById('bombMini'); if(bm) bm.textContent=player.bombs;
- var fp2=document.getElementById('fpsPill2'); if(fp2) fp2.textContent=wave;
+ var gm=document.getElementById('galaxyMini'), gmt=document.getElementById('galaxyMiniText');
+ if(gm&&gmt){
+   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
+   else { gmt.textContent='♾️ Onda '+wave+(wave%5===0?' • 👑 Chefão':''); gm.classList.toggle('bossphase',wave%5===0); }
+ }
+ var fp2=document.getElementById('fpsPill2'); if(fp2) fp2.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)) : (''+wave);
  enemiesText.textContent=enemies.length+toSpawn; bombText.textContent=player.bombs;
  dashText.textContent= player.dashCd>0 ? (player.dashCd/1000).toFixed(1)+'s' : 'Pronto';
+ var pHud=document.getElementById('partnerHud');
+ if(pHud){ var showP = coop.enabled && remote.active; if(pHud.classList.contains('show')!==showP) pHud.classList.toggle('show',showP);
+   if(showP){ var pb=document.getElementById('partnerHpBar'), pt=document.getElementById('partnerHpText'), pl=document.getElementById('partnerLabel');
+     if(pb) pb.style.width=Math.max(0,remote.hp/remote.maxHp*100)+'%';
+     if(pt) pt.textContent= remote.downed ? '🆘' : Math.ceil(remote.hp);
+     if(pl) pl.textContent= remote.downed ? 'AMIGO CAÍDO — VÁ CURAR!' : 'AMIGO'; } }
+ updateCoopBanner();
  if(touchBombCountEl) touchBombCountEl.textContent=player.bombs;
  if(touchDashEl) touchDashEl.style.opacity= player.dashCd>0 ? '0.45' : '1';
 }
@@ -542,6 +841,22 @@ function draw(){
  var scaleX=canvas.width/W, scaleY=canvas.height/H;
  ctx.save(); ctx.scale(scaleX,scaleY);
  if(shake>0.4) ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+ // Campanha: cada galaxia tingue o espaco com a cor dela (nebulosa suave)
+ if(gameMode==='campanha'){
+   var th=themeOf(wave);
+   var grd=ctx.createRadialGradient(W/2,H*0.22,40,W/2,H*0.3,Math.max(W,H)*0.75);
+   grd.addColorStop(0,th.bg); grd.addColorStop(1,'rgba(2,3,10,0)');
+   ctx.globalAlpha=0.85; ctx.fillStyle=grd; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1;
+   /* manchas de nebulosa com borda suave (gradiente radial, sem circulo duro) */
+   var pulse=1+Math.sin(performance.now()/2400)*0.05;
+   var ng1=ctx.createRadialGradient(W*0.82,H*0.16,8,W*0.82,H*0.16,200*pulse);
+   ng1.addColorStop(0,th.color); ng1.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.globalAlpha=0.13; ctx.fillStyle=ng1; ctx.fillRect(W*0.82-220,H*0.16-220,440,440);
+   var ng2=ctx.createRadialGradient(W*0.12,H*0.62,8,W*0.12,H*0.62,150);
+   ng2.addColorStop(0,th.color); ng2.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=ng2; ctx.fillRect(W*0.12-170,H*0.62-170,340,340);
+   ctx.globalAlpha=1;
+ }
  // stars
  ctx.fillStyle='#fff'; stars.forEach(function(s){ ctx.globalAlpha=0.35+s.s/3; ctx.beginPath(); ctx.arc(s.x,s.y,Math.max(0.7,s.s*0.8),0,7); ctx.fill(); }); ctx.globalAlpha=1;
  // powerups
@@ -554,11 +869,24 @@ function draw(){
    else if(e.type==='dart'){ ctx.beginPath(); ctx.moveTo(0,e.r); ctx.lineTo(-e.r*0.7,-e.r); ctx.lineTo(e.r*0.7,-e.r); ctx.closePath(); ctx.fill(); }
    else if(e.type==='tank'){ ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#0a2a00'; ctx.beginPath(); ctx.arc(0,0,e.r*0.55,0,7); ctx.fill(); }
    else if(e.type==='shooter'){ ctx.rotate(Math.PI/4); ctx.fillRect(-e.r*0.75,-e.r*0.75,e.r*1.5,e.r*1.5); }
-   else { ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#2b0006'; ctx.beginPath(); ctx.arc(0,0,e.r*0.62,0,7); ctx.fill(); ctx.fillStyle='#ffd60a'; ctx.beginPath(); ctx.arc(-16,-6,6,0,7); ctx.arc(16,-6,6,0,7); ctx.fill(); }
+   else { /* CHEFAO: corpo grandao com espinhos girando devagar + nucleo e olhos */
+     if(gameMode==='campanha'){ ctx.save(); ctx.rotate(e.t/1400); ctx.fillStyle=e.flash>0?'#ffffff':e.color; for(var sp=0;sp<8;sp++){ ctx.rotate(Math.PI/4); ctx.beginPath(); ctx.moveTo(0,-e.r-14); ctx.lineTo(-9,-e.r*0.72); ctx.lineTo(9,-e.r*0.72); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+     ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#2b0006'; ctx.beginPath(); ctx.arc(0,0,e.r*0.62,0,7); ctx.fill(); ctx.fillStyle='#ffd60a'; var eo=e.r*0.3; ctx.beginPath(); ctx.arc(-eo,-e.r*0.12,e.r*0.11,0,7); ctx.arc(eo,-e.r*0.12,e.r*0.11,0,7); ctx.fill(); }
    ctx.restore();
    // hp bar
    if(e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle=e.type==='boss'?'#ff4757':'#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); }
  });
+ // Barra de vida GRANDE do chefao, no topo da arena (campanha e principal)
+ var bossNow=null; enemies.forEach(function(e){ if(e.type==='boss') bossNow=e; });
+ if(bossNow && state==='playing'){
+   var bw=Math.min(W*0.62,520), bx=(W-bw)/2, by=H-36;
+   ctx.fillStyle='rgba(3,5,18,.72)'; ctx.fillRect(bx-8,by-20,bw+16,42);
+   ctx.strokeStyle='rgba(255,71,87,.6)'; ctx.lineWidth=1; ctx.strokeRect(bx-8,by-20,bw+16,42);
+   ctx.fillStyle='#ff8fb3'; ctx.font='bold 12px Orbitron, sans-serif'; ctx.textAlign='center';
+   ctx.fillText(gameMode==='campanha' ? ('👑 CHEFÃO DA GALÁXIA '+(bossNow.bossGalaxy||galaxyOf(wave))+' — '+themeOf(wave).name.toUpperCase()) : '👑 CHEFÃO', W/2, by-7);
+   ctx.fillStyle='rgba(255,255,255,.16)'; ctx.fillRect(bx,by,bw,9);
+   ctx.fillStyle='#ff4757'; ctx.fillRect(bx,by,bw*Math.max(0,bossNow.hp/bossNow.maxHp),9);
+ }
  // bullets
  ctx.fillStyle='#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=10;
  bullets.forEach(function(b){ ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); });
@@ -569,6 +897,7 @@ function draw(){
  if(state!=='over' && player){
    ctx.save(); ctx.translate(player.x,player.y);
    if(player.dashTime>0){ ctx.globalAlpha=0.65; }
+   if(player.downed){ ctx.globalAlpha=0.4; }
    // engine flame
    ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.moveTo(-6,16); ctx.lineTo(0,26+Math.random()*8); ctx.lineTo(6,16); ctx.fill();
    ctx.fillStyle= performance.now()<player.invUntil?'#fff':'#00e5ff'; ctx.shadowColor='#00e5ff'; ctx.shadowBlur=18;
@@ -577,6 +906,35 @@ function draw(){
    ctx.restore();
    if(player.shield>0){ ctx.beginPath(); ctx.arc(player.x,player.y,30+Math.sin(performance.now()/200)*2,0,7); ctx.strokeStyle='rgba(0,229,255,.55)'; ctx.lineWidth=2; ctx.stroke(); }
    if(performance.now()<player.rapidUntil){ ctx.fillStyle='#ffd60a'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center'; ctx.fillText('⭐ TIRO RÁPIDO '+Math.ceil((player.rapidUntil-performance.now())/1000)+'s',player.x,player.y-36); }
+ }
+ // jogador caido (local): nave apagada + SOS pulsante + anel de resgate
+ if(player && player.downed && state!=='over'){
+   ctx.save(); ctx.translate(player.x,player.y);
+   ctx.globalAlpha=0.45+Math.sin(performance.now()/160)*0.2;
+   ctx.beginPath(); ctx.arc(0,0,34,0,7); ctx.strokeStyle='#ff2d78'; ctx.lineWidth=3; ctx.stroke();
+   ctx.globalAlpha=1; ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.fillText('🆘',0,-40);
+   if(revive.progress>0){ ctx.beginPath(); ctx.arc(0,0,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(revive.progress/3000)); ctx.strokeStyle='#a6ff00'; ctx.lineWidth=4; ctx.stroke(); }
+   ctx.restore();
+ }
+ // nave do AMIGO (co-op): rosa, com nome em cima; caida = cinza + SOS + anel de resgate
+ if(coop.enabled && remote.active && state!=='over'){
+   ctx.save(); ctx.translate(remote.x,remote.y);
+   if(remote.downed){
+     ctx.globalAlpha=0.55;
+     ctx.fillStyle='#8a8fa8'; ctx.shadowColor='#ff2d78'; ctx.shadowBlur=10;
+     ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-7,-4); ctx.lineTo(-20,14); ctx.lineTo(-8,11); ctx.lineTo(-5,18); ctx.lineTo(5,18); ctx.lineTo(8,11); ctx.lineTo(20,14); ctx.lineTo(7,-4); ctx.closePath(); ctx.fill();
+     ctx.globalAlpha=1; ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.fillText('🆘',0,-40);
+     ctx.beginPath(); ctx.arc(0,0,34+Math.sin(performance.now()/160)*3,0,7); ctx.strokeStyle='#ff2d78'; ctx.lineWidth=3; ctx.stroke();
+     if(revive.progress>0){ ctx.beginPath(); ctx.arc(0,0,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(revive.progress/3000)); ctx.strokeStyle='#a6ff00'; ctx.lineWidth=4; ctx.stroke(); }
+   } else {
+     ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.moveTo(-6,16); ctx.lineTo(0,26+Math.random()*8); ctx.lineTo(6,16); ctx.fill();
+     ctx.fillStyle='#ff2d78'; ctx.shadowColor='#ff2d78'; ctx.shadowBlur=18;
+     ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-7,-4); ctx.lineTo(-20,14); ctx.lineTo(-8,11); ctx.lineTo(-5,18); ctx.lineTo(5,18); ctx.lineTo(8,11); ctx.lineTo(20,14); ctx.lineTo(7,-4); ctx.closePath(); ctx.fill();
+     ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-6,5,0,7); ctx.fill();
+     ctx.shadowBlur=0; ctx.fillStyle='#ffb3c9'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('AMIGO',0,-30);
+     if(remote.shield>0){ ctx.beginPath(); ctx.arc(0,0,30+Math.sin(performance.now()/200)*2,0,7); ctx.strokeStyle='rgba(255,45,120,.55)'; ctx.lineWidth=2; ctx.stroke(); }
+   }
+   ctx.restore();
  }
  // particles & floats
  particles.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); }); ctx.globalAlpha=1;
@@ -601,7 +959,41 @@ window.addEventListener('mousemove',function(e){ if(touch.active && e.buttons) {
 window.addEventListener('mouseup',function(){ touch.active=false; });
 
 function openFullscreen(){ try{ var el=document.getElementById('shell'); if(!document.fullscreenElement){ if(el.requestFullscreen) el.requestFullscreen().catch(function(){}); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); } }catch(e){} setTimeout(resize,160); }
-function startGame(){ openFullscreen(); document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('upgradeOverlay').classList.add('hidden'); document.getElementById('pauseOverlay').classList.add('hidden'); resetGame(); state='playing'; beep(660,0.1,'sine',0.05); }
+function startGame(){ if(playStyle==='solo'){ coop.enabled=false; remote.active=false; } openFullscreen(); document.getElementById('startOverlay').classList.add('hidden'); document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('upgradeOverlay').classList.add('hidden'); document.getElementById('pauseOverlay').classList.add('hidden'); resetGame(); state='playing'; beep(660,0.1,'sine',0.05); }
+/* ===== Menu inicial: selecao de modo (Principal/Campanha) e estilo (Sozinho/Multiplayer) ===== */
+/* Re-rotula HUD e Pause na hora, conforme o modo: no Principal so aparece
+   "Onda N" — galaxia/fase e os pontinhos sao exclusivos da Campanha */
+function refreshModeLabels(){
+ var gmt=document.getElementById('galaxyMiniText'), gm=document.getElementById('galaxyMini');
+ if(gmt&&gm){
+   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
+   else { gmt.textContent='♾️ Onda '+wave+(wave%5===0?' • 👑 Chefão':''); gm.classList.toggle('bossphase',wave%5===0); }
+ }
+ var lbl=document.getElementById('pauseModeLabel'); if(lbl) lbl.textContent= gameMode==='campanha' ? '🌌 Estágio / Galáxia' : '🌊 Onda / Nível';
+ var fp=document.getElementById('fpsPill'); if(fp) fp.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+') • Fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY+(isBossWave(wave)?' • 👑 CHEFÃO':'')) : ('Onda '+wave+' • Nível '+Math.ceil(wave/2)+' • Modo Principal');
+ var fp2=document.getElementById('fpsPill2'); if(fp2) fp2.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)) : (''+wave);
+ var pd=document.getElementById('pauseDots'); if(pd) pd.innerHTML= gameMode==='campanha' ? phaseDotsHTML(wave,false) : '';
+}
+function updateMenuUI(){
+ var isC=gameMode==='campanha', isCoop=playStyle==='coop';
+ var mp=document.getElementById('modePrincipalBtn'), mc=document.getElementById('modeCampanhaBtn'), sb=document.getElementById('soloBtn'), cb=document.getElementById('coopBtn'), sum=document.getElementById('menuSummary'), start=document.getElementById('startBtn'), box=document.getElementById('coopBox');
+ if(mp){ mp.classList.toggle('selected',!isC); mp.setAttribute('aria-pressed',String(!isC)); }
+ if(mc){ mc.classList.toggle('selected',isC); mc.setAttribute('aria-pressed',String(isC)); }
+ if(sb){ sb.classList.toggle('selected',!isCoop); sb.setAttribute('aria-pressed',String(!isCoop)); }
+ if(cb){ cb.classList.toggle('selected',isCoop); cb.setAttribute('aria-pressed',String(isCoop)); }
+ if(box) box.hidden=!isCoop;
+ if(start) start.style.display=isCoop?'none':'';
+ if(start) start.textContent='▶ Jogar sozinho — '+(isC?'Modo Campanha':'Modo Principal');
+ if(sum) sum.innerHTML='Selecionado: <b>'+(isC?'🌌 Modo Campanha':'♾️ Modo Principal')+'</b> • <b>'+(isCoop?'👥 Multiplayer (2 jogadores)':'👤 Sozinho')+'</b>'+(isCoop?'<br><span style="font-size:13px;color:#c7cff5;font-weight:600">No multiplayer, vale o modo escolhido por quem criar a sala.</span>':'');
+ refreshModeLabels();
+}
+function selectMode(m){ gameMode=m; updateMenuUI(); beep(700,0.05,'sine',0.03); }
+function selectStyle(s){ playStyle=s; updateMenuUI(); beep(700,0.05,'sine',0.03); }
+var mpB=document.getElementById('modePrincipalBtn'); if(mpB) mpB.onclick=function(){ selectMode('principal'); };
+var mcB=document.getElementById('modeCampanhaBtn'); if(mcB) mcB.onclick=function(){ selectMode('campanha'); };
+var soB=document.getElementById('soloBtn'); if(soB) soB.onclick=function(){ selectStyle('solo'); };
+var coB=document.getElementById('coopBtn'); if(coB) coB.onclick=function(){ selectStyle('coop'); };
+updateMenuUI();
 function togglePause(){ if(state==='playing'){ state='paused'; document.getElementById('pauseOverlay').classList.remove('hidden'); } else if(state==='paused'){ state='playing'; document.getElementById('pauseOverlay').classList.add('hidden'); } }
 document.getElementById('startBtn').onclick=startGame;
 document.getElementById('restartBtn').onclick=startGame;
@@ -633,6 +1025,181 @@ bindAction('touchBomb',useBomb);
 function toggleFs(){ var el=document.getElementById('shell'); try{ if(document.fullscreenElement){ document.exitFullscreen(); } else if(el.requestFullscreen){ el.requestFullscreen(); } else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); } }catch(err){} setTimeout(resize,140); }
 document.getElementById('fsBtn').onclick=toggleFs;
 var fsIn=document.getElementById('fsBtnIn'); if(fsIn) fsIn.onclick=toggleFs;
+
+/* =====================================================================
+   MULTIPLAYER CO-OP — 2 jogadores online + chat de voz + revive
+   - Transporte: PeerJS (broker publico gratuito) + WebRTC direto entre
+     os dois aparelhos. Sem servidor proprio, sem custo.
+   - O ANFITRIAO e a autoridade: roda inimigos, ondas, dano, bombas e o
+     revive, e transmite o estado ~20x/s. O convidado envia a posicao
+     da propria nave e recebe o mundo pronto.
+   - Posicoes vao normalizadas (0..1) porque cada tela tem seu W/H.
+   - Voz: chamada de midia WebRTC do proprio PeerJS (getUserMedia).
+   ===================================================================== */
+var coopStatusEl=document.getElementById('coopStatus');
+var myCodeBoxEl=document.getElementById('myCodeBox');
+var voiceToggleBtnEl=document.getElementById('voiceToggleBtn');
+var voiceBtnInEl=document.getElementById('voiceBtnIn');
+var remoteAudioEl=null, peerRetry=0;
+function setCoopStatus(txt,cls){ if(!coopStatusEl) return; coopStatusEl.textContent=txt; coopStatusEl.className='coop-status'+(cls?' '+cls:''); }
+function updateCoopBanner(){
+  var b=document.getElementById('coopBanner'); if(!b) return;
+  if(!coop.enabled || !remote.active || state!=='playing' || (!player.downed && !remote.downed)){ b.classList.remove('show'); return; }
+  var pct=Math.round(Math.max(0,Math.min(1,revive.progress/3000))*100);
+  var html;
+  if(player.downed) html='🆘 <b>VOCÊ CAIU!</b> Fique parado — seu amigo precisa voar até você e ficar bem pertinho pra te curar.';
+  else html='🆘 <b>SEU AMIGO CAIU!</b> Voe até a nave dele e fique bem pertinho pra curar…';
+  if(revive.target) html+='<div class="revbar"><i style="width:'+pct+'%"></i></div><div style="font-size:12px;margin-top:3px">Curando… '+pct+'%</div>';
+  b.innerHTML=html; b.classList.add('show');
+}
+function genRoomCode(){ var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789', s=''; for(var i=0;i<4;i++) s+=abc.charAt(Math.floor(Math.random()*abc.length)); return s; }
+function cleanupPeer(){ try{ if(coop.peer) coop.peer.destroy(); }catch(e){} coop.peer=null; coop.conn=null; coop.connected=false; coop.remoteId=null; }
+function startCoopGame(){
+  openFullscreen();
+  ['startOverlay','overOverlay','upgradeOverlay','pauseOverlay'].forEach(function(id){ document.getElementById(id).classList.add('hidden'); });
+  resetGame(); state='playing'; coop.started=true;
+  showToast(coop.isHost?'👥 Co-op iniciado! Você é o anfitrião':'👥 Co-op iniciado! Bom jogo, dupla!');
+  beep(660,0.1,'sine',0.05);
+  setCoopStatus('Conectado! Jogando em dupla. Caiu? O outro voa até você e fica perto por 3s pra curar.','ok');
+}
+function guestGameOver(data){
+  if(state==='over') return; state='over';
+  /* data vem do aparelho do OUTRO jogador: coagir para numero antes de
+     qualquer uso — nunca interpolar dado remoto cru em innerHTML */
+  var rScore=parseInt(data.score,10), rWave=parseInt(data.wave,10);
+  if(isFinite(rScore)) score=rScore;
+  if(isFinite(rWave)&&rWave>0) wave=rWave;
+  if(score>best) best=score; bestScoreEl.textContent=best;
+  document.getElementById('finalStats').innerHTML='Fim da partida em dupla! Vocês fizeram <b style="color:#ffd60a">'+score+' pontos</b> e chegaram na <b>onda '+wave+'</b>.<br>Recorde da sessão: '+best+' pontos.';
+  document.getElementById('overOverlay').classList.remove('hidden');
+  beep(70,0.5,'sawtooth',0.08);
+}
+function onCoopDisconnect(){
+  if(!coop.connected) return;
+  coop.connected=false; remote.active=false; coop.started=false;
+  setCoopStatus('Seu amigo desconectou. Crie uma sala nova pra jogar de novo.','err');
+  showToast('⚠ Amigo desconectou');
+  if(state==='playing' && player.downed) gameOver();
+}
+function onCoopData(data){
+  if(!data || !data.t) return;
+  if(data.t==='pos' && coop.isHost){ remote.x=data.x*W; remote.y=data.y*H; }
+  else if(data.t==='bomb' && coop.isHost){ useRemoteBomb(); }
+  else if(data.t==='start' && !coop.isHost){ if(data.mode==='campanha'||data.mode==='principal'){ gameMode=data.mode; updateMenuUI(); } startCoopGame(); }
+  else if(data.t==='msg'){ showToast(data.txt); }
+  else if(data.t==='over' && !coop.isHost){ guestGameOver(data); }
+  else if(data.t==='state' && !coop.isHost){
+    var waveChanged = data.wave!==wave;
+    remote.x=data.hx*W; remote.y=data.hy*H; remote.hp=data.hhp; remote.maxHp=data.hmax; remote.shield=data.hsh; remote.downed=!!data.hdown; remote.active=true;
+    if(data.gdown && !player.downed) showToast('🆘 VOCÊ CAIU! Seu amigo precisa voar até você pra te curar');
+    if(!data.gdown && player.downed) showToast('❤️ Você foi revivido! De volta com 50 de vida');
+    player.hp=data.ghp; player.maxHp=data.gmax; player.shield=data.gsh; player.downed=!!data.gdown; player.bombs=data.gbombs;
+    revive.progress=(data.rev||0)*3000; revive.target=(data.revT==='host'||data.revT==='guest')?data.revT:null;
+    var nScore=parseInt(data.score,10); if(isFinite(nScore)) score=nScore;
+    var nSpawn=parseInt(data.toSpawn,10); if(isFinite(nSpawn)) toSpawn=nSpawn;
+    if(waveChanged && state==='playing'){ wave=data.wave;
+      if(gameMode==='campanha'){ if(phaseOf(data.wave)===1) showStageBanner(); showToast(isBossWave(data.wave)?'👑 CHEFÃO DA GALÁXIA '+galaxyOf(data.wave):'🌌 GALÁXIA '+galaxyOf(data.wave)+' • FASE '+phaseOf(data.wave)+'/'+PHASES_PER_GALAXY); var fp=document.getElementById('fpsPill'); if(fp) fp.textContent='Galáxia '+galaxyOf(data.wave)+' ('+themeOf(data.wave).name+') • Fase '+phaseOf(data.wave)+' de '+PHASES_PER_GALAXY; var pd2=document.getElementById('pauseDots'); if(pd2) pd2.innerHTML=phaseDotsHTML(data.wave,false); }
+      else { showToast(data.wave%5===0?'⚠ CHEFÃO — ONDA '+data.wave:'ONDA '+data.wave); var fp2b=document.getElementById('fpsPill'); if(fp2b) fp2b.textContent='Onda '+data.wave+' • Nível '+Math.ceil(data.wave/2)+' • Modo Principal'; }
+    }
+    else wave=data.wave;
+    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:99999}; });
+    bullets=data.bu.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
+    ebullets=data.eb.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
+  }
+}
+function wireConn(c){
+  coop.conn=c;
+  c.on('open',function(){
+    coop.connected=true; coop.remoteId=c.peer; remote.active=true;
+    setCoopStatus('Amigo conectado! Começando a partida em dupla…','ok');
+    showToast('👥 Amigo conectado!');
+    if(coop.isHost){ try{ c.send({t:'start',mode:gameMode}); }catch(e){} startCoopGame(); }
+    if(coop.isHost && coop.voiceOn && coop.localStream) setTimeout(tryVoiceCall,700); /* so o anfitriao disca a voz; o convidado atende */
+  });
+  c.on('data',onCoopData);
+  c.on('close',onCoopDisconnect);
+  c.on('error',function(){ setCoopStatus('Erro na conexão com o amigo. Tentem de novo.','err'); });
+}
+function playRemoteAudio(stream){
+  if(!remoteAudioEl){ remoteAudioEl=document.createElement('audio'); remoteAudioEl.autoplay=true; remoteAudioEl.setAttribute('playsinline',''); document.body.appendChild(remoteAudioEl); }
+  remoteAudioEl.srcObject=stream;
+  var p=remoteAudioEl.play(); if(p && p.catch) p.catch(function(){});
+  setCoopStatus('🎙️ Voz conectada! Vocês já podem conversar durante a partida.','ok');
+  showToast('🎙️ Voz conectada');
+}
+function wireCall(call){
+  coop.call=call;
+  call.on('stream',playRemoteAudio);
+  call.on('error',function(){ setCoopStatus('A chamada de voz falhou, mas o jogo continua.','err'); });
+}
+function tryVoiceCall(){
+  if(!coop.peer || !coop.remoteId || !coop.localStream) return;
+  try{ wireCall(coop.peer.call(coop.remoteId,coop.localStream)); }catch(e){}
+}
+function wirePeerEvents(){
+  coop.peer.on('call',function(call){
+    if(coop.localStream) call.answer(coop.localStream); else call.answer();
+    wireCall(call);
+  });
+  coop.peer.on('error',function(err){
+    var type=err && err.type ? err.type : '';
+    if(type==='unavailable-id' && coop.isHost && peerRetry<3){ peerRetry++; createRoom(); return; }
+    if(type==='peer-unavailable'){ setCoopStatus('Sala não encontrada. Confira o código e se o amigo já criou a sala.','err'); return; }
+    if(type==='network' || type==='server-error'){ setCoopStatus('Sem conexão com o serviço de salas. Verifique a internet e tente de novo.','err'); return; }
+    setCoopStatus('Algo falhou na conexão ('+type+'). Tentem de novo.','err');
+  });
+  coop.peer.on('disconnected',function(){ try{ coop.peer.reconnect(); }catch(e){} });
+}
+function createRoom(){
+  if(!window.Peer){ setCoopStatus('Não consegui carregar o serviço de salas (PeerJS). Verifique a internet e recarregue a página.','err'); return; }
+  cleanupPeer(); coop.isHost=true; coop.enabled=true; remote.active=false;
+  var code=genRoomCode();
+  coop.peer=new Peer('neondefender-'+code);
+  wirePeerEvents();
+  coop.peer.on('open',function(){
+    if(myCodeBoxEl){ myCodeBoxEl.hidden=false; myCodeBoxEl.textContent=code; }
+    setCoopStatus('Sala criada! Passe o código '+code+' pro seu amigo: ele abre o jogo, digita o código e toca em "Entrar na sala". Aguardando ele entrar…','');
+  });
+  coop.peer.on('connection',function(c){ wireConn(c); });
+}
+function joinRoom(){
+  if(!window.Peer){ setCoopStatus('Não consegui carregar o serviço de salas (PeerJS). Verifique a internet e recarregue a página.','err'); return; }
+  var input=document.getElementById('joinCodeInput');
+  var code=(input.value||'').trim().toUpperCase();
+  if(code.length!==4){ setCoopStatus('Digite o código de 4 letras que seu amigo te passou.','err'); return; }
+  cleanupPeer(); coop.isHost=false; coop.enabled=true; remote.active=false;
+  if(myCodeBoxEl) myCodeBoxEl.hidden=true;
+  setCoopStatus('Conectando na sala '+code+'…','');
+  coop.peer=new Peer();
+  wirePeerEvents();
+  coop.peer.on('open',function(){
+    var c=coop.peer.connect('neondefender-'+code,{reliable:true});
+    wireConn(c);
+    setCoopStatus('Entrando na sala '+code+'… aguardando o anfitrião começar.','');
+  });
+}
+function updateVoiceUI(){
+  if(voiceToggleBtnEl) voiceToggleBtnEl.textContent= coop.voiceOn ? '🎙️ Voz: ligada (toque pra desligar)' : '🎙️ Voz: desligada';
+  if(voiceBtnInEl) voiceBtnInEl.classList.toggle('voice-on',coop.voiceOn);
+}
+function toggleVoice(){
+  if(coop.voiceOn){
+    coop.voiceOn=false;
+    if(coop.localStream){ coop.localStream.getTracks().forEach(function(t){ try{t.stop();}catch(e){} }); coop.localStream=null; }
+    updateVoiceUI(); setCoopStatus('Microfone desligado.',''); return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ setCoopStatus('Este navegador não liberou acesso ao microfone aqui — a voz não vai funcionar neste aparelho/navegador.','err'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    coop.localStream=stream; coop.voiceOn=true; updateVoiceUI();
+    setCoopStatus('🎙️ Microfone ligado! A voz conecta sozinha quando a sala estiver conectada.','ok');
+    if(coop.connected) tryVoiceCall();
+  }).catch(function(){ setCoopStatus('Permissão do microfone negada — sem voz, mas o jogo em dupla continua normal.','err'); });
+}
+var crb=document.getElementById('createRoomBtn'); if(crb) crb.onclick=createRoom;
+var jrb=document.getElementById('joinRoomBtn'); if(jrb) jrb.onclick=joinRoom;
+var jci=document.getElementById('joinCodeInput'); if(jci) jci.addEventListener('input',function(){ jci.value=jci.value.toUpperCase(); });
+if(voiceToggleBtnEl) voiceToggleBtnEl.onclick=toggleVoice;
+if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
 })();
 </script>
 
