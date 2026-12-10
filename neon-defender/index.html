@@ -117,15 +117,13 @@ canvas{display:block;width:100%;height:100%;background:radial-gradient(ellipse a
 @media(max-width:640px){.overlay{justify-content:flex-start;padding-top:16px}.overlay h2{font-size:24px}.overlay p{font-size:14.5px;line-height:1.35;margin:6px auto 10px}}
 
 /* ===== Celular: controles touch + layout adaptado ===== */
-.touch-controls{display:none;position:absolute;left:0;right:0;bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 12px;pointer-events:none;background:transparent;border:0}
-.touch-controls .joystick,.touch-controls .touch-actions{pointer-events:auto}
+.touch-controls{display:none;position:absolute;left:0;right:0;bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;justify-content:flex-end;align-items:flex-end;gap:12px;padding:0 12px;pointer-events:none;background:transparent;border:0}
+.touch-controls .touch-actions{pointer-events:auto}
 body.has-touch .touch-controls.on{display:flex}
 /* No celular os botoes grandes de Dash/Bomba ja estao nos controles touch:
    esconde os duplicados da fileira pequena para a tela ficar limpa */
 body.has-touch .inside-actions #dashBtnIn,body.has-touch .inside-actions #bombBtnIn{display:none}
 @media(max-width:760px){.touch-controls.on{display:flex}}
-.joystick{width:118px;height:118px;border-radius:50%;background:rgba(10,16,44,.45);border:1.5px solid rgba(0,229,255,.4);position:relative;touch-action:none;flex-shrink:0}
-.joy-knob{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(0,229,255,.9),rgba(0,130,175,.8));border:2px solid rgba(255,255,255,.55);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none}
 .touch-actions{display:flex;flex-direction:row;gap:12px;align-items:center}
 .tbtn{position:relative;width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,255,255,.4);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;touch-action:none;padding:0;-webkit-user-select:none;user-select:none}
 .tbtn:active{transform:scale(.92)}
@@ -143,7 +141,6 @@ body.has-touch .inside-actions #dashBtnIn,body.has-touch .inside-actions #bombBt
   .inside-actions .ibtn{height:36px;font-size:12px;padding:0 9px}
   .inside-actions .ibtn .txt{display:none}
   .up-card{min-height:60px}
-  .joystick{width:104px;height:104px}
   .tbtn{width:66px;height:66px;font-size:23px}
 }
 .footer-note{display:none}
@@ -374,7 +371,6 @@ html.standalone .footer-note{display:none}
     </div>
     <!-- Controles touch DENTRO -->
     <div class="touch-controls" id="touchControls">
-      <div class="joystick" id="joystick" role="button" aria-label="Joystick virtual para mover a nave"><div class="joy-knob" id="joyKnob"></div></div>
       <div class="touch-actions">
         <button class="tbtn tbtn-bomb" id="touchBomb" aria-label="Usar bomba">💣<span class="lbl">Bomba</span><span class="cnt" id="touchBombCount">3</span></button>
         <button class="tbtn tbtn-dash" id="touchDash" aria-label="Usar dash">⚡<span class="lbl">Dash</span></button>
@@ -392,7 +388,7 @@ html.standalone .footer-note{display:none}
       <div id="mainMenuPanel" class="menu-panel main-panel">
         <div class="hero-orb" aria-hidden="true">🚀</div>
         <h2 class="game-title">Neon Defender</h2>
-        <p class="hero-sub">Defenda a galáxia: ondas de inimigos, chefões gigantes e um cenário novo a cada galáxia. Mova com <span class="kbd">WASD</span> / setas ou joystick no celular — o tiro é automático.</p>
+        <p class="hero-sub">Defenda a galáxia: ondas de inimigos, chefões gigantes e um cenário novo a cada galáxia. Mova com <span class="kbd">WASD</span> / setas ou arrastando o dedo na tela no celular — o tiro é automático.</p>
         <div class="hero-stats"><span class="hero-pill">🏆 Recorde <b id="mainBest">0</b></span><span class="hero-pill">🪙 <b id="mainCoins">0</b> moedas</span></div>
         <div class="menu-step center-step">Escolha o modo de jogo</div>
         <div class="mode-grid" role="group" aria-label="Escolha o modo de jogo">
@@ -527,8 +523,8 @@ html.standalone .footer-note{display:none}
         </div>
         <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou, no menu inicial, tocar no modo e escolher a nave na tela seguinte. A troca vale a partir da próxima partida.</p>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Cenário por galáxia:</b> a cada galáxia (a cada 5 ondas/fases, em <b>todos os modos</b>) o céu muda por completo — <b>planetas diferentes</b> (com anéis, de lava, gasosos listrados, com crateras e luas), <b>nebulosas e estrelas coloridas</b> daquela galáxia, asteroides e estrelas cadentes. São 5 cenários que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 12s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
-          <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 💣 +1 Bomba</div></div></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E (explode num círculo ao redor da nave — o anel amarelo mostra o alcance, bem menor que a tela toda) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Cenário por galáxia:</b> a cada galáxia (a cada 5 ondas/fases, em <b>todos os modos</b>) o céu muda por completo — <b>planetas diferentes</b> (com anéis, de lava, gasosos listrados, com crateras e luas), <b>nebulosas e estrelas coloridas</b> daquela galáxia, asteroides e estrelas cadentes. São 5 cenários que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou <b>Dash</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida</b> e <b>15% mais dano</b> (tiro e contato)</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
+          <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> voa na sua direção e te caça pela tela</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 💣 +1 Bomba</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
       </div>
@@ -570,8 +566,8 @@ html.standalone .footer-note{display:none}
       <ul>
         <li><b>Mover:</b> <span class="kbd">W A S D</span> ou setas — no celular, arraste o dedo na tela</li>
         <li><b>Dash:</b> <span class="kbd">Shift</span> — impulso rápido com 1,6s de recarga, você fica invencível durante</li>
-        <li><b>No celular:</b> joystick virtual no canto esquerdo move a nave; botões grandes de Dash e Bomba no canto direito; ou arraste o dedo na tela (a nave voa acima do dedo)</li>
-        <li><b>Bomba:</b> <span class="kbd">E</span> — explode todos os inimigos na tela</li>
+        <li><b>No celular:</b> arraste o dedo na tela pra mover a nave (ela voa acima do dedo); botões grandes de Dash e Bomba no canto direito</li>
+        <li><b>Bomba:</b> <span class="kbd">E</span> — explode num círculo ao redor da nave (alcance curto; o anel amarelo mostra o raio)</li>
         <li><b>Pausar:</b> <span class="kbd">P</span> ou botão Pausar</li>
         <li><b>Combo:</b> destrua inimigos sem tomar dano para multiplicar os pontos até x8</li>
       </ul>
@@ -581,7 +577,8 @@ html.standalone .footer-note{display:none}
       <div class="legend">
         <div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> — lento, básico &nbsp;•&nbsp; <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> — rápido, em zigue-zague</div>
         <div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> — muita vida &nbsp;•&nbsp; <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> — atira em você</div>
-        <div class="legend-row"><span class="dot" style="background:#ff4757;color:#ff4757;width:20px;height:20px"></span><b>Chefão</b> a cada 5 ondas — tiro em leque e muita vida</div>
+        <div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> — voa na sua direção e te caça pela tela</div>
+        <div class="legend-row"><span class="dot" style="background:#ff4757;color:#ff4757;width:20px;height:20px"></span><b>Chefão</b> a cada 5 ondas — tiro em leque, 50% mais vida e 15% mais dano</div>
         <div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido (8s) &nbsp; 💣 +1 Bomba — caem dos inimigos destruídos</div>
       </div>
     </div>
@@ -630,11 +627,10 @@ function beep(freq,dur,type,vol){ if(!soundOn) return; try{ if(!audioCtx) audioC
 
 var state='menu'; // menu, playing, upgrade, paused, over
 var keys={}, touch={active:false,x:0,y:0};
-var joy={active:false,dx:0,dy:0,id:null};
 var stars=[]; for(var i=0;i<170;i++) stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+0.3,v:Math.random()*0.6+0.15,tw:Math.random()*6.28,col:Math.random()});
 
 var player={x:450,y:530,r:16,hp:100,maxHp:100,shield:0,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,bombs:3,dashCd:0,dashTime:0,magnet:90,rapidUntil:0,invUntil:0,downed:false};
-var bullets=[], ebullets=[], enemies=[], particles=[], powerups=[], floats=[];
+var bullets=[], ebullets=[], enemies=[], particles=[], powerups=[], floats=[], blasts=[];
 /* ===== Estado do cooperativo (definido no bloco multiplayer no fim do script) ===== */
 var coop={enabled:false,isHost:false,peer:null,conn:null,remoteId:null,connected:false,voiceOn:false,localStream:null,call:null,lastSend:0,lastState:0,started:false};
 var remote={x:200,y:530,r:16,hp:100,maxHp:100,shield:0,bombs:3,downed:false,active:false,lastShot:0};
@@ -869,7 +865,7 @@ function resetGame(){
  best=save.best||best;
  remote.hp=100; remote.maxHp=100; remote.shield=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=H-90; remote.lastShot=0;
  revive.progress=0; revive.target=null;
- bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[];
+ bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[]; blasts=[];
  score=0; combo=1; comboTimer=0; wave=0; toSpawn=0; spawnTimer=0; shake=0; flash=0; timeAlive=0;
  nextWave();
 }
@@ -927,22 +923,26 @@ function spawnEnemy(){
  var bossWaveNow = gameMode==='campanha' ? isBossWave(wave) : (wave%5===0);
  var type, x=Math.random()*(W-80)+40;
  if(bossWaveNow && !bossSpawned){ type='boss'; bossSpawned=true; x=W/2; }
- else { var r=Math.random(); if(wave<2) type=r<0.75?'drone':'dart'; else if(r<0.38) type='drone'; else if(r<0.62) type='dart'; else if(r<0.82) type='shooter'; else type='tank'; }
+ else { var r=Math.random(); if(wave<2) type=r<0.60?'drone':(r<0.85?'dart':'hunter'); else if(r<0.30) type='drone'; else if(r<0.50) type='dart'; else if(r<0.68) type='hunter'; else if(r<0.86) type='shooter'; else type='tank'; }
  var base={x:x,y:-40,t:0,flash:0,shootCd:800+Math.random()*800,contactDmg:16,bulletDmg:10};
  if(type==='drone') Object.assign(base,{type:type,r:16,hp:22+wave*3,maxHp:22+wave*3,speed:1.1+wave*0.06,score:10,color:'#ff2d78'});
  if(type==='dart') Object.assign(base,{type:type,r:13,hp:16+wave*2,maxHp:16+wave*2,speed:2.3+wave*0.08,score:15,color:'#ffd60a',phase:Math.random()*6});
+ if(type==='hunter') Object.assign(base,{type:type,r:15,hp:30+wave*4,maxHp:30+wave*4,speed:Math.min(5.2,(1.85+wave*0.07)*2),score:20,color:'#ff6b1a',contactDmg:18,vx:0,vy:Math.min(5.2,(1.85+wave*0.07)*2)}); /* velocidade dobrada a pedido do Wesley */
  if(type==='tank') Object.assign(base,{type:type,r:28,hp:95+wave*12,maxHp:95+wave*12,speed:0.65,score:30,color:'#a6ff00',contactDmg:20});
  if(type==='shooter') Object.assign(base,{type:type,r:18,hp:42+wave*5,maxHp:42+wave*5,speed:1.0,score:25,color:'#b388ff'});
  if(type==='boss'){
+   /* Chefes reforcados: +50% de vida e +15% de dano (contato e tiro) */
+   var BOSS_HP_MUL=1.5, BOSS_DMG_MUL=1.15;
    if(gameMode==='campanha'){
      /* Chefao de ESTAGIO: grandao de verdade, e cada galaxia o deixa maior,
         com muito mais vida e dano bem mais forte que o anterior */
      var g=galaxyOf(wave);
      var br=Math.min(88, 58+(g-1)*7);
-     var bhp=Math.round((750+wave*80)*(1+(g-1)*0.45));
-     Object.assign(base,{type:type,r:br,hp:bhp,maxHp:bhp,speed:0.5,score:300*g,color:themeOf(wave).color==='#ffd60a'?'#ff4757':themeOf(wave).color,shootCd:500,contactDmg:28+(g-1)*7,bulletDmg:13+(g-1)*4,bossGalaxy:g});
+     var bhp=Math.round((750+wave*80)*(1+(g-1)*0.45)*BOSS_HP_MUL);
+     Object.assign(base,{type:type,r:br,hp:bhp,maxHp:bhp,speed:0.5,score:300*g,color:themeOf(wave).color==='#ffd60a'?'#ff4757':themeOf(wave).color,shootCd:500,contactDmg:Math.round((28+(g-1)*7)*BOSS_DMG_MUL),bulletDmg:Math.round((13+(g-1)*4)*BOSS_DMG_MUL),bossGalaxy:g});
    } else {
-     Object.assign(base,{type:type,r:52,hp:650+wave*90,maxHp:650+wave*90,speed:0.55,score:300,color:'#ff4757',shootCd:500,contactDmg:25,bulletDmg:12});
+     var bhp2=Math.round((650+wave*90)*BOSS_HP_MUL);
+     Object.assign(base,{type:type,r:52,hp:bhp2,maxHp:bhp2,speed:0.55,score:300,color:'#ff4757',shootCd:500,contactDmg:Math.round(25*BOSS_DMG_MUL),bulletDmg:Math.round(12*BOSS_DMG_MUL)});
    }
    base.weakAngle=Math.random()*Math.PI*2; base.phase=1; base.said=false;
    showBossSpeech(base);
@@ -951,7 +951,7 @@ function spawnEnemy(){
 }
 function explode(x,y,color,n){ for(var i=0;i<(n||14);i++){ var a=Math.random()*Math.PI*2,s=Math.random()*3.2+0.6; particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:Math.random()*0.03+0.015,color:color,size:Math.random()*3+1.5}); } if(particles.length>320) particles.splice(0,particles.length-320); /* teto: explosao em cima de explosao nao pode acumular particula sem fim */ }
 function addFloat(x,y,txt,color){ floats.push({x:x,y:y,txt:txt,color:color||'#fff',life:1}); if(floats.length>24) floats.splice(0,floats.length-24); }
-function dropPowerup(x,y){ var r=Math.random(); if(r>0.30) return; var kinds=['heart','shield','rapid','bomb','laser','triple','coin']; var k=kinds[Math.floor(Math.random()*kinds.length)]; powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
+function dropPowerup(x,y){ var r=Math.random(); if(r>0.30) return; /* Pesos: tridente (triple), bomba e vida (heart) caem bem menos que os outros itens — a pedido do Wesley */ var table=[['shield',3],['rapid',3],['laser',3],['coin',3],['heart',1],['bomb',1],['triple',1]]; var tot=0; for(var i=0;i<table.length;i++) tot+=table[i][1]; var roll=Math.random()*tot, k='coin'; for(var j=0;j<table.length;j++){ roll-=table[j][1]; if(roll<=0){ k=table[j][0]; break; } } powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
 function gainCoins(n){ var m=(gameMode==='diario'&&dailyInfo().doubleCoins)?2:1; runCoins+=n*m; save.coins+=n*m; persistSave(); var mc=document.getElementById('menuCoins'); if(mc) mc.textContent=save.coins; }
 function damagePlayer(dmg){
  if(player.downed) return;
@@ -988,19 +988,31 @@ function gameOver(){
  document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+score+' pontos</b>, chegou na <b>'+(gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+'), fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : gameMode==='diario' ? ('onda '+wave+' do Desafio do Dia') : ('onda '+wave))+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>🪙 Moedas nesta partida: <b style="color:#ffd60a">'+runCoins+'</b> (total no Hangar: '+save.coins+')<br>🏆 Recorde salvo: '+save.best+' pontos.'+(gameMode==='diario'?'<br>📅 Seu melhor hoje: '+(save.daily[todayKey()]||0)+' pontos — compare com sua dupla!':'');
  document.getElementById('overOverlay').classList.remove('hidden');
 }
+/* BOMBA: alcance bem menor — explode num circulo ao redor da nave (antes
+   limpava a tela inteira). O anel amarelo desenhado mostra o raio exato. */
+var BOMB_RADIUS=170;
+function triggerBlast(cx,cy){
+ blasts.push({x:cx,y:cy,r:12,life:1});
+ explode(cx,cy,'#ffd60a',30);
+ var killed=[];
+ enemies.forEach(function(e){ if(Math.hypot(e.x-cx,e.y-cy)<=BOMB_RADIUS+e.r) killed.push(e); });
+ killed.forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+Math.round(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
+ if(killed.length) enemies=enemies.filter(function(e){ return killed.indexOf(e)<0; });
+ ebullets=ebullets.filter(function(b){ return Math.hypot(b.x-cx,b.y-cy)>BOMB_RADIUS; });
+ /* Anfitriao avisa o convidado pra ele tambem ver o efeito do raio */
+ if(coop.enabled && coop.isHost && coop.conn && coop.connected){ try{ coop.conn.send({t:'blast',x:cx/W,y:cy/H}); }catch(err){} }
+}
 function useBomb(){
  if(state!=='playing') return;
  /* Convidado: a bomba e resolvida pelo anfitriao (ele e a autoridade da partida) */
  if(coop.enabled && !coop.isHost){ if(coop.conn && coop.connected){ try{ coop.conn.send({t:'bomb'}); }catch(e){} } return; }
  if(player.bombs<=0) return; player.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
- enemies.slice().forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
- enemies=[]; ebullets=[]; showToast('💣 BOMBA!');
+ triggerBlast(player.x,player.y); showToast('💣 BOMBA!');
 }
 function useRemoteBomb(){
- /* Bomba pedida pelo convidado: resolvida pelo anfitriao */
+ /* Bomba pedida pelo convidado: resolvida pelo anfitriao, explode ao redor da nave DELE */
  if(state!=='playing'||!remote.active||remote.bombs<=0) return; remote.bombs--; shake=14; flash=0.6; beep(60,0.4,'sawtooth',0.09);
- enemies.slice().forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y); });
- enemies=[]; ebullets=[]; showToast('💣 BOMBA DO AMIGO!');
+ triggerBlast(remote.x,remote.y); showToast('💣 BOMBA DO AMIGO!');
 }
 function useDash(){
  if(state!=='playing'||player.dashCd>0) return; player.dashCd=1600; player.dashTime=220; beep(520,0.08,'sine',0.05);
@@ -1060,10 +1072,9 @@ function update(dt,now){
  var dx=0,dy=0;
  if(keys['arrowleft']||keys['a']) dx-=1; if(keys['arrowright']||keys['d']) dx+=1;
  if(keys['arrowup']||keys['w']) dy-=1; if(keys['arrowdown']||keys['s']) dy+=1;
- if(joy.active){ dx+=joy.dx; dy+=joy.dy; }
  if(player.downed){ dx=0; dy=0; } /* caido: nao se move, espera o resgate */
  var sp=player.speed*(player.dashTime>0?2.7:1);
- if(touch.active && !joy.active && !player.downed){
+ if(touch.active && !player.downed){
    var yOff = W<900?88:34;
    var tx=touch.x-player.x, ty=(touch.y-yOff)-player.y, td=Math.hypot(tx,ty);
    if(td>5){ var step=Math.min(td, sp*2.1*(dt/16)); player.x+=tx/td*step; player.y+=ty/td*step; }
@@ -1075,7 +1086,7 @@ function update(dt,now){
  player.y=Math.max(player.r,Math.min(H-player.r,player.y));
  if(player.dashCd>0) player.dashCd-=dt; if(player.dashTime>0) player.dashTime-=dt;
  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=1; }
- // shooting — com FUSÃO: laser + tiro triplo/rápido vira arma especial por 12s
+ // shooting — com FUSÃO: laser + tiro triplo/rápido vira arma especial por 3s
  var fused = now<(player.fusionUntil||0);
  var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate; if(fused) rate*=0.6;
  if(now-player.lastShot>rate && !player.downed && !(coop.enabled && !coop.isHost)){
@@ -1119,6 +1130,30 @@ function update(dt,now){
    e.t+=dt; if(e.flash>0)e.flash-=dt;
    var spdMul = gameMode==='diario' ? dailyInfo().speedMul : 1;
    if(e.type==='dart'){ e.y+=e.speed*spdMul*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
+   else if(e.type==='hunter'){
+     /* PERSEGUIDOR: voa na direcao do jogador, virando em curva (da pra
+        despistar com dash/movimento brusco). No co-op, persegue a nave
+        viva mais perto. Se o alvo caiu, vai pro outro; se os dois cairam,
+        so desce reto. */
+     var hTx=player.x, hTy=player.y, hHas=true;
+     if(coop.enabled && remote.active){
+       var hOpts=[];
+       if(!player.downed) hOpts.push({x:player.x,y:player.y});
+       if(!remote.downed) hOpts.push({x:remote.x,y:remote.y});
+       if(!hOpts.length) hHas=false;
+       else { var hBest=hOpts[0], hBd=1e18; for(var hi=0;hi<hOpts.length;hi++){ var hd=Math.hypot(hOpts[hi].x-e.x,hOpts[hi].y-e.y); if(hd<hBd){ hBd=hd; hBest=hOpts[hi]; } } hTx=hBest.x; hTy=hBest.y; }
+     } else if(player.downed) hHas=false;
+     var hSpd=e.speed*spdMul;
+     if(e.vx===undefined){ e.vx=0; e.vy=hSpd; }
+     if(hHas){
+       var wantA=Math.atan2(hTy-e.y,hTx-e.x);
+       var curA=Math.atan2(e.vy,e.vx);
+       var dA=wantA-curA; while(dA>Math.PI) dA-=Math.PI*2; while(dA<-Math.PI) dA+=Math.PI*2;
+       var turn=0.052*(dt/16); if(dA>turn) dA=turn; else if(dA<-turn) dA=-turn;
+       var newA=curA+dA; e.vx=Math.cos(newA)*hSpd; e.vy=Math.sin(newA)*hSpd;
+     }
+     e.x+=e.vx*(dt/16); e.y+=e.vy*(dt/16);
+   }
    else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; e.weakAngle+=dt*0.0009; var frac=e.hp/e.maxHp; var nph= frac<0.33?3:(frac<0.66?2:1); if(nph!==(e.phase||1)){ e.phase=nph; showToast(nph===2?'👑 Chefão mudou de ataque! Leque mais rápido!':'👑 Chefão ENFURECIDO! Ataque final!'); beep(140,0.3,'sawtooth',0.07); if(nph===3){ for(var mi=0;mi<3;mi++) enemies.push({x:e.x+(mi-1)*70,y:e.y+40,t:0,flash:0,shootCd:9999,contactDmg:12,bulletDmg:8,type:'drone',r:14,hp:22+wave*3,maxHp:22+wave*3,speed:1.2,score:10,color:'#ff2d78'}); } } }
    else if(e.type==='shooter'){ if(e.y<150) e.y+=e.speed*(dt/16); else e.x+=Math.sin(e.t/700)*0.7; }
    else e.y+=e.speed*(dt/16);
@@ -1141,15 +1176,26 @@ function update(dt,now){
    // INIMIGO QUE PASSOU VOLTA: se sair por baixo da tela, ele NAO some e
    // a onda NAO fica travada — ele reentra por cima pra ser destruido
    // e a onda so termina quando todos forem destruidos de verdade.
-   // (Chefao nao desce ate sair, entao fica fora dessa regra.)
-   if(e.type!=='boss' && e.y > H + e.r + 12){
+   // (Chefao nao desce ate sair, entao fica fora dessa regra. O
+   // Perseguidor tambem fica fora: ele se vira e volta voando atras
+   // do jogador por conta propria.)
+   if(e.type!=='boss' && e.type!=='hunter' && e.y > H + e.r + 12){
      e.y = -e.r - 12;
      e.x = Math.max(e.r+4, Math.min(W-e.r-4, e.x));
      e.shootCd = Math.max(e.shootCd||0, 650);
      addFloat(e.x, 28, '↩ VOLTOU!', '#ffd60a');
    }
-   if(e.x < e.r) e.x = e.r;
-   if(e.x > W-e.r) e.x = W-e.r;
+   if(e.type==='hunter'){
+     /* Perseguidor pode sair um pouco pelas laterais/fundo na curva,
+        mas nunca se perde: uma margem generosa o mantem na arena */
+     if(e.x < -30) e.x = -30;
+     if(e.x > W+30) e.x = W+30;
+     if(e.y < -60) e.y = -60;
+     if(e.y > H+30) e.y = H+30;
+   } else {
+     if(e.x < e.r) e.x = e.r;
+     if(e.x > W-e.r) e.x = W-e.r;
+   }
    // collision with player
    var d=Math.hypot(e.x-player.x,e.y-player.y);
    if(d<e.r+player.r-4){ damagePlayer(e.contactDmg||16); explode(e.x,e.y,e.color,14); e.hp=0; }
@@ -1192,8 +1238,8 @@ function update(dt,now){
        if(p.kind==='rapid'){ player.rapidUntil=now+8000; addFloat(player.x,player.y-30,'TIRO RÁPIDO!','#ffd60a'); }
        if(p.kind==='laser'){ addFloat(player.x,player.y-30,'LASER!','#ff6b81'); }
        if(p.kind==='triple'){ addFloat(player.x,player.y-30,'TIRO TRIPLO!','#00e5ff'); }
-       /* FUSÃO: dois itens de arma diferentes em até 10s = arma especial por 12s */
-       if(player.lastWeapon && player.lastWeapon!==p.kind && now-(player.lastWeaponAt||0)<10000){ player.fusionUntil=now+12000; showToast('⚡ FUSÃO! '+player.lastWeapon.toUpperCase()+' + '+p.kind.toUpperCase()+' = arma especial por 12s!'); beep(1200,0.2,'sine',0.06); player.lastWeapon=''; }
+       /* FUSÃO: dois itens de arma diferentes em até 10s = arma especial por 3s */
+       if(player.lastWeapon && player.lastWeapon!==p.kind && now-(player.lastWeaponAt||0)<10000){ player.fusionUntil=now+3000; showToast('⚡ FUSÃO! '+player.lastWeapon.toUpperCase()+' + '+p.kind.toUpperCase()+' = arma especial por 3s!'); beep(1200,0.2,'sine',0.06); player.lastWeapon=''; }
        else { player.lastWeapon=p.kind; player.lastWeaponAt=now; }
      }
      beep(990,0.1,'sine',0.05);
@@ -1204,6 +1250,9 @@ function update(dt,now){
  particles=particles.filter(function(p){return p.life>0});
  floats.forEach(function(f){ f.y-=0.7*(dt/16); f.life-=0.016*(dt/16); });
  floats=floats.filter(function(f){return f.life>0});
+ /* anel da bomba: expande rapido ate o raio maximo e some */
+ blasts.forEach(function(b){ b.r+=(BOMB_RADIUS-b.r)*Math.min(1,0.32*(dt/16)); b.life-=0.05*(dt/16); });
+ blasts=blasts.filter(function(b){return b.life>0});
  if(shake>0) shake*=0.88; if(flash>0) flash-=0.02;
  /* ===== Co-op: tiro do amigo, revive e sincronizacao (anfitriao manda no jogo) ===== */
  if(coop.enabled && coop.connected && remote.active){
@@ -1241,7 +1290,7 @@ function update(dt,now){
          ghp:remote.hp, gmax:remote.maxHp, gsh:remote.shield, gdown:remote.downed, gbombs:remote.bombs,
          rev:revive.progress/3000, revT:revive.target,
          score:score, wave:wave, toSpawn:toSpawn, hostState:state,
-         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash,wa:e.weakAngle||0,ph:e.phase||1};}),
+         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash,wa:e.weakAngle||0,ph:e.phase||1,vx:e.vx||0,vy:e.vy||0};}),
          bu:bullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};}),
          eb:ebullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};})
        }); }catch(e){} }
@@ -1322,6 +1371,13 @@ function draw(){
    ctx.save(); ctx.translate(e.x,e.y);
    ctx.fillStyle= e.flash>0?'#ffffff':e.color; /* sem shadowBlur: era o maior custo de desenho por inimigo */
    if(e.type==='drone'){ ctx.beginPath(); ctx.moveTo(0,e.r); ctx.lineTo(-e.r,-e.r*0.6); ctx.lineTo(0,-e.r*0.2); ctx.lineTo(e.r,-e.r*0.6); ctx.closePath(); ctx.fill(); }
+   else if(e.type==='hunter'){ /* Perseguidor laranja: seta viva apontada pra direcao do voo (persegue o jogador) */
+     var hAng; if(e.vx!==undefined && e.vy!==undefined && (e.vx||e.vy)) hAng=Math.atan2(e.vy,e.vx); else hAng=Math.atan2(player.y-e.y,player.x-e.x);
+     ctx.rotate(hAng-Math.PI/2);
+     ctx.beginPath(); ctx.moveTo(0,e.r+3); ctx.lineTo(-e.r*0.55,-e.r*0.35); ctx.lineTo(-e.r*1.05,-e.r); ctx.lineTo(0,-e.r*0.55); ctx.lineTo(e.r*1.05,-e.r); ctx.lineTo(e.r*0.55,-e.r*0.35); ctx.closePath(); ctx.fill();
+     ctx.fillStyle='#fff7ed'; ctx.beginPath(); ctx.arc(0,e.r*0.18,e.r*0.28,0,7); ctx.fill(); ctx.fillStyle='#7c2d12'; ctx.beginPath(); ctx.arc(0,e.r*0.18,e.r*0.14,0,7); ctx.fill();
+     ctx.fillStyle='rgba(255,159,26,.85)'; ctx.beginPath(); ctx.moveTo(-4,-e.r-1); ctx.lineTo(0,-e.r-7-Math.random()*4); ctx.lineTo(4,-e.r-1); ctx.closePath(); ctx.fill();
+   }
    else if(e.type==='dart'){ ctx.beginPath(); ctx.moveTo(0,e.r); ctx.lineTo(-e.r*0.7,-e.r); ctx.lineTo(e.r*0.7,-e.r); ctx.closePath(); ctx.fill(); }
    else if(e.type==='tank'){ ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.fill(); ctx.fillStyle='#0a2a00'; ctx.beginPath(); ctx.arc(0,0,e.r*0.55,0,7); ctx.fill(); }
    else if(e.type==='shooter'){ ctx.rotate(Math.PI/4); ctx.fillRect(-e.r*0.75,-e.r*0.75,e.r*1.5,e.r*1.5); }
@@ -1397,6 +1453,8 @@ function draw(){
    }
    ctx.restore();
  }
+ // raio da explosao da bomba: disco amarelo translucido + anel que marca o alcance exato
+ blasts.forEach(function(b){ var a=Math.max(0,b.life); ctx.save(); ctx.globalAlpha=a*0.26; ctx.fillStyle='#ffd60a'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); ctx.globalAlpha=a*0.95; ctx.strokeStyle='#ffb703'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.stroke(); ctx.globalAlpha=a*0.55; ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(b.x,b.y,Math.max(0,b.r-8),0,7); ctx.stroke(); ctx.restore(); });
  // particles & floats
  particles.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); }); ctx.globalAlpha=1;
  floats.forEach(function(f){ ctx.globalAlpha=Math.max(0,f.life); ctx.fillStyle=f.color; ctx.font='bold 16px Rajdhani'; ctx.textAlign='center'; ctx.fillText(f.txt,f.x,f.y); }); ctx.globalAlpha=1;
@@ -1579,14 +1637,7 @@ document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.t
 var touchControlsEl=document.getElementById('touchControls');
 var touchBombCountEl=document.getElementById('touchBombCount');
 var touchDashEl=document.getElementById('touchDash');
-var joyEl=document.getElementById('joystick'), knobEl=document.getElementById('joyKnob');
 if(('ontouchstart' in window)||navigator.maxTouchPoints>0||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)) document.body.classList.add('has-touch');
-function joySet(e){ var r=joyEl.getBoundingClientRect(); var cx=r.left+r.width/2, cy=r.top+r.height/2; var ox=e.clientX-cx, oy=e.clientY-cy; var max=r.width/2-12; var d=Math.hypot(ox,oy); if(d>max){ ox=ox/d*max; oy=oy/d*max; } joy.dx=ox/max; joy.dy=oy/max; knobEl.style.transform='translate(calc(-50% + '+ox+'px), calc(-50% + '+oy+'px))'; }
-function joyReset(){ joy.active=false; joy.dx=0; joy.dy=0; joy.id=null; knobEl.style.transform='translate(-50%,-50%)'; }
-joyEl.addEventListener('pointerdown',function(e){ e.preventDefault(); joy.active=true; joy.id=e.pointerId; try{ joyEl.setPointerCapture(e.pointerId); }catch(err){} joySet(e); });
-joyEl.addEventListener('pointermove',function(e){ if(joy.active&&e.pointerId===joy.id) joySet(e); });
-joyEl.addEventListener('pointerup',joyReset);
-joyEl.addEventListener('pointercancel',joyReset);
 function bindAction(id,fn){ var el=document.getElementById(id); if(!el) return; var lastTap=0; function h(e){ if(e&&e.preventDefault) e.preventDefault(); var n=Date.now(); if(n-lastTap<400) return; lastTap=n; fn(); } el.addEventListener('pointerdown',h); el.addEventListener('touchstart',h,{passive:false}); el.addEventListener('click',h); }
 bindAction('touchDash',useDash);
 bindAction('touchBomb',useBomb);
@@ -1653,6 +1704,7 @@ function onCoopData(data){
   if(!data || !data.t) return;
   if(data.t==='pos' && coop.isHost){ remote.x=data.x*W; remote.y=data.y*H; }
   else if(data.t==='bomb' && coop.isHost){ useRemoteBomb(); }
+  else if(data.t==='blast' && !coop.isHost){ var bx=parseFloat(data.x), by=parseFloat(data.y); if(isFinite(bx)&&isFinite(by)){ blasts.push({x:bx*W,y:by*H,r:12,life:1}); explode(bx*W,by*H,'#ffd60a',30); shake=Math.max(shake,10); } }
   else if(data.t==='heal' && coop.isHost){ if(!player.downed){ player.hp=Math.min(player.maxHp,player.hp+28); addFloat(player.x,player.y-34,'+28 💚 CURA DO AMIGO','#a6ff00'); healBeam=450; showToast('💚 Seu amigo te curou com o raio!'); } }
   else if(data.t==='start' && !coop.isHost){ if(data.mode==='campanha'||data.mode==='principal'||data.mode==='diario'){ gameMode=data.mode; updateMenuUI(); } startCoopGame(); }
   else if(data.t==='msg'){ showToast(data.txt); }
@@ -1672,7 +1724,7 @@ function onCoopData(data){
       else { if(phaseOf(data.wave)===1) showStageBanner(); showToast(data.wave%5===0?'⚠ CHEFÃO — ONDA '+data.wave:'ONDA '+data.wave); var fp2b=document.getElementById('fpsPill'); if(fp2b) fp2b.textContent='Onda '+data.wave+' • Galáxia '+galaxyOf(data.wave)+' ('+themeOf(data.wave).name+') • Modo Principal'; }
     }
     else wave=data.wave;
-    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:99999,weakAngle:e.wa||0,phase:e.ph||1}; });
+    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:99999,weakAngle:e.wa||0,phase:e.ph||1,vx:e.vx||0,vy:e.vy||0}; });
     bullets=data.bu.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
     ebullets=data.eb.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
   }
