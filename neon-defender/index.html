@@ -206,34 +206,46 @@ html.standalone .footer-note{display:none}
 #coopBanner .revbar i{display:block;height:100%;background:var(--lime);width:0%}
 .inside-actions .ibtn.voice-on{background:rgba(166,255,0,.85);color:#122400;border-color:rgba(255,255,255,.4)}
 /* ===== Menu inicial: seleção de modo e de estilo (solo / dupla) ===== */
-.menu-step{font-family:'Orbitron',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;text-align:left}
-.mode-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:620px){.mode-grid{grid-template-columns:1fr 1fr}}
-.mode-card{position:relative;background:#0f173d;border:2px solid #2a377a;border-radius:16px;padding:14px 14px 12px;cursor:pointer;color:#fff;text-align:left;width:100%;font-family:'Rajdhani',sans-serif}
+.menu-step{font-family:'Orbitron',sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px;text-align:left}
+.mode-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.mode-grid{grid-template-columns:1fr 1fr 1fr}}
+.mode-card{position:relative;background:#0f173d;border:2px solid #2a377a;border-radius:16px;padding:10px 12px;cursor:pointer;color:#fff;text-align:left;width:100%;font-family:'Rajdhani',sans-serif}
 .mode-card:hover{border-color:#4a5cc4}
-.mode-card .mc-icon{font-size:26px;line-height:1;margin-bottom:6px}
-.mode-card b{font-family:'Orbitron',sans-serif;font-size:15.5px;display:block;margin-bottom:5px;letter-spacing:.02em}
-.mode-card span{color:#b9c3ef;font-size:14px;line-height:1.4;display:block}
+.mode-card .mc-icon{font-size:19px;line-height:1;display:inline-block;margin-right:6px;vertical-align:-2px}
+.mode-card b{font-family:'Orbitron',sans-serif;font-size:14.5px;display:inline;margin-bottom:0;letter-spacing:.02em}
+.mode-card span{color:#b9c3ef;font-size:13px;line-height:1.35;display:block;margin-top:4px}
 .mode-card .mc-badge{position:absolute;top:10px;right:10px;background:var(--lime);color:#122400;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;display:none;text-transform:uppercase}
 .mode-card.selected{border-color:var(--lime);background:#16224f;box-shadow:0 0 0 1px var(--lime),0 0 22px rgba(166,255,0,.22)}
 .mode-card.selected .mc-badge{display:block}
 .mode-card.selected.campaign{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 22px rgba(0,229,255,.25)}
 .mode-card.selected.campaign .mc-badge{background:var(--cyan);color:#001018}
-.style-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.style-btn{appearance:none;background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:12px;cursor:pointer;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15.5px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25}
-.style-btn small{color:#b9c3ef;font-weight:600;font-size:12.5px}
+.style-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.style-btn{appearance:none;background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:8px 10px;cursor:pointer;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+.style-btn small{color:#b9c3ef;font-weight:600;font-size:12px}
 .style-btn.selected{border-color:var(--pink);background:#2a1030;box-shadow:0 0 0 1px var(--pink),0 0 18px rgba(255,45,120,.25)}
-.menu-summary{margin-top:14px;background:rgba(166,255,0,.1);border:1px solid rgba(166,255,0,.45);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15.5px;color:#eaffd0}
+.menu-summary{margin-top:10px;background:rgba(166,255,0,.1);border:1px solid rgba(166,255,0,.45);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;color:#eaffd0}
 .menu-summary b{color:var(--lime)}
 #coopBox[hidden]{display:none}
 /* ===== NOVO: Hangar, Desafio do Dia, Chefão, Drone, Fusão, Co-op Link ===== */
-.hangar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}
-@media(max-width:560px){.hangar-grid{grid-template-columns:1fr}}
-.ship-card{background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:12px;cursor:pointer;color:#fff;text-align:left;width:100%;font-family:'Rajdhani',sans-serif}
+.hangar-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:left}
+.menu-ships{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;text-align:left}
+@media(max-width:620px){.menu-ships{grid-template-columns:1fr 1fr}}
+.menu-ship-card{background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:8px 6px;cursor:pointer;color:#fff;text-align:center;width:100%;font-family:'Rajdhani',sans-serif;display:flex;flex-direction:column;align-items:center}
+.menu-ship-card:hover{border-color:#4a5cc4}
+.menu-ship-card.selected{border-color:var(--lime);background:#16224f;box-shadow:0 0 0 1px var(--lime)}
+.menu-ship-card.locked{opacity:.85}
+.menu-ship-card b{font-family:'Orbitron',sans-serif;font-size:12px;display:block;line-height:1.2}
+.menu-ship-card span{color:#b9c3ef;font-size:11.5px;line-height:1.25;display:block}
+.menu-ship-card .ship-ability{color:var(--cyan);font-weight:700;font-size:11.5px}
+.menu-ship-card .ship-preview-sm{width:76px;height:56px;max-width:100%}
+.menu-ship-card .ship-cost{color:#ffd60a;font-weight:800;font-size:11.5px;margin-top:2px}
+.ship-card{background:#0f173d;border:2px solid #2a377a;border-radius:14px;padding:10px;cursor:pointer;color:#fff;text-align:center;width:100%;font-family:'Rajdhani',sans-serif;display:flex;flex-direction:column;align-items:center}
 .ship-card.selected{border-color:var(--lime);background:#16224f}
-.ship-card.locked{opacity:.75}
-.ship-card b{font-family:'Orbitron',sans-serif;font-size:14px;display:block}
-.ship-card span{color:#b9c3ef;font-size:13.5px;line-height:1.35;display:block}
+.ship-card.locked{opacity:.8}
+.ship-card b{font-family:'Orbitron',sans-serif;font-size:13.5px;display:block}
+.ship-card span{color:#b9c3ef;font-size:12.5px;line-height:1.3;display:block}
+.ship-card .ship-ability{color:var(--cyan);font-weight:700;font-size:12.5px;margin-top:3px}
+.ship-preview{width:104px;height:76px;max-width:100%;margin-bottom:2px}
 .color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .color-dot{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
 .color-dot.selected{border-color:#fff;box-shadow:0 0 0 2px var(--lime)}
@@ -248,7 +260,14 @@ html.standalone .footer-note{display:none}
 #bossSpeech .bs-text{font-weight:800;font-size:17px;line-height:1.3;margin-top:4px}
 #fusionHud{position:absolute;top:118px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(60,20,0,.88);border:1px solid var(--yellow);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;display:none}
 #fusionHud.show{display:block}
-.daily-note{font-size:13px;color:#c7cff5;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.4);border-radius:10px;padding:8px 10px;margin-top:8px;text-align:left;line-height:1.4}
+.daily-note{font-size:12px;color:#c7cff5;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.4);border-radius:10px;padding:6px 8px;margin-top:6px;text-align:left;line-height:1.35}
+/* ===== Menu inicial compacto: tudo visivel sem rolar ===== */
+#startOverlay{padding:10px}
+#startOverlay .overlay-box{max-width:660px}
+#startOverlay h2{font-size:clamp(21px,4.2vw,32px);margin-bottom:2px}
+#startOverlay p{font-size:14.5px;line-height:1.35;margin:4px auto 6px}
+#menuShipPreview{width:58px;height:42px;flex-shrink:0}
+.coop-box{margin-top:10px;padding:12px}
 </style>
 </head>
 <body>
@@ -297,24 +316,24 @@ html.standalone .footer-note{display:none}
     <!-- START -->
     <div class="overlay" id="startOverlay">
       <div class="overlay-box">
-        <div style="font-size:36px;line-height:1">🚀</div>
+        <div style="font-size:26px;line-height:1">🚀</div>
         <h2>Pronto pra batalha?</h2>
-        <p style="margin-bottom:2px">Mova com <span class="kbd">WASD</span> / setas. <b>No celular:</b> joystick virtual ou arraste o dedo. O tiro é automático. Escolha abaixo <b>o modo</b> e <b>como quer jogar</b> — a seleção fica marcada antes de começar.</p>
+        <p style="margin-bottom:2px">Mova com <span class="kbd">WASD</span> / setas — no celular, joystick ou arrastar o dedo. O tiro é automático. Escolha o <b>modo</b> e <b>como quer jogar</b>:</p>
         <div class="menu-step">1 • Escolha o modo de jogo</div>
         <div class="mode-grid" role="group" aria-label="Escolha o modo de jogo">
           <button class="mode-card selected" id="modePrincipalBtn" aria-pressed="true">
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">♾️</div>
             <b>Modo Principal</b>
-            <span>O clássico de hoje: <b>ondas infinitas</b>, uma atrás da outra, cada vez mais difíceis, com chefão a cada 5 ondas. Jogue até onde aguentar e busque o recorde de pontos.</span>
+            <span><b>Ondas infinitas</b>, cada vez mais difíceis, com chefão a cada 5 ondas. Jogue até onde aguentar e busque o recorde.</span>
           </button>
           <button class="mode-card campaign" id="modeCampanhaBtn" aria-pressed="false">
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">🌌</div>
             <b>Modo Campanha</b>
-            <span>Por <b>estágios</b>: cada galáxia tem <b>5 fases</b> e a última é o <b style="color:#ff6b9d">chefão grandão</b> — maior, com mais vida e dano mais forte. Venceu? Fecha a galáxia e parte pra próxima, com visual novo e chefão ainda pior.</span>
+            <span>Galáxias de <b>5 fases</b> — a última é o <b style="color:#ff6b9d">chefão grandão</b>. Vença, feche a galáxia e parta pra próxima, mais difícil.</span>
           </button>
-          <button class="mode-card" id="modeDiarioBtn" aria-pressed="false" style="grid-column:1/-1">
+          <button class="mode-card" id="modeDiarioBtn" aria-pressed="false">
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">📅</div>
             <b>Desafio do Dia</b>
@@ -322,20 +341,23 @@ html.standalone .footer-note{display:none}
             <span class="daily-note" id="dailyInfo">Carregando desafio de hoje…</span>
           </button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:center">
-          <button class="btn btn-yellow" id="hangarBtn" style="height:46px">🛠️ Abrir Hangar — <span id="menuCoins">0</span> 🪙</button>
+        <div class="menu-step">2 • Escolha sua nave — vale para todos os modos, inclusive o Modo Principal</div>
+        <div class="menu-ships" id="menuShipList" role="group" aria-label="Escolha sua nave"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:center">
+          <button class="btn btn-yellow" id="hangarBtn" style="height:44px">🛠️ Abrir Hangar — <span id="menuCoins">0</span> 🪙</button>
+          <canvas id="menuShipPreview" width="116" height="84" aria-hidden="true"></canvas>
           <span style="font-size:13px;color:var(--muted);font-weight:700" id="menuShipLabel">Nave: Interceptor</span>
         </div>
-        <div class="menu-step">2 • Como você quer jogar?</div>
+        <div class="menu-step">3 • Como você quer jogar?</div>
         <div class="style-row" role="group" aria-label="Jogar sozinho ou em dupla">
           <button class="style-btn selected" id="soloBtn" aria-pressed="true">👤 Sozinho<small>Só você contra as ondas</small></button>
           <button class="style-btn" id="coopBtn" aria-pressed="false">👥 Multiplayer<small>2 jogadores online, com voz e revive</small></button>
         </div>
         <div class="menu-summary" id="menuSummary">Selecionado: <b>Modo Principal</b> • <b>Sozinho</b></div>
-        <button class="btn btn-primary" id="startBtn" style="height:54px;font-size:17px;padding:0 30px;margin-top:14px">▶ Jogar sozinho — Modo Principal</button>
+        <button class="btn btn-primary" id="startBtn" style="height:50px;font-size:16.5px;padding:0 28px;margin-top:10px">▶ Jogar sozinho — Modo Principal</button>
         <div class="coop-box" id="coopBox" hidden>
           <h3>👥 Jogar junto — 2 jogadores online</h3>
-          <p>Um de vocês <b>cria a sala</b> e passa o código de 4 letras pro outro <b>entrar</b>. Vocês jogam a mesma partida, com <b>chat de voz</b> 🎙️ e <b>revive</b>: quem cair fica no chão (🆘) e o outro precisa <b>voar até ele e ficar pertinho por 3 segundos</b> pra curar e trazer de volta. Se os dois caírem, é fim de jogo. Conexão direta entre os celulares (PeerJS/WebRTC), sem servidor pago.</p>
+          <p>Um de vocês <b>cria a sala</b> e passa o código de 4 letras pro outro <b>entrar</b>. Mesma partida, com <b>chat de voz</b> 🎙️ e <b>revive</b>: quem cair (🆘) é trazido de volta se o outro <b>voar até ele e ficar pertinho por 3 segundos</b>. Se os dois caírem, é fim de jogo. Conexão direta entre os celulares (PeerJS/WebRTC), sem servidor pago.</p>
           <div class="coop-row">
             <button class="btn btn-pink" id="createRoomBtn">＋ Criar sala</button>
             <input class="coop-code-input" id="joinCodeInput" maxlength="4" placeholder="Código da sala" autocomplete="off" autocapitalize="characters">
@@ -366,7 +388,7 @@ html.standalone .footer-note{display:none}
     <div class="overlay hidden" id="hangarOverlay">
       <div class="overlay-box" style="max-width:680px;text-align:left">
         <h2 style="text-align:center">🛠️ Hangar</h2>
-        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Recorde salvo: <b id="hangarBest">0</b> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13.5px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
+        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Recorde salvo: <b id="hangarBest">0</b> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
         <div class="menu-step" style="margin-top:6px">Suas naves — cada uma com arma e habilidade própria</div>
         <div class="hangar-grid" id="shipList"></div>
         <div class="menu-step">Cor da nave</div>
@@ -408,11 +430,13 @@ html.standalone .footer-note{display:none}
           <button class="btn btn-ghost" id="dashBtn">⚡ Dash</button>
           <button class="btn btn-yellow" id="bombBtn">💣 Bomba</button>
           <button class="btn btn-ghost" id="pauseBtn">⏸ Pausar</button>
+          <button class="btn btn-yellow" id="pauseHangarBtn">🛠️ Naves / Hangar</button>
           <button class="btn btn-ghost" id="soundBtn">🔊 Som: Ligado</button>
           <button class="btn btn-ghost" id="fsBtn">⛶ Tela cheia</button>
         </div>
+        <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou escolher a nave direto no menu inicial, antes de jogar. A troca vale a partir da próxima partida.</p>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova muda o visual, deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 12s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, joystick ou arrastar o dedo</li><li><b>Dash:</b> Shift • <b>Bomba:</b> E • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte. Cada galáxia nova muda o visual, deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 12s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 💣 +1 Bomba</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -865,6 +889,18 @@ function update(dt,now){
        else { var txp=player.x,typ=player.y; if(coop.enabled && remote.active && !remote.downed && Math.hypot(remote.x-e.x,remote.y-e.y)<Math.hypot(player.x-e.x,player.y-e.y)){ txp=remote.x; typ=remote.y; } var ang=Math.atan2(typ-e.y,txp-e.x); ebullets.push({x:e.x,y:e.y+e.r,vx:Math.cos(ang)*3.1,vy:Math.sin(ang)*3.1,r:5,dmg:10}); }
      }
    }
+   // INIMIGO QUE PASSOU VOLTA: se sair por baixo da tela, ele NAO some e
+   // a onda NAO fica travada — ele reentra por cima pra ser destruido
+   // e a onda so termina quando todos forem destruidos de verdade.
+   // (Chefao nao desce ate sair, entao fica fora dessa regra.)
+   if(e.type!=='boss' && e.y > H + e.r + 12){
+     e.y = -e.r - 12;
+     e.x = Math.max(e.r+4, Math.min(W-e.r-4, e.x));
+     e.shootCd = Math.max(e.shootCd||0, 650);
+     addFloat(e.x, 28, '↩ VOLTOU!', '#ffd60a');
+   }
+   if(e.x < e.r) e.x = e.r;
+   if(e.x > W-e.r) e.x = W-e.r;
    // collision with player
    var d=Math.hypot(e.x-player.x,e.y-player.y);
    if(d<e.r+player.r-4){ damagePlayer(e.contactDmg||16); explode(e.x,e.y,e.color,14); e.hp=0; }
@@ -874,7 +910,10 @@ function update(dt,now){
      if(d2<e.r+remote.r-4){ damageRemote(e.contactDmg||16); explode(e.x,e.y,e.color,14); e.hp=0; }
    }
  });
- enemies=enemies.filter(function(e){ return e.y<H+60 && e.hp>0 || e.hp>0; });
+ /* So sai da lista quem foi destruido (hp<=0). Quem passou por baixo ja
+    voltou por cima no bloco acima — nada de remover por posicao, senao
+    a onda terminava sem o jogador destruir todo mundo (ou travava). */
+ enemies=enemies.filter(function(e){ return e.hp>0; });
  // bullet vs enemy
  bullets.forEach(function(b){
    if(coop.enabled && !coop.isHost) return; /* convidado: impacto resolvido pelo anfitriao */
@@ -1144,6 +1183,8 @@ function updateMenuUI(){
  if(md){ md.classList.toggle('selected',isD); md.setAttribute('aria-pressed',String(isD)); var di=dailyInfo(); var dInfo=document.getElementById('dailyInfo'); if(dInfo) dInfo.innerHTML='📅 Hoje ('+todayKey()+'): <b>'+di.theme.name+'</b> — '+di.mod+'<br>Seu melhor hoje: <b>'+(save.daily[todayKey()]||0)+' pts</b>'; }
  var mCoins=document.getElementById('menuCoins'); if(mCoins) mCoins.textContent=save.coins;
  var mShip=document.getElementById('menuShipLabel'); if(mShip) mShip.textContent='Nave: '+shipDef().name+' • '+shipDef().ability;
+ drawShipPreview(document.getElementById('menuShipPreview'), save.ship, true);
+ renderMenuShips();
  if(sb){ sb.classList.toggle('selected',!isCoop); sb.setAttribute('aria-pressed',String(!isCoop)); }
  if(cb){ cb.classList.toggle('selected',isCoop); cb.setAttribute('aria-pressed',String(isCoop)); }
  if(box) box.hidden=!isCoop;
@@ -1157,19 +1198,88 @@ function selectStyle(s){ playStyle=s; updateMenuUI(); beep(700,0.05,'sine',0.03)
 var mpB=document.getElementById('modePrincipalBtn'); if(mpB) mpB.onclick=function(){ selectMode('principal'); };
 var mcB=document.getElementById('modeCampanhaBtn'); if(mcB) mcB.onclick=function(){ selectMode('campanha'); };
 var mdB=document.getElementById('modeDiarioBtn'); if(mdB) mdB.onclick=function(){ selectMode('diario'); };
+/* ===== Desenho das naves nos menus (Hangar e menu inicial) =====
+   Cada nave tem silhueta propria, igual ao seu estilo de jogo:
+   Interceptor agil e fina, Tita larga com anel de escudo, Phantom
+   furtiva e pontuda, Nova com asas largas e canhoes triplos.
+   Desbloqueada: na cor escolhida pelo jogador. Bloqueada: cinza. */
+function drawShipPreview(cv,id,owned){
+ if(!cv) return; var c=cv.getContext('2d'); if(!c) return;
+ var w=cv.width,h=cv.height; c.clearRect(0,0,w,h);
+ // estrelinhas de fundo
+ c.fillStyle='rgba(255,255,255,.5)';
+ [[.16,.22],[.82,.16],[.68,.8],[.24,.78],[.9,.55],[.08,.52]].forEach(function(p,i){ c.globalAlpha=.25+((i*37)%50)/100; c.beginPath(); c.arc(w*p[0],h*p[1],1.4,0,7); c.fill(); });
+ c.globalAlpha=1;
+ var col=owned?colorHex():'#79809f';
+ var sc=Math.min(w/96,h/72);
+ c.save(); c.translate(w/2,h/2+2); c.scale(sc,sc);
+ // chama do motor
+ c.fillStyle=owned?'#ff9f1a':'#5d6280';
+ c.beginPath(); c.moveTo(-6,17); c.lineTo(0,27); c.lineTo(6,17); c.closePath(); c.fill();
+ c.fillStyle=col; c.shadowColor=col; c.shadowBlur=owned?14:6;
+ c.beginPath();
+ if(id==='titan'){ c.moveTo(0,-20); c.lineTo(-10,-2); c.lineTo(-27,12); c.lineTo(-13,10); c.lineTo(-7,18); c.lineTo(7,18); c.lineTo(13,10); c.lineTo(27,12); c.lineTo(10,-2); }
+ else if(id==='phantom'){ c.moveTo(0,-27); c.lineTo(-4,-2); c.lineTo(-15,17); c.lineTo(-5,12); c.lineTo(-3,19); c.lineTo(3,19); c.lineTo(5,12); c.lineTo(15,17); c.lineTo(4,-2); }
+ else if(id==='nova'){ c.moveTo(0,-22); c.lineTo(-6,-6); c.lineTo(-25,9); c.lineTo(-25,16); c.lineTo(-9,13); c.lineTo(-6,19); c.lineTo(6,19); c.lineTo(9,13); c.lineTo(25,16); c.lineTo(25,9); c.lineTo(6,-6); }
+ else { c.moveTo(0,-22); c.lineTo(-7,-4); c.lineTo(-20,14); c.lineTo(-8,11); c.lineTo(-5,18); c.lineTo(5,18); c.lineTo(8,11); c.lineTo(20,14); c.lineTo(7,-4); }
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ // cabine
+ c.fillStyle=owned?'#eafcff':'#aab1cc'; c.beginPath(); c.arc(0,-6,4.6,0,7); c.fill();
+ // detalhes por nave
+ if(id==='titan'){ c.beginPath(); c.arc(0,0,33,0,7); c.strokeStyle=owned?'rgba(0,229,255,.65)':'rgba(160,170,200,.4)'; c.lineWidth=2; c.stroke(); }
+ if(id==='nova'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-13,0,13].forEach(function(x){ c.beginPath(); c.arc(x,-1,2.4,0,7); c.fill(); }); }
+ if(id==='interceptor'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-13,13].forEach(function(x){ c.beginPath(); c.arc(x,2,2.2,0,7); c.fill(); }); }
+ if(id==='phantom'){ c.strokeStyle=owned?'rgba(255,255,255,.55)':'rgba(200,205,225,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(-13,24); c.lineTo(-19,31); c.moveTo(13,24); c.lineTo(19,31); c.stroke(); }
+ c.restore();
+}
+/* ===== MENU DE NAVES NO MENU INICIAL (todos os modos, inclusive o Principal) =====
+   Mesma regra do Hangar: nave desbloqueada equipa na hora; bloqueada
+   desbloqueia se tiver moedas. Fica visivel antes de jogar em qualquer
+   modo — Principal, Campanha e Desafio do Dia. */
+function chooseShip(s){
+ var owned=save.unlockedShips.indexOf(s.id)>=0;
+ if(owned){ save.ship=s.id; }
+ else if(save.coins>=s.cost){ save.coins-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name); }
+ else { showToast('🪙 Moedas insuficientes — faltam '+(s.cost-save.coins)+' pra '+s.name); return false; }
+ persistSave(); renderHangar(); updateMenuUI(); beep(880,0.1,'sine',0.05); return true;
+}
+function renderMenuShips(){
+ var list=document.getElementById('menuShipList'); if(!list) return;
+ list.innerHTML='';
+ SHIPS.forEach(function(s){
+   var owned=save.unlockedShips.indexOf(s.id)>=0;
+   var b=document.createElement('button');
+   b.className='menu-ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked');
+   b.setAttribute('aria-pressed',String(save.ship===s.id));
+   b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+s.cost+' moedas'));
+   b.innerHTML='<canvas class="ship-preview-sm" width="114" height="84" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓':'')+'</b><span class="ship-ability">'+s.ability+'</span><span class="ship-cost">'+(owned?(save.ship===s.id?'Em uso':'Toque pra equipar'):'🔒 '+s.cost+' 🪙')+'</span>';
+   b.onclick=function(){ chooseShip(s); };
+   list.appendChild(b);
+   drawShipPreview(b.querySelector('canvas'),s.id,owned);
+ });
+}
 /* ===== HANGAR: render + compras (progresso salvo neste aparelho) ===== */
+var hangarReturnToPause=false;
 function renderHangar(){
  var hc=document.getElementById('hangarCoins'); if(hc) hc.textContent=save.coins+' 🪙';
  var hb=document.getElementById('hangarBest'); if(hb) hb.textContent=save.best;
  var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts ('+todayKey()+')';
- var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('button'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.innerHTML='<b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b><span>'+s.desc+'</span><span style="margin-top:5px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+s.cost+' 🪙 — toque pra desbloquear')+'</span>'; b.onclick=function(){ if(owned){ save.ship=s.id; } else if(save.coins>=s.cost){ save.coins-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name); } else { showToast('🪙 Moedas insuficientes — faltam '+(s.cost-save.coins)); return; } persistSave(); renderHangar(); updateMenuUI(); beep(880,0.1,'sine',0.05); }; sl.appendChild(b); }); }
+ var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('button'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.innerHTML='<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+s.cost+' 🪙 — toque pra desbloquear')+'</span>'; b.onclick=function(){ if(owned){ save.ship=s.id; } else if(save.coins>=s.cost){ save.coins-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name); } else { showToast('🪙 Moedas insuficientes — faltam '+(s.cost-save.coins)); return; } persistSave(); renderHangar(); updateMenuUI(); beep(880,0.1,'sine',0.05); }; sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(save.color===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ save.color=c.id; } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); save.color=c.id; } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
  var pl=document.getElementById('permList'); if(pl){ pl.innerHTML=''; PERM_DEFS.forEach(function(def){ var lvl=save.perm[def.id]||0; var cost=lvl>=5?null:def.base*(lvl+1); var row=document.createElement('div'); row.className='upg-row'; row.innerHTML='<div><b>'+def.name+' — Nv. '+lvl+'/5</b><span>'+def.desc+'</span></div>'; var btn=document.createElement('button'); btn.className='buy-btn'; btn.textContent=cost?('Melhorar • '+cost+' 🪙'):'MÁXIMO ✓'; btn.disabled=!cost||save.coins<cost; btn.onclick=function(){ if(!cost||save.coins<cost) return; save.coins-=cost; save.perm[def.id]=lvl+1; persistSave(); renderHangar(); updateMenuUI(); showToast('⬆️ '+def.name+' agora é nível '+(lvl+1)+' — vale pra sempre!'); }; row.appendChild(btn); pl.appendChild(row); }); }
  var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='Desbloquear • 200 🪙'; db.disabled=save.coins<200; db.onclick=function(){ if(save.coins<200) return; save.coins-=200; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
+ renderMenuShips();
 }
-var hgB=document.getElementById('hangarBtn'); if(hgB) hgB.onclick=function(){ renderHangar(); document.getElementById('hangarOverlay').classList.remove('hidden'); };
-var hgC=document.getElementById('hangarCloseBtn'); if(hgC) hgC.onclick=function(){ document.getElementById('hangarOverlay').classList.add('hidden'); };
+function openHangar(fromPause){
+ hangarReturnToPause=!!fromPause;
+ renderHangar(); renderMenuShips();
+ if(fromPause){ var po=document.getElementById('pauseOverlay'); if(po) po.classList.add('hidden'); }
+ document.getElementById('hangarOverlay').classList.remove('hidden');
+}
+var hgB=document.getElementById('hangarBtn'); if(hgB) hgB.onclick=function(){ openHangar(false); };
+var hgC=document.getElementById('hangarCloseBtn'); if(hgC) hgC.onclick=function(){ document.getElementById('hangarOverlay').classList.add('hidden'); if(hangarReturnToPause && state==='paused'){ document.getElementById('pauseOverlay').classList.remove('hidden'); } hangarReturnToPause=false; updateMenuUI(); };
+var phB=document.getElementById('pauseHangarBtn'); if(phB) phB.onclick=function(){ openHangar(true); };
 renderHangar();
 var soB=document.getElementById('soloBtn'); if(soB) soB.onclick=function(){ selectStyle('solo'); };
 var coB=document.getElementById('coopBtn'); if(coB) coB.onclick=function(){ selectStyle('coop'); };
