@@ -320,6 +320,27 @@ html.standalone .footer-note{display:none}
 .owner-err{color:#ff7d9c;font-weight:700;font-size:13.5px;min-height:18px;margin:0 0 6px}
 .owner-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .owner-row .btn{flex:1;min-width:120px}
+.owner-box{max-height:92dvh;overflow-y:auto}
+/* ===== Dono: enviar mensagem pra quem esta jogando (tempo real) ===== */
+.owner-msg{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;text-align:left}
+.owner-msg h4{font-family:'Orbitron',sans-serif;font-size:14.5px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center}
+.owner-msg p{font-size:13.5px;text-align:center}
+.owner-msg-input{width:100%;min-height:74px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(3,5,18,.7);color:#fff;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;padding:10px 12px;margin-bottom:8px;resize:vertical}
+.owner-msg-input:focus{outline:none;border-color:var(--pink)}
+.owner-msg-status{font-size:13.5px;font-weight:700;min-height:18px;text-align:center;margin:6px 0 0;color:#c7cff5}
+/* ===== Dono: excluir os proprios acessos da contagem (neste aparelho) ===== */
+.owner-self{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;text-align:left}
+.owner-self h4{font-family:'Orbitron',sans-serif;font-size:14.5px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center}
+.owner-self p{font-size:13.5px;text-align:center}
+.owner-self .btn{width:100%}
+.owner-self-note{font-size:12.5px !important;color:var(--muted) !important;line-height:1.45;margin-top:8px !important}
+/* ===== Aviso que ABRE NA HORA na tela de quem esta jogando ===== */
+#broadcastOverlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.78);backdrop-filter:blur(5px)}
+#broadcastOverlay[hidden]{display:none !important}
+.broadcast-box{max-width:420px;width:100%;background:linear-gradient(160deg,#2a1030,#0a1030 70%);border:2px solid var(--pink);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 0 34px rgba(255,45,120,.45),0 18px 50px rgba(0,0,0,.6)}
+.broadcast-box .bc-kicker{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ff8fb3}
+.broadcast-box .bc-text{font-size:20px;font-weight:800;line-height:1.35;color:#fff;margin:10px auto 16px;white-space:pre-wrap;word-break:break-word}
+.broadcast-box .btn{width:100%}
 </style>
 </head>
 <body>
@@ -1718,10 +1739,32 @@ if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
       <p style="margin-bottom:0">Pessoas que acessaram o jogo</p>
       <div class="owner-count" id="ownerCount">…</div>
       <p id="ownerCountNote">Buscando a contagem…</p>
-      <div class="owner-row">
+      <div class="owner-self">
+        <h4>👤 Meus acessos</h4>
+        <p id="ownerSelfStatus">Verificando este aparelho…</p>
+        <button class="btn btn-ghost" id="ownerSelfToggleBtn" type="button" style="height:48px">🚫 Não contar minhas visitas neste aparelho</button>
+        <p class="owner-self-note">Sim, é isso mesmo: cada abertura nova do jogo soma +1 — inclusive as suas. Com a exclusão ligada, as suas próximas aberturas <b>neste aparelho e neste navegador/app</b> não somam mais. O que você já contou antes continua no total (não dá pra apagar o passado). Se você também abre o jogo em outro aparelho ou navegador, ligue a exclusão lá também.</p>
+      </div>
+      <div class="owner-msg">
+        <h4>💬 Mensagem pros jogadores</h4>
+        <p>Escreva e envie: a mensagem <b>abre na hora</b> na tela de todo mundo que estiver jogando (e de quem entrar nos próximos 5 minutos).</p>
+        <textarea class="owner-msg-input" id="ownerMsgInput" maxlength="200" placeholder="Ex.: Boa jogatina, pessoal! Amanhã tem novidade no jogo 🚀" aria-label="Mensagem para os jogadores"></textarea>
+        <button class="btn btn-pink" id="ownerMsgSendBtn" type="button" style="height:48px;width:100%">📣 Enviar agora pra quem está jogando</button>
+        <div class="owner-msg-status" id="ownerMsgStatus" role="status">Conectando ao serviço de mensagens…</div>
+      </div>
+      <div class="owner-row" style="margin-top:12px">
         <button class="btn btn-ghost" id="ownerCloseBtn2" type="button" style="height:48px">Fechar</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- MENSAGEM DO DONO: abre na hora na tela de quem esta jogando -->
+<div id="broadcastOverlay" hidden role="alertdialog" aria-label="Mensagem do dono do jogo">
+  <div class="broadcast-box">
+    <div class="bc-kicker">📢 Mensagem do dono</div>
+    <p class="bc-text" id="broadcastText"></p>
+    <button class="btn btn-pink" id="broadcastCloseBtn" type="button" style="height:50px">Entendi, voltar ao jogo</button>
   </div>
 </div>
 
@@ -1843,10 +1886,19 @@ if(isIOS&&!isStandalone) setTimeout(maybeShowBanner,1500);
 var OWNER_CODE='totoro';
 var API='https://abacus.jasoncameron.dev';
 var NS='neon-defender-wesley-xr', KEY='acessos';
-
+var EXCLUDE_KEY='nd_owner_excluded';
+function isOwnerExcluded(){
+  try{ return localStorage.getItem(EXCLUDE_KEY)==='1'; }catch(e){ return false; }
+}
+/* Sim, a contagem sobe a cada abertura nova: cada sessao nova soma 1,
+   inclusive as do proprio dono. Excecao: aparelho/navegador em que o
+   dono ligou "Nao contar minhas visitas" na Area do dono — esse fica
+   marcado (localStorage deste aparelho) e nunca mais soma. */
+var countedThisSession=false;
 try{
-  if(!sessionStorage.getItem('nd_visit_counted')){
+  if(!isOwnerExcluded() && !sessionStorage.getItem('nd_visit_counted')){
     sessionStorage.setItem('nd_visit_counted','1');
+    countedThisSession=true;
     fetch(API+'/hit/'+NS+'/'+KEY).catch(function(){});
   }
 }catch(e){}
@@ -1859,6 +1911,26 @@ var input=document.getElementById('ownerCodeInput');
 var errEl=document.getElementById('ownerError');
 var countEl=document.getElementById('ownerCount');
 var noteEl=document.getElementById('ownerCountNote');
+var selfStatusEl=document.getElementById('ownerSelfStatus');
+var selfToggleBtn=document.getElementById('ownerSelfToggleBtn');
+function updateSelfUI(){
+  var ex=isOwnerExcluded();
+  if(selfStatusEl){
+    selfStatusEl.innerHTML= ex
+      ? '✅ <b>Neste aparelho, suas visitas NÃO são contadas.</b> Pode abrir o jogo quantas vezes quiser que o total não sobe por você.'
+      : ('⚠️ <b>Neste aparelho, suas visitas AINDA são contadas</b> — cada abertura nova soma +1.'+(countedThisSession?' Esta abertura de agora, por exemplo, já contou.':''));
+  }
+  if(selfToggleBtn) selfToggleBtn.textContent= ex ? '↩ Voltar a contar minhas visitas neste aparelho' : '🚫 Não contar minhas visitas neste aparelho';
+}
+function toggleSelf(){
+  try{
+    if(isOwnerExcluded()) localStorage.removeItem(EXCLUDE_KEY);
+    else localStorage.setItem(EXCLUDE_KEY,'1');
+  }catch(e){}
+  countedThisSession=false;
+  updateSelfUI();
+}
+if(selfToggleBtn) selfToggleBtn.addEventListener('click',toggleSelf);
 
 function openOwner(){
   if(!overlay) return;
@@ -1874,6 +1946,7 @@ function unlock(){
   if(input.value.trim().toLowerCase()===OWNER_CODE){
     if(locked) locked.hidden=true;
     if(panel) panel.hidden=false;
+    updateSelfUI();
     loadCount();
   } else {
     if(errEl) errEl.textContent='Código errado — tenta de novo.';
@@ -1903,6 +1976,123 @@ var cb=document.getElementById('ownerCloseBtn'); if(cb) cb.addEventListener('cli
 var cb2=document.getElementById('ownerCloseBtn2'); if(cb2) cb2.addEventListener('click',closeOwner);
 if(input) input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); unlock(); } });
 if(overlay) overlay.addEventListener('click',function(e){ if(e.target===overlay) closeOwner(); });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+<script>
+/* ===== MENSAGEM DO DONO EM TEMPO REAL =====
+   O dono escreve dentro da Area do dono (so depois do codigo) e envia.
+   O envio usa um broker MQTT publico gratuito (EMQX) por websocket —
+   sem servidor proprio: quem esta com o jogo aberto fica inscrito no
+   topico e a mensagem ABRE NA HORA como aviso grande na tela.
+   A mensagem vai "retida" no broker por 5 min: quem entrar nesse
+   intervalo tambem ve; depois de 5 min ela e ignorada (nao fica
+   reaparecendo). Cada aparelho ignora a propria mensagem (quem enviou
+   nao recebe o aviso) e nao repete a mesma mensagem na mesma sessao. */
+(function(){
+"use strict";
+var TOPIC='neondefender/wesley-xr/dono/v1';
+var MAX_AGE=5*60*1000;
+var senderId='nd-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+var client=null, connected=false, lastShownId=null;
+try{ lastShownId=sessionStorage.getItem('nd_owner_msg_seen')||null; }catch(e){}
+
+var statusEl=document.getElementById('ownerMsgStatus');
+var sendBtn=document.getElementById('ownerMsgSendBtn');
+var inputEl=document.getElementById('ownerMsgInput');
+var overlayEl=document.getElementById('broadcastOverlay');
+
+function setStatus(t,ok){
+  if(!statusEl) return;
+  statusEl.textContent=t;
+  statusEl.style.color= ok===true ? '#a6ff00' : (ok===false ? '#ff7d9c' : '#c7cff5');
+}
+function beepMsg(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    var ac=new AC(); if(ac.state==='suspended') ac.resume();
+    [880,1174].forEach(function(f,i){
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=f; g.gain.value=0.06;
+      o.connect(g); g.connect(ac.destination);
+      var t0=ac.currentTime+i*0.16;
+      o.start(t0); g.gain.exponentialRampToValueAtTime(0.001,t0+0.14); o.stop(t0+0.15);
+    });
+  }catch(e){}
+}
+function showBroadcast(txt){
+  var tx=document.getElementById('broadcastText');
+  if(!overlayEl||!tx) return;
+  tx.textContent=txt; /* textContent: a mensagem nunca vira HTML */
+  overlayEl.hidden=false;
+  try{ if(navigator.vibrate) navigator.vibrate([120,60,120]); }catch(e){}
+  beepMsg();
+}
+function closeBroadcast(){ if(overlayEl) overlayEl.hidden=true; }
+var cBtn=document.getElementById('broadcastCloseBtn');
+if(cBtn) cBtn.addEventListener('click',closeBroadcast);
+if(overlayEl) overlayEl.addEventListener('click',function(e){ if(e.target===overlayEl) closeBroadcast(); });
+
+function onMessage(topic,payload){
+  if(topic!==TOPIC) return;
+  var data=null;
+  try{ data=JSON.parse(payload.toString()); }catch(e){ return; }
+  if(!data||typeof data!=='object') return;
+  if(data.from===senderId) return; /* quem enviou nao ve o proprio aviso */
+  if(typeof data.txt!=='string') return;
+  var txt=data.txt.trim();
+  if(!txt||txt.length>300) return;
+  var ts=parseInt(data.ts,10);
+  if(!isFinite(ts)) return;
+  var age=Date.now()-ts;
+  if(age>MAX_AGE||age<-60000) return; /* so mensagem fresca abre */
+  if(data.id&&lastShownId&&String(data.id)===String(lastShownId)) return;
+  lastShownId=data.id||null;
+  try{ sessionStorage.setItem('nd_owner_msg_seen',lastShownId||''); }catch(e){}
+  showBroadcast(txt);
+}
+function connect(){
+  if(!window.mqtt){
+    setStatus('O serviço de mensagens não carregou — confira a internet e recarregue a página.',false);
+    return;
+  }
+  try{
+    client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:senderId,reconnectPeriod:3000,connectTimeout:10000,clean:true});
+  }catch(e){
+    setStatus('Não deu pra conectar ao serviço de mensagens agora.',false);
+    return;
+  }
+  client.on('connect',function(){
+    connected=true;
+    try{ client.subscribe(TOPIC,{qos:1}); }catch(e){}
+    setStatus('Pronto: quem estiver jogando recebe a mensagem na hora. ✔',true);
+  });
+  client.on('reconnect',function(){ connected=false; setStatus('Reconectando ao serviço de mensagens…'); });
+  client.on('close',function(){ connected=false; });
+  client.on('offline',function(){ connected=false; });
+  client.on('error',function(){});
+  client.on('message',onMessage);
+}
+function send(){
+  var txt=inputEl?(inputEl.value||'').trim():'';
+  if(!txt){ setStatus('Escreva a mensagem primeiro.',false); return; }
+  if(!client||!connected){
+    setStatus('Ainda conectando… espera uns segundos e toca em Enviar de novo.',false);
+    try{ if(client&&client.reconnect) client.reconnect(); }catch(e){}
+    return;
+  }
+  var payload=JSON.stringify({v:1,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),txt:txt.slice(0,200),ts:Date.now(),from:senderId});
+  try{
+    client.publish(TOPIC,payload,{qos:1,retain:true},function(err){
+      if(err){ setStatus('Não deu pra enviar agora — tenta de novo.',false); return; }
+      setStatus('✅ Mensagem enviada! Ela acabou de abrir na tela de quem está jogando.',true);
+      if(inputEl) inputEl.value='';
+    });
+  }catch(e){ setStatus('Não deu pra enviar agora — tenta de novo.',false); }
+}
+if(sendBtn) sendBtn.addEventListener('click',send);
+connect();
 })();
 </script>
 </body>
