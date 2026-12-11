@@ -2018,7 +2018,7 @@ var PERM_DEFS=[
 ];
 function permLvl(id){ return (save.perm&&save.perm[id])||0; }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0},coinBank:0,drone:false,daily:{},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0},coinBank:0,drone:false,daily:{},pendingGlobal:[],proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -2043,6 +2043,21 @@ function applySaveObject(p){
  var cb=parseFloat(p.coinBank); save.coinBank=(isFinite(cb)&&cb>0&&cb<1)?cb:0; /* fracao de moeda do bonus Fortuna */
  save.drone=!!p.drone;
  save.daily=(p.daily&&typeof p.daily==='object'&&!Array.isArray(p.daily))?p.daily:{};
+ /* Pontuacoes aguardando envio ao ranking global (ex.: Firebase
+    recusou a escrita): ficam guardadas no save e sao reenviadas
+    sozinhas quando o banco aceitar. */
+ /* Aceita a fila em qualquer formato ja gravado ({n,s}, {name,score}
+    ou o antigo {nome,pontuacao}) e normaliza pra {n,s,key} aqui dentro;
+    na hora de reenviar ela sai como {name,score}, que e o formato que
+    as regras publicadas do Firebase exigem. */
+ save.pendingGlobal=Array.isArray(p.pendingGlobal)?p.pendingGlobal.map(function(q,i){
+   if(!q||typeof q!=='object') return null;
+   var qn=typeof q.n==='string'?q.n:(typeof q.name==='string'?q.name:(typeof q.nome==='string'?q.nome:''));
+   var qs=parseInt(q.s!=null?q.s:(q.score!=null?q.score:q.pontuacao),10);
+   if(!qn.trim()||!isFinite(qs)||qs<=0) return null;
+   var qk=(typeof q.key==='string'&&/^[-_A-Za-z0-9]{8,40}$/.test(q.key))?q.key:('fila'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,8));
+   return {n:qn.trim().slice(0,18),s:qs,key:qk};
+ }).filter(function(q){ return !!q; }).slice(0,20):[];
  return true;
 }
 /* O save é gravado em DUAS chaves (principal + espelho): se uma leitura
@@ -2164,10 +2179,17 @@ function saveRecordWithName(){
 
    Configuracao Web do projeto Firebase do Wesley (neon-defender-60aa5)
    embutida no jogo: e um identificador publico do projeto, nao e senha.
-   Regras ja publicadas no Realtime Database: leitura para todos e
-   escrita somente em /ranking, com nome de 1 a 20 caracteres e
-   pontuacao numero. Por isso cada entrada global e gravada somente
-   com os campos nome e pontuacao, exatamente como as regras pedem. */
+   CORRECAO (2026-12-11): as regras JA publicadas no Realtime Database
+   exigem em /ranking/$entryId exatamente {name: string de 1 a 20
+   caracteres, score: numero}, sem campos extras. O jogo enviava
+   {nome, pontuacao} em portugues, por isso o Firebase recusava com
+   "Permission denied" e nada salvava. Agora o envio usa push() pra
+   criar um filho sob /ranking somente com {name, score}, com score
+   como numero. O jogo tambem: (1) le /ranking sem orderByChild (nao
+   depende do indice), (2) tenta enviar mesmo se a leitura falhar, e
+   (3) guarda a pontuacao numa fila persistente (save.pendingGlobal)
+   e reenvia sozinho — as pontuacoes guardadas no formato antigo sao
+   convertidas pra {name, score} no reenvio, nada se perde. */
 var FIREBASE_CONFIG={
   apiKey:'AIzaSyCOMzyijLdieMtZFxCJ42dT96YQ4X6PBKg',
   authDomain:'neon-defender-60aa5.firebaseapp.com',
@@ -2214,7 +2236,7 @@ function parseFirebaseConfigText(text){
 }
 function globalRankingErrorMessage(err){
  var code=String((err && (err.code || err.message)) || err || '');
- if(/permission|PERMISSION_DENIED/i.test(code)) return 'O Firebase recusou o acesso. Confira se as regras do ranking foram publicadas no Realtime Database.';
+ if(/permission|PERMISSION_DENIED/i.test(code)) return 'O Firebase recusou a escrita no ranking (Permission denied).';
  if(/timeout/i.test(code)) return 'O Firebase demorou pra responder. Confira a internet e tente de novo.';
  if(/network|offline|unavailable|sdk|script/i.test(code)) return 'Sem conexão com o Firebase agora. Confira a internet e tente de novo.';
  return 'Não deu pra falar com o Firebase agora. Tente de novo em alguns segundos.';
@@ -2261,10 +2283,11 @@ function updateRecordGlobalButton(){
 }
 function normalizeGlobalEntry(raw,key){
  if(!raw || typeof raw!=='object') return null;
- /* Formato publicado no banco: {nome, pontuacao}. Os campos antigos
-    n/s/w/m/d/ts continuam aceitos na leitura, se existirem. */
- var name=cleanPlayerName(raw.nome!=null?raw.nome:raw.n);
- var score=parseInt(raw.pontuacao!=null?raw.pontuacao:raw.s,10), waveNum=parseInt(raw.w,10);
+ /* Formato publicado no banco: {name, score}. Os campos antigos
+    {nome, pontuacao} e n/s/w/m/d/ts continuam aceitos na leitura,
+    se existirem de alguma gravacao anterior. */
+ var name=cleanPlayerName(raw.name!=null?raw.name:(raw.nome!=null?raw.nome:raw.n));
+ var score=parseInt(raw.score!=null?raw.score:(raw.pontuacao!=null?raw.pontuacao:raw.s),10), waveNum=parseInt(raw.w,10);
  if(!name || !isFinite(score) || score<=0) return null;
  return {
    key:key,
@@ -2325,6 +2348,9 @@ function renderGlobalRanking(){
    else if(globalRanking.status==='loading') ownerStatus.textContent='Conectando ao Firebase…';
    else if(globalRanking.status==='error') ownerStatus.textContent='⚠️ '+(globalRanking.error || 'Não deu pra conectar ao Firebase agora.');
    else ownerStatus.innerHTML='⚠️ <b>Ainda não conectado.</b> A configuração já está embutida; confira a internet e tente atualizar o ranking.';
+   if(Array.isArray(save.pendingGlobal) && save.pendingGlobal.length){
+     ownerStatus.innerHTML+='<br>⏳ <b>'+save.pendingGlobal.length+' pontuação(ões) guardada(s) neste aparelho</b> aguardando reenvio — sobem sozinhas, convertidas pra {name, score}, assim que a conexão com o Firebase responder.';
+   }
  }
  updateRecordGlobalButton();
 }
@@ -2388,7 +2414,10 @@ function connectGlobalRanking(rawConfig,source){
    var app=firebase.initializeApp(cfg,'neon-defender-global-'+Date.now()+'-'+seq);
    globalRanking.app=app;
    globalRanking.db=app.database();
-   var query=globalRanking.db.ref(GLOBAL_RANKING_PATH).orderByChild('pontuacao').limitToLast(10);
+   /* Sem orderByChild: a consulta ordenada exige ".indexOn" nas
+      regras e falha sem ele; ler /ranking direto e ordenar aqui
+      funciona com ou sem o indice publicado. */
+   var query=globalRanking.db.ref(GLOBAL_RANKING_PATH);
    globalRanking.query=query;
    return new Promise(function(resolve,reject){
      var settled=false;
@@ -2407,6 +2436,7 @@ function connectGlobalRanking(rawConfig,source){
        globalRanking.status='ready';
        globalRanking.error='';
        renderGlobalRanking();
+       flushGlobalQueue(); /* reenvia pontuacoes guardadas, se houver */
        if(!settled){ settled=true; clearTimeout(timer); resolve(globalRanking.entries); }
      };
      globalRanking.listener=listener;
@@ -2445,6 +2475,96 @@ function waitForGlobalRanking(timeoutMs){
    },250);
  });
 }
+/* Espera so o banco inicializar (app/db), sem exigir que a LEITURA
+   do ranking funcione: enviar nao pode travar porque a leitura
+   falhou, nem o contrario. */
+function waitForGlobalDb(timeoutMs){
+ if(globalRanking.db) return Promise.resolve(true);
+ if(!globalRanking.config) return Promise.reject(new Error('config-invalida'));
+ connectGlobalRanking(globalRanking.config,globalRanking.source).catch(function(){});
+ return new Promise(function(resolve,reject){
+   var started=Date.now();
+   var timer=setInterval(function(){
+     if(globalRanking.db){ clearInterval(timer); resolve(true); }
+     else if(Date.now()-started>timeoutMs){ clearInterval(timer); reject(new Error('timeout')); }
+   },250);
+ });
+}
+/* Fila persistente de pontuacoes que o Firebase ainda nao aceitou.
+   Fica no save (save.pendingGlobal) e e reenviada sozinha a cada
+   conexao com o ranking, ate o banco aceitar — nada se perde. */
+var globalQueueFlushing=false, globalQueueLastTry=0;
+/* Formato EXATO que as regras publicadas em /ranking/$entryId exigem:
+   {name: string de 1 a 20 caracteres, score: numero}, sem nenhum campo
+   extra. Enviar {nome, pontuacao} faz o Firebase recusar com
+   "Permission denied" — foi esse o bug do ranking que nao salvava. */
+function globalRankingEntry(name,score){
+ return {name:cleanPlayerName(name).slice(0,20),score:Number(score)};
+}
+function globalEntryMatches(value,name,score){
+ if(!value || typeof value!=='object') return false;
+ var vn=value.name!=null?value.name:(value.nome!=null?value.nome:value.n);
+ var vs=value.score!=null?value.score:(value.pontuacao!=null?value.pontuacao:value.s);
+ return cleanPlayerName(vn)===cleanPlayerName(name) && Number(vs)===Number(score);
+}
+function queueGlobalEntry(name,score,key){
+ if(!key) return;
+ if(!Array.isArray(save.pendingGlobal)) save.pendingGlobal=[];
+ for(var i=0;i<save.pendingGlobal.length;i++) if(save.pendingGlobal[i].key===key) return;
+ save.pendingGlobal.push({n:cleanPlayerName(name),s:Number(score),key:key});
+ save.pendingGlobal=save.pendingGlobal.slice(-20);
+ persistSave();
+}
+function dequeueGlobalEntry(key){
+ if(!key || !Array.isArray(save.pendingGlobal)) return;
+ var before=save.pendingGlobal.length;
+ save.pendingGlobal=save.pendingGlobal.filter(function(q){ return q.key!==key; });
+ if(save.pendingGlobal.length!==before) persistSave();
+}
+function flushGlobalQueue(){
+ if(globalQueueFlushing || !globalRanking.db) return;
+ if(!Array.isArray(save.pendingGlobal) || !save.pendingGlobal.length) return;
+ if(Date.now()-globalQueueLastTry<20000) return; /* nao martelar o banco */
+ globalQueueLastTry=Date.now();
+ globalQueueFlushing=true;
+ var item=save.pendingGlobal[0];
+ /* Pontuacao guardada (inclusive as antigas, gravadas quando o envio
+    ainda saia em portugues) e convertida pra {name, score} e sobe com
+    push(), criando um filho novo sob /ranking. */
+ var entry=globalRankingEntry(item.n,item.s);
+ if(!entry.name || !isFinite(entry.score) || entry.score<=0){
+   dequeueGlobalEntry(item.key);
+   globalQueueFlushing=false;
+   globalQueueLastTry=0;
+   flushGlobalQueue();
+   return;
+ }
+ var pushRef=globalRanking.db.ref(GLOBAL_RANKING_PATH).push(entry);
+ pushRef.then(function(){
+   dequeueGlobalEntry(item.key);
+   globalQueueFlushing=false;
+   globalQueueLastTry=0;
+   renderGlobalRanking();
+   flushGlobalQueue(); /* proxima da fila, se houver */
+ }).catch(function(err){
+   globalQueueFlushing=false;
+   var code=String((err && (err.code || err.message)) || err || '');
+   if(/permission/i.test(code) && pushRef.key){
+     /* Pode ja ter entrado e a resposta se perdido (a regra de so
+        criar recusa repetir): conferir o filho criado antes de
+        manter na fila, pra nao duplicar a pontuacao. */
+     globalRanking.db.ref(GLOBAL_RANKING_PATH+'/'+pushRef.key).once('value').then(function(snapshot){
+       if(globalEntryMatches(snapshot.val(),entry.name,entry.score)){
+         dequeueGlobalEntry(item.key);
+         globalQueueLastTry=0;
+         renderGlobalRanking();
+         flushGlobalQueue();
+       }
+     }).catch(function(){});
+   }
+   /* Sem permissao/sem rede: continua na fila pro proximo reenvio. */
+ });
+}
 function submitPendingGlobalRecord(name){
  var rec=pendingGlobalRecord;
  if(!rec || rec.submitted || rec.submitting) return Promise.resolve(false);
@@ -2456,18 +2576,25 @@ function submitPendingGlobalRecord(name){
  rec.submitting=true;
  setGlobalRecordStatus('⏳ Enviando sua pontuação pro ranking global…','');
  updateRecordGlobalButton();
- return waitForGlobalRanking(15000).then(function(){
-   if(!rec.key) rec.key=globalRanking.db.ref(GLOBAL_RANKING_PATH).push().key;
-   /* Somente nome e pontuacao: e o que as regras publicadas em
-      /ranking aceitam (nome de 1 a 20 caracteres, pontuacao numero). */
-   rec.entry={
-     nome:name,
-     pontuacao:rec.score
-   };
-   return globalRanking.db.ref(GLOBAL_RANKING_PATH+'/'+rec.key).set(rec.entry);
+ /* queueKey identifica esta pontuacao na fila de reenvio (se uma
+    tentativa anterior ja a guardou); pushKey e o filho criado no
+    /ranking nesta tentativa. */
+ var queueKey=rec.key||null, pushKey=null;
+ return waitForGlobalDb(15000).then(function(){
+   /* Somente {name, score}, com score como numero: e exatamente o
+      que as regras publicadas em /ranking/$entryId aceitam (name de
+      1 a 20 caracteres, score numero, sem campos extras). O push()
+      cria o filho novo sob /ranking. */
+   rec.entry=globalRankingEntry(name,rec.score);
+   var pushRef=globalRanking.db.ref(GLOBAL_RANKING_PATH).push(rec.entry);
+   pushKey=pushRef.key;
+   rec.key=pushKey;
+   return pushRef;
  }).then(function(){
    rec.submitted=true;
    rec.submitting=false;
+   dequeueGlobalEntry(queueKey);
+   dequeueGlobalEntry(pushKey);
    setGlobalRecordStatus('🌐✓ Pontuação enviada ao ranking global: '+rec.score+' pontos — '+name+'.','ok');
    renderGlobalRanking();
    updateRecordGlobalButton();
@@ -2476,29 +2603,31 @@ function submitPendingGlobalRecord(name){
  }).catch(function(err){
    rec.submitting=false;
    var code=String((err && (err.code || err.message)) || err || '');
-   /* Se uma tentativa anterior chegou ao Firebase mas a resposta se
-      perdeu, a regra de "só criar" recusa a repeticao. Nesse caso,
-      conferir a mesma chave evita duplicar a pontuacao. */
-   if(rec.key && globalRanking.db && /permission/i.test(code)){
-     return globalRanking.db.ref(GLOBAL_RANKING_PATH+'/'+rec.key).once('value').then(function(snapshot){
-       var value=snapshot.val();
-       if(value && cleanPlayerName(value.nome!=null?value.nome:value.n)===name && parseInt(value.pontuacao!=null?value.pontuacao:value.s,10)===rec.score){
+   var keepQueued=function(){
+     rec.key=queueKey||pushKey||('-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+     queueGlobalEntry(name,rec.score,rec.key);
+     setGlobalRecordStatus('⚠ '+globalRankingErrorMessage(err)+' Sua pontuação ficou guardada neste aparelho e será enviada sozinha assim que o ranking liberar — e o recorde local continua salvo.','err');
+     updateRecordGlobalButton();
+     return false;
+   };
+   /* Se o push chegou ao Firebase mas a resposta se perdeu, a regra
+      de "só criar" recusa a repeticao. Conferir o filho criado nesta
+      tentativa evita duplicar a pontuacao. */
+   if(pushKey && globalRanking.db && /permission/i.test(code)){
+     return globalRanking.db.ref(GLOBAL_RANKING_PATH+'/'+pushKey).once('value').then(function(snapshot){
+       if(globalEntryMatches(snapshot.val(),name,rec.score)){
          rec.submitted=true;
+         dequeueGlobalEntry(queueKey);
+         dequeueGlobalEntry(pushKey);
          setGlobalRecordStatus('🌐✓ Sua pontuação já estava no ranking global: '+rec.score+' pontos — '+name+'.','ok');
          renderGlobalRanking();
          updateRecordGlobalButton();
          return true;
        }
-       throw err;
-     }).catch(function(){
-       setGlobalRecordStatus('⚠ '+globalRankingErrorMessage(err)+' Seu recorde local continua salvo.','err');
-       updateRecordGlobalButton();
-       return false;
-     });
+       return keepQueued();
+     }).catch(function(){ return keepQueued(); });
    }
-   setGlobalRecordStatus('⚠ '+globalRankingErrorMessage(err)+' Seu recorde local continua salvo.','err');
-   updateRecordGlobalButton();
-   return false;
+   return keepQueued();
  });
 }
 function copyTextToClipboard(text,fallbackEl){
@@ -6018,20 +6147,27 @@ if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
       <div class="owner-msg owner-firebase">
         <h4>🌐 Ranking global (Firebase)</h4>
         <p id="ownerFirebaseStatus">Verificando a conexão do ranking global…</p>
-        <p>A configuração do projeto <b>neon-defender-60aa5</b> já está embutida no jogo e as regras já estão publicadas no banco: leitura para todos e escrita somente em <b>/ranking</b>, com nome de 1 a 20 caracteres e pontuação número. O ranking global vale pra todos os jogadores.</p>
-        <label for="firebaseRulesText" style="font-weight:800;color:#fff">Regras do ranking (referência)</label>
+        <p>A configuração do projeto <b>neon-defender-60aa5</b> já está embutida no jogo e as regras do ranking <b>já estão publicadas</b> no Realtime Database: elas exigem em <b>/ranking</b> exatamente <b>{name, score}</b> (name de 1 a 20 caracteres, score número, sem campos extras), e o jogo agora envia nesse formato, com <b>push</b>. As pontuações que ficaram guardadas nos aparelhos são reenviadas sozinhas, já convertidas pra {name, score}.</p>
+        <p><b>Se um dia precisar republicar as regras (1 minuto, no console do Firebase):</b></p>
+        <ol>
+          <li>Toque em <b>📋 Copiar regras</b> aqui embaixo.</li>
+          <li>Abra <b>console.firebase.google.com</b> → projeto <b>neon-defender-60aa5</b> → <b>Realtime Database</b> → aba <b>Rules</b> (Regras).</li>
+          <li>Apague o que estiver lá, <b>cole as regras copiadas</b> e toque em <b>Publish</b> (Publicar).</li>
+          <li>Volte ao jogo e abra o ranking: as pontuações guardadas sobem sozinhas, em {name, score}.</li>
+        </ol>
+        <label for="firebaseRulesText" style="font-weight:800;color:#fff">Regras do ranking (copie e publique)</label>
         <textarea class="owner-code-input" id="firebaseRulesText" readonly aria-label="Regras do Realtime Database para o ranking global">{
   "rules": {
     ".read": true,
     "ranking": {
-      ".indexOn": ["pontuacao"],
+      ".indexOn": ["score"],
       "$entry": {
         ".write": "!data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren(['nome', 'pontuacao'])",
-        "nome": {
+        ".validate": "newData.hasChildren(['name', 'score'])",
+        "name": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
         },
-        "pontuacao": {
+        "score": {
           ".validate": "newData.isNumber()"
         },
         "$other": {
