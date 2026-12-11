@@ -46,7 +46,7 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 .bar i{display:block;height:100%;border-radius:999px;transition:width .2s}
 #hpBar{background:var(--lime)} #shieldBar{background:var(--cyan)}
 /* HUD compacto DENTRO do jogo, no topo */
-.hud-inside{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;align-items:flex-start;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;pointer-events:none;background:linear-gradient(180deg,rgba(2,3,10,.82),rgba(2,3,10,0))}
+.hud-inside{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;align-items:flex-start;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 4px;pointer-events:none;background:linear-gradient(180deg,rgba(2,3,10,.5),rgba(2,3,10,0))}
 .hud-life{flex:1;max-width:300px;display:flex;flex-direction:column;gap:5px}
 .life-row{display:flex;align-items:center;gap:6px;background:rgba(5,8,20,.78);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 9px 4px 7px;backdrop-filter:blur(6px)}
 .life-row .ico{font-size:13px;line-height:1}
@@ -56,7 +56,6 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 .hud-right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .hud-mini-score{text-align:right;background:rgba(5,8,20,.72);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 10px;font-family:'Orbitron',sans-serif;font-size:12px;line-height:1;white-space:nowrap}
 .hud-mini-score span{color:var(--yellow)}
-.hud-mini-enemies span{color:#fff}
 .hud-mini-galaxy{border-color:rgba(0,229,255,.4)}
 .hud-mini-galaxy span{color:var(--cyan)}
 .hud-mini-galaxy.bossphase{border-color:rgba(255,45,120,.65)}
@@ -113,7 +112,7 @@ canvas{display:block;width:100%;height:100%;background:radial-gradient(ellipse a
 .legend{display:flex;flex-direction:column;gap:9px}
 .legend-row{display:flex;gap:10px;align-items:center;font-size:15px;color:#c2cbf2}
 .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 12px currentColor}
-.toast{position:absolute;top:52px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);color:white;padding:8px 14px;border-radius:999px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase;pointer-events:none;opacity:0;transition:.25s;white-space:nowrap;z-index:8}
+.toast{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.2);color:white;padding:6px 12px;border-radius:999px;font-weight:700;letter-spacing:.05em;font-size:12px;line-height:1.25;text-transform:uppercase;text-align:center;pointer-events:none;opacity:0;transition:.25s;white-space:normal;max-width:min(92vw,560px);z-index:8}
 .toast.show{opacity:1}
 @media(max-width:640px){.overlay{justify-content:flex-start;padding-top:16px}.overlay h2{font-size:24px}.overlay p{font-size:14.5px;line-height:1.35;margin:6px auto 10px}}
 
@@ -207,7 +206,11 @@ html.standalone .footer-note{display:none}
 #partnerHud{display:none}
 #partnerHud.show{display:flex}
 .life-row.partner b{color:#ff8fb3}
-#coopBanner{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(20,4,14,.85);border:1px solid var(--pink);color:#fff;padding:9px 16px;border-radius:14px;font-weight:800;font-size:14.5px;letter-spacing:.03em;text-align:center;pointer-events:none;max-width:92%;display:none}
+#coopBanner{position:absolute;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);z-index:8;background:rgba(46,4,22,.92);border:2px solid var(--pink);color:#fff;padding:9px 16px;border-radius:14px;font-weight:800;font-size:14.5px;letter-spacing:.03em;text-align:center;pointer-events:none;max-width:min(92vw,540px);display:none}
+@keyframes sosPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,120,.55);border-color:#ff2d78}50%{box-shadow:0 0 0 8px rgba(255,45,120,0);border-color:#ffd60a}}
+#coopBanner.show{animation:sosPulse 1s ease-in-out infinite}
+#partnerHud.sos .life-row{border-color:rgba(255,45,120,.9);animation:sosPulse 1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){#coopBanner.show,#partnerHud.sos .life-row{animation:none}}
 #coopBanner.show{display:block}
 #coopBanner .revbar{height:7px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:6px;overflow:hidden}
 #coopBanner .revbar i{display:block;height:100%;background:var(--lime);width:0%}
@@ -261,11 +264,11 @@ html.standalone .footer-note{display:none}
 .upg-row span{color:#b9c3ef;font-size:13px;display:block}
 .buy-btn{background:var(--yellow);color:#1a1400;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
 .buy-btn:disabled{opacity:.45}
-#bossSpeech{position:absolute;top:11%;left:50%;transform:translateX(-50%);z-index:8;width:max-content;max-width:62%;background:rgba(20,4,20,.88);border:1px solid var(--pink);border-radius:10px;padding:6px 10px;text-align:center;display:none}
+#bossSpeech{position:absolute;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);z-index:8;width:max-content;max-width:min(80vw,520px);background:rgba(20,4,20,.84);border:1px solid var(--pink);border-radius:10px;padding:6px 10px;text-align:center;display:none;pointer-events:none}
 #bossSpeech.show{display:block}
 #bossSpeech .bs-name{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.1em;color:#ff8fb3;text-transform:uppercase}
 #bossSpeech .bs-text{font-weight:700;font-size:12.5px;line-height:1.25;margin-top:2px}
-#fusionHud{position:absolute;top:118px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(60,20,0,.88);border:1px solid var(--yellow);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;display:none}
+#fusionHud{position:absolute;bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);z-index:7;background:rgba(60,20,0,.85);border:1px solid var(--yellow);color:#fff;padding:5px 11px;border-radius:999px;font-weight:800;font-size:12.5px;display:none;pointer-events:none;white-space:nowrap}
 #fusionHud.show{display:block}
 .daily-note{font-size:12px;color:#c7cff5;background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.4);border-radius:10px;padding:6px 8px;margin-top:6px;text-align:left;line-height:1.35}
 /* ===== Recorde com nome: registrar e ficar salvo ===== */
@@ -477,9 +480,8 @@ button.hero-pill{font:inherit;color:inherit}
         <div class="life-row partner" style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffb3c9;padding-top:2px;padding-bottom:2px"><span id="partnerLabel">AMIGO</span></div>
       </div>
       <div class="hud-right">
-        <div class="hud-mini-score">⭐ <span id="scoreMini">0</span></div>
+        <div class="hud-mini-score">⭐ <span id="scoreMini">0</span> &nbsp;👾 <span id="enemiesMini" style="color:#fff">0</span> rest.</div>
         <div class="hud-mini-score hud-mini-galaxy" id="galaxyMini"><span id="galaxyMiniText">♾️ Onda 1</span></div>
-        <div class="hud-mini-score hud-mini-enemies">👾 <span id="enemiesMini">0</span> restantes</div>
       </div>
     </div>
     <!-- Botões DENTRO da tela -->
@@ -685,7 +687,7 @@ button.hero-pill{font:inherit;color:inherit}
         </div>
         <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou, no menu inicial, tocar no modo e escolher a nave na tela seguinte. A troca vale a partir da próxima partida.</p>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira ganhou <b>vórtice girando</b> no destino, energia fluindo pela linha e um <b>redemoinho de luz</b> espiralando nos dois portais ao teleportar • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Cenário por galáxia:</b> a cada galáxia (a cada 5 ondas/fases, em <b>todos os modos</b>) o céu muda por completo — <b>planetas diferentes</b> (com anéis, de lava, gasosos listrados, com crateras e luas), <b>nebulosas e estrelas coloridas</b> daquela galáxia, asteroides e estrelas cadentes — e o <b>Gargântua</b> agora reina no <b>centro do topo</b> da arena, <b>na frente dos planetas</b>, com jatos de luz nos polos, detritos orbitando, galáxias espirais distantes, brilhos cintilantes e um cometa ocasional cruzando o céu. São 5 cenários que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão 🆘 — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Escudo da Titã 🛡️:</b> o escudo da nave Titã é <b>só frontal</b> — ele bloqueia apenas o que vem <b>pela frente</b> da nave (o arco desenhado na frente dela) e <b>um golpe por vez</b>: enquanto ele se recompõe (450ms), outro golpe passa direto, e ataques <b>pelas costas ou pelos lados</b> acertam a vida direto. As outras naves usam o escudo comum, em todas as direções</li><li><b>Recorde 🏆:</b> seu recorde agora é gravado <b>durante a partida</b> e no fim do jogo — e ao bater o recorde aparece o campo pra <b>digitar seu nome</b>: ele fica <b>registrado</b> junto da marca, no menu, no Hangar e na lista de recordes deste aparelho</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo</b>, acertando direto a vida — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo, vida e míssil que cair vale ouro, então não desperdice!</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Upgrade de Arma 🔫:</b> toda nave começa com <b>1 tiro</b>. O upgrade de arma sobe pra <b>2 tiros</b>, depois <b>3 tiros (máx.)</b>, depois os 3 tiros ganham um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza</li><li><b>Escalada:</b> os inimigos ficam <b>+3% mais fortes a cada onda</b> (vida e dano, acumulando) — por isso o Upgrade de Arma importa!</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior)</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira ganhou <b>vórtice girando</b> no destino, energia fluindo pela linha e um <b>redemoinho de luz</b> espiralando nos dois portais ao teleportar • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Cenário por galáxia:</b> a cada galáxia (a cada 5 ondas/fases, em <b>todos os modos</b>) o céu muda por completo — <b>planetas diferentes</b> (com anéis, de lava, gasosos listrados, com crateras e luas), <b>nebulosas e estrelas coloridas</b> daquela galáxia, asteroides e estrelas cadentes — e o <b>Gargântua</b> agora reina no <b>meio da tela</b>, um pouco menor e girando um pouco mais rápido, <b>na frente dos planetas</b>, com jatos de luz nos polos, detritos orbitando, galáxias espirais distantes, brilhos cintilantes e um cometa ocasional cruzando o céu. O topo ficou mais limpo (placar resumido numa linha só) e o <b>chefão desce até ficar bem visível</b> abaixo do topo, com halo e anel brilhante em volta dele — a fala dele agora aparece na parte de baixo, sem cobrir o chefão. São 5 cenários que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida. Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (regenera o escudo dos dois). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s)</li><li><b>Escudo da Titã 🛡️:</b> o escudo da nave Titã é <b>só frontal</b> — ele bloqueia apenas o que vem <b>pela frente</b> da nave (o arco desenhado na frente dela) e <b>um golpe por vez</b>: enquanto ele se recompõe (450ms), outro golpe passa direto, e ataques <b>pelas costas ou pelos lados</b> acertam a vida direto. As outras naves usam o escudo comum, em todas as direções</li><li><b>Recorde 🏆:</b> seu recorde agora é gravado <b>durante a partida</b> e no fim do jogo — e ao bater o recorde aparece o campo pra <b>digitar seu nome</b>: ele fica <b>registrado</b> junto da marca, no menu, no Hangar e na lista de recordes deste aparelho</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo</b>, acertando direto a vida — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo, vida e míssil que cair vale ouro, então não desperdice!</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Upgrade de Arma 🔫:</b> toda nave começa com <b>1 tiro</b>. O upgrade de arma sobe pra <b>2 tiros</b>, depois <b>3 tiros (máx.)</b>, depois os 3 tiros ganham um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza</li><li><b>Escalada:</b> os inimigos ficam <b>+3% mais fortes a cada onda</b> (vida e dano, acumulando) — por isso o Upgrade de Arma importa!</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior)</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> voa na sua direção e te caça pela tela</div><div class="legend-row"><span class="dot" style="background:#ff5252;color:#ff5252"></span><b>Lançador</b> mísseis anti-escudo (ignoram o escudo) • <span class="dot" style="background:#00ffc8;color:#00ffc8"></span><b>Laser</b> lasers de dano alto</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo &nbsp; ⭐ Tiro rápido &nbsp; 🚀 +1 Míssil</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -1004,13 +1006,13 @@ function glowSprite(color){
  c.fillStyle=g; c.fillRect(0,0,64,64);
  glowCache[color]=cv; return cv;
 }
-/* ===== GARGANTUA: o buraco negro em destaque, girando bem devagar =====
+/* ===== GARGANTUA: o buraco negro no meio da tela, girando devagar =====
    O disco de acrecao e renderizado UMA vez num sprite: centenas de veios
    dourados em arco, com comprimentos e brilhos variados — e essa
-   assimetria que faz a rotacao aparecer. NOVA POSICAO: centro do topo da
-   arena — antes ele ficava no canto superior direito, escondido ATRAS do
-   planeta grande de cada galaxia. Agora ele e desenhado POR CIMA dos
-   planetas (ver draw()) e ganhou enfeites: jatos relativisticos saindo
+   assimetria que faz a rotacao aparecer. POSICAO: meio da tela, um
+   pouco menor e girando um pouco mais rapido (pedido do Wesley: no topo
+   ele competia com o HUD e escondia o chefao). Ele e desenhado POR CIMA
+   dos planetas (ver draw()) e tem enfeites: jatos relativisticos saindo
    dos polos, detritos orbitando na inclinacao do disco, pontos de luz
    lensados girando no anel de fotons e o anel pulsando de leve. Por cima
    do disco vao o circulo preto do horizonte de eventos, a frente do
@@ -1047,7 +1049,7 @@ function makeGargantuaSprite(){
 var gargDebris=[]; for(var gd=0;gd<18;gd++) gargDebris.push({a:Math.random()*6.28, rad:1.04+Math.random()*0.38, s:1.2+Math.random()*2.4, sp:0.6+Math.random()*0.9, tone:Math.random()});
 function drawGargDebris(R,now,front){
  gargDebris.forEach(function(d){
-   var aa=d.a+now*0.00012*d.sp, sn=Math.sin(aa);
+   var aa=d.a+now*0.00019*d.sp, sn=Math.sin(aa);
    if(front ? sn<0 : sn>=0) return; /* metade de tras antes do disco, metade da frente depois */
    ctx.globalAlpha=0.35+0.4*Math.abs(sn);
    ctx.fillStyle= d.tone>0.5 ? '#ffd9a0' : '#9aa7bd';
@@ -1056,7 +1058,7 @@ function drawGargDebris(R,now,front){
  ctx.globalAlpha=1;
 }
 function drawGargantua(now){
- var R=Math.min(W,H)*0.30, gx=W*0.47, gy=H*0.155, spr=makeGargantuaSprite(), ang=now*0.00003; /* centro do topo; uma volta completa em ~3,5 min: giro bem lento */
+ var R=Math.min(W,H)*0.225, gx=W/2, gy=H/2, spr=makeGargantuaSprite(), ang=now*0.000055; /* meio da tela, menor que antes (0.30) e giro um pouco mais rapido: uma volta completa em ~1,9 min */
  ctx.save(); ctx.translate(gx,gy);
  /* jatos relativisticos: dois feixes azulados saindo dos polos do buraco,
     atras do disco, pulsando de leve (brilho somado, sprite pronto) */
@@ -1066,7 +1068,7 @@ function drawGargantua(now){
  ctx.drawImage(glowSprite('#7dd3fc'),-jw,-jh-R*0.18,jw*2,jh);
  ctx.drawImage(glowSprite('#7dd3fc'),-jw,R*0.18,jw*2,jh);
  ctx.restore();
- ctx.globalAlpha=0.97;
+ ctx.globalAlpha=0.9; /* um tiquinho mais discreto no meio da arena, pra nao competir com naves e tiros */
  drawGargDebris(R,now,false); /* detritos da metade de tras da orbita */
  ctx.save(); ctx.rotate(ang); ctx.drawImage(spr,-R,-R,R*2,R*2); ctx.restore();
  /* horizonte de eventos: o preto absoluto do buraco */
@@ -1082,7 +1084,7 @@ function drawGargantua(now){
  ctx.globalAlpha=1;
  /* pontos de luz lensados: brilhos que giram colados no anel de fotons */
  for(var lk2=0;lk2<6;lk2++){
-   var la=now*0.00045+lk2*1.047, lx=Math.cos(la)*R*0.352, ly=Math.sin(la)*R*0.352;
+   var la=now*0.00068+lk2*1.047, lx=Math.cos(la)*R*0.352, ly=Math.sin(la)*R*0.352;
    ctx.globalAlpha=0.35+0.45*Math.abs(Math.sin(la*2+now/600));
    ctx.fillStyle='#fff6dc'; ctx.beginPath(); ctx.arc(lx,ly,Math.max(1.2,R*0.012),0,7); ctx.fill();
  }
@@ -1362,6 +1364,32 @@ function showBossSpeech(boss){
  bossSpeechTimer=setTimeout(function(){ el.classList.remove('show'); },2200);
 }
 function bossWeakPos(e){ var d=e.r*0.62; return {x:e.x+Math.cos(e.weakAngle)*d, y:e.y+Math.sin(e.weakAngle)*d}; }
+/* SOS bem chamativo (pedido do Wesley): halo pulsante, aneis de alerta
+   expandindo, anel de resgate girando e plaquinha SOS balancando sobre a
+   nave caida, com setinha apontando pra ela. O arco verde e o progresso
+   do revive. Usado igual pra nave local e pra do amigo. */
+function drawSosMarker(x,y,progress){
+ var now=performance.now(), pulse=0.5+0.5*Math.sin(now/180);
+ ctx.save();
+ ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.35+0.25*pulse; var gs=150+18*pulse; ctx.drawImage(glowSprite('#ff2d78'),x-gs/2,y-gs/2,gs,gs); ctx.restore();
+ for(var i=0;i<2;i++){ var ph=((now/1400)+i*0.5)%1; ctx.globalAlpha=(1-ph)*0.75; ctx.strokeStyle='#ff2d78'; ctx.lineWidth=3-1.5*ph; ctx.beginPath(); ctx.arc(x,y,30+ph*52,0,7); ctx.stroke(); }
+ ctx.globalAlpha=1;
+ ctx.save(); ctx.strokeStyle='rgba(255,107,129,.95)'; ctx.lineWidth=3; ctx.setLineDash([8,7]); ctx.lineDashOffset=-now/28; ctx.beginPath(); ctx.arc(x,y,38+3*pulse,0,7); ctx.stroke(); ctx.restore();
+ if(progress>0){ ctx.beginPath(); ctx.arc(x,y,47,0,7); ctx.strokeStyle='rgba(166,255,0,.25)'; ctx.lineWidth=5; ctx.stroke(); ctx.beginPath(); ctx.arc(x,y,47,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,progress/3000)); ctx.strokeStyle='#a6ff00'; ctx.stroke(); }
+ var px=Math.max(50,Math.min(W-50,x)), py=Math.max(26,y-72+Math.sin(now/220)*4);
+ ctx.fillStyle='#ff2d78'; ctx.beginPath(); ctx.moveTo(x-8,py+15); ctx.lineTo(x+8,py+15); ctx.lineTo(x,py+27); ctx.closePath(); ctx.fill();
+ ctx.fillStyle='rgba(60,4,24,.94)'; ctx.strokeStyle=pulse>0.5?'#ff2d78':'#ffd60a'; ctx.lineWidth=2;
+ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(px-46,py-17,92,34,17); else ctx.rect(px-46,py-17,92,34); ctx.fill(); ctx.stroke();
+ ctx.fillStyle='#ffffff'; ctx.font='bold 19px Rajdhani, sans-serif'; ctx.textAlign='center'; ctx.fillText('🆘 SOS',px,py+7);
+ ctx.restore();
+}
+/* pontinhos fluindo do resgatador ate a nave caida, guiando o caminho */
+function drawSosGuide(fx,fy,tx,ty){
+ var dist=Math.hypot(tx-fx,ty-fy); if(dist<150) return;
+ var now=performance.now(); ctx.save(); ctx.fillStyle='#ff6b81';
+ for(var i=0;i<5;i++){ var ph=((now/900)+i/5)%1; ctx.globalAlpha=Math.sin(ph*Math.PI)*0.85; ctx.beginPath(); ctx.arc(fx+(tx-fx)*ph,fy+(ty-fy)*ph,3.2,0,7); ctx.fill(); }
+ ctx.restore();
+}
 function useHealRay(){
  if(state!=='playing') return;
  if(!coop.enabled||!coop.connected||!remote.active){ showToast('💚 Raio de cura só funciona em dupla, com o amigo por perto'); return; }
@@ -1900,7 +1928,7 @@ function update(dt,now){
      }
      e.x+=e.vx*(dt/16); e.y+=e.vy*(dt/16);
    }
-   else if(e.type==='boss'){ if(e.y<90) e.y+=e.speed*(dt/16); e.x+=Math.sin(e.t/900)*0.9; e.weakAngle+=dt*0.0009;
+   else if(e.type==='boss'){ if(e.y<150) e.y+=Math.max(e.speed,1.15)*(dt/16); /* desce ate abaixo do HUD/toast e entra mais rapido: chefao bem visivel, nao escondido atras da informacao do topo */ e.x+=Math.sin(e.t/900)*0.9; e.weakAngle+=dt*0.0009;
    /* ESCUDO do chefao: de tempos em tempos ele levanta um escudo que absorve o dano (e o ponto fraco nao funciona com o escudo de pe) */
    if(e.shieldHp===undefined){ e.shieldHp=0; e.shieldCd=5200; }
    e.shieldCd-=dt;
@@ -2168,15 +2196,15 @@ function update(dt,now){
  var bm=document.getElementById('bombMini'); if(bm) bm.textContent=player.bombs;
  var gm=document.getElementById('galaxyMini'), gmt=document.getElementById('galaxyMiniText');
  if(gm&&gmt){
-   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
-   else if(gameMode==='diario'){ gmt.textContent='📅 Onda '+wave+' • 🌌 Galáxia '+galaxyOf(wave)+' '+themeOf(wave).name+(wave%5===0?' • 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
-   else { gmt.textContent='♾️ Onda '+wave+' • 🌌 Galáxia '+galaxyOf(wave)+' '+themeOf(wave).name+(wave%5===0?' • 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
+   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Gal.'+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
+   else if(gameMode==='diario'){ gmt.textContent='📅 Onda '+wave+(wave%5===0?' 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
+   else { gmt.textContent='♾️ Onda '+wave+' • Gal.'+galaxyOf(wave)+(wave%5===0?' 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
  }
  var fp2=document.getElementById('fpsPill2'); if(fp2) fp2.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)) : (''+wave);
  enemiesText.textContent=enemies.length+toSpawn; bombText.textContent=player.bombs;
  warpText.textContent= warpAim.active ? 'Mirando…' : (player.warpCd>0 ? (player.warpCd/1000).toFixed(1)+'s' : 'Pronta');
  var pHud=document.getElementById('partnerHud');
- if(pHud){ var showP = coop.enabled && remote.active; if(pHud.classList.contains('show')!==showP) pHud.classList.toggle('show',showP);
+ if(pHud){ var showP = coop.enabled && remote.active; if(pHud.classList.contains('show')!==showP) pHud.classList.toggle('show',showP); pHud.classList.toggle('sos',!!(showP&&remote.downed));
    if(showP){ var pb=document.getElementById('partnerHpBar'), pt=document.getElementById('partnerHpText'), pl=document.getElementById('partnerLabel');
      if(pb) pb.style.width=Math.max(0,remote.hp/remote.maxHp*100)+'%';
      if(pt) pt.textContent= remote.downed ? '🆘' : Math.ceil(remote.hp);
@@ -2211,9 +2239,9 @@ function draw(){
  var dustSprite=glowSprite(th.star||'#ffffff');
  dust.forEach(function(d){ ctx.globalAlpha=d.a*(0.7+0.3*Math.sin(performance.now()/1600+d.ph)); ctx.drawImage(dustSprite,d.x-d.r,d.y-d.r,d.r*2,d.r*2); });
  ctx.globalAlpha=1;
- /* o GARGANTUA girando devagar — nova posicao (centro do topo) e POR CIMA
-    dos planetas: antes ele ficava no canto, escondido atras do planeta
-    grande de cada galaxia. Naves e tiros continuam na frente dele. */
+ /* o GARGANTUA no meio da tela, menor e girando um pouco mais rapido,
+    POR CIMA dos planetas. Naves, inimigos e tiros passam na frente dele,
+    e o topo fica livre pro chefao aparecer bem visivel. */
  drawGargantua(performance.now());
  /* asteroides distantes, na cor da galáxia */
  bgAsteroids.forEach(function(a){ ctx.save(); ctx.translate(a.x,a.y); ctx.rotate(a.rot); ctx.globalAlpha=0.5; ctx.fillStyle=th.star||'#cbd5e1'; ctx.beginPath(); ctx.moveTo(-a.r,-a.r*0.4); ctx.lineTo(-a.r*0.3,-a.r); ctx.lineTo(a.r*0.8,-a.r*0.6); ctx.lineTo(a.r,a.r*0.5); ctx.lineTo(0,a.r); ctx.lineTo(-a.r*0.7,a.r*0.6); ctx.closePath(); ctx.fill(); ctx.restore(); }); ctx.globalAlpha=1;
@@ -2265,6 +2293,10 @@ function draw(){
    }
    else { /* CHEFAO: aparencia propria de cada galaxia (BOSS_LOOKS) */
      var bli=bossLookIdx(e.bossGalaxy||galaxyOf(wave)); var lk=BOSS_LOOKS[bli]; var bc=e.flash>0?'#ffffff':lk.body;
+     /* halo + anel girando em volta: o chefao se destaca de planetas,
+        Gargantua e estrelas — nao some mais no cenario */
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.5+0.18*Math.sin(performance.now()/260); var bgs2=(e.r+36)*2; ctx.drawImage(glowSprite(lk.accent),-bgs2/2,-bgs2/2,bgs2,bgs2); ctx.restore();
+     ctx.save(); ctx.strokeStyle=lk.accent; ctx.globalAlpha=0.85; ctx.lineWidth=2.5; ctx.setLineDash([10,8]); ctx.lineDashOffset=-performance.now()/24; ctx.beginPath(); ctx.arc(0,0,e.r+13+Math.sin(performance.now()/300)*2,0,7); ctx.stroke(); ctx.restore();
      ctx.fillStyle=bc;
      if(bli===0){ /* Sentinela de Gelo: 6 espinhos curtos + anel de gelo inclinado */
        ctx.save(); ctx.rotate(e.t/1600); for(var s0=0;s0<6;s0++){ ctx.rotate(Math.PI/3); ctx.beginPath(); ctx.moveTo(0,-e.r-10); ctx.lineTo(-7,-e.r*0.75); ctx.lineTo(7,-e.r*0.75); ctx.closePath(); ctx.fill(); } ctx.restore();
@@ -2286,12 +2318,15 @@ function draw(){
        ctx.beginPath(); var cw=e.r*0.95, cy0=-e.r*0.82; ctx.moveTo(-cw,cy0); ctx.lineTo(-cw,cy0-12); ctx.lineTo(-cw*0.55,cy0-3); ctx.lineTo(0,cy0-16); ctx.lineTo(cw*0.55,cy0-3); ctx.lineTo(cw,cy0-12); ctx.lineTo(cw,cy0); ctx.closePath(); ctx.fill();
        ctx.fillStyle='#ff2d78'; ctx.beginPath(); ctx.arc(0,cy0-6,4,0,7); ctx.fill();
      }
-     /* miolo escuro + olhos (quantidade e estilo mudam por chefe) */
-     ctx.fillStyle=lk.dark; ctx.beginPath(); ctx.arc(0,0,e.r*0.62,0,7); ctx.fill();
+     /* miolo escuro menor + aro brilhante + olhos maiores: o rosto do
+        chefao aparece de longe (antes o miolo grande apagava o corpo) */
+     ctx.fillStyle=lk.dark; ctx.beginPath(); ctx.arc(0,0,e.r*0.54,0,7); ctx.fill();
+     ctx.strokeStyle=lk.accent; ctx.globalAlpha=0.8; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,e.r*0.54,0,7); ctx.stroke(); ctx.globalAlpha=1;
+     ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,0,e.r,0,7); ctx.stroke();
      ctx.fillStyle=lk.accent;
      if(bli===3){ ctx.beginPath(); ctx.arc(0,-e.r*0.05,e.r*0.2,0,7); ctx.fill(); ctx.fillStyle=lk.dark; ctx.beginPath(); ctx.arc(0,-e.r*0.05,e.r*0.09,0,7); ctx.fill(); }
-     else if(bli===2){ var eo2=e.r*0.3; ctx.beginPath(); ctx.arc(-eo2,-e.r*0.14,e.r*0.1,0,7); ctx.arc(eo2,-e.r*0.14,e.r*0.1,0,7); ctx.arc(0,e.r*0.18,e.r*0.1,0,7); ctx.fill(); }
-     else { var eo3=e.r*0.3; ctx.beginPath(); ctx.arc(-eo3,-e.r*0.12,e.r*0.11,0,7); ctx.arc(eo3,-e.r*0.12,e.r*0.11,0,7); ctx.fill(); if(bli===1){ ctx.strokeStyle=lk.dark; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-eo3-e.r*0.14,-e.r*0.3); ctx.lineTo(-eo3+e.r*0.1,-e.r*0.18); ctx.moveTo(eo3+e.r*0.14,-e.r*0.3); ctx.lineTo(eo3-e.r*0.1,-e.r*0.18); ctx.stroke(); } }
+     else if(bli===2){ var eo2=e.r*0.3; ctx.beginPath(); ctx.arc(-eo2,-e.r*0.14,e.r*0.12,0,7); ctx.arc(eo2,-e.r*0.14,e.r*0.12,0,7); ctx.arc(0,e.r*0.18,e.r*0.12,0,7); ctx.fill(); }
+     else { var eo3=e.r*0.3; ctx.beginPath(); ctx.arc(-eo3,-e.r*0.12,e.r*0.13,0,7); ctx.arc(eo3,-e.r*0.12,e.r*0.13,0,7); ctx.fill(); if(bli===1){ ctx.strokeStyle=lk.dark; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-eo3-e.r*0.14,-e.r*0.3); ctx.lineTo(-eo3+e.r*0.1,-e.r*0.18); ctx.moveTo(eo3+e.r*0.14,-e.r*0.3); ctx.lineTo(eo3-e.r*0.1,-e.r*0.18); ctx.stroke(); } }
    }
    ctx.restore();
    if(e.type==='boss' && e.weakAngle!==undefined){ var wp2=bossWeakPos(e); var pr=11+Math.sin(performance.now()/150)*3; ctx.save(); ctx.beginPath(); ctx.arc(wp2.x,wp2.y,pr+7,0,7); ctx.fillStyle='rgba(255,214,10,.25)'; ctx.fill(); ctx.beginPath(); ctx.arc(wp2.x,wp2.y,pr,0,7); ctx.fillStyle='#ffd60a'; ctx.fill(); ctx.fillStyle='#7a4d00'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText('◎',wp2.x,wp2.y+4); ctx.restore(); }
@@ -2300,7 +2335,7 @@ function draw(){
       pulsante por tras + 3 linguas de chama tremulando sobre o inimigo */
    if(e.burnUntil && e.burnUntil>performance.now()){ var bNow=performance.now(), bFl=0.5+0.22*Math.sin(bNow/70+e.x); ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.5*bFl+0.25; var bgs=e.r*4.6; ctx.drawImage(glowSprite('#ff6b1a'),e.x-bgs/2,e.y-bgs/2,bgs,bgs); ctx.restore(); ctx.save(); for(var fl3=0;fl3<3;fl3++){ var fx3=e.x+(fl3-1)*e.r*0.45, fh3=e.r*(0.55+0.3*Math.abs(Math.sin(bNow/90+fl3*1.7+e.x))); ctx.fillStyle=fl3===1?'#ffd60a':'#ff6b1a'; ctx.globalAlpha=0.9; ctx.beginPath(); ctx.moveTo(fx3-4.5,e.y-e.r*0.55); ctx.lineTo(fx3,e.y-e.r*0.55-fh3); ctx.lineTo(fx3+4.5,e.y-e.r*0.55); ctx.closePath(); ctx.fill(); } ctx.fillStyle='#ff9f1a'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🔥',e.x,e.y-e.r-16); ctx.restore(); }
    // hp bar
-   if(e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle=e.type==='boss'?'#ff4757':'#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); }
+   if(e.type!=='boss' && e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle='#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); } /* chefao nao tem barrinha em cima: a barra grande dele fica embaixo da arena */
  });
  // Barra de vida GRANDE do chefao, no topo da arena (campanha e principal)
  var bossNow=null; enemies.forEach(function(e){ if(e.type==='boss') bossNow=e; });
@@ -2407,14 +2442,10 @@ function draw(){
    }
    if(performance.now()<player.rapidUntil){ ctx.fillStyle='#ffd60a'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center'; ctx.fillText('⭐ TIRO RÁPIDO '+Math.ceil((player.rapidUntil-performance.now())/1000)+'s',player.x,player.y-36); }
  }
- // jogador caido (local): nave apagada + SOS pulsante + anel de resgate
+ // jogador caido (local): SOS bem chamativo + guia pro amigo achar a nave
  if(player && player.downed && state!=='over'){
-   ctx.save(); ctx.translate(player.x,player.y);
-   ctx.globalAlpha=0.45+Math.sin(performance.now()/160)*0.2;
-   ctx.beginPath(); ctx.arc(0,0,34,0,7); ctx.strokeStyle='#ff2d78'; ctx.lineWidth=3; ctx.stroke();
-   ctx.globalAlpha=1; ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.fillText('🆘',0,-40);
-   if(revive.progress>0){ ctx.beginPath(); ctx.arc(0,0,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(revive.progress/3000)); ctx.strokeStyle='#a6ff00'; ctx.lineWidth=4; ctx.stroke(); }
-   ctx.restore();
+   if(coop.enabled && remote.active && !remote.downed) drawSosGuide(remote.x,remote.y,player.x,player.y);
+   drawSosMarker(player.x,player.y,revive.progress);
  }
  // nave do AMIGO (co-op): rosa, com nome em cima; caida = cinza + SOS + anel de resgate
  if(coop.enabled && remote.active && state!=='over'){
@@ -2423,9 +2454,7 @@ function draw(){
      ctx.globalAlpha=0.55;
      ctx.fillStyle='#8a8fa8';
      ctx.beginPath(); ctx.moveTo(0,-22); ctx.lineTo(-7,-4); ctx.lineTo(-20,14); ctx.lineTo(-8,11); ctx.lineTo(-5,18); ctx.lineTo(5,18); ctx.lineTo(8,11); ctx.lineTo(20,14); ctx.lineTo(7,-4); ctx.closePath(); ctx.fill();
-     ctx.globalAlpha=1; ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.fillText('🆘',0,-40);
-     ctx.beginPath(); ctx.arc(0,0,34+Math.sin(performance.now()/160)*3,0,7); ctx.strokeStyle='#ff2d78'; ctx.lineWidth=3; ctx.stroke();
-     if(revive.progress>0){ ctx.beginPath(); ctx.arc(0,0,40,-Math.PI/2,-Math.PI/2+Math.PI*2*(revive.progress/3000)); ctx.strokeStyle='#a6ff00'; ctx.lineWidth=4; ctx.stroke(); }
+     ctx.globalAlpha=1;
    } else {
      ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.moveTo(-6,15); ctx.lineTo(0,25+Math.random()*8); ctx.lineTo(6,15); ctx.closePath(); ctx.fill();
      ctx.fillStyle='#ffe9a8'; ctx.beginPath(); ctx.moveTo(-3.2,15); ctx.lineTo(0,21+Math.random()*5); ctx.lineTo(3.2,15); ctx.closePath(); ctx.fill();
@@ -2436,6 +2465,8 @@ function draw(){
      if(remote.shield>0){ ctx.beginPath(); ctx.arc(0,0,30+Math.sin(performance.now()/200)*2,0,7); ctx.strokeStyle='rgba(255,45,120,.55)'; ctx.lineWidth=2; ctx.stroke(); }
    }
    ctx.restore();
+   /* amigo caido: mesmo SOS chamativo + pontinhos guiando voce ate ele */
+   if(remote.downed){ if(!player.downed) drawSosGuide(player.x,player.y,remote.x,remote.y); drawSosMarker(remote.x,remote.y,revive.progress); }
  }
  // raio da explosao: disco amarelo translucido + anel que marca o alcance exato
  blasts.forEach(function(b){ var a=Math.max(0,b.life); ctx.save(); ctx.globalAlpha=a*0.26; ctx.fillStyle='#ffd60a'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); ctx.globalAlpha=a*0.95; ctx.strokeStyle='#ffb703'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.stroke(); ctx.globalAlpha=a*0.55; ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(b.x,b.y,Math.max(0,b.r-8),0,7); ctx.stroke(); ctx.restore(); });
@@ -2529,8 +2560,9 @@ function startGame(){ if(playStyle==='solo'){ coop.enabled=false; remote.active=
 function refreshModeLabels(){
  var gmt=document.getElementById('galaxyMiniText'), gm=document.getElementById('galaxyMini');
  if(gmt&&gm){
-   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Galáxia '+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
-   else { gmt.textContent='♾️ Onda '+wave+' • 🌌 Galáxia '+galaxyOf(wave)+' '+themeOf(wave).name+(wave%5===0?' • 👑 Chefão':''); gm.classList.toggle('bossphase',wave%5===0); }
+   if(gameMode==='campanha'){ gmt.textContent=(isBossWave(wave)?'👑 ':'🌌 ')+'Gal.'+galaxyOf(wave)+' • Fase '+phaseOf(wave)+'/'+PHASES_PER_GALAXY; gm.classList.toggle('bossphase',isBossWave(wave)); }
+   else if(gameMode==='diario'){ gmt.textContent='📅 Onda '+wave+(wave%5===0?' 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
+   else { gmt.textContent='♾️ Onda '+wave+' • Gal.'+galaxyOf(wave)+(wave%5===0?' 👑':''); gm.classList.toggle('bossphase',wave%5===0); }
  }
  var lbl=document.getElementById('pauseModeLabel'); if(lbl) lbl.textContent= gameMode==='campanha' ? '🌌 Estágio / Galáxia' : '🌊 Onda / Galáxia';
  var fp=document.getElementById('fpsPill'); if(fp) fp.textContent= gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+') • Fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY+(isBossWave(wave)?' • 👑 CHEFÃO':'')) : ('Onda '+wave+' • Galáxia '+galaxyOf(wave)+' ('+themeOf(wave).name+') • Modo Principal');
