@@ -93,9 +93,9 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 .phase-dots i.bossdot.now{background:var(--pink);box-shadow:0 0 10px rgba(255,45,120,.9)}
 .phase-dots i.bossdot.done{background:#ff8fb3}
 /* Botões da tela do jogo (pedido do Wesley): Dobra centralizada embaixo,
-   Míssil no canto inferior esquerdo, Pausa no canto inferior direito
-   (Curar logo à esquerda dela) e o microfone no topo, abaixo do escudo.
-   O botão de tela cheia saiu da tela do jogo. */
+   Míssil no canto inferior esquerdo, Pausa no canto inferior direito,
+   Curar no cantinho do ladinho da Dobra (à direita dela) e o microfone
+   no topo, abaixo do escudo. O botão de tela cheia saiu da tela do jogo. */
 .inside-actions{position:absolute;inset:0;z-index:7;pointer-events:none}
 .ibtn{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(8,12,32,.82);color:#fff;border-radius:999px;height:44px;min-width:44px;padding:0 11px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:13px;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;backdrop-filter:blur(6px);pointer-events:auto}
 .ibtn:active{transform:scale(.94)}
@@ -105,7 +105,7 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 #warpBtnIn{left:50%;transform:translateX(-50%)}
 #warpBtnIn:active{transform:translateX(-50%) scale(.94)}
 #pauseBtnIn{right:12px;width:44px;padding:0;border-radius:50%;font-size:16px}
-#healBtnIn{right:64px}
+#healBtnIn{left:calc(50% + 50px);background:rgba(6,42,26,.88);border-color:rgba(57,255,106,.55)} /* cantinho do ladinho da Dobra (a direita dela) */
 #healBtnIn .heal-count{background:rgba(57,255,106,.92);color:#04140a;border-radius:999px;min-width:20px;height:20px;padding:0 5px;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 #healBtnIn .heal-count[hidden]{display:none}
 #healBtnIn.empty{opacity:.45}
@@ -186,6 +186,7 @@ canvas{display:block;width:100%;height:100%;background:radial-gradient(ellipse a
 #touchWarp:active{transform:translateX(-50%) scale(.92)}
 /* Pausa/Curar alinhados ao centro vertical dos botões grandes */
 body.has-touch #pauseBtnIn,body.has-touch #healBtnIn{bottom:calc(28px + var(--safe-bottom))}
+body.has-touch #healBtnIn{left:calc(50% + 46px)} /* Dobra touch tem 76px: cura encostadinha nela */
 body.has-touch .touch-controls.on{display:flex}
 /* No celular os controles grandes de Dobra/Missil ja estao nos controles touch:
    esconde os duplicados da fileira pequena para a tela ficar limpa */
@@ -217,6 +218,7 @@ body.has-touch .inside-actions #warpBtnIn,body.has-touch .inside-actions #bombBt
   .ibtn .txt{display:none}
   #pauseBtnIn,#voiceBtnIn{padding:0}
   #pauseBtnIn,#healBtnIn{bottom:calc(23px + var(--safe-bottom))}
+  body.has-touch #healBtnIn,#healBtnIn{left:calc(50% + 40px)} /* Dobra de 66px no celular: cura no ladinho, sem encostar na Pausa */
   .inside-actions #warpBtnIn,.inside-actions #bombBtnIn{display:none}
   .touch-controls{height:66px}
   .tbtn{width:66px;height:66px;font-size:23px}
@@ -539,9 +541,180 @@ button.hero-pill{font:inherit;color:inherit}
 /* Toast acima das telas (Hangar/menu): aviso de moedas insuficientes etc. */
 .toast{z-index:94}
 
+/* ===== PROTOTIPO: Loja + Passe de Batalha + Naves novas =====
+   Protótipo pra testar como vai ficar na Play Store: nenhum pagamento
+   real acontece aqui (checkout simulado). Na publicação, a compra de
+   verdade usaria o Google Play Billing. */
+.toast{z-index:94}
+/* Cristal Neon: MESMO formato de diamante lapidado de antes (o classico,
+   topo reto e ponta embaixo), so o brilho muda — facetas de diamante
+   gelo/ciano com reflexo magenta, contorno neon rosa, halo neon
+   ciano+rosa e faiscas brancas (pedido do Wesley). O desenho fica num
+   <symbol> SVG logo apos o <body> e cada .ncry so o referencia. */
+.ncry{display:inline-block;width:1.14em;height:.96em;margin:0 .05em;vertical-align:-.2em;overflow:visible;filter:drop-shadow(0 0 .1em rgba(255,0,200,.95)) drop-shadow(0 0 .3em rgba(255,0,200,.55)) drop-shadow(0 0 .42em rgba(0,229,255,.45))}
+.shop-sec-title.crystal-title{color:#ff8ae2;text-shadow:0 0 12px rgba(255,0,200,.65)}
+.perm-pips{color:#ff5ce1 !important;letter-spacing:2.5px;font-size:11.5px !important;text-shadow:0 0 8px rgba(255,0,200,.7);display:inline !important;margin-left:7px;vertical-align:1px}
+.perm-cur{color:#a6ff00 !important;font-weight:700;display:inline !important}
+/* Melhorias resumidas (pedido do Wesley): nome + bolinhas numa linha,
+   efeito curto na outra, e o botão de compra só com o valor. */
+.upg-row{gap:10px;padding:8px 10px;margin-top:6px}
+.upg-row .perm-main{min-width:0}
+.upg-row .perm-desc{font-size:12.5px;line-height:1.3;margin-top:1px}
+.upg-row .buy-btn{flex-shrink:0;min-width:80px;padding:9px 12px;font-size:15.5px;font-family:'Rajdhani',sans-serif}
+.shop-exit{flex:0 0 auto;height:46px;padding:0 15px;border-radius:13px;border:2px solid rgba(255,45,120,.75);background:rgba(58,8,34,.92);color:#ffd7e6;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.shop-exit:active{transform:scale(.97)}
+.buy-btn.crystal{background:linear-gradient(155deg,#ff2dc4,#c400ff 58%,#7c3aed);color:#fff;box-shadow:0 0 14px rgba(255,0,200,.45)}
+.menu-shop-row{display:flex;gap:8px;width:100%;margin-top:8px}
+.menu-shop-btn{flex:1;height:42px;border-radius:999px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;letter-spacing:.03em;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.menu-shop-btn.shop{background:linear-gradient(155deg,rgba(199,0,160,.85),rgba(58,8,74,.94));border:2px solid rgba(255,45,196,.85);box-shadow:0 0 18px rgba(255,0,200,.45)}
+.menu-shop-btn.pass{background:linear-gradient(155deg,rgba(146,64,14,.88),rgba(66,32,4,.94));border:2px solid rgba(255,183,3,.8);box-shadow:0 0 18px rgba(255,183,3,.28)}
+.menu-shop-btn:active{transform:scale(.97)}
+.menu-shop-btn span{font-size:12.5px;font-weight:700;color:#e9e2ff;background:rgba(3,5,18,.45);border-radius:999px;padding:2px 9px}
+.menu-ship-card{position:relative}
+.ship-new-badge{position:absolute;top:6px;right:6px;background:var(--pink);color:#fff;font-weight:800;font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:999px;box-shadow:0 0 10px rgba(255,45,120,.7)}
+#shopOverlay{padding:10px}
+.shop-box{max-width:680px;width:100%;text-align:left;max-height:100%;overflow-y:auto;padding:4px 2px 8px}
+.shop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.shop-head h2{font-size:clamp(22px,5vw,32px);margin:0}
+.shop-balances{display:flex;gap:6px;flex-wrap:wrap}
+.shop-bal{background:rgba(5,8,20,.9);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.shop-bal b{font-family:'Orbitron',sans-serif;font-size:14px}
+.shop-bal.coins b{color:var(--yellow)} .shop-bal.crystals{border-color:rgba(255,45,196,.65);box-shadow:0 0 14px rgba(255,0,200,.35)} .shop-bal.crystals b{color:#ff5ce1;text-shadow:0 0 10px rgba(255,0,200,.8)}
+.proto-banner{margin-top:10px;background:rgba(255,214,10,.1);border:1.5px dashed rgba(255,214,10,.65);border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.4;color:#fff3c4;font-weight:600}
+.shop-tabs{display:flex;gap:7px;margin-top:12px;position:sticky;top:0;z-index:3;background:rgba(8,11,30,.96);padding:6px 0;border-radius:12px}
+.shop-tab{flex:1;height:46px;border-radius:13px;border:2px solid #2a377a;background:#0f173d;color:#c7cff5;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.shop-tab.active{border-color:var(--cyan);color:#fff;background:#16224f;box-shadow:0 0 16px rgba(0,229,255,.25)}
+.shop-section{margin-top:6px}
+.shop-section[hidden]{display:none !important}
+.shop-sec-title{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 8px;color:#8fd8ff}
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:620px){.pack-grid{grid-template-columns:repeat(4,1fr)}}
+.pack-card{position:relative;background:linear-gradient(165deg,#1b2452,#0d1434 75%);border:2px solid #2a377a;border-radius:16px;padding:14px 10px 12px;text-align:center}
+.pack-card.popular{border-color:#ff2dc4;box-shadow:0 0 22px rgba(255,0,200,.5)}
+.pack-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.07em;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pack-icon{font-size:34px;line-height:1.15}
+.pack-amount{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:900;color:#ff5ce1;text-shadow:0 0 12px rgba(255,0,200,.8);margin-top:4px}
+.pack-sub{color:#b9c3ef;font-size:12.5px;font-weight:700;min-height:17px}
+.price-btn{margin-top:9px;width:100%;height:44px;border:0;border-radius:999px;background:#00c853;color:#04160a;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(0,200,83,.35)}
+.price-btn:active{transform:scale(.96)}
+.price-btn:disabled{background:#334155;color:#94a3b8;box-shadow:none;cursor:default}
+.offer-card{display:flex;gap:12px;align-items:center;background:linear-gradient(155deg,rgba(46,16,84,.92),rgba(13,20,52,.94));border:2px solid rgba(179,136,255,.55);border-radius:16px;padding:13px 14px;margin-top:9px}
+.offer-card .offer-icon{font-size:34px;line-height:1;flex-shrink:0}
+.offer-card .offer-body{flex:1;min-width:0}
+.offer-card b{font-family:'Orbitron',sans-serif;font-size:15px;display:block}
+.offer-card span{color:#c7cff5;font-size:13.5px;line-height:1.35;display:block;margin-top:2px}
+.offer-card .price-btn{width:auto;padding:0 18px;margin-top:0;flex-shrink:0}
+.offer-card.gold{border-color:rgba(255,183,3,.7);background:linear-gradient(155deg,rgba(84,52,4,.9),rgba(30,20,6,.94))}
+.pass-hero{background:linear-gradient(150deg,rgba(124,58,237,.5),rgba(10,16,44,.92) 65%);border:2px solid rgba(179,136,255,.6);border-radius:18px;padding:15px 16px;margin-top:10px}
+.pass-hero h3{font-family:'Orbitron',sans-serif;font-size:19px;margin:0;text-transform:uppercase}
+.pass-hero p{font-size:14px !important;margin:5px 0 10px !important;color:#dbe4ff !important}
+.pass-xp-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14px}
+.pass-xp-row .lvl{font-family:'Orbitron',sans-serif;color:var(--yellow);font-size:16px}
+.pass-bar{height:13px;background:rgba(3,5,18,.8);border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:5px}
+.pass-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff00c8,#7c3aed,#00e5ff);border-radius:999px;transition:width .4s}
+.pass-premium-row{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pass-premium-row .price-btn{width:auto;padding:0 20px;margin-top:0}
+.premium-active{background:rgba(255,183,3,.16);border:1.5px solid rgba(255,183,3,.8);color:#ffe9a8;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14.5px}
+.mission-row{display:flex;gap:10px;align-items:center;background:#0f173d;border:1px solid #2a377a;border-radius:13px;padding:10px 12px;margin-top:8px}
+.mission-row .m-icon{font-size:23px;line-height:1}
+.mission-row .m-body{flex:1;min-width:0}
+.mission-row b{font-size:15px;display:block;line-height:1.2}
+.mission-row span{color:#b9c3ef;font-size:12.5px;font-weight:700}
+.claim-btn{height:42px;border:0;border-radius:999px;padding:0 16px;background:var(--lime);color:#122400;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:14px;cursor:pointer;flex-shrink:0}
+.claim-btn:disabled{background:#26315f;color:#8b97c9;cursor:default}
+.claim-btn.claimed{background:rgba(166,255,0,.16);color:#c8ffb0;border:1.5px solid rgba(166,255,0,.55)}
+.tier-row{display:grid;grid-template-columns:46px 1fr 1fr;gap:8px;margin-top:8px;align-items:stretch}
+.tier-lvl{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f173d;border:2px solid #2a377a;border-radius:13px;font-family:'Orbitron',sans-serif}
+.tier-lvl small{font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.tier-lvl b{font-size:18px;line-height:1}
+.tier-row.unlocked .tier-lvl{border-color:var(--cyan);color:#7df3ff}
+.tier-cell{background:#0f173d;border:1.5px solid #2a377a;border-radius:13px;padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tier-cell.prem{border-color:rgba(255,183,3,.55);background:linear-gradient(160deg,rgba(84,52,4,.55),#0f173d 75%)}
+.tier-cell .tc-track{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9fb4ff}
+.tier-cell.prem .tc-track{color:#ffcf5c}
+.tier-cell .tc-reward{font-weight:800;font-size:14.5px;line-height:1.25}
+.tier-preview{width:min(100%,124px);height:auto;aspect-ratio:4/3;display:block;margin:5px auto 0;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--preview-color,#00e5ff) 26%,transparent),transparent 68%),linear-gradient(165deg,#131c46,#070b24 78%);box-shadow:inset 0 0 22px rgba(0,0,0,.45)}
+.tc-preview-label{font-size:11.5px;line-height:1.2;font-weight:800;color:#dbe4ff;text-align:center;margin:1px 0 5px}
+.tier-cell .claim-btn{margin-top:auto;height:38px;font-size:13px;padding:0 10px}
+.tier-cell.locked{opacity:.55}
+.tier-cell.locked.has-preview{opacity:1}
+.tier-cell.locked.has-preview .tc-track,.tier-cell.locked.has-preview .tc-reward,.tier-cell.locked.has-preview .tc-preview-label{opacity:.72}
+.proto-ship-card{display:flex;gap:13px;background:linear-gradient(155deg,#182254,#0d1434 78%);border:2px solid #2a377a;border-radius:17px;padding:13px 14px;margin-top:10px;align-items:center}
+.proto-ship-card.selected{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 22px rgba(166,255,0,.2)}
+.proto-ship-card canvas{width:104px;height:76px;flex-shrink:0}
+.proto-ship-body{flex:1;min-width:0}
+.proto-ship-body b{font-family:'Orbitron',sans-serif;font-size:16.5px;display:block}
+.proto-ship-body .ps-ability{color:var(--cyan);font-weight:800;font-size:13.5px}
+.proto-ship-body p{font-size:13.5px !important;line-height:1.38 !important;margin:4px 0 7px !important;color:#c7cff5 !important}
+.stat-chips{display:flex;gap:5px;flex-wrap:wrap}
+.stat-chip{background:rgba(3,5,18,.65);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:#dbe4ff}
+.proto-ship-buy{flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:112px}
+.crystal-btn{height:46px;border:0;border-radius:999px;background:linear-gradient(155deg,#ff2dc4,#c400ff 58%,#7c3aed);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 0 18px rgba(255,0,200,.5);padding:0 14px}
+.crystal-btn:active{transform:scale(.96)}
+.crystal-btn:disabled{background:#26315f;color:#8b97c9;box-shadow:none;cursor:default}
+.crystal-btn.equipped{background:rgba(166,255,0,.18);color:#c8ffb0;border:1.5px solid rgba(166,255,0,.6);box-shadow:none}
+.proto-test{margin-top:18px;border:1.5px dashed rgba(255,255,255,.3);border-radius:14px;padding:11px 13px}
+.proto-test b{font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:#c7cff5}
+.proto-test p{font-size:13px !important;margin:4px 0 9px !important}
+.proto-test .row{display:flex;gap:8px;flex-wrap:wrap}
+.proto-test .btn{height:42px;font-size:13px;padding:0 15px}
+#checkoutOverlay{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.82);backdrop-filter:blur(5px)}
+#checkoutOverlay[hidden]{display:none !important}
+.checkout-box{max-width:400px;width:100%;background:linear-gradient(165deg,#ffffff,#e8edf7);color:#1f2430;border-radius:20px;padding:20px 18px;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.6)}
+.checkout-box .co-store{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#5f6368}
+.checkout-box .co-icon{font-size:44px;line-height:1.15;margin-top:6px}
+.checkout-box h3{font-family:'Rajdhani',sans-serif;font-size:21px;margin:2px 0 2px;color:#1f2430}
+.checkout-box .co-desc{color:#4b5563;font-size:14.5px;line-height:1.4;margin:0 auto 10px;font-weight:600}
+.checkout-box .co-price{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:900;color:#0b8043}
+.checkout-box .co-note{background:#fff7db;border:1px dashed #d9a400;border-radius:11px;padding:8px 10px;font-size:13px;font-weight:700;color:#6b5200;line-height:1.4;margin:12px 0}
+.checkout-box .co-pay{width:100%;height:52px;border:0;border-radius:999px;background:#00a651;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:17px;cursor:pointer}
+.checkout-box .co-pay:disabled{opacity:.65;cursor:default}
+.checkout-box .co-cancel{width:100%;height:46px;border:0;background:transparent;color:#4b5563;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px}
+@media(max-width:560px){
+  .proto-ship-card{flex-wrap:wrap}
+  .proto-ship-card canvas{width:84px;height:62px}
+  .proto-ship-buy{width:100%}
+  .tier-row{grid-template-columns:40px 1fr 1fr;gap:6px}
+  .tier-preview{max-width:112px}
+  .offer-card{flex-wrap:wrap}
+  .offer-card .price-btn{width:100%}
+}
+@media(max-height:740px){ .menu-shop-btn{height:37px;font-size:14px} }
+.ship-card{position:relative}
+@media(max-height:800px) and (min-height:741px){ .hero-orb{width:96px;height:96px} }
 </style>
 </head>
 <body>
+<!-- Diamante Neon (Cristal Neon): formato classico de diamante lapidado,
+     facetas gelo/ciano com reflexo magenta, contorno e brilho neon.
+     Referenciado por todos os .ncry da pagina e dos textos em JS. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ncryDiamond" viewBox="0 0 72 60">
+      <!-- coroa (topo reto do diamante) -->
+      <polygon points="20,7 36,7 28,23 14,23" fill="#f4feff"/>
+      <polygon points="36,7 52,7 58,23 44,23" fill="#d9f7ff"/>
+      <polygon points="36,7 44,23 28,23" fill="#fbe7ff"/>
+      <polygon points="20,7 14,23 6,23" fill="#7dd3fc"/>
+      <polygon points="52,7 66,23 58,23" fill="#f0abfc"/>
+      <!-- pavilhao (ponta de baixo), faceta a faceta -->
+      <polygon points="6,23 14,23 36,55" fill="#0284c7"/>
+      <polygon points="14,23 28,23 36,55" fill="#22d3ee"/>
+      <polygon points="28,23 44,23 36,55" fill="#bae6fd"/>
+      <polygon points="44,23 58,23 36,55" fill="#e879f9"/>
+      <polygon points="58,23 66,23 36,55" fill="#a21caf"/>
+      <!-- linhas das facetas -->
+      <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.3" stroke-linejoin="round">
+        <path d="M6 23h60M20 7l-6 16 22 32M52 7l6 16-22 32M36 7l-8 16 8 32 8-32-8-16"/>
+      </g>
+      <!-- contorno neon -->
+      <polygon points="20,7 52,7 66,23 36,55 6,23" fill="none" stroke="#ff2dc4" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- faiscas de diamante -->
+      <path d="M57 2l1.7 4.6L63.3 8.3l-4.6 1.7L57 14.6l-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#ffffff"/>
+      <path d="M13 12l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#ffffff" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
 <!-- SPLASH DE ABERTURA: a guerra perto do buraco negro Gargântua.
      Fica na tela até o jogador tocar/clicar; só então revela o menu,
      que usa esta mesma imagem como fundo. -->
@@ -604,8 +777,9 @@ button.hero-pill{font:inherit;color:inherit}
       <span class="pd-lvl" id="pieceDurLvl">Nv.0</span>
     </div>
     <!-- Botões DENTRO da tela: Míssil canto inferior esquerdo, Dobra
-         centralizada embaixo, Pausa canto inferior direito (Curar ao
-         lado dela). Microfone fica no HUD, abaixo do escudo. -->
+         centralizada embaixo, Curar no cantinho do ladinho da Dobra
+         (à direita dela) e Pausa no canto inferior direito.
+         Microfone fica no HUD, abaixo do escudo. -->
     <div class="inside-actions">
       <button class="ibtn yellow" id="bombBtnIn" aria-label="Míssil">🚀<span class="txt"> Míssil</span> <span id="bombMini">3</span></button>
       <button class="ibtn warp-control" id="warpBtnIn" aria-label="Dobra espacial: segure, arraste para mirar e solte para teleportar" title="Dobra espacial: segure, arraste para mirar e solte para teleportar — a chegada solta um pulso EMP que desativa projéteis ao redor">🌀<span class="txt"> Dobra</span></button>
@@ -655,6 +829,10 @@ button.hero-pill{font:inherit;color:inherit}
             <span class="daily-note" id="dailyInfo">Carregando desafio de hoje…</span>
           </button>
         </div>
+        <div class="menu-shop-row">
+          <button class="menu-shop-btn shop" id="shopBtn" type="button">🛒 Loja <span><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b id="mainCrystals" style="color:#ff8ae2">0</b></span></button>
+          <button class="menu-shop-btn pass" id="passBtn" type="button">🎟️ Passe de Batalha <span id="mainPassLevel">Nv. 1/10</span></button>
+        </div>
         <p class="tap-hint">👆 Toque num modo pra escolher sua nave e jogar</p>
         <button class="owner-entry" id="ownerEntryBtn" type="button">🔒 Área do dono</button>
       </div>
@@ -668,6 +846,7 @@ button.hero-pill{font:inherit;color:inherit}
         <div class="menu-ships" id="menuShipList" role="group" aria-label="Escolha sua nave"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:center">
           <button class="btn btn-yellow" id="hangarBtn" style="height:44px">🛠️ Abrir Hangar — <span id="menuCoins">0</span> 🪙</button>
+          <button class="btn btn-pink" id="shipShopBtn" type="button" style="height:44px">🛒 Loja / Passe</button>
           <canvas id="menuShipPreview" width="116" height="84" aria-hidden="true"></canvas>
           <span style="font-size:13px;color:var(--muted);font-weight:700" id="menuShipLabel">Nave: Interceptor</span>
         </div>
@@ -706,20 +885,24 @@ button.hero-pill{font:inherit;color:inherit}
     <div class="overlay hidden" id="hangarOverlay">
       <div class="overlay-box" style="max-width:680px;text-align:left">
         <h2 style="text-align:center">🛠️ Hangar</h2>
-        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Recorde salvo: <b id="hangarBest">0</b><span id="hangarBestName"></span> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
+        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Cristais Neon: <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b style="color:#ff5ce1;text-shadow:0 0 10px rgba(255,0,200,.8)" id="hangarCrystals">0</b> • Recorde salvo: <b id="hangarBest">0</b><span id="hangarBestName"></span> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
         <div class="menu-step" style="margin-top:6px">🏆 Ranking deste aparelho — os 10 maiores recordes locais, com o nome de quem fez</div>
         <div class="hangar-records" id="hangarRecords"><span class="rec-empty">Nenhum recorde registrado ainda. Bata o recorde e digite seu nome no fim da partida!</span></div>
         <div class="menu-step" style="margin-top:6px">Suas naves — cada uma com arma e habilidade própria</div>
         <div class="hangar-grid" id="shipList"></div>
         <div class="menu-step">Cor da nave</div>
         <div class="color-row" id="colorList"></div>
-        <div class="menu-step">Melhorias permanentes (valem pra sempre)</div>
+        <div class="menu-step">🛠️ Melhorias permanentes — pagas com moedas 🪙 (valem pra sempre)</div>
+        <p style="font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0">Valem pra sempre, com qualquer nave.</p>
         <div id="permList"></div>
+        <div class="menu-step" style="color:#ff8ae2;text-shadow:0 0 12px rgba(255,0,200,.55)"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — pagas com Cristais Neon</div>
+        <p style="font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0">Bônus especiais, valem pra sempre.</p>
+        <div id="permListCrystals"></div>
         <div class="menu-step">Companheiro</div>
         <div class="upg-row"><div><b>🤖 Drone companheiro</b><span id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn">Comprar</button></div>
         <div class="menu-step" style="margin-top:14px">💾 Backup do progresso — arquivo .TXT</div>
         <div class="backup-box">
-          <p>Baixe um arquivo <b>.TXT</b> com todo o seu progresso (ranking, moedas, naves, cores e melhorias). Guarde ele onde quiser: se um dia o save deste aparelho se perder numa atualização, é só <b>importar o arquivo</b> aqui que tudo volta — ranking, moedas e progresso.</p>
+          <p>Baixe um arquivo <b>.TXT</b> com todo o seu progresso (ranking, moedas, cristais, passe, naves, cores e melhorias). Guarde ele onde quiser: se um dia o save deste aparelho se perder numa atualização, é só <b>importar o arquivo</b> aqui que tudo volta — ranking, moedas e progresso.</p>
           <div class="backup-row">
             <button class="btn btn-primary" id="exportSaveBtn" type="button">⬇ Exportar save (.TXT)</button>
             <button class="btn btn-ghost" id="importSaveBtn" type="button">⬆ Importar save (.TXT)</button>
@@ -728,6 +911,89 @@ button.hero-pill{font:inherit;color:inherit}
           <div class="backup-status" id="backupStatus" role="status"></div>
         </div>
         <div style="text-align:center;margin-top:16px"><button class="btn btn-primary" id="hangarCloseBtn" style="height:48px">✓ Voltar ao menu</button></div>
+      </div>
+    </div>
+
+    <!-- PROTOTIPO: LOJA + PASSE DE BATALHA + NAVES NOVAS
+         Pra testar como vai ficar na Play Store. Nenhum pagamento real:
+         o checkout e simulado e os Cristais Neon sao so do prototipo.
+         Fica FORA do startOverlay (mesma regra do Hangar/upgrade). -->
+    <div class="overlay hidden" id="shopOverlay">
+      <div class="overlay-box shop-box">
+        <div class="shop-head">
+          <h2>🛒 Loja &amp; Passe</h2>
+          <div class="shop-balances">
+            <span class="shop-bal coins">🪙 <b id="shopCoins">0</b></span>
+            <span class="shop-bal crystals"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b id="shopCrystals">0</b> Cristais Neon</span>
+          </div>
+        </div>
+        <div class="proto-banner">🧪 <b>Protótipo pra teste:</b> nenhum pagamento de verdade é feito aqui — a tela de compra é simulada. Quando o jogo for publicado na <b>Play Store</b>, as compras usariam o pagamento do Google Play (cartão, Pix etc.).</div>
+        <div class="shop-tabs" role="tablist" aria-label="Loja, passe de batalha e naves novas">
+          <button class="shop-tab active" id="tabBtnLoja" type="button" role="tab">🛒 Loja</button>
+          <button class="shop-tab" id="tabBtnPasse" type="button" role="tab">🎟️ Passe</button>
+          <button class="shop-tab" id="tabBtnNaves" type="button" role="tab">🚀 Naves novas</button>
+          <button class="shop-exit" id="shopExitBtn" type="button" aria-label="Sair da loja e voltar ao menu">✕ Sair</button>
+        </div>
+
+        <section class="shop-section" id="tabLoja">
+          <div id="starterOffer"></div>
+          <div class="shop-sec-title crystal-title"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Cristais Neon — moeda da loja</div>
+          <div class="pack-grid" id="crystalPacks"></div>
+          <div class="shop-sec-title">⭐ Ofertas</div>
+          <div id="shopOffers"></div>
+          <div class="shop-sec-title">🛠️ Melhorias permanentes — pagas com moedas 🪙</div>
+          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px">Valem <b>pra sempre</b>, com qualquer nave.</p>
+          <div id="permListShop"></div>
+          <div class="shop-sec-title crystal-title"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — pagas com Cristais Neon</div>
+          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px">Bônus <b>especiais</b>, valem <b>pra sempre</b>.</p>
+          <div id="permListShopCrystals"></div>
+          <p style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;margin:14px 2px 0">Moedas 🪙 você ganha jogando; Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> servem pras naves novas, melhorias Neon e conversão em moedas.</p>
+        </section>
+
+        <section class="shop-section" id="tabPasse" hidden>
+          <div class="pass-hero">
+            <h3>🎟️ Passe de Batalha — Temporada 1: Gargântua</h3>
+            <p>Jogue, vença ondas e chefões e complete as missões do dia pra ganhar <b>XP do Passe</b> e subir de nível. Cada nível tem recompensa <b>grátis</b> — e quem tiver o <b>Premium</b> resgata também a fileira dourada, com a nave exclusiva <b>🌅 Aurora</b> no nível 10.</p>
+            <div class="pass-xp-row"><span class="lvl" id="passLevelText">Nível 1 de 10</span><span id="passXpText">0 XP</span></div>
+            <div class="pass-bar"><i id="passBarFill" style="width:0%"></i></div>
+            <div class="pass-premium-row" id="passPremiumRow"></div>
+          </div>
+          <div class="shop-sec-title">📅 Missões de hoje</div>
+          <div id="passMissions"></div>
+          <div class="shop-sec-title">🎁 Recompensas por nível</div>
+          <div id="passTiers"></div>
+          <div class="proto-test">
+            <b>🧪 Controles de teste do protótipo</b>
+            <p>Só pra você testar rápido sem precisar jogar horas: ganhe XP na hora ou zere o protótipo (cristais, passe e naves novas) pra testar de novo do começo. Isso não existiria na versão da Play Store.</p>
+            <div class="row">
+              <button class="btn btn-ghost" id="protoTestXpBtn" type="button">🧪 Testar: +200 XP do Passe</button>
+              <button class="btn btn-ghost" id="protoResetBtn" type="button">↺ Zerar protótipo</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="shop-section" id="tabNaves" hidden>
+          <p style="font-size:14.5px;line-height:1.45;margin:10px 2px 0;color:#c7cff5">Três naves novas pra testar de verdade na partida: compre com <b><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Cristais Neon</b> (ou resgate no Passe), equipe e jogue. Elas também aparecem na escolha de nave e no Hangar.</p>
+          <div id="protoShipList"></div>
+          <div style="text-align:center;margin-top:14px"><button class="btn btn-yellow" id="shopHangarBtn" type="button" style="height:46px">🛠️ Ver todas as naves no Hangar</button></div>
+        </section>
+
+        <div style="text-align:center;margin-top:18px"><button class="btn btn-primary" id="shopCloseBtn" type="button" style="height:50px;padding:0 30px">✓ Voltar ao menu</button></div>
+      </div>
+    </div>
+
+    <!-- Checkout SIMULADO (protótipo): imita a telinha de compra da
+         Play Store, mas nenhum pagamento real acontece. -->
+    <div id="checkoutOverlay" hidden role="dialog" aria-label="Compra simulada do protótipo">
+      <div class="checkout-box">
+        <div class="co-store">▶ Google Play — compra simulada</div>
+        <div class="co-icon" id="checkoutIcon"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg></div>
+        <h3 id="checkoutTitle">Pacote de Cristais</h3>
+        <p class="co-desc" id="checkoutDesc"></p>
+        <div class="co-price" id="checkoutPrice">R$ 0,00</div>
+        <div class="co-note">🧪 Protótipo: <b>nenhum pagamento real</b> será feito e nenhum cartão é pedido. Na Play Store, esta telinha seria a compra oficial do Google Play.</div>
+        <button class="co-pay" id="checkoutPayBtn" type="button">Simular pagamento</button>
+        <button class="co-cancel" id="checkoutCancelBtn" type="button">Cancelar</button>
       </div>
     </div>
 
@@ -752,7 +1018,7 @@ button.hero-pill{font:inherit;color:inherit}
           <div class="record-list" id="rankList" aria-label="Ranking local de recordes"></div>
         </section>
         <div class="backup-box">
-          <p>Não perca seu ranking numa atualização: baixe o save em <b>.TXT</b> e importe de volta quando precisar (restaura ranking, moedas, naves e melhorias).</p>
+          <p>Não perca seu ranking numa atualização: baixe o save em <b>.TXT</b> e importe de volta quando precisar (restaura ranking, moedas, cristais, passe, naves e melhorias).</p>
           <div class="backup-row">
             <button class="btn btn-primary" id="exportSaveBtn2" type="button">⬇ Exportar save (.TXT)</button>
             <button class="btn btn-ghost" id="importSaveBtn2" type="button">⬆ Importar save (.TXT)</button>
@@ -812,7 +1078,7 @@ button.hero-pill{font:inherit;color:inherit}
         </div>
         <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou, no menu inicial, tocar no modo e escolher a nave na tela seguinte. A troca vale a partir da próxima partida.</p>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira abre um <b>portal espiral</b> no destino (energia convergindo pra ele, pilar de luz e a nave <b>carregando</b> com brilho e anel contraindo) e, ao teleportar, a nave <b>implode num redemoinho violeta</b> deixando um <b>fantasma dela</b> se desfazendo, cruza uma <b>fenda de energia</b> com filamentos tremulando e <b>explode em luz ciano</b> na chegada — o amigo também vê o teleporte bonito na sua nave — e a chegada solta um <b>⚡ pulso eletromagnético (EMP)</b> que <b>desativa os projéteis inimigos num raio ao redor</b> (tiro comum, laser, gelo, pesado, fragmento, míssil anti-escudo e até a lança perfurante morrem no pulso, e <b>mina inimiga dentro do raio desliga sem explodir</b>) — na mira, o <b>círculo tracejado ciano</b> mostra o raio e marca os projéteis que vão ser desativados, então dá pra dobrar pra dentro da chuva de tiros e limpar a área — e a nave <b>fica no destino</b> mesmo com o dedo de movimento ainda segurando a tela (não volta pro dedo; arraste a partir dali pra controlar de onde ela parou) • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Rota Solar ☀️🪐:</b> as <b>primeiras 24 ondas</b> são a <b>saída do nosso Sistema Solar</b>, na ordem do Sol pra fora, com <b>cenário novo a cada 2 ondas</b> — cada parada dura <b>2 ondas</b>: ☀️ <b>Sol</b> (grandão, pulsando) → 🪨 <b>Mercúrio</b> craterado → 🟠 <b>Vênus</b> dourado (chefão na onda 5!) → 🌍 <b>Terra</b> azul com a Lua → 🔴 <b>Marte</b> (chefão na onda 10!) → ☄️ <b>Cinturão de Asteroides</b> cheio de rochas → 🟤 <b>Júpiter</b> com a Grande Mancha Vermelha e suas luas → 🪐 <b>Saturno</b> e seus anéis (chefão na onda 15!) → 🔵 <b>Urano</b> deitado, com anéis em pé → 🔷 <b>Netuno</b> azul profundo (chefão na onda 20!) → ❄️ <b>Cinturão de Kuiper</b>, com Plutão e seu coração de gelo → 🚀 <b>Saída do Sistema Solar</b>, com a Via Láctea e uma sonda tipo Voyager. O <b>Sol ao fundo vai encolhendo</b> a cada parada, os <b>pontinhos no canto da tela</b> mostram onde você está na rota, e cada parada é anunciada na tela. <b>Da onda 25 em diante</b> você já saiu: entram as <b>galáxias</b> (cenário novo <b>a cada 2 ondas</b>, em <b>todos os modos</b> — planetas com anéis, de lava, gasosos listrados, nebulosas e estrelas coloridas, asteroides e estrelas cadentes) e o <b>Gargântua</b> reina <b>grandão no meio da tela</b>, com o disco dourado passando atrás e na frente do buraco negro, jatos de luz nos polos, detritos orbitando e galáxias espirais distantes. São 5 cenários de galáxia que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida — enquanto ele cura, gera um <b>🛡️ campo de força</b> em volta dos dois que <b>absorve qualquer dano</b>: tiro comum, perfurante, anti-escudo, contato, mina e raio morrem na bolha (com ondulação no impacto), inimigo comum nem entra — bate e é empurrado pra fora — e o campo fica de pé um instante depois do revive pra proteger a volta. É só ficar pertinho e curar sem medo! Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Cura guardada 💚 (solo):</b> você começa a partida com <b>3 curas</b> (guarda até 5) — toque no botão do <b>coração 💚</b> (ou tecla <b>Q</b>) pra usar uma e recuperar <b>+30 de vida</b> na hora, com o efeito de cura verde. O <b>numerozinho verde no botão</b> mostra quantas restam, e com a vida cheia ele <b>não gasta</b> a cura. Pegar um <b>coração ❤️ com a vida cheia</b> guarda <b>+1 cura</b> pra usar depois. E <b>a cada onda nova os corações recarregam</b>: as curas guardadas <b>voltam pra 3</b> (se você tiver mais que 3 guardadas, mantém as suas) — gastou tudo numa onda, na próxima já tem cura de novo. E a nave já <b>começa a partida acima do botão de Dobra</b>, sem ficar escondida atrás dele</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (bolha suave com energia fluindo entre as naves, regenera o escudo dos dois). Se um cair, durante o resgate ele vira o <b>campo de força</b> que absorve qualquer dano (ver Co-op). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s — e <b>recarrega a cada onda nova</b>, igual aos corações do solo)</li><li><b>Escudo de matéria escura da Titã 🔴:</b> é <b>vermelho escuro com brilho</b> e <b>separado do escudo normal</b> (ciano, dos itens) — cada um tem sua própria barra no topo. Ele é <b>só frontal</b> (o arco vermelho escuro brilhando na frente da nave), bloqueia <b>um golpe por vez</b> (450ms pra se recompor) e é o <b>único que defende os mísseis anti-escudo</b> do Lançador. Ele se <b>regenera sozinho</b> depois de alguns segundos sem bloquear; item e upgrade de escudo enchem só o escudo normal ciano, que protege em todas as direções (inclusive costas e lados da Titã)</li><li><b>Recordes 🏆🌐:</b> seu recorde local é gravado <b>durante a partida</b> e no fim do jogo, salvo só neste aparelho. No fim da partida, digite seu nome pra registrar o recorde local e <b>enviar a pontuação ao ranking global compartilhado</b> (nome e pontos ficam visíveis pra todos os jogadores). Mesmo sem bater o recorde local, dá pra enviar aquela pontuação ao global. Toque nas pílulas <b>Local</b> e <b>Global</b> do menu pra ver os dois Top 10</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo normal</b>, acertando direto a vida — só o <b>escudo de matéria escura da Titã</b> consegue defendê-los, se vierem pela frente dela — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Perfurador 🗡️:</b> o inimigo <b>violeta com uma lança</b> só aparece nos <b>níveis mais altos (da onda 11 em diante, ainda na Rota Solar, no Cinturão de Asteroides)</b> e fica mais comum conforme você avança. Ele paira no alto, <b>carrega a lança com uma mira tracejada</b> apontada pra você e dispara o <b>disparo perfurante</b>: <b>dano alto</b> que <b>atravessa o escudo normal, o escudo de matéria escura da Titã e a própria nave</b>, seguindo reto — no co-op, pode acertar os dois se ficarem alinhados! Nenhum escudo comum segura: a defesa é <b>sair da mira</b> (ou uma Dobra) enquanto ele carrega — as exceções são o <b>🛡️ campo de força</b> do resgate em dupla, que absorve até o perfurante enquanto o aliado caído é curado, e o <b>⚡ pulso EMP da Dobra</b>, que desativa a lança se ela estiver no raio quando você reaparecer, e a cadência dele é lenta de propósito. O perfurante não sai crítico, mas o dano na vida desgasta a durabilidade da peça de arma como qualquer golpe que fura os escudos (e um perfurante cheio pode quebrar a peça do topo de uma vez); o <b>Refletir Projétil 🪞</b> ainda pode devolvê-lo</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo e míssil que cair vale ouro, então não desperdice! <b>Exceção: os corações ❤️ de vida caem bem mais</b> (mais de 3x mais que antes) e, ao pegar um, a nave ganha um <b>efeito de cura verde 💚</b>: coração verde pulsante, anéis expandindo, coraçõezinhos subindo e a linha do batimento</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Peças de Arma 🧲🔫:</b> cada melhoria de arma é uma <b>peça que cai dos inimigos (10% de chance; chefão garante uma)</b> e <b>voa como imã</b> pra sua nave, <b>acoplando na nave</b> (a aparência da nave <b>não muda</b>): canhões laterais, canhão central, bobina de Tesla, pods de minas, tubos de míssil de fogo e potência máxima. Toda nave começa com <b>1 tiro</b>: a 1ª peça sobe pra <b>2 tiros</b>, a 2ª pra <b>3 tiros (máx.)</b>, a 3ª dá aos 3 tiros um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza — e a 6ª peça dá a <b>potência máxima 👑</b>, fortalecendo míssil de fogo, raio e minas. ⚠️ <b>Durabilidade das peças 🔫:</b> a <b>barra fininha na lateral da tela</b> (centralizada, um segmentinho colorido por peça) mostra a durabilidade dos upgrades da arma — ela <b>só aparece depois que você pega a primeira peça</b>. Se um golpe passar dos escudos e acertar a <b>vida</b> da nave, ele <b>desgasta a peça do topo</b> — a barrinha desce conforme o dano e pisca quando está quase quebrando; quando a durabilidade <b>zera</b>, a peça <b>quebra em estilhaços</b> e a arma volta <b>1 nível</b> (perde aquela melhoria). Golpe segurado pelo escudo normal ou pelo de matéria escura <b>não desgasta nada</b>, e um golpe gigante quebra no máximo <b>1 peça</b> de cada vez. No co-op o nível é compartilhado, então dano na vida de qualquer uma das naves quebra a peça das duas. Não deixe a peça sair da tela: ela é atraída como imã quando você chega perto! A nave ficou <b>bem maior</b> e continua com a <b>mesma aparência</b> em todos os níveis de arma — dá pra ver casco, asas e cabine o tempo todo.</li><li><b>Upgrades em drop ⬆️:</b> <b>não tem mais menu de escolha entre uma onda e outra</b> — todos os upgrades que ficavam naquele menu agora <b>caem dos inimigos</b> durante a onda: <b>🔫 Dano +25%</b>, <b>⚡ Cadência +20%</b>, <b>🚀 Velocidade +15%</b>, <b>❤️ Vida Máxima +25</b> (cura 25), <b>🛡️ Escudo normal +40</b>, <b>🚀 +2 Mísseis</b>, <b>🧲 Ímã de Itens</b>, <b>💥 Dano Crítico</b> (+8% de chance e +35% de dano crítico; você já começa com 5% e x1,5) e <b>🪞 Refletir Projétil</b> (+10% de chance, até 50%, devolve o tiro inimigo mirado no inimigo mais próximo, sem te causar dano — vale até pro míssil anti-escudo). Cada um cai como um <b>medalhão brilhante com o nome escrito embaixo</b>, com <b>5% de chance por inimigo destruído</b> (o <b>chefão garante um</b>, além da peça de arma, e se <b>20 inimigos</b> morrerem sem cair nenhum, o próximo garante um) e <b>voa como ímã</b> pra sua nave quando você chega perto — é só encostar pra pegar, sem parar o jogo. <b>Cada upgrade tem um efeito próprio ao pegar</b> (visual e som): dano explode em espinhos laranja, crítico estoura numa estrela, cadência solta raios, velocidade sobe setas, vida sobe cruzes verdes, escudo fecha uma bolha, mísseis decolam, ímã pulsa arcos magnéticos e refletir gira um prisma — e a <b>peça de arma</b> tem o dela, bem diferente: uma <b>implosão magnética hexagonal</b> contraindo sobre a nave quando acopla. Os que têm teto (crítico, refletir, cadência, velocidade, ímã e escudo cheio) <b>param de cair</b> quando chegam no máximo. Entre uma onda e outra há só um <b>respiro rapidinho</b> pra recolher o que caiu, e a próxima onda já começa. Seus valores de crítico e refletir ficam aqui na pausa</li><li><b>Escalada:</b> os inimigos ficam <b>um pouco mais difíceis a cada onda</b>: +4% de vida e dano (acumulando), um pouco mais rápidos e atirando um pouco mais rápido — por isso pegar as peças de arma importa! Eles também têm <b>dano crítico 💥</b> (o tiro/contato pode sair <b>laranja, maior e com dano multiplicado</b> — chance e multiplicador crescem a cada onda e galáxia) e <b>defesa crítica 🛡️</b> (chance de <b>anular o bônus do seu crítico</b>, com aviso na tela; Tanque e chefão defendem mais)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior). <b>Ataques novos por galáxia:</b> conforme você avança, o chefão desbloqueia ataques que entram no rodízio — <b>Galáxia 2: 🌀 Rajada Espiral</b>, <b>Galáxia 3: 🚀 Míssil Anti-Escudo</b> perseguidor, <b>Galáxia 4: ⭕ Anel Duplo</b> e <b>Galáxia 5: ☄️ Chuva de Fragmentos</b> caindo sobre você; da 6ª em diante eles voltam mais fortes e mais rápidos, o leque de tiros cresce e o tiro mirado entra da 3ª galáxia</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Hangar:</b> moedas 🪙 das batalhas compram naves, cores e melhorias permanentes — tudo fica salvo neste aparelho</li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira abre um <b>portal espiral</b> no destino (energia convergindo pra ele, pilar de luz e a nave <b>carregando</b> com brilho e anel contraindo) e, ao teleportar, a nave <b>implode num redemoinho violeta</b> deixando um <b>fantasma dela</b> se desfazendo, cruza uma <b>fenda de energia</b> com filamentos tremulando e <b>explode em luz ciano</b> na chegada — o amigo também vê o teleporte bonito na sua nave — e a chegada solta um <b>⚡ pulso eletromagnético (EMP)</b> que <b>desativa os projéteis inimigos num raio ao redor</b> (tiro comum, laser, gelo, pesado, fragmento, míssil anti-escudo e até a lança perfurante morrem no pulso, e <b>mina inimiga dentro do raio desliga sem explodir</b>) — na mira, o <b>círculo tracejado ciano</b> mostra o raio e marca os projéteis que vão ser desativados, então dá pra dobrar pra dentro da chuva de tiros e limpar a área — e a nave <b>fica no destino</b> mesmo com o dedo de movimento ainda segurando a tela (não volta pro dedo; arraste a partir dali pra controlar de onde ela parou) • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Rota Solar ☀️🪐:</b> as <b>primeiras 24 ondas</b> são a <b>saída do nosso Sistema Solar</b>, na ordem do Sol pra fora, com <b>cenário novo a cada 2 ondas</b> — cada parada dura <b>2 ondas</b>: ☀️ <b>Sol</b> (grandão, pulsando) → 🪨 <b>Mercúrio</b> craterado → 🟠 <b>Vênus</b> dourado (chefão na onda 5!) → 🌍 <b>Terra</b> azul com a Lua → 🔴 <b>Marte</b> (chefão na onda 10!) → ☄️ <b>Cinturão de Asteroides</b> cheio de rochas → 🟤 <b>Júpiter</b> com a Grande Mancha Vermelha e suas luas → 🪐 <b>Saturno</b> e seus anéis (chefão na onda 15!) → 🔵 <b>Urano</b> deitado, com anéis em pé → 🔷 <b>Netuno</b> azul profundo (chefão na onda 20!) → ❄️ <b>Cinturão de Kuiper</b>, com Plutão e seu coração de gelo → 🚀 <b>Saída do Sistema Solar</b>, com a Via Láctea e uma sonda tipo Voyager. O <b>Sol ao fundo vai encolhendo</b> a cada parada, os <b>pontinhos no canto da tela</b> mostram onde você está na rota, e cada parada é anunciada na tela. <b>Da onda 25 em diante</b> você já saiu: entram as <b>galáxias</b> (cenário novo <b>a cada 2 ondas</b>, em <b>todos os modos</b> — planetas com anéis, de lava, gasosos listrados, nebulosas e estrelas coloridas, asteroides e estrelas cadentes) e o <b>Gargântua</b> reina <b>grandão no meio da tela</b>, com o disco dourado passando atrás e na frente do buraco negro, jatos de luz nos polos, detritos orbitando e galáxias espirais distantes. São 5 cenários de galáxia que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida — enquanto ele cura, gera um <b>🛡️ campo de força</b> em volta dos dois que <b>absorve qualquer dano</b>: tiro comum, perfurante, anti-escudo, contato, mina e raio morrem na bolha (com ondulação no impacto), inimigo comum nem entra — bate e é empurrado pra fora — e o campo fica de pé um instante depois do revive pra proteger a volta. É só ficar pertinho e curar sem medo! Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Cura guardada 💚 (solo):</b> você começa a partida com <b>3 curas</b> (guarda até 5) — toque no botão do <b>coração 💚</b>, no <b>cantinho ao lado do botão de Dobra</b> (ou tecla <b>Q</b>) pra usar uma e recuperar <b>+30 de vida</b> na hora (mais, se você tiver a melhoria permanente 💚 <b>Cura</b>, até +70), com o efeito de cura verde. O <b>numerozinho verde no botão</b> mostra quantas restam, e com a vida cheia ele <b>não gasta</b> a cura. Pegar um <b>coração ❤️ com a vida cheia</b> guarda <b>+1 cura</b> pra usar depois. E <b>a cada onda nova os corações recarregam</b>: as curas guardadas <b>voltam pra 3</b> — ou mais, com a melhoria Neon 💚 <b>Corações Neon</b>, até 5 (se você tiver mais guardadas que isso, mantém as suas) — gastou tudo numa onda, na próxima já tem cura de novo. E a nave já <b>começa a partida acima do botão de Dobra</b>, sem ficar escondida atrás dele</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (bolha suave com energia fluindo entre as naves, regenera o escudo dos dois). Se um cair, durante o resgate ele vira o <b>campo de força</b> que absorve qualquer dano (ver Co-op). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s — e <b>recarrega a cada onda nova</b>, igual aos corações do solo)</li><li><b>Escudo de matéria escura da Titã 🔴:</b> é <b>vermelho escuro com brilho</b> e <b>separado do escudo normal</b> (ciano, dos itens) — cada um tem sua própria barra no topo. Ele é <b>só frontal</b> (o arco vermelho escuro brilhando na frente da nave), bloqueia <b>um golpe por vez</b> (450ms pra se recompor) e é o <b>único que defende os mísseis anti-escudo</b> do Lançador. Ele se <b>regenera sozinho</b> depois de alguns segundos sem bloquear; item e upgrade de escudo enchem só o escudo normal ciano, que protege em todas as direções (inclusive costas e lados da Titã)</li><li><b>Recordes 🏆🌐:</b> seu recorde local é gravado <b>durante a partida</b> e no fim do jogo, salvo só neste aparelho. No fim da partida, digite seu nome pra registrar o recorde local e <b>enviar a pontuação ao ranking global compartilhado</b> (nome e pontos ficam visíveis pra todos os jogadores). Mesmo sem bater o recorde local, dá pra enviar aquela pontuação ao global. Toque nas pílulas <b>Local</b> e <b>Global</b> do menu pra ver os dois Top 10</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo normal</b>, acertando direto a vida — só o <b>escudo de matéria escura da Titã</b> consegue defendê-los, se vierem pela frente dela — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Perfurador 🗡️:</b> o inimigo <b>violeta com uma lança</b> só aparece nos <b>níveis mais altos (da onda 11 em diante, ainda na Rota Solar, no Cinturão de Asteroides)</b> e fica mais comum conforme você avança. Ele paira no alto, <b>carrega a lança com uma mira tracejada</b> apontada pra você e dispara o <b>disparo perfurante</b>: <b>dano alto</b> que <b>atravessa o escudo normal, o escudo de matéria escura da Titã e a própria nave</b>, seguindo reto — no co-op, pode acertar os dois se ficarem alinhados! Nenhum escudo comum segura: a defesa é <b>sair da mira</b> (ou uma Dobra) enquanto ele carrega — as exceções são o <b>🛡️ campo de força</b> do resgate em dupla, que absorve até o perfurante enquanto o aliado caído é curado, e o <b>⚡ pulso EMP da Dobra</b>, que desativa a lança se ela estiver no raio quando você reaparecer, e a cadência dele é lenta de propósito. O perfurante não sai crítico, mas o dano na vida desgasta a durabilidade da peça de arma como qualquer golpe que fura os escudos (e um perfurante cheio pode quebrar a peça do topo de uma vez); o <b>Refletir Projétil 🪞</b> ainda pode devolvê-lo</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo e míssil que cair vale ouro, então não desperdice! <b>Exceção: os corações ❤️ de vida caem bem mais</b> (mais de 3x mais que antes) e, ao pegar um, a nave ganha um <b>efeito de cura verde 💚</b>: coração verde pulsante, anéis expandindo, coraçõezinhos subindo e a linha do batimento</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Peças de Arma 🧲🔫:</b> cada melhoria de arma é uma <b>peça que cai dos inimigos (10% de chance; chefão garante uma)</b> e <b>voa como imã</b> pra sua nave, <b>acoplando na nave</b> (a aparência da nave <b>não muda</b>): canhões laterais, canhão central, bobina de Tesla, pods de minas, tubos de míssil de fogo e potência máxima. Toda nave começa com <b>1 tiro</b>: a 1ª peça sobe pra <b>2 tiros</b>, a 2ª pra <b>3 tiros (máx.)</b>, a 3ª dá aos 3 tiros um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza — e a 6ª peça dá a <b>potência máxima 👑</b>, fortalecendo míssil de fogo, raio e minas. ⚠️ <b>Durabilidade das peças 🔫:</b> a <b>barra fininha na lateral da tela</b> (centralizada, um segmentinho colorido por peça) mostra a durabilidade dos upgrades da arma — ela <b>só aparece depois que você pega a primeira peça</b>. Se um golpe passar dos escudos e acertar a <b>vida</b> da nave, ele <b>desgasta a peça do topo</b> — a barrinha desce conforme o dano e pisca quando está quase quebrando; quando a durabilidade <b>zera</b>, a peça <b>quebra em estilhaços</b> e a arma volta <b>1 nível</b> (perde aquela melhoria). Golpe segurado pelo escudo normal ou pelo de matéria escura <b>não desgasta nada</b>, e um golpe gigante quebra no máximo <b>1 peça</b> de cada vez. No co-op o nível é compartilhado, então dano na vida de qualquer uma das naves quebra a peça das duas. Não deixe a peça sair da tela: ela é atraída como imã quando você chega perto! A nave ficou <b>bem maior</b> e continua com a <b>mesma aparência</b> em todos os níveis de arma — dá pra ver casco, asas e cabine o tempo todo.</li><li><b>Upgrades em drop ⬆️:</b> <b>não tem mais menu de escolha entre uma onda e outra</b> — todos os upgrades que ficavam naquele menu agora <b>caem dos inimigos</b> durante a onda: <b>🔫 Dano +25%</b>, <b>⚡ Cadência +20%</b>, <b>🚀 Velocidade +15%</b>, <b>❤️ Vida Máxima +25</b> (cura 25), <b>🛡️ Escudo normal +40</b>, <b>🚀 +2 Mísseis</b>, <b>🧲 Ímã de Itens</b>, <b>💥 Dano Crítico</b> (+8% de chance e +35% de dano crítico; você já começa com 5% e x1,5) e <b>🪞 Refletir Projétil</b> (+10% de chance, até 50%, devolve o tiro inimigo mirado no inimigo mais próximo, sem te causar dano — vale até pro míssil anti-escudo). Cada um cai como um <b>medalhão brilhante com o nome escrito embaixo</b>, com <b>5% de chance por inimigo destruído</b> (o <b>chefão garante um</b>, além da peça de arma, e se <b>20 inimigos</b> morrerem sem cair nenhum, o próximo garante um) e <b>voa como ímã</b> pra sua nave quando você chega perto — é só encostar pra pegar, sem parar o jogo. <b>Cada upgrade tem um efeito próprio ao pegar</b> (visual e som): dano explode em espinhos laranja, crítico estoura numa estrela, cadência solta raios, velocidade sobe setas, vida sobe cruzes verdes, escudo fecha uma bolha, mísseis decolam, ímã pulsa arcos magnéticos e refletir gira um prisma — e a <b>peça de arma</b> tem o dela, bem diferente: uma <b>implosão magnética hexagonal</b> contraindo sobre a nave quando acopla. Os que têm teto (crítico, refletir, cadência, velocidade, ímã e escudo cheio) <b>param de cair</b> quando chegam no máximo. Entre uma onda e outra há só um <b>respiro rapidinho</b> pra recolher o que caiu, e a próxima onda já começa. Seus valores de crítico e refletir ficam aqui na pausa</li><li><b>Escalada:</b> os inimigos ficam <b>um pouco mais difíceis a cada onda</b>: +4% de vida e dano (acumulando), um pouco mais rápidos e atirando um pouco mais rápido — por isso pegar as peças de arma importa! Eles também têm <b>dano crítico 💥</b> (o tiro/contato pode sair <b>laranja, maior e com dano multiplicado</b> — chance e multiplicador crescem a cada onda e galáxia) e <b>defesa crítica 🛡️</b> (chance de <b>anular o bônus do seu crítico</b>, com aviso na tela; Tanque e chefão defendem mais)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior). <b>Ataques novos por galáxia:</b> conforme você avança, o chefão desbloqueia ataques que entram no rodízio — <b>Galáxia 2: 🌀 Rajada Espiral</b>, <b>Galáxia 3: 🚀 Míssil Anti-Escudo</b> perseguidor, <b>Galáxia 4: ⭕ Anel Duplo</b> e <b>Galáxia 5: ☄️ Chuva de Fragmentos</b> caindo sobre você; da 6ª em diante eles voltam mais fortes e mais rápidos, o leque de tiros cresce e o tiro mirado entra da 3ª galáxia</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Melhorias permanentes 🛠️🪙:</b> no <b>Hangar</b> e na aba <b>Loja</b>, pagas com as <b>moedas que você ganha jogando</b> — sobem de nível (preço maior a cada nível) e valem <b>pra sempre</b>, com qualquer nave: 🔫 <b>Dano</b> +8%/nível, ❤️ <b>Blindagem</b> +15 de vida/nível, ⚡ <b>Cadência</b> 7% mais rápido/nível, 💨 <b>Propulsão</b> +4% de velocidade/nível, 🛡️ <b>Escudo</b> começa a partida com +10 de escudo normal/nível, 💥 <b>Crítico</b> +2% de chance/nível, 💚 <b>Cura</b> a cura guardada recupera +8 de vida/nível (30 → 70), 🌀 <b>Dobra</b> recarrega 8% mais rápido/nível, 🧲 <b>Ímã</b> +18 de alcance/nível, 🚀 <b>Arsenal</b> +1 míssil inicial/nível (máx. 3) e 🪙 <b>Fortuna</b> +10% de moedas ganhas/nível. Quase todas vão até o nível 5.</li><li><b>Melhorias permanentes Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>:</b> também no <b>Hangar</b> e na aba <b>Loja</b>, mas pagas com <b style="color:#ff5ce1">Cristais Neon</b> (pacotes e Passe) — bônus especiais, pra sempre: 🪞 <b>Prisma Neon</b> +3% de chance de refletir projétil/nível, 💥 <b>Fúria Neon</b> +0,15x de dano crítico/nível, ⚡ <b>Pulso Neon</b> raio do pulso EMP da Dobra +15%/nível, 🔫 <b>Liga Neon</b> peças de arma com +30% de durabilidade/nível, 🚀 <b>Ogiva Neon</b> +15% de dano do míssil/nível e 💚 <b>Corações Neon</b> +1 cura guardada ao começar e na recarga de cada onda/nível (máx. 2, de 3 até 5). Tudo fica salvo neste aparelho e no backup .TXT</li><li><b>Hangar:</b> moedas 🪙 das batalhas também compram naves, cores e o drone — tudo fica salvo neste aparelho</li><li><b>Loja 🛒 e Passe de Batalha 🎟️:</b> no menu inicial (e na escolha de nave) — a <b>Loja</b> tem pacotes de <b>Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg></b> (agora um <b style="color:#ff5ce1">diamante com brilho neon</b>, fazendo jus ao nome), pacote iniciante, conversão de cristais em moedas e as <b>melhorias permanentes pagas com moedas 🪙 e com Cristais Neon</b> (as mesmas do Hangar); o <b>Passe</b> (Temporada 1: Gargântua) tem <b>10 níveis</b>: vença ondas (+30 XP, chefão +90), complete as <b>missões do dia</b> e resgate recompensas <b>grátis</b> e da fileira <b>Premium 👑</b> (cores com prévia na sua nave, cristais, moedas e as naves <b>🐝 Vespa</b> e <b>🌅 Aurora</b>). As naves novas <b>Vespa</b> (120 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) e <b>Eclipse</b> (260 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) também estão na escolha de nave e no Hangar. ⚠️ Nesta versão a compra é <b>simulada</b> (protótipo): nenhum pagamento real é feito — na Play Store usaria o pagamento do Google Play</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> voa na sua direção e te caça pela tela</div><div class="legend-row"><span class="dot" style="background:#ff5252;color:#ff5252"></span><b>Lançador</b> mísseis anti-escudo (ignoram o escudo normal; só o escudo de matéria escura da Titã defende) • <span class="dot" style="background:#00ffc8;color:#00ffc8"></span><b>Laser</b> lasers de dano alto</div><div class="legend-row"><span class="dot" style="background:#e879f9;color:#e879f9"></span><b>Perfurador</b> 🗡️ da onda 11 em diante: disparo perfurante atravessa escudos e a nave, dano alto — desvie da mira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo normal (ciano) &nbsp; 🔴 Escudo de matéria escura da Titã &nbsp; ⭐ Tiro rápido &nbsp; 🚀 +1 Míssil</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -948,6 +1214,7 @@ var SHIP_SCALE=1.55, SHIP_R=18, SHIP_MARGIN_X=32, SHIP_MARGIN_Y=38;
    recupera 30 de vida. Coracao pego com a vida cheia vira +1 guardada.
    Em dupla o mesmo botao continua sendo o raio que cura o amigo. */
 var HEAL_START=3, HEAL_MAX=5, HEAL_AMOUNT=30;
+function healStartTarget(){ return Math.min(HEAL_MAX,HEAL_START+permLvl('nheals')); } /* Coracoes Neon: +1 cura inicial/recarga por nivel */
 /* POSICAO INICIAL DA NAVE (pedido do Wesley): nasce centralizada ACIMA
    do botao de Dobra, sem ficar escondida atras dele. A conta usa a
    altura real da tela: topo do botao (12px do fundo + altura dele,
@@ -961,7 +1228,7 @@ function shipStartY(){
  var y=H-(24+btnH)*scale-54;
  return Math.max(SHIP_MARGIN_Y+60,Math.min(H-90,y));
 }
-var player={x:450,y:530,r:SHIP_R,hp:100,maxHp:100,shield:0,titanShield:0,titanShieldMax:35,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,weaponLevel:0,pieceDurs:[0,0,0,0,0,0],partPopUntil:0,bombs:3,heals:HEAL_START,warpCd:0,warpFxUntil:0,magnet:90,rapidUntil:0,invUntil:0,downed:false,critChance:0.05,critMult:1.5,reflectChance:0,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
+var player={x:450,y:530,r:SHIP_R,hp:100,maxHp:100,shield:0,titanShield:0,titanShieldMax:35,speed:4.6,damage:12,fireRate:160,lastShot:0,multishot:1,weaponLevel:0,pieceDurs:[0,0,0,0,0,0],partPopUntil:0,bombs:3,heals:HEAL_START,healAmount:HEAL_AMOUNT,warpCd:0,warpFxUntil:0,magnet:90,rapidUntil:0,invUntil:0,downed:false,critChance:0.05,critMult:1.5,reflectChance:0,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
 var bullets=[], ebullets=[], enemies=[], particles=[], powerups=[], floats=[], blasts=[], missiles=[], fireMissiles=[], mines=[], hostileMines=[], arcs=[], strikes=[], warps=[], rings=[], pickupFx=[];
 /* ===== DOBRA ESPACIAL (substitui o Dash) =====
    Nao e mais um botao de impulso: o jogador SEGURA o analogico de Dobra,
@@ -974,7 +1241,7 @@ var WARP_MAX_DIST=240, WARP_MIN_MAG=0.18, WARP_BASE_CD=1700, WARP_PHANTOM_CD=115
    anti-escudo e ate a lanca perfurante morrem no pulso, e mina inimiga
    dentro do raio desliga sem explodir. Na mira, o circulo tracejado
    mostra o raio e marca os projeteis que vao ser desativados. */
-var WARP_EMP_RADIUS=160;
+function empRadius(){ return Math.round(160*(1+permLvl('nemp')*0.15)); } /* Pulso Neon: +15% de raio por nivel */
 var warpAim={active:false,source:'',pointerId:null,dx:0,dy:-1,mag:0,tx:450,ty:290,valid:false};
 /* ===== Estado do cooperativo (definido no bloco multiplayer no fim do script) ===== */
 var coop={enabled:false,isHost:false,peer:null,conn:null,remoteId:null,connected:false,voiceOn:false,localStream:null,call:null,lastSend:0,lastState:0,started:false};
@@ -1713,18 +1980,45 @@ var SHIPS=[
  {id:'interceptor',name:'⚡ Interceptor',desc:'Rápida e ágil, cadência alta. Ideal pra desviar e atacar sem parar.',speed:1.18,dmg:0.85,rate:0.9,shots:1,hp:0,shield:0,cost:0,ability:'Velocidade + cadência'},
  {id:'titan',name:'🛡️ Titã',desc:'Lenta e pesada, tiro forte e escudo de MATÉRIA ESCURA vermelho escuro com brilho, frontal, separado do escudo normal ciano: ele se regenera sozinho e é o único que defende os mísseis anti-escudo — mas só o que vem pela frente, um golpe por vez.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:300,ability:'Tiro forte + escudo de matéria escura'},
  {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, a Dobra recarrega rápido e o ímã é maior. Ótima com o drone.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:180,ability:'Dobra rápida + ímã'},
- {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. A nave dos recordes.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:600,ability:'Dano alto'}
+ {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. A nave dos recordes.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:600,ability:'Dano alto'},
+ {id:'vespa',name:'🐝 Vespa',desc:'Pequena, nervosa e rapidíssima: a maior cadência do jogo, já nasce com +10% de chance de crítico e 1 míssil extra. Em troca, tem pouca vida — é pra quem desvia bem.',speed:1.28,dmg:0.75,rate:0.78,shots:1,hp:-10,shield:0,cost:120,currency:'crystals',isNew:true,ability:'Cadência extrema + crítico'},
+ {id:'eclipse',name:'🌑 Eclipse',desc:'Nave sombria de dano pesado: crítico que dói de verdade (dano x2,0) e escudo normal reforçado de fábrica. Lenta no gatilho, brutal no impacto.',speed:0.98,dmg:1.35,rate:1.08,shots:1,hp:20,shield:25,cost:260,currency:'crystals',isNew:true,ability:'Crítico pesado + escudo'},
+ {id:'aurora',name:'🌅 Aurora',desc:'A nave lendária do Passe de Batalha: rápida, forte, com escudo e ímã grande — equilíbrio de campeã em tudo, sem ponto fraco.',speed:1.08,dmg:1.25,rate:0.92,shots:1,hp:25,shield:15,cost:0,currency:'pass',isNew:true,ability:'Equilíbrio lendário + ímã'}
 ];
 var SHIP_COLORS=[
  {id:'cyan',name:'Ciano',hex:'#00e5ff',cost:0},{id:'pink',name:'Rosa',hex:'#ff2d78',cost:80},{id:'lime',name:'Lima',hex:'#a6ff00',cost:80},{id:'gold',name:'Ouro',hex:'#ffd60a',cost:150},{id:'violet',name:'Violeta',hex:'#b388ff',cost:150}
 ];
+/* Cristal Neon: diamante classico lapidado com brilho neon (symbol
+   #ncryDiamond no topo do body), pra usar nos textos montados em JS. */
+var NCRY='<svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>';
+/* Melhorias permanentes pagas com MOEDAS (pedido do Wesley): ficam no
+   Hangar e na aba Loja, sobem de nivel (preco = base x nivel seguinte)
+   e valem pra sempre, com qualquer nave. cur(lvl) = bonus atual. */
 var PERM_DEFS=[
- {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano por nível (máx. 5)',base:120},
- {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima por nível (máx. 5)',base:120},
- {id:'rate',name:'⚡ Cadência permanente',desc:'Atire 7% mais rápido por nível (máx. 5)',base:140}
+ {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano/nível',base:120,max:5,cur:function(l){return '+'+(l*8)+'% dano';}},
+ {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima/nível',base:120,max:5,cur:function(l){return '+'+(l*15)+' vida máxima';}},
+ {id:'rate',name:'⚡ Cadência permanente',desc:'Tiros 7% mais rápidos/nível',base:140,max:5,cur:function(l){return 'tiros '+(l*7)+'% mais rápidos';}},
+ {id:'speed',name:'💨 Propulsão permanente',desc:'+4% de velocidade/nível',base:100,max:5,cur:function(l){return '+'+(l*4)+'% velocidade';}},
+ {id:'shield',name:'🛡️ Escudo permanente',desc:'+10 de escudo inicial/nível',base:110,max:5,cur:function(l){return '+'+(l*10)+' escudo inicial';}},
+ {id:'crit',name:'💥 Crítico permanente',desc:'+2% de crítico/nível',base:160,max:5,cur:function(l){return '+'+(l*2)+'% crítico';}},
+ {id:'heal',name:'💚 Cura permanente',desc:'+8 na cura guardada/nível',base:130,max:5,cur:function(l){return 'cura de '+(30+l*8);}},
+ {id:'warp',name:'🌀 Dobra permanente',desc:'Recarga da Dobra −8%/nível',base:150,max:5,cur:function(l){return 'recarga −'+Math.round((1-Math.pow(0.92,l))*100)+'%';}},
+ {id:'magnet',name:'🧲 Ímã permanente',desc:'+18 de alcance do ímã/nível',base:90,max:5,cur:function(l){return '+'+(l*18)+' alcance do ímã';}},
+ {id:'missiles',name:'🚀 Arsenal permanente',desc:'+1 míssil inicial/nível',base:180,max:3,cur:function(l){return '+'+l+(l===1?' míssil inicial':' mísseis iniciais');}},
+ {id:'coins',name:'🪙 Fortuna permanente',desc:'+10% de moedas/nível',base:200,max:5,cur:function(l){return '+'+(l*10)+'% moedas';}},
+ /* Melhorias Neon: pagas com CRISTAIS NEON (pedido do Wesley), bonus
+    especiais diferentes dos de moedas. currency:'crystals' = saldo de
+    cristais; sem currency = moedas. */
+ {id:'nreflect',name:'🪞 Prisma Neon',desc:'+3% de refletir projétil/nível',base:35,max:5,currency:'crystals',cur:function(l){return '+'+(l*3)+'% refletir';}},
+ {id:'ncritdmg',name:'💥 Fúria Neon',desc:'+0,15x de dano crítico/nível',base:40,max:5,currency:'crystals',cur:function(l){return '+'+(l*0.15).toFixed(2).replace('.',',')+'x de dano crítico';}},
+ {id:'nemp',name:'⚡ Pulso Neon',desc:'Raio do EMP +15%/nível',base:30,max:5,currency:'crystals',cur:function(l){return 'EMP +'+(l*15)+'%';}},
+ {id:'npieces',name:'🔫 Liga Neon',desc:'Durabilidade das peças +30%/nível',base:35,max:5,currency:'crystals',cur:function(l){return 'peças +'+(l*30)+'%';}},
+ {id:'nmissile',name:'🚀 Ogiva Neon',desc:'Dano do míssil +15%/nível',base:40,max:5,currency:'crystals',cur:function(l){return 'míssil +'+(l*15)+'%';}},
+ {id:'nheals',name:'💚 Corações Neon',desc:'+1 cura guardada/nível',base:60,max:2,currency:'crystals',cur:function(l){return (3+l)+' curas';}}
 ];
+function permLvl(id){ return (save.perm&&save.perm[id])||0; }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0},drone:false,daily:{},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0},coinBank:0,drone:false,daily:{},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -1744,8 +2038,9 @@ function applySaveObject(p){
  save.unlockedColors=Array.isArray(p.unlockedColors)?p.unlockedColors.filter(function(id){ return colorIds.indexOf(id)>=0; }):['cyan'];
  if(save.unlockedColors.indexOf('cyan')<0) save.unlockedColors.unshift('cyan');
  if(save.unlockedColors.indexOf(save.color)<0) save.color='cyan';
- save.perm={dmg:0,hp:0,rate:0};
- if(p.perm&&typeof p.perm==='object'){ PERM_DEFS.forEach(function(def){ save.perm[def.id]=Math.min(5,Math.max(0,parseInt(p.perm[def.id],10)||0)); }); }
+ save.perm={};
+ PERM_DEFS.forEach(function(def){ save.perm[def.id]=(p.perm&&typeof p.perm==='object')?Math.min(def.max||5,Math.max(0,parseInt(p.perm[def.id],10)||0)):0; });
+ var cb=parseFloat(p.coinBank); save.coinBank=(isFinite(cb)&&cb>0&&cb<1)?cb:0; /* fracao de moeda do bonus Fortuna */
  save.drone=!!p.drone;
  save.daily=(p.daily&&typeof p.daily==='object'&&!Array.isArray(p.daily))?p.daily:{};
  return true;
@@ -1784,6 +2079,9 @@ function finalizeScoreRecord(){
     bate o recorde local. O envio so acontece quando o jogador confirma
     o nome na tela de fim de jogo. */
  pendingGlobalRecord=finalScore>0?{score:finalScore,wave:wave,mode:gameMode,date:todayKey(),submitted:false,submitting:false,key:null,entry:null}:null;
+ /* Passe de Batalha: XP pela pontuacao da partida */
+ lastPassXpGain=Math.min(80,Math.floor(finalScore/40));
+ if(lastPassXpGain>0) addPassXP(lastPassXpGain);
  persistSave();
  return isNew;
 }
@@ -2301,7 +2599,7 @@ function phaseDotsHTML(w,done){
 }
 
 function weaponShots(lvl){ return Math.min(3,1+lvl); }
-function upgradeWeapon(p){ p.weaponLevel=(p.weaponLevel||0)+1; if(!p.pieceDurs) p.pieceDurs=[0,0,0,0,0,0]; p.pieceDurs[p.weaponLevel-1]=PIECE_DUR_MAX; p.multishot=weaponShots(p.weaponLevel); updatePieceDurBar(); if(p.weaponLevel===1) showToast('🧲🔫 Canhões laterais acoplados! Agora são 2 tiros!'); else if(p.weaponLevel===2) showToast('🧲🔫 Canhão central acoplado! 3 tiros!'); else if(p.weaponLevel===3) showToast('🧲⚡ Bobina de Tesla acoplada! RAIO ELÉTRICO entre os disparos!'); else if(p.weaponLevel===4) showToast('🧲💣 Pods de minas acoplados! Minas de proximidade!'); else if(p.weaponLevel===5) showToast('🧲🔥 Tubos de míssil acoplados! MINI-MÍSSIL DE FOGO com dano contínuo!'); else if(p.weaponLevel>=6) showToast('🧲👑 Potência máxima! Míssil de fogo, raio e minas mais fortes!'); }
+function upgradeWeapon(p){ p.weaponLevel=(p.weaponLevel||0)+1; if(!p.pieceDurs) p.pieceDurs=[0,0,0,0,0,0]; p.pieceDurs[p.weaponLevel-1]=pieceDurMax(); p.multishot=weaponShots(p.weaponLevel); updatePieceDurBar(); if(p.weaponLevel===1) showToast('🧲🔫 Canhões laterais acoplados! Agora são 2 tiros!'); else if(p.weaponLevel===2) showToast('🧲🔫 Canhão central acoplado! 3 tiros!'); else if(p.weaponLevel===3) showToast('🧲⚡ Bobina de Tesla acoplada! RAIO ELÉTRICO entre os disparos!'); else if(p.weaponLevel===4) showToast('🧲💣 Pods de minas acoplados! Minas de proximidade!'); else if(p.weaponLevel===5) showToast('🧲🔥 Tubos de míssil acoplados! MINI-MÍSSIL DE FOGO com dano contínuo!'); else if(p.weaponLevel>=6) showToast('🧲👑 Potência máxima! Míssil de fogo, raio e minas mais fortes!'); }
 /* ===== PEÇAS DE ARMA (pedido do Wesley) =====
    Cada melhoria de arma é uma PEÇA física que CAI dos inimigos (10% de chance por inimigo destruído
    — era 22%, depois 15%; o Wesley pediu pra diminuir os drops; chefão garante uma), voa como IMÃ
@@ -2324,7 +2622,8 @@ var PIECE_COLORS=['','#00e5ff','#38bdf8','#22d3ee','#fbbf24','#ff6b1a','#ffd60a'
 var PIECE_NAMES=['','Canhões Laterais','Canhão Central','Bobina de Tesla','Pods de Minas','Tubos de Míssil de Fogo','Potência Máxima'];
 function pieceColor(lvl){ return PIECE_COLORS[Math.max(1,Math.min(6,lvl||1))]; }
 var PIECE_DROP_CHANCE=0.10; /* 10% por inimigo destruído (chefão garante) — era 15%, Wesley pediu pra diminuir os drops */
-var PIECE_DUR_MAX=30; /* durabilidade de cada peça: 30 de dano na VIDA pra quebrar a do topo */
+var PIECE_DUR_MAX=30; /* durabilidade base de cada peça: 30 de dano na VIDA pra quebrar a do topo */
+function pieceDurMax(){ return Math.round(PIECE_DUR_MAX*(1+permLvl('npieces')*0.30)); } /* Liga Neon: +30% de durabilidade por nivel */
 /* Quebra a peça mais recente (arma volta 1 nível) com estilhaços na cor
    dela, anéis, aviso com o nome da peça e som de metal quebrando.
    holder = nave que tomou o dano na vida (player ou remote no co-op);
@@ -2336,7 +2635,7 @@ var PIECE_DUR_MAX=30; /* durabilidade de cada peça: 30 de dano na VIDA pra queb
 function damageWeaponPieces(holder,dmg){
  var lvl=player.weaponLevel||0;
  if(lvl<=0 || !(dmg>0)) return false;
- if(!player.pieceDurs) player.pieceDurs=[PIECE_DUR_MAX,PIECE_DUR_MAX,PIECE_DUR_MAX,PIECE_DUR_MAX,PIECE_DUR_MAX,PIECE_DUR_MAX];
+ if(!player.pieceDurs){ var pdm=pieceDurMax(); player.pieceDurs=[pdm,pdm,pdm,pdm,pdm,pdm]; }
  player.pieceDurs[lvl-1]-=dmg;
  var bar=document.getElementById('pieceDurBar');
  if(bar){ bar.classList.remove('hit'); void bar.offsetWidth; bar.classList.add('hit'); }
@@ -2359,7 +2658,7 @@ function updatePieceDurBar(){
  for(var i=0;i<segs.length;i++){
    var sl=parseInt(segs[i].getAttribute('data-lvl'),10);
    var fill=segs[i].firstElementChild;
-   var pct= sl<=lvl ? Math.max(0,Math.min(100,(durs[sl-1]===undefined?PIECE_DUR_MAX:durs[sl-1])/PIECE_DUR_MAX*100)) : 0;
+   var pct= sl<=lvl ? Math.max(0,Math.min(100,(durs[sl-1]===undefined?pieceDurMax():durs[sl-1])/pieceDurMax()*100)) : 0;
    fill.style.height=pct+'%';
    fill.style.background=pieceColor(sl);
    fill.style.boxShadow=pct>0?('0 0 6px '+pieceColor(sl)):'none';
@@ -2397,6 +2696,15 @@ function drawShipDetails(c){
  c.beginPath(); c.moveTo(0,-31); c.quadraticCurveTo(8.5,-8,6.5,14); c.lineTo(4.5,26); c.lineTo(-4.5,26); c.lineTo(-6.5,14); c.quadraticCurveTo(-8.5,-8,0,-31); c.closePath(); c.fill();
  c.strokeStyle='rgba(0,0,0,.28)'; c.lineWidth=2;
  [-1,1].forEach(function(sg){ c.beginPath(); c.moveTo(sg*11,0); c.lineTo(sg*22,17); c.stroke(); });
+}
+/* Identidade das naves novas da Loja/Passe, desenhada sobre o casco
+   (ctx ja transladado pra nave, coordenadas do casco maior):
+   Vespa listrada com ferrao, Eclipse com o anel do eclipse na cabine
+   e Aurora com o halo dourado do amanhecer. */
+function drawShipIdentity(c,id,owned){
+ if(id==='vespa'){ c.strokeStyle=owned?'rgba(26,20,0,.75)':'rgba(90,95,120,.6)'; c.lineWidth=4.5; c.beginPath(); c.moveTo(-8,6); c.lineTo(8,6); c.moveTo(-6,15); c.lineTo(6,15); c.stroke(); c.fillStyle=owned?'#ffd60a':'#aab1cc'; c.beginPath(); c.moveTo(-3.7,28); c.lineTo(0,39); c.lineTo(3.7,28); c.closePath(); c.fill(); }
+ else if(id==='eclipse'){ c.beginPath(); c.arc(0,-6,17,0,7); c.strokeStyle=owned?'rgba(179,136,255,.95)':'rgba(160,170,200,.45)'; c.lineWidth=4; if(owned){c.shadowColor='#7c3aed'; c.shadowBlur=14;} c.stroke(); c.shadowBlur=0; c.fillStyle=owned?'#1b1035':'#565d7d'; c.beginPath(); c.arc(0,-6,11.5,0,7); c.fill(); }
+ else if(id==='aurora'){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=owned?0.5:0.18; var ag=c.createRadialGradient(0,-22,3,0,-22,46); ag.addColorStop(0,'rgba(255,214,10,.95)'); ag.addColorStop(0.55,'rgba(255,110,64,.45)'); ag.addColorStop(1,'rgba(255,45,120,0)'); c.fillStyle=ag; c.beginPath(); c.arc(0,-22,46,0,7); c.fill(); c.restore(); c.strokeStyle=owned?'rgba(255,214,10,.9)':'rgba(180,185,205,.4)'; c.lineWidth=3; c.beginPath(); c.arc(0,-22,20,Math.PI*1.08,Math.PI*1.92); c.stroke(); }
 }
 /* A peça caindo: módulo de metal com o símbolo do próximo nível, anel
    magnético tracejado girando e plaquinha "ARMA Nv.X" — dá pra ver de
@@ -2765,7 +3073,7 @@ function resetGame(){
  var sd=shipDef();
  var baseHp=100+sd.hp+save.perm.hp*15;
  var startY=shipStartY(); /* nave nasce acima do botao de Dobra */
- player={x:W/2,y:startY,r:SHIP_R,hp:baseHp,maxHp:baseHp,shield:(sd.id==='titan'?0:sd.shield),titanShield:(sd.id==='titan'?sd.shield:0),titanShieldMax:(sd.id==='titan'?sd.shield:35),speed:4.6*sd.speed,damage:12*sd.dmg*(1+save.perm.dmg*0.08),fireRate:160*sd.rate*Math.pow(0.93,save.perm.rate),lastShot:0,multishot:1,weaponLevel:0,pieceDurs:[0,0,0,0,0,0],partPopUntil:0,mineTimer:1400,fireMissileTimer:500,bombs:3,heals:HEAL_START,warpCd:0,warpFxUntil:0,magnet:(sd.id==='phantom'?150:90),rapidUntil:0,invUntil:0,downed:false,fusionUntil:0,lastWeapon:'',lastWeaponAt:0,healCdUntil:0,critChance:0.05,critMult:1.5,reflectChance:0,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
+ player={x:W/2,y:startY,r:SHIP_R,hp:baseHp,maxHp:baseHp,shield:Math.min(100,(sd.id==='titan'?0:sd.shield)+permLvl('shield')*10),titanShield:(sd.id==='titan'?sd.shield:0),titanShieldMax:(sd.id==='titan'?sd.shield:35),speed:4.6*sd.speed*(1+permLvl('speed')*0.04),damage:12*sd.dmg*(1+save.perm.dmg*0.08),fireRate:160*sd.rate*Math.pow(0.93,save.perm.rate),lastShot:0,multishot:1,weaponLevel:0,pieceDurs:[0,0,0,0,0,0],partPopUntil:0,mineTimer:1400,fireMissileTimer:500,bombs:(sd.id==='vespa'?4:3)+permLvl('missiles'),heals:healStartTarget(),healAmount:HEAL_AMOUNT+permLvl('heal')*8,warpCd:0,warpFxUntil:0,magnet:((sd.id==='phantom'||sd.id==='aurora')?150:90)+permLvl('magnet')*18,rapidUntil:0,invUntil:0,downed:false,fusionUntil:0,lastWeapon:'',lastWeaponAt:0,healCdUntil:0,critChance:(sd.id==='vespa'?0.15:(sd.id==='eclipse'?0.10:0.05))+permLvl('crit')*0.02,critMult:(sd.id==='eclipse'?2.0:(sd.id==='vespa'?1.8:1.5))+permLvl('ncritdmg')*0.15,reflectChance:permLvl('nreflect')*0.03,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
  cancelWarpAim();
  if(gameMode==='diario' && dailySeed()%4===3) player.shield+=30;
  runCoins=0; drone.x=W/2-68; drone.y=startY; drone.lastShot=0; healBeam=0;
@@ -2948,7 +3256,7 @@ function useSoloHeal(){
  if((player.heals||0)<=0){ showToast('💚 Sem curas guardadas — recarrega na próxima onda (ou pegue um coração ❤️ com a vida cheia)'); beep(220,0.12,'sine',0.04); return; }
  if(player.hp>=player.maxHp){ showToast('💚 Vida cheia — guarde a cura pra quando precisar'); return; }
  player.heals--; player.healCdUntil=now+1200;
- var healed=Math.min(HEAL_AMOUNT,player.maxHp-player.hp); player.hp+=healed;
+ var healed=Math.min(player.healAmount||HEAL_AMOUNT,player.maxHp-player.hp); player.hp+=healed;
  spawnPickupFx('heart',player.x,player.y,'#39ff6a','player');
  addRing(player.x,player.y,'#39ff6a',72,3.5);
  addFloat(player.x,player.y-64,'+'+Math.round(healed)+' 💚 CURA','#39ff6a',{size:18});
@@ -2965,8 +3273,8 @@ function rechargeHearts(){
  var hb=document.getElementById('healBtnIn');
  function pulseBtn(){ if(hb){ hb.classList.remove('heal-pulse'); void hb.offsetWidth; hb.classList.add('heal-pulse'); } }
  if(playStyle==='solo'||!coop.enabled){
-   if((player.heals||0)>=HEAL_START) return; /* ja tem 3+ guardadas: nada a recarregar */
-   player.heals=HEAL_START;
+   if((player.heals||0)>=healStartTarget()) return; /* ja tem o suficiente guardadas: nada a recarregar */
+   player.heals=healStartTarget();
    addFloat(player.x,player.y-64,'💚 Corações recarregados! ('+player.heals+')','#39ff6a',{size:16});
    addRing(player.x,player.y,'#39ff6a',64,3);
    pulseBtn(); beep(880,0.1,'sine',0.04); beep(1174,0.12,'sine',0.04);
@@ -3101,7 +3409,13 @@ function dropPowerup(x,y,src){ if(src) minerDeathDrop(src); /* Mineiro destruido
    if(upg){ powerups.push({x:(isBossDrop?x+30:x+(Math.random()*28-14)),y:y,r:15,kind:'upg:'+upg.id,vy:1.25,t:0,mvx:0,mvy:0}); killsSinceUpgradeDrop=0; }
  }
  var r=Math.random(); if(r>0.12) return; /* Chance de drop comum de 12% — a pedido do Wesley: menos itens caindo, cada um vale mais. EXCECAO: o coracao (heart) teve o peso aumentado de 1 pra 4 (pedido do Wesley), entao ele cai ~2,7% por inimigo destruido, mais de 3x mais que antes (~0,8%); tridente (triple) e bomba continuam raros */ var table=[['shield',3],['rapid',3],['laser',3],['coin',3],['heart',4],['bomb',1],['triple',1]]; var tot=0; for(var i=0;i<table.length;i++) tot+=table[i][1]; var roll=Math.random()*tot, k='coin'; for(var j=0;j<table.length;j++){ roll-=table[j][1]; if(roll<=0){ k=table[j][0]; break; } } powerups.push({x:x,y:y,r:13,kind:k,vy:1.4,t:0}); }
-function gainCoins(n){ var m=(gameMode==='diario'&&dailyInfo().doubleCoins)?2:1; runCoins+=n*m; save.coins+=n*m; persistSave(); var mc=document.getElementById('menuCoins'); if(mc) mc.textContent=save.coins; }
+function gainCoins(n){ var m=(gameMode==='diario'&&dailyInfo().doubleCoins)?2:1;
+ /* Fortuna permanente: +10% de moedas por nivel. A fracao fica guardada
+    no coinBank (salvo junto) pra bonus pequeno nao se perder no arredondamento. */
+ save.coinBank=(save.coinBank||0)+n*m*(1+permLvl('coins')*0.10);
+ var whole=Math.floor(save.coinBank+1e-9); save.coinBank-=whole;
+ if(whole>0){ runCoins+=whole; save.coins+=whole; ensureProto(); save.proto.stats.coins+=whole; }
+ persistSave(); var mc=document.getElementById('menuCoins'); if(mc) mc.textContent=save.coins; }
 /* Dano de TODOS os inimigos aumentado em 10% (tiro, contato e chefao) — a pedido do Wesley */
 var ENEMY_DMG_MUL=1.10;
 /* ===== ESCUDO DE MATÉRIA ESCURA DA TITÃ: VERMELHO e SEPARADO =====
@@ -3213,6 +3527,7 @@ function gameOver(){
  if(coop.enabled && coop.isHost && coop.conn && coop.connected){ try{ coop.conn.send({t:'over',score:score,wave:wave}); }catch(e){} }
  var isNewRec=finalizeScoreRecord(); renderHangar(); updateMenuUI();
  document.getElementById('finalStats').innerHTML='Você fez <b style="color:#ffd60a">'+Math.round(score)+' pontos</b>, chegou na <b>'+(gameMode==='campanha' ? (placeLabel(wave)+', fase '+phaseOf(wave)+' de '+PHASES_PER_GALAXY) : gameMode==='diario' ? ('onda '+wave+' do Desafio do Dia') : ('onda '+wave))+'</b> e sobreviveu <b>'+Math.floor(timeAlive/1000)+'s</b>.<br>🪙 Moedas nesta partida: <b style="color:#ffd60a">'+runCoins+'</b> (total no Hangar: '+save.coins+')<br>🏆 Recorde salvo: '+save.best+' pontos'+(save.bestName?(' — '+escName(save.bestName)):'')+'.'+(gameMode==='diario'?'<br>📅 Seu melhor hoje: '+(save.daily[todayKey()]||0)+' pontos — compare com sua dupla!':'');
+ if(lastPassXpGain>0) document.getElementById('finalStats').innerHTML+='<br>🎟️ Passe de Batalha: <b style="color:#7df3ff">+'+lastPassXpGain+' XP</b> nesta partida (nível '+passLevel()+'/10) — resgate as recompensas no menu.';
  setupRecordPanel(isNewRec);
  document.getElementById('overOverlay').classList.remove('hidden');
 }
@@ -3283,7 +3598,8 @@ function triggerBlast(cx,cy){
  addRing(cx,cy,'#ffffff',BOMB_RADIUS*0.66,2); addRing(cx,cy,'#ff6b1a',BOMB_RADIUS,4);
  explode(cx,cy,'#ffd60a',30);
  var killed=[];
- enemies.forEach(function(e){ if(Math.hypot(e.x-cx,e.y-cy)<=BOMB_RADIUS+e.r){ e.hp-=MISSILE_DMG; e.flash=70; if(e.hp<=0) killed.push(e); else addDmgFloat(e.x, e.y-e.r-4, MISSILE_DMG, '#ffd60a'); } });
+ var mDmg=Math.round(MISSILE_DMG*(1+permLvl('nmissile')*0.15)); /* Ogiva Neon */
+ enemies.forEach(function(e){ if(Math.hypot(e.x-cx,e.y-cy)<=BOMB_RADIUS+e.r){ e.hp-=mDmg; e.flash=70; if(e.hp<=0) killed.push(e); else addDmgFloat(e.x, e.y-e.r-4, mDmg, '#ffd60a'); } });
  killed.forEach(function(e){ explode(e.x,e.y,e.color,16); score+=e.score*combo; addFloat(e.x,e.y,'+'+Math.round(e.score*combo),'#ffd60a'); dropPowerup(e.x,e.y,e); });
  if(killed.length) enemies=enemies.filter(function(e){ return killed.indexOf(e)<0; });
  ebullets=ebullets.filter(function(b){ return Math.hypot(b.x-cx,b.y-cy)>BOMB_RADIUS; });
@@ -3404,7 +3720,7 @@ function empPulse(x,y,opts){
  opts=opts||{};
  var vol=opts.remote?0.6:1, nProj=0, nMine=0, arcN=0;
  ebullets=ebullets.filter(function(b){
-   if(Math.hypot(b.x-x,b.y-y)>WARP_EMP_RADIUS) return true;
+   if(Math.hypot(b.x-x,b.y-y)>empRadius()) return true;
    nProj++;
    if(arcN<14){ arcs.push({x1:x,y1:y,x2:b.x,y2:b.y,life:1}); arcN++; }
    for(var i=0;i<4;i++){ var a=Math.random()*6.28, sp=1+Math.random()*2.4;
@@ -3412,7 +3728,7 @@ function empPulse(x,y,opts){
    return false;
  });
  hostileMines.forEach(function(hm){
-   if(hm.dead || Math.hypot(hm.x-x,hm.y-y)>WARP_EMP_RADIUS) return;
+   if(hm.dead || Math.hypot(hm.x-x,hm.y-y)>empRadius()) return;
    hm.dead=true; nMine++; /* EMP desliga a mina: sem explosao, so faisca e fumacinha */
    if(arcN<16){ arcs.push({x1:x,y1:y,x2:hm.x,y2:hm.y,life:1}); arcN++; }
    explode(hm.x,hm.y,'#67e8f9',8);
@@ -3420,10 +3736,10 @@ function empPulse(x,y,opts){
  });
  hostileMines=hostileMines.filter(function(hm){ return !hm.dead; });
  /* anel do pulso expandindo ate o raio + arcos eletricos radiais */
- addRing(x,y,'#22d3ee',WARP_EMP_RADIUS,4);
- addRing(x,y,'#a78bfa',WARP_EMP_RADIUS*0.72,2.5);
- addRing(x,y,'#ffffff',WARP_EMP_RADIUS*0.45,2);
- for(var k=0;k<10;k++){ var ra=(k/10)*6.28+Math.random()*0.4, rr=WARP_EMP_RADIUS*(0.68+Math.random()*0.32);
+ addRing(x,y,'#22d3ee',empRadius(),4);
+ addRing(x,y,'#a78bfa',empRadius()*0.72,2.5);
+ addRing(x,y,'#ffffff',empRadius()*0.45,2);
+ for(var k=0;k<10;k++){ var ra=(k/10)*6.28+Math.random()*0.4, rr=empRadius()*(0.68+Math.random()*0.32);
    arcs.push({x1:x,y1:y,x2:x+Math.cos(ra)*rr,y2:y+Math.sin(ra)*rr,life:0.85}); }
  for(var m=0;m<22;m++){ var pa=Math.random()*6.28, ps=3.4+Math.random()*3.4;
    particles.push({x:x,y:y,vx:Math.cos(pa)*ps,vy:Math.sin(pa)*ps,life:0.5,decay:0.05,color:m%3===0?'#ffffff':(m%3===1?'#22d3ee':'#a78bfa'),size:1.5+Math.random()*1.3,streak:true,drag:0.92}); }
@@ -3439,7 +3755,7 @@ function empPulse(x,y,opts){
  }
  return nProj+nMine;
 }
-function warpCooldownMax(){ return save.ship==='phantom' ? WARP_PHANTOM_CD : WARP_BASE_CD; }
+function warpCooldownMax(){ return Math.round((save.ship==='phantom' ? WARP_PHANTOM_CD : WARP_BASE_CD)*Math.pow(0.92,permLvl('warp'))); }
 function refreshWarpTarget(){
  if(!warpAim.active) return;
  var dist=warpAim.mag*WARP_MAX_DIST;
@@ -3512,6 +3828,10 @@ function waveCleared(){
    showToast(((wave+1)%5===0 ? '🎉 Onda vencida! A próxima tem CHEFÃO — se prepare!' : '🎉 Onda vencida!')+nxtTxt);
  }
  beep(880,0.12,'sine',0.05); beep(1174,0.14,'sine',0.04);
+ /* Passe de Batalha: XP e missoes do dia ao vencer a onda
+    (solo/anfitriao; o convidado ganha o XP da pontuacao no fim) */
+ ensureProto(); save.proto.stats.waves++; if(isBossWave(wave)) save.proto.stats.bosses++;
+ addPassXP(isBossWave(wave)?90:30);
 }
 
 var lastHudAt=0;
@@ -4068,7 +4388,7 @@ function update(dt,now){
  var bm=document.getElementById('bombMini'); if(bm) bm.textContent=player.bombs;
  var hbHud=document.getElementById('healBtnIn'), hcHud=document.getElementById('healCount');
  if(hbHud&&hcHud){ var soloHeal=(playStyle==='solo'||!coop.enabled); hcHud.hidden=!soloHeal;
-   if(soloHeal){ hcHud.textContent=player.heals||0; hbHud.classList.toggle('empty',(player.heals||0)<=0); hbHud.title='Cura (Q) — usa 1 cura guardada (+'+HEAL_AMOUNT+' de vida). Restam '+(player.heals||0)+' • recarrega a cada onda'; hbHud.setAttribute('aria-label','Usar cura guardada, restam '+(player.heals||0)); }
+   if(soloHeal){ hcHud.textContent=player.heals||0; hbHud.classList.toggle('empty',(player.heals||0)<=0); hbHud.title='Cura (Q) — usa 1 cura guardada (+'+(player.healAmount||HEAL_AMOUNT)+' de vida). Restam '+(player.heals||0)+' • recarrega a cada onda'; hbHud.setAttribute('aria-label','Usar cura guardada, restam '+(player.heals||0)); }
    else { hbHud.classList.remove('empty'); hbHud.title='Raio de cura (Q) — cura o amigo próximo • recarrega a cada onda'; hbHud.setAttribute('aria-label','Raio de cura no amigo'); } }
  var gm=document.getElementById('galaxyMini'), gmt=document.getElementById('galaxyMiniText');
  if(gm&&gmt){
@@ -4309,14 +4629,14 @@ function draw(){
    /* raio do PULSO EMP na chegada: circulo tracejado ciano + projeteis
       inimigos dentro dele marcados (sao os que o pulso vai desativar) */
    ctx.save(); ctx.globalAlpha=wOk?0.10:0.05; ctx.fillStyle='#22d3ee';
-   ctx.beginPath(); ctx.arc(warpAim.tx,warpAim.ty,WARP_EMP_RADIUS,0,7); ctx.fill();
+   ctx.beginPath(); ctx.arc(warpAim.tx,warpAim.ty,empRadius(),0,7); ctx.fill();
    ctx.globalAlpha=wOk?0.55:0.28; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.8; ctx.setLineDash([9,8]);
-   ctx.beginPath(); ctx.arc(warpAim.tx,warpAim.ty,WARP_EMP_RADIUS,0,7); ctx.stroke(); ctx.setLineDash([]);
+   ctx.beginPath(); ctx.arc(warpAim.tx,warpAim.ty,empRadius(),0,7); ctx.stroke(); ctx.setLineDash([]);
    if(wOk){ ctx.globalAlpha=0.9; ctx.strokeStyle='#67e8f9'; ctx.lineWidth=1.8;
-     ebullets.forEach(function(b){ if(Math.hypot(b.x-warpAim.tx,b.y-warpAim.ty)<=WARP_EMP_RADIUS){ ctx.beginPath(); ctx.arc(b.x,b.y,(b.r||5)+6+Math.sin(performance.now()/90)*1.4,0,7); ctx.stroke(); } });
-     hostileMines.forEach(function(hm){ if(!hm.dead && Math.hypot(hm.x-warpAim.tx,hm.y-warpAim.ty)<=WARP_EMP_RADIUS){ ctx.beginPath(); ctx.arc(hm.x,hm.y,22+Math.sin(performance.now()/90)*2,0,7); ctx.stroke(); } }); }
+     ebullets.forEach(function(b){ if(Math.hypot(b.x-warpAim.tx,b.y-warpAim.ty)<=empRadius()){ ctx.beginPath(); ctx.arc(b.x,b.y,(b.r||5)+6+Math.sin(performance.now()/90)*1.4,0,7); ctx.stroke(); } });
+     hostileMines.forEach(function(hm){ if(!hm.dead && Math.hypot(hm.x-warpAim.tx,hm.y-warpAim.ty)<=empRadius()){ ctx.beginPath(); ctx.arc(hm.x,hm.y,22+Math.sin(performance.now()/90)*2,0,7); ctx.stroke(); } }); }
    ctx.globalAlpha=wOk?0.85:0.45; ctx.fillStyle='#a5f3fc'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center';
-   ctx.fillText('⚡ raio do pulso EMP',warpAim.tx,Math.max(14,warpAim.ty-WARP_EMP_RADIUS-8));
+   ctx.fillText('⚡ raio do pulso EMP',warpAim.tx,Math.max(14,warpAim.ty-empRadius()-8));
    ctx.restore(); ctx.globalAlpha=1;
    ctx.globalAlpha=0.28; ctx.fillStyle='#7c3aed'; ctx.beginPath(); ctx.arc(warpAim.tx,warpAim.ty,42+wPulse,0,7); ctx.fill();
    ctx.globalAlpha=0.95; ctx.strokeStyle=wCol; ctx.lineWidth=2.5;
@@ -4446,6 +4766,7 @@ function draw(){
    drawShipDetails(ctx);
    ctx.fillStyle='#eafcff'; ctx.beginPath(); ctx.arc(0,-9,7,0,7); ctx.fill(); ctx.shadowBlur=0;
    ctx.fillStyle='rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(-2.2,-11.5,2.4,0,7); ctx.fill();
+   drawShipIdentity(ctx,save.ship,true);
    ctx.restore();
    // DRONE companheiro desenhado
    if(save.drone && state==='playing'){ ctx.save(); ctx.translate(drone.x,drone.y); ctx.fillStyle='#cfd8ff'; ctx.beginPath(); ctx.arc(0,0,9,0,7); ctx.fill(); ctx.fillStyle='#0a1440'; ctx.beginPath(); ctx.arc(0,-1,4,0,7); ctx.fill(); ctx.strokeStyle='rgba(0,229,255,.7)'; ctx.beginPath(); ctx.arc(0,0,13+Math.sin(performance.now()/200)*1.5,0,7); ctx.stroke(); ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🤖',0,-16); ctx.restore(); }
@@ -4516,6 +4837,7 @@ function draw(){
      ctx.beginPath(); shipShapePath(ctx,remote.ship||'interceptor'); ctx.closePath(); ctx.fill();
      drawShipDetails(ctx);
      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-9,7,0,7); ctx.fill();
+     drawShipIdentity(ctx,remote.ship||'interceptor',true);
      ctx.shadowBlur=0; ctx.fillStyle='#ffb3c9'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('AMIGO',0,-54);
      if(remote.shield>0){ ctx.beginPath(); ctx.arc(0,0,44+Math.sin(performance.now()/200)*2.5,0,7); ctx.strokeStyle='rgba(0,229,255,.55)'; ctx.lineWidth=2; ctx.stroke(); }
      if((remote.titanShield||0)>0){ var rArc=51+Math.sin(performance.now()/200)*2.5; ctx.beginPath(); ctx.arc(0,0,rArc,-Math.PI/2-1.22,-Math.PI/2+1.22); ctx.strokeStyle='rgba(153,27,27,.96)'; ctx.lineWidth=4.5; ctx.shadowColor='#dc2626'; ctx.shadowBlur=20; ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,rArc,-Math.PI/2-1.22,-Math.PI/2+1.22); ctx.strokeStyle='rgba(248,113,113,.9)'; ctx.lineWidth=1.4; ctx.shadowBlur=12; ctx.stroke(); ctx.shadowBlur=0; }
@@ -4642,6 +4964,7 @@ function updateMenuUI(){
  var mnN=document.getElementById('mainBestName'); if(mnN) mnN.textContent=save.bestName?(' • '+save.bestName):'';
  var bh=document.getElementById('bestHolder'); if(bh) bh.textContent=save.bestName?('De '+save.bestName+' — salvo neste aparelho'):'Salvo neste aparelho';
  var mnC=document.getElementById('mainCoins'); if(mnC) mnC.textContent=save.coins;
+ updateProtoMenu();
  var sBadge=document.getElementById('shipModeBadge'); if(sBadge) sBadge.textContent=(isC?'🌌 Modo Campanha':isD?'📅 Desafio do Dia':'♾️ Modo Principal');
  var mShip=document.getElementById('menuShipLabel'); if(mShip) mShip.textContent='Nave: '+shipDef().name+' • '+shipDef().ability;
  drawShipPreview(document.getElementById('menuShipPreview'), save.ship, true);
@@ -4678,14 +5001,15 @@ var bkB=document.getElementById('backToModesBtn'); if(bkB) bkB.onclick=function(
    Interceptor agil e fina, Tita larga com anel de escudo, Phantom
    furtiva e pontuda, Nova com asas largas e canhoes triplos.
    Desbloqueada: na cor escolhida pelo jogador. Bloqueada: cinza. */
-function drawShipPreview(cv,id,owned){
+function drawShipPreview(cv,id,owned,forcedColorId){
  if(!cv) return; var c=cv.getContext('2d'); if(!c) return;
+ if(forcedColorId) owned=true; /* previa de cor do Passe: nave colorida mesmo antes do resgate */
  var w=cv.width,h=cv.height; c.clearRect(0,0,w,h);
  // estrelinhas de fundo
  c.fillStyle='rgba(255,255,255,.5)';
  [[.16,.22],[.82,.16],[.68,.8],[.24,.78],[.9,.55],[.08,.52]].forEach(function(p,i){ c.globalAlpha=.25+((i*37)%50)/100; c.beginPath(); c.arc(w*p[0],h*p[1],1.4,0,7); c.fill(); });
  c.globalAlpha=1;
- var col=owned?colorHex():'#79809f';
+ var col=owned?colorHex(forcedColorId):'#79809f';
  var sc=Math.min(w/124,h/106); /* casco maior: enquadra a nave inteira, com o arco da Titã */
  c.save(); c.translate(w/2,h/2+2); c.scale(sc,sc);
  // chama do motor
@@ -4702,6 +5026,7 @@ function drawShipPreview(cv,id,owned){
  if(id==='nova'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-20,0,20].forEach(function(x){ c.beginPath(); c.arc(x,0,3.2,0,7); c.fill(); }); }
  if(id==='interceptor'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-20,20].forEach(function(x){ c.beginPath(); c.arc(x,6,3,0,7); c.fill(); }); }
  if(id==='phantom'){ c.strokeStyle=owned?'rgba(255,255,255,.55)':'rgba(200,205,225,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(-18,32); c.lineTo(-27,41); c.moveTo(18,32); c.lineTo(27,41); c.stroke(); }
+ drawShipIdentity(c,id,owned);
  c.restore();
 }
 /* ===== MENU DE NAVES NO MENU INICIAL (todos os modos, inclusive o Principal) =====
@@ -4712,6 +5037,12 @@ function chooseShip(s){
  closeInfoBubble();
  var owned=save.unlockedShips.indexOf(s.id)>=0;
  if(owned){ save.ship=s.id; }
+ else if(s.currency==='pass'){ showToast('🌅 A '+s.name.replace(/^[^ ]+ /,'')+' é recompensa do Passe Premium (nível 10) — resgate na aba Passe!'); return false; }
+ else if(s.currency==='crystals'){
+   ensureProto();
+   if(save.crystals>=s.cost){ save.crystals-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name+' (−'+s.cost+' Cristais Neon)'); }
+   else { showToast('✦ Cristais Neon insuficientes — faltam '+(s.cost-save.crystals)+' pra '+s.name+'. Pegue na Loja!'); return false; }
+ }
  else if(save.coins>=s.cost){ save.coins-=s.cost; save.unlockedShips.push(s.id); save.ship=s.id; showToast('🚀 Nova nave desbloqueada: '+s.name); }
  else { showToast('🪙 Moedas insuficientes — faltam '+(s.cost-save.coins)+' pra '+s.name); return false; }
  persistSave(); renderHangar(); updateMenuUI(); beep(880,0.1,'sine',0.05); return true;
@@ -4805,8 +5136,8 @@ function renderMenuShips(){
    b.className='menu-ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked');
    b.setAttribute('role','button'); b.setAttribute('tabindex','0');
    b.setAttribute('aria-pressed',String(save.ship===s.id));
-   b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+s.cost+' moedas'));
-   b.innerHTML='<canvas class="ship-preview-sm" width="114" height="84" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span class="ship-cost">'+(owned?(save.ship===s.id?'Em uso':'Toque pra equipar'):'🔒 '+s.cost+' 🪙')+'</span></span>';
+   b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s)));
+   b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview-sm" width="114" height="84" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span class="ship-cost">'+(owned?(save.ship===s.id?'Em uso':'Toque pra equipar'):'🔒 '+shipPriceText(s))+'</span></span>';
    b.onclick=function(){ chooseShip(s); };
    b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } };
    wireShipInfo(b,list,s.name);
@@ -4816,14 +5147,49 @@ function renderMenuShips(){
 }
 /* ===== HANGAR: render + compras (progresso salvo neste aparelho) ===== */
 var hangarReturnToPause=false;
+/* Lista de melhorias permanentes (mesma no Hangar e na aba Loja):
+   nivel, bolinhas, bonus atual, preco em moedas e botao de melhorar. */
+function renderPermList(elId,currency){
+ var pl=document.getElementById(elId); if(!pl) return;
+ pl.innerHTML='';
+ PERM_DEFS.forEach(function(def){
+  if((def.currency||'coins')!==currency) return;
+  var isCry=def.currency==='crystals', bal=isCry?(save.crystals||0):save.coins;
+  var max=def.max||5, lvl=permLvl(def.id), cost=lvl>=max?null:def.base*(lvl+1);
+  var pips=''; for(var i=0;i<max;i++) pips+=(i<lvl?'●':'○');
+  var row=document.createElement('div'); row.className='upg-row';
+  /* Resumido: nome sem repetir "permanente" (o título da seção já diz),
+     bolinhas do nível ao lado e uma linha só de efeito — o bônus atual
+     só aparece depois do 1º nível. Sem "faltam X": o preço está no botão. */
+  row.innerHTML='<div class="perm-main"><b>'+def.name.replace(' permanente','')+'</b><span class="perm-pips" aria-hidden="true">'+pips+'</span><span class="perm-desc">'+def.desc+(lvl>0?' • <span class="perm-cur">agora '+def.cur(lvl)+'</span>':'')+'</span></div>';
+  var btn=document.createElement('button'); btn.className='buy-btn'+(isCry?' crystal':''); btn.type='button';
+  if(cost) btn.innerHTML=cost+' '+(isCry?NCRY:'🪙'); else btn.textContent='MÁXIMO ✓';
+  btn.disabled=!cost||bal<cost;
+  btn.setAttribute('aria-label',def.name+', nível '+lvl+' de '+max+(cost?(', melhorar por '+cost+(isCry?' Cristais Neon':' moedas')):(', no máximo')));
+  btn.onclick=function(){
+   var l2=permLvl(def.id), c2=l2>=max?null:def.base*(l2+1);
+   if(!c2) return;
+   var bal2=isCry?(save.crystals||0):save.coins;
+   if(bal2<c2){ showToast(isCry?('✦ Cristais Neon insuficientes — faltam '+(c2-bal2)+' pra '+def.name):('🪙 Moedas insuficientes — faltam '+(c2-bal2)+' pra '+def.name)); return; }
+   if(isCry) save.crystals-=c2; else save.coins-=c2;
+   save.perm[def.id]=l2+1; persistSave();
+   renderHangar(); updateMenuUI();
+   var so=document.getElementById('shopOverlay'); if(so&&!so.classList.contains('hidden')) renderShop();
+   beep(990,0.1,'sine',0.05);
+   showToast('⬆️ '+def.name+' agora é nível '+(l2+1)+' ('+def.cur(l2+1)+') — vale pra sempre!');
+  };
+  row.appendChild(btn); pl.appendChild(row);
+ });
+}
 function renderHangar(){
  var hc=document.getElementById('hangarCoins'); if(hc) hc.textContent=save.coins+' 🪙';
+ var hcr=document.getElementById('hangarCrystals'); if(hcr) hcr.textContent=(save.crystals||0);
  var hb=document.getElementById('hangarBest'); if(hb) hb.textContent=save.best;
  var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts ('+todayKey()+')';
- var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+s.cost+' moedas')); b.innerHTML='<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+s.cost+' 🪙 — toque pra desbloquear')+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
+ var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':' — toque pra desbloquear'))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(save.color===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ save.color=c.id; } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); save.color=c.id; } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
- var pl=document.getElementById('permList'); if(pl){ pl.innerHTML=''; PERM_DEFS.forEach(function(def){ var lvl=save.perm[def.id]||0; var cost=lvl>=5?null:def.base*(lvl+1); var row=document.createElement('div'); row.className='upg-row'; row.innerHTML='<div><b>'+def.name+' — Nv. '+lvl+'/5</b><span>'+def.desc+'</span></div>'; var btn=document.createElement('button'); btn.className='buy-btn'; btn.textContent=cost?('Melhorar • '+cost+' 🪙'):'MÁXIMO ✓'; btn.disabled=!cost||save.coins<cost; btn.onclick=function(){ if(!cost||save.coins<cost) return; save.coins-=cost; save.perm[def.id]=lvl+1; persistSave(); renderHangar(); updateMenuUI(); showToast('⬆️ '+def.name+' agora é nível '+(lvl+1)+' — vale pra sempre!'); }; row.appendChild(btn); pl.appendChild(row); }); }
- var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='Desbloquear • 200 🪙'; db.disabled=save.coins<200; db.onclick=function(){ if(save.coins<200) return; save.coins-=200; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
+ renderPermList('permList','coins'); renderPermList('permListCrystals','crystals');
+ var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='200 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 200 moedas'); db.disabled=save.coins<200; db.onclick=function(){ if(save.coins<200) return; save.coins-=200; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
  renderRecords();
  renderMenuShips();
@@ -4846,10 +5212,9 @@ var rkC=document.getElementById('rankCloseBtn'); if(rkC) rkC.onclick=function(){
 var rkO=document.getElementById('rankOverlay'); if(rkO) rkO.addEventListener('click',function(e){ if(e.target===rkO) rkO.classList.add('hidden'); });
 var rnI=document.getElementById('recordNameInput'); if(rnI) rnI.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveRecordWithName(); } e.stopPropagation(); });
 renderHangar();
-/* ===== Dados salvos guardados + silhueta das naves =====
-   Cristais e progresso do passe continuam apenas GUARDADOS no save
-   deste aparelho (e no backup .TXT), sem nenhuma tela ou uso nesta
-   versao — se um dia voltarem, o progresso do jogador nao se perdeu. */
+/* ===== Loja + Passe de Batalha: dados salvos =====
+   Cristais e progresso do passe ficam no mesmo save deste aparelho
+   (e no backup .TXT), junto com moedas, ranking e progresso. */
 function defaultProto(){ return {xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}; }
 function sanitizeProto(p){
  var d=defaultProto();
@@ -4863,13 +5228,417 @@ function sanitizeProto(p){
  if(p.stats&&typeof p.stats==='object'){ d.stats={waves:Math.max(0,parseInt(p.stats.waves,10)||0),bosses:Math.max(0,parseInt(p.stats.bosses,10)||0),coins:Math.max(0,parseInt(p.stats.coins,10)||0)}; }
  return d;
 }
-/* Silhueta de cada nave — a mesma forma no menu, no Hangar e na
-   partida (jogador e amigo). Coordenadas centradas em (0,0). */
+/* ===== PROTOTIPO: LOJA + PASSE DE BATALHA + NAVES NOVAS =====
+   Pra testar como vai ficar quando o jogo for publicado na Play Store.
+   NENHUM pagamento real acontece: o checkout e simulado, os Cristais
+   Neon sao moeda do prototipo e tudo fica salvo no mesmo save deste
+   aparelho (junto com moedas, ranking e progresso — inclusive no
+   backup .TXT). Na versao da Play Store, a compra de verdade usaria
+   o Google Play Billing e a validacao ficaria no servidor do Google.
+
+   Como funciona o prototipo:
+   - Loja: pacotes de Cristais Neon (R$ simulado), pacote iniciante,
+     conversao de cristais em moedas e o Passe Premium.
+   - Passe: 10 niveis, 100 XP por nivel. XP vem de vencer ondas
+     (+30, chefao +90), da pontuacao no fim da partida (ate +80) e
+     das missoes do dia. Fileira gratis pra todos; fileira Premium
+     (dourada) pra quem "comprar" o Premium — nivel 10 Premium e a
+     nave exclusiva Aurora.
+   - Naves novas: Vespa e Eclipse compram com cristais; Aurora e do
+     Passe. As tres sao jogaveis de verdade (silhueta, atributos e
+     habilidade proprios) e aparecem no menu de naves e no Hangar. */
+var PASS_XP_PER_TIER=100;
+var CRYSTAL_PACKS=[
+ {amount:80,price:4.90,sub:'Pra começar',popular:false},
+ {amount:220,price:9.90,sub:'Bônus de +40 cristais',popular:true},
+ {amount:600,price:19.90,sub:'Bônus de +180 cristais',popular:false},
+ {amount:1500,price:39.90,sub:'Bônus de +500 cristais',popular:false}
+];
+var PASS_TIERS=[
+ {free:{type:'coins',amount:50,icon:'🪙',label:'50 moedas'},prem:{type:'crystals',amount:20,icon:NCRY,label:'20 Cristais Neon'}},
+ {free:{type:'color',id:'pink',icon:'🎨',label:'Cor Rosa'},prem:{type:'coins',amount:120,icon:'🪙',label:'120 moedas'}},
+ {free:{type:'crystals',amount:15,icon:NCRY,label:'15 Cristais Neon'},prem:{type:'color',id:'gold',icon:'🎨',label:'Cor Ouro'}},
+ {free:{type:'coins',amount:100,icon:'🪙',label:'100 moedas'},prem:{type:'crystals',amount:40,icon:NCRY,label:'40 Cristais Neon'}},
+ {free:{type:'color',id:'lime',icon:'🎨',label:'Cor Lima'},prem:{type:'ship',id:'vespa',icon:'🐝',label:'Nave Vespa'}},
+ {free:{type:'crystals',amount:25,icon:NCRY,label:'25 Cristais Neon'},prem:{type:'coins',amount:200,icon:'🪙',label:'200 moedas'}},
+ {free:{type:'coins',amount:150,icon:'🪙',label:'150 moedas'},prem:{type:'color',id:'violet',icon:'🎨',label:'Cor Violeta'}},
+ {free:{type:'crystals',amount:40,icon:NCRY,label:'40 Cristais Neon'},prem:{type:'crystals',amount:80,icon:NCRY,label:'80 Cristais Neon'}},
+ {free:{type:'coins',amount:250,icon:'🪙',label:'250 moedas'},prem:{type:'coins',amount:300,icon:'🪙',label:'300 moedas'}},
+ {free:{type:'crystals',amount:60,icon:NCRY,label:'60 Cristais Neon'},prem:{type:'ship',id:'aurora',icon:'🌅',label:'Nave Aurora (exclusiva)'}}
+];
+var PASS_MISSIONS=[
+ {id:'waves',icon:'🌊',name:'Vencer 3 ondas hoje',key:'waves',target:3,xp:60},
+ {id:'boss',icon:'👑',name:'Derrotar 1 chefão hoje',key:'bosses',target:1,xp:80},
+ {id:'coins',icon:'🪙',name:'Ganhar 60 moedas jogando hoje',key:'coins',target:60,xp:60}
+];
+var PASS_PREMIUM_PRICE=19.90, STARTER_PRICE=7.90;
+var shopTab='loja', pendingCheckout=null, checkoutBusy=false, lastPassXpGain=0, protoResetArmed=false;
+
+function ensureProto(){
+ if(!save.proto||typeof save.proto!=='object') save.proto=defaultProto();
+ if(!save.proto.stats||typeof save.proto.stats!=='object') save.proto.stats={waves:0,bosses:0,coins:0};
+ if(!Array.isArray(save.proto.claimedFree)) save.proto.claimedFree=[];
+ if(!Array.isArray(save.proto.claimedPrem)) save.proto.claimedPrem=[];
+ if(!Array.isArray(save.proto.claimedMissions)) save.proto.claimedMissions=[];
+ if(typeof save.crystals!=='number'||!isFinite(save.crystals)) save.crystals=0;
+ var tk=todayKey();
+ if(save.proto.day!==tk){ save.proto.day=tk; save.proto.stats={waves:0,bosses:0,coins:0}; save.proto.claimedMissions=[]; }
+ return save.proto;
+}
+function passLevel(){ ensureProto(); return Math.min(10,Math.floor(save.proto.xp/PASS_XP_PER_TIER)+1); }
+function tierUnlocked(n){ ensureProto(); return save.proto.xp>=(n-1)*PASS_XP_PER_TIER; }
+function addPassXP(n){
+ if(!n||n<=0) return 0;
+ ensureProto();
+ var before=passLevel();
+ save.proto.xp+=Math.round(n);
+ persistSave(); updateProtoMenu();
+ if(passLevel()>before) showToast('🎟️ Passe subiu pro nível '+passLevel()+'! Tem recompensa nova pra resgatar');
+ return Math.round(n);
+}
+function fmtBRL(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
+function shipPriceText(s){
+ if(s.currency==='crystals') return s.cost+' Cristais Neon';
+ if(s.currency==='pass') return 'Passe Premium Nv. 10';
+ return s.cost+' 🪙';
+}
+function updateProtoMenu(){
+ if(typeof PASS_XP_PER_TIER==='undefined') return;
+ ensureProto();
+ var mc=document.getElementById('mainCrystals'); if(mc) mc.textContent=save.crystals;
+ var mp=document.getElementById('mainPassLevel'); if(mp) mp.textContent=(save.proto.premium?'👑 ':'')+'Nv. '+passLevel()+'/10';
+ var sc=document.getElementById('shopCoins'); if(sc) sc.textContent=save.coins;
+ var sx=document.getElementById('shopCrystals'); if(sx) sx.textContent=save.crystals;
+}
+function grantReward(r){
+ ensureProto();
+ if(r.type==='coins'){ save.coins+=r.amount; return r.icon+' +'+r.amount+' moedas'; }
+ if(r.type==='crystals'){ save.crystals+=r.amount; return '✦ +'+r.amount+' Cristais Neon'; }
+ if(r.type==='color'){
+   if(save.unlockedColors.indexOf(r.id)<0){ save.unlockedColors.push(r.id); return r.icon+' Cor nova desbloqueada no Hangar!'; }
+   save.coins+=30; return r.icon+' Você já tinha essa cor: +30 moedas';
+ }
+ if(r.type==='ship'){
+   if(save.unlockedShips.indexOf(r.id)<0){ save.unlockedShips.push(r.id); return r.icon+' Nave nova desbloqueada! Equipe na aba Naves ou no menu.'; }
+   save.crystals+=50; return '✦ Você já tinha essa nave: +50 Cristais Neon';
+ }
+ return r.label;
+}
+function refreshAfterProtoChange(){
+ persistSave(); renderShop(); renderHangar(); updateMenuUI();
+}
+function openShop(tab){
+ shopTab=tab||'loja'; protoResetArmed=false;
+ renderShop();
+ document.getElementById('shopOverlay').classList.remove('hidden');
+ beep(760,0.06,'sine',0.04);
+}
+function closeShop(){
+ document.getElementById('shopOverlay').classList.add('hidden');
+ updateMenuUI();
+}
+function renderShop(){
+ ensureProto(); updateProtoMenu();
+ ['Loja','Passe','Naves'].forEach(function(t){
+   var btn=document.getElementById('tabBtn'+t), sec=document.getElementById('tab'+t);
+   var on=shopTab===t.toLowerCase();
+   if(btn){ btn.classList.toggle('active',on); btn.setAttribute('aria-selected',String(on)); }
+   if(sec) sec.hidden=!on;
+ });
+ renderStarter(); renderPacks(); renderOffers(); renderPermList('permListShop','coins'); renderPermList('permListShopCrystals','crystals'); renderPass(); renderProtoShips();
+}
+function renderStarter(){
+ var el=document.getElementById('starterOffer'); if(!el) return;
+ if(save.proto.starter){
+   el.innerHTML='<div class="offer-card gold"><div class="offer-icon">🎁</div><div class="offer-body"><b>Pacote Iniciante</b><span>✓ Já resgatado neste aparelho. Obrigado por testar!</span></div></div>';
+   return;
+ }
+ el.innerHTML='<div class="offer-card gold"><div class="offer-icon">🎁</div><div class="offer-body"><b>Pacote Iniciante — oferta única</b><span>150 '+NCRY+' Cristais Neon + 500 🪙 moedas + cor Ouro 🎨. Pra sair voando forte desde o começo.</span></div><button class="price-btn" id="starterBuyBtn" type="button">'+fmtBRL(STARTER_PRICE)+'</button></div>';
+ document.getElementById('starterBuyBtn').onclick=function(){
+   openCheckout({icon:'🎁',title:'Pacote Iniciante',desc:'150 Cristais Neon + 500 moedas + cor Ouro. Oferta única por aparelho.',price:STARTER_PRICE,apply:function(){
+     save.proto.starter=true; save.crystals+=150; save.coins+=500;
+     if(save.unlockedColors.indexOf('gold')<0) save.unlockedColors.push('gold');
+     showToast('🎁 Pacote Iniciante resgatado: +150 Cristais Neon +500 🪙 cor Ouro!');
+   }});
+ };
+}
+function renderPacks(){
+ var el=document.getElementById('crystalPacks'); if(!el) return;
+ el.innerHTML='';
+ CRYSTAL_PACKS.forEach(function(p,i){
+   var d=document.createElement('div');
+   d.className='pack-card'+(p.popular?' popular':'');
+   d.innerHTML=(p.popular?'<span class="pack-badge">MAIS POPULAR</span>':'')+'<div class="pack-icon">'+NCRY+'</div><div class="pack-amount">'+p.amount+'</div><div class="pack-sub">'+p.sub+'</div><button class="price-btn" type="button" data-pack="'+i+'">'+fmtBRL(p.price)+'</button>';
+   el.appendChild(d);
+ });
+ Array.prototype.forEach.call(el.querySelectorAll('[data-pack]'),function(btn){
+   btn.onclick=function(){
+     var p=CRYSTAL_PACKS[parseInt(btn.getAttribute('data-pack'),10)];
+     openCheckout({icon:NCRY,title:p.amount+' Cristais Neon',desc:p.sub+'. Use nas naves novas ou converta em moedas.',price:p.price,apply:function(){
+       save.crystals+=p.amount;
+       showToast('✦ +'+p.amount+' Cristais Neon! Saldo: '+save.crystals);
+     }});
+   };
+ });
+}
+function renderOffers(){
+ var el=document.getElementById('shopOffers'); if(!el) return;
+ var canConvert=save.crystals>=30;
+ el.innerHTML=
+  '<div class="offer-card"><div class="offer-icon">🎟️</div><div class="offer-body"><b>Passe de Batalha Premium</b><span>'+(save.proto.premium?'👑 Premium ativo! A fileira dourada de recompensas já é sua.':'Desbloqueie a fileira dourada de recompensas, com a nave 🌅 Aurora no nível 10.')+'</span></div>'+
+  (save.proto.premium?'<button class="price-btn" id="offerPassBtn" type="button">Ver o Passe</button>':'<button class="price-btn" id="offerPassBtn" type="button">'+fmtBRL(PASS_PREMIUM_PRICE)+'</button>')+'</div>'+
+  '<div class="offer-card"><div class="offer-icon">🔁</div><div class="offer-body"><b>Converter cristais em moedas</b><span>Troque 30 '+NCRY+' por 300 🪙 pra gastar nas melhorias permanentes, cores e drone. Seu saldo: '+save.crystals+' '+NCRY+'.</span></div><button class="price-btn" id="convertBtn" type="button"'+(canConvert?'':' disabled')+'>30 '+NCRY+' → 300 🪙</button></div>'+
+  '<div class="offer-card"><div class="offer-icon">🚀</div><div class="offer-body"><b>Naves novas: Vespa, Eclipse e Aurora</b><span>Veja as três, compare os atributos e equipe pra testar na partida.</span></div><button class="price-btn" id="offerShipsBtn" type="button">Ver naves</button></div>';
+ document.getElementById('offerPassBtn').onclick=function(){
+   if(save.proto.premium){ shopTab='passe'; renderShop(); }
+   else buyPremium();
+ };
+ var cv=document.getElementById('convertBtn');
+ if(cv) cv.onclick=function(){
+   if(save.crystals<30) return;
+   save.crystals-=30; save.coins+=300;
+   showToast('🔁 Convertido: −30 Cristais Neon +300 🪙');
+   beep(990,0.1,'sine',0.05);
+   refreshAfterProtoChange();
+ };
+ document.getElementById('offerShipsBtn').onclick=function(){ shopTab='naves'; renderShop(); };
+}
+function buyPremium(){
+ openCheckout({icon:'🎟️',title:'Passe de Batalha Premium',desc:'Temporada 1 — Gargântua. Desbloqueia a fileira dourada de recompensas dos 10 níveis, incluindo a nave Aurora.',price:PASS_PREMIUM_PRICE,apply:function(){
+   save.proto.premium=true;
+   showToast('👑 Passe Premium ativo! Resgate a fileira dourada no Passe');
+   shopTab='passe';
+ }});
+}
+function renderPass(){
+ var lvl=passLevel(), xp=save.proto.xp;
+ var lt=document.getElementById('passLevelText'); if(lt) lt.textContent='Nível '+lvl+' de 10'+(save.proto.premium?' 👑 Premium':'');
+ var xt=document.getElementById('passXpText');
+ if(xt) xt.textContent= lvl>=10 ? (xp+' XP — nível máximo! 🎉') : (xp+' XP • faltam '+((lvl)*PASS_XP_PER_TIER-xp)+' XP pro nível '+(lvl+1));
+ var fill=document.getElementById('passBarFill');
+ if(fill) fill.style.width=(lvl>=10?100:Math.round((xp%PASS_XP_PER_TIER)/PASS_XP_PER_TIER*100))+'%';
+ var pr=document.getElementById('passPremiumRow');
+ if(pr){
+   if(save.proto.premium) pr.innerHTML='<span class="premium-active">👑 Premium ativo — a fileira dourada é sua!</span>';
+   else{
+     pr.innerHTML='<button class="price-btn" id="buyPremiumBtn" type="button">👑 Virar Premium — '+fmtBRL(PASS_PREMIUM_PRICE)+'</button><span style="font-size:13px;color:#c7cff5;font-weight:700">A fileira grátis continua valendo pra todo mundo.</span>';
+     document.getElementById('buyPremiumBtn').onclick=buyPremium;
+   }
+ }
+ var ms=document.getElementById('passMissions');
+ if(ms){
+   ms.innerHTML='';
+   PASS_MISSIONS.forEach(function(m){
+     var prog=Math.min(m.target,save.proto.stats[m.key]||0);
+     var claimed=save.proto.claimedMissions.indexOf(m.id)>=0;
+     var done=prog>=m.target;
+     var row=document.createElement('div'); row.className='mission-row';
+     row.innerHTML='<span class="m-icon">'+m.icon+'</span><div class="m-body"><b>'+m.name+'</b><span>Progresso: '+prog+'/'+m.target+' • Recompensa: +'+m.xp+' XP do Passe</span></div>'+
+       '<button class="claim-btn'+(claimed?' claimed':'')+'" type="button" data-mission="'+m.id+'"'+((done&&!claimed)?'':' disabled')+'>'+(claimed?'✓ Resgatado':(done?'Resgatar +'+m.xp+' XP':'Em andamento'))+'</button>';
+     ms.appendChild(row);
+   });
+   Array.prototype.forEach.call(ms.querySelectorAll('[data-mission]'),function(btn){
+     btn.onclick=function(){
+       var m=null;
+       PASS_MISSIONS.forEach(function(x){ if(x.id===btn.getAttribute('data-mission')) m=x; });
+       if(!m||save.proto.claimedMissions.indexOf(m.id)>=0) return;
+       if((save.proto.stats[m.key]||0)<m.target) return;
+       save.proto.claimedMissions.push(m.id);
+       addPassXP(m.xp);
+       showToast('📅 Missão cumprida: +'+m.xp+' XP do Passe!');
+       beep(990,0.12,'sine',0.05);
+       refreshAfterProtoChange();
+     };
+   });
+ }
+ var tiers=document.getElementById('passTiers');
+ if(tiers){
+   tiers.innerHTML='';
+   PASS_TIERS.forEach(function(t,i){
+     var n=i+1, unlocked=tierUnlocked(n);
+     var row=document.createElement('div');
+     row.className='tier-row'+(unlocked?' unlocked':'');
+     row.innerHTML='<div class="tier-lvl"><small>NÍVEL</small><b>'+n+'</b></div>'+tierCellHTML(t.free,n,false,unlocked)+tierCellHTML(t.prem,n,true,unlocked);
+     tiers.appendChild(row);
+   });
+   Array.prototype.forEach.call(tiers.querySelectorAll('[data-claim]'),function(btn){
+     btn.onclick=function(){
+       var parts=btn.getAttribute('data-claim').split('-');
+       claimTier(parseInt(parts[0],10),parts[1]==='prem');
+     };
+   });
+   /* Previa visual dos premios: cor pinta a nave atual do jogador;
+      nave do premio aparece na cor que ele esta usando agora. */
+   Array.prototype.forEach.call(tiers.querySelectorAll('[data-color-preview]'),function(cv){
+     drawShipPreview(cv,save.ship,true,cv.getAttribute('data-color-preview'));
+   });
+   Array.prototype.forEach.call(tiers.querySelectorAll('[data-ship-preview]'),function(cv){
+     drawShipPreview(cv,cv.getAttribute('data-ship-preview'),true);
+   });
+ }
+}
+function tierCellHTML(r,n,isPrem,unlocked){
+ var claimed=(isPrem?save.proto.claimedPrem:save.proto.claimedFree).indexOf(n)>=0;
+ var needsPremium=isPrem&&!save.proto.premium;
+ var canClaim=unlocked&&!claimed&&!needsPremium;
+ var btnTxt=claimed?'✓ Resgatado':(!unlocked?'🔒 Nível '+n:(needsPremium?'👑 Só Premium':'Resgatar'));
+ var preview='';
+ if(r.type==='color'){
+   var color=null;
+   SHIP_COLORS.forEach(function(c){ if(c.id===r.id) color=c; });
+   if(color){
+     var currentShip=shipDef();
+     preview='<canvas class="tier-preview" width="156" height="117" data-color-preview="'+color.id+'" style="--preview-color:'+color.hex+'" role="img" aria-label="Prévia da sua nave atual, '+currentShip.name+', com a cor '+color.name+'"></canvas>'+
+       '<span class="tc-preview-label">Sua nave atual nessa cor</span>';
+   }
+ }else if(r.type==='ship'){
+   var rewardShip=null;
+   SHIPS.forEach(function(s){ if(s.id===r.id) rewardShip=s; });
+   if(rewardShip){
+     preview='<canvas class="tier-preview" width="156" height="117" data-ship-preview="'+rewardShip.id+'" style="--preview-color:'+colorHex()+'" role="img" aria-label="Prévia da nave '+rewardShip.name+' na sua cor atual"></canvas>'+
+       '<span class="tc-preview-label">Prévia da nave do prêmio</span>';
+   }
+ }
+ return '<div class="tier-cell'+(isPrem?' prem':'')+((unlocked&&!needsPremium)?'':' locked')+(preview?' has-preview':'')+'">'+
+   '<span class="tc-track">'+(isPrem?'👑 Premium':'Grátis')+'</span>'+
+   '<span class="tc-reward">'+r.icon+' '+r.label+'</span>'+preview+
+   '<button class="claim-btn'+(claimed?' claimed':'')+'" type="button" data-claim="'+n+'-'+(isPrem?'prem':'free')+'"'+(canClaim?'':' disabled')+'>'+btnTxt+'</button></div>';
+}
+function claimTier(n,isPrem){
+ ensureProto();
+ if(!tierUnlocked(n)) return;
+ if(isPrem&&!save.proto.premium){ showToast('👑 Essa recompensa é do Passe Premium'); return; }
+ var list=isPrem?save.proto.claimedPrem:save.proto.claimedFree;
+ if(list.indexOf(n)>=0) return;
+ var r=isPrem?PASS_TIERS[n-1].prem:PASS_TIERS[n-1].free;
+ list.push(n);
+ var msg=grantReward(r);
+ showToast('🎁 Nível '+n+' resgatado: '+msg);
+ beep(1180,0.14,'sine',0.055);
+ refreshAfterProtoChange();
+}
+function pctChip(label,v,invert){
+ var pct=Math.round((invert?(1-v):(v-1))*100);
+ return '<span class="stat-chip">'+label+' '+(pct>=0?'+':'')+pct+'%</span>';
+}
+function renderProtoShips(){
+ var el=document.getElementById('protoShipList'); if(!el) return;
+ el.innerHTML='';
+ SHIPS.filter(function(s){ return s.isNew; }).forEach(function(s){
+   var owned=save.unlockedShips.indexOf(s.id)>=0;
+   var inUse=save.ship===s.id;
+   var card=document.createElement('div');
+   card.className='proto-ship-card'+(inUse?' selected':'');
+   var buyHTML;
+   if(inUse) buyHTML='<button class="crystal-btn equipped" type="button" disabled>✓ Em uso</button>';
+   else if(owned) buyHTML='<button class="crystal-btn" type="button" data-equip="'+s.id+'">Equipar e testar</button>';
+   else if(s.currency==='pass') buyHTML='<button class="crystal-btn" type="button" data-gopass="1">🎟️ Resgatar no Passe</button><span style="font-size:12px;color:#ffcf5c;font-weight:800;text-align:center">Premium • Nível 10</span>';
+   else buyHTML='<button class="crystal-btn" type="button" data-buy="'+s.id+'"'+(save.crystals>=s.cost?'':' disabled')+'>Comprar • '+s.cost+' '+NCRY+'</button>'+(save.crystals>=s.cost?'':'<span style="font-size:12px;color:#b9c3ef;font-weight:700;text-align:center">Faltam '+(s.cost-save.crystals)+' '+NCRY+' — pegue na Loja</span>');
+   card.innerHTML='<canvas width="156" height="114" aria-hidden="true"></canvas>'+
+     '<div class="proto-ship-body"><b>'+s.name+(inUse?' ✓':'')+'</b><span class="ps-ability">'+s.ability+'</span><p>'+s.desc+'</p>'+
+     '<div class="stat-chips">'+pctChip('Velocidade',s.speed)+pctChip('Dano',s.dmg)+pctChip('Cadência',s.rate,true)+
+     '<span class="stat-chip">Vida '+(100+s.hp)+'</span>'+(s.shield?'<span class="stat-chip">Escudo '+s.shield+'</span>':'')+'</div></div>'+
+     '<div class="proto-ship-buy">'+buyHTML+'</div>';
+   el.appendChild(card);
+   drawShipPreview(card.querySelector('canvas'),s.id,true); /* vitrine da loja: nave sempre colorida, mesmo bloqueada */
+ });
+ Array.prototype.forEach.call(el.querySelectorAll('[data-buy],[data-equip]'),function(btn){
+   btn.onclick=function(){
+     var id=btn.getAttribute('data-buy')||btn.getAttribute('data-equip');
+     var ship=null; SHIPS.forEach(function(s){ if(s.id===id) ship=s; });
+     if(ship&&chooseShip(ship)) refreshAfterProtoChange();
+   };
+ });
+ Array.prototype.forEach.call(el.querySelectorAll('[data-gopass]'),function(btn){
+   btn.onclick=function(){ shopTab='passe'; renderShop(); };
+ });
+}
+/* Checkout simulado: imita a compra da Play Store, sem pagamento real */
+function openCheckout(item){
+ pendingCheckout=item; checkoutBusy=false;
+ document.getElementById('checkoutIcon').innerHTML=item.icon;
+ document.getElementById('checkoutTitle').textContent=item.title;
+ document.getElementById('checkoutDesc').textContent=item.desc;
+ document.getElementById('checkoutPrice').textContent=fmtBRL(item.price);
+ var pay=document.getElementById('checkoutPayBtn');
+ pay.disabled=false; pay.textContent='Simular pagamento — '+fmtBRL(item.price);
+ document.getElementById('checkoutOverlay').hidden=false;
+ beep(700,0.06,'sine',0.04);
+}
+function closeCheckout(){
+ document.getElementById('checkoutOverlay').hidden=true;
+ pendingCheckout=null; checkoutBusy=false;
+}
+var coPay=document.getElementById('checkoutPayBtn');
+if(coPay) coPay.onclick=function(){
+ if(!pendingCheckout||checkoutBusy) return;
+ checkoutBusy=true;
+ coPay.disabled=true; coPay.textContent='Processando… (simulação)';
+ beep(880,0.08,'sine',0.04);
+ setTimeout(function(){
+   var item=pendingCheckout;
+   closeCheckout();
+   if(item&&item.apply) item.apply();
+   beep(1180,0.14,'sine',0.055);
+   refreshAfterProtoChange();
+ },900);
+};
+var coCancel=document.getElementById('checkoutCancelBtn');
+if(coCancel) coCancel.onclick=function(){ if(!checkoutBusy) closeCheckout(); };
+var coOverlay=document.getElementById('checkoutOverlay');
+if(coOverlay) coOverlay.addEventListener('click',function(e){ if(e.target===coOverlay&&!checkoutBusy) closeCheckout(); });
+
+/* Ligacoes dos botoes da loja/passe */
+var shopBtnEl=document.getElementById('shopBtn'); if(shopBtnEl) shopBtnEl.onclick=function(){ openShop('loja'); };
+var passBtnEl=document.getElementById('passBtn'); if(passBtnEl) passBtnEl.onclick=function(){ openShop('passe'); };
+var shipShopBtnEl=document.getElementById('shipShopBtn'); if(shipShopBtnEl) shipShopBtnEl.onclick=function(){ openShop('naves'); };
+var shopCloseEl=document.getElementById('shopCloseBtn'); if(shopCloseEl) shopCloseEl.onclick=closeShop;
+/* Botao de sair fixo na barra de abas (sticky): visivel mesmo com a
+   loja rolada ate as melhorias, sem precisar descer ate o fim. */
+var shopExitEl=document.getElementById('shopExitBtn'); if(shopExitEl) shopExitEl.onclick=closeShop;
+var shopOverlayEl=document.getElementById('shopOverlay');
+if(shopOverlayEl) shopOverlayEl.addEventListener('click',function(e){ if(e.target===shopOverlayEl) closeShop(); });
+['Loja','Passe','Naves'].forEach(function(t){
+ var b=document.getElementById('tabBtn'+t);
+ if(b) b.onclick=function(){ shopTab=t.toLowerCase(); protoResetArmed=false; renderShop(); beep(700,0.05,'sine',0.03); };
+});
+var shopHangarEl=document.getElementById('shopHangarBtn');
+if(shopHangarEl) shopHangarEl.onclick=function(){ closeShop(); openHangar(false); };
+var testXpEl=document.getElementById('protoTestXpBtn');
+if(testXpEl) testXpEl.onclick=function(){
+ addPassXP(200);
+ showToast('🧪 Teste: +200 XP do Passe (nível '+passLevel()+'/10)');
+ beep(990,0.1,'sine',0.05);
+ refreshAfterProtoChange();
+};
+var protoResetEl=document.getElementById('protoResetBtn');
+if(protoResetEl) protoResetEl.onclick=function(){
+ if(!protoResetArmed){
+   protoResetArmed=true;
+   protoResetEl.textContent='⚠ Toque de novo pra confirmar: zerar cristais, passe e naves novas';
+   setTimeout(function(){ protoResetArmed=false; if(protoResetEl) protoResetEl.textContent='↺ Zerar protótipo'; },3500);
+   return;
+ }
+ protoResetArmed=false;
+ protoResetEl.textContent='↺ Zerar protótipo';
+ save.crystals=0; save.proto=defaultProto(); ensureProto();
+ save.unlockedShips=save.unlockedShips.filter(function(id){ return ['vespa','eclipse','aurora'].indexOf(id)<0; });
+ if(['vespa','eclipse','aurora'].indexOf(save.ship)>=0) save.ship='interceptor';
+ showToast('↺ Protótipo zerado — teste tudo de novo do começo');
+ beep(620,0.1,'sine',0.05);
+ refreshAfterProtoChange();
+};
+ensureProto(); updateProtoMenu();
+/* Silhueta de cada nave — a mesma forma no menu, no Hangar, na loja e
+   na partida (jogador e amigo). Coordenadas centradas em (0,0). */
 function shipShapePath(c,id,mul){
  var sc2=SHIP_SCALE*(mul||1); c.save(); c.scale(sc2,sc2);
  if(id==='titan'){ c.moveTo(0,-20); c.lineTo(-10,-2); c.lineTo(-27,12); c.lineTo(-13,10); c.lineTo(-7,18); c.lineTo(7,18); c.lineTo(13,10); c.lineTo(27,12); c.lineTo(10,-2); }
  else if(id==='phantom'){ c.moveTo(0,-27); c.lineTo(-4,-2); c.lineTo(-15,17); c.lineTo(-5,12); c.lineTo(-3,19); c.lineTo(3,19); c.lineTo(5,12); c.lineTo(15,17); c.lineTo(4,-2); }
  else if(id==='nova'){ c.moveTo(0,-22); c.lineTo(-6,-6); c.lineTo(-25,9); c.lineTo(-25,16); c.lineTo(-9,13); c.lineTo(-6,19); c.lineTo(6,19); c.lineTo(9,13); c.lineTo(25,16); c.lineTo(25,9); c.lineTo(6,-6); }
+ else if(id==='vespa'){ /* corpo estreito de vespa, asas varridas pra tras e ferrao */ c.moveTo(0,-24); c.lineTo(-4,-8); c.lineTo(-22,2); c.lineTo(-24,10); c.lineTo(-9,8); c.lineTo(-6,15); c.lineTo(-2,19); c.lineTo(0,16); c.lineTo(2,19); c.lineTo(6,15); c.lineTo(9,8); c.lineTo(24,10); c.lineTo(22,2); c.lineTo(4,-8); }
+ else if(id==='eclipse'){ /* asas em foice de lua crescente */ c.moveTo(0,-23); c.lineTo(-6,-10); c.lineTo(-26,-14); c.lineTo(-19,4); c.lineTo(-24,16); c.lineTo(-10,12); c.lineTo(-6,19); c.lineTo(6,19); c.lineTo(10,12); c.lineTo(24,16); c.lineTo(19,4); c.lineTo(26,-14); c.lineTo(6,-10); }
+ else if(id==='aurora'){ /* asas largas levantadas, como raios do amanhecer */ c.moveTo(0,-25); c.lineTo(-5,-9); c.lineTo(-16,-16); c.lineTo(-27,6); c.lineTo(-27,14); c.lineTo(-11,11); c.lineTo(-6,19); c.lineTo(6,19); c.lineTo(11,11); c.lineTo(27,14); c.lineTo(27,6); c.lineTo(16,-16); c.lineTo(5,-9); }
  else { c.moveTo(0,-22); c.lineTo(-7,-4); c.lineTo(-20,14); c.lineTo(-8,11); c.lineTo(-5,18); c.lineTo(5,18); c.lineTo(8,11); c.lineTo(20,14); c.lineTo(7,-4); }
  c.restore(); /* o caminho já guarda as coordenadas escaladas */
 }
@@ -4877,8 +5646,9 @@ function shipShapePath(c,id,mul){
 /* ===== BACKUP DO SAVE EM ARQUIVO .TXT (exportar / importar) =====
    O arquivo é um .TXT legível: resumo (moedas, recorde, ranking) +
    um bloco de dados no fim. Importar lê esse bloco, valida campo a
-   campo (applySaveObject) e restaura ranking, moedas, naves, cores,
-   melhorias e drone — depois grava no save deste aparelho. Assim o
+   campo (applySaveObject) e restaura ranking, moedas, cristais,
+   passe, naves, cores, melhorias e drone — depois grava no save
+   deste aparelho. Assim o
    progresso sobrevive a atualizações que limpem o save local. */
 function setBackupStatus(msg,ok){ ['backupStatus','backupStatus2'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=msg; el.className='backup-status'+(ok===true?' ok':ok===false?' err':''); } }); }
 function buildSaveTxt(){
@@ -4887,7 +5657,10 @@ function buildSaveTxt(){
  lines.push('Exportado em: '+todayKey());
  lines.push('');
  lines.push('Moedas: '+save.coins);
+ ensureProto(); lines.push('Cristais Neon: '+save.crystals);
+ lines.push('Passe de Batalha: nivel '+passLevel()+'/10 ('+save.proto.xp+' XP)'+(save.proto.premium?' — Premium':''));
  lines.push('Recorde: '+save.best+' pontos'+(save.bestName?(' — '+save.bestName):''));
+ lines.push('Melhorias permanentes: '+PERM_DEFS.map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
  lines.push('');
  lines.push('RANKING — TOP 10:');
  if(save.records.length){ save.records.forEach(function(r,i){ lines.push((i+1)+'º '+r.n+' — '+r.s+' pts • '+recordModeName(r.m)+' • onda '+r.w+(r.d?(' • '+r.d):'')); }); }
@@ -5050,6 +5823,7 @@ function guestGameOver(data){
      era um dos motivos do recorde "nao ficar salvo" no co-op) */
   var isNewRecG=finalizeScoreRecord(); renderHangar(); updateMenuUI();
   document.getElementById('finalStats').innerHTML='Fim da partida em dupla! Vocês fizeram <b style="color:#ffd60a">'+Math.round(score)+' pontos</b> e chegaram na <b>onda '+wave+'</b>.<br>🏆 Recorde salvo: '+save.best+' pontos'+(save.bestName?(' — '+escName(save.bestName)):'')+'.';
+  if(lastPassXpGain>0) document.getElementById('finalStats').innerHTML+='<br>🎟️ Passe de Batalha: <b style="color:#7df3ff">+'+lastPassXpGain+' XP</b> nesta partida (nível '+passLevel()+'/10).';
   setupRecordPanel(isNewRecG);
   document.getElementById('overOverlay').classList.remove('hidden');
   beep(70,0.5,'sawtooth',0.08);
@@ -5117,7 +5891,7 @@ function onCoopData(data){
       if(nWl>oldWl && state==='playing'){ player.partPopUntil=performance.now()+280; addFloat(player.x,player.y-58,'🧲 '+PIECE_NAMES[nWl]+' acoplada! Arma Nv.'+nWl,pieceColor(nWl),{size:16}); spawnPickupFx('weapon',player.x,player.y,pieceColor(nWl),'player'); }
       else if(nWl<oldWl && state==='playing'){ var bcolG=pieceColor(oldWl); explode(player.x,player.y,bcolG,24); explode(player.x,player.y,'#ffffff',8); addRing(player.x,player.y,bcolG,74,3.5); addRing(player.x,player.y,'#ff4757',48,2.5); addFloat(player.x,player.y-62,'💥 '+(oldWl-nWl===1?PIECE_NAMES[oldWl]+' quebrou!':'Peças quebraram!')+' Arma Nv.'+nWl,'#ff8fa3',{size:16}); shake=Math.max(shake,9); beep(180,0.16,'sawtooth',0.07); beep(72,0.22,'square',0.06); }
       player.weaponLevel=nWl; player.multishot=weaponShots(nWl); remote.weaponLevel=nWl;
-      if(Array.isArray(data.wd)) player.pieceDurs=[0,1,2,3,4,5].map(function(i){ var v=parseFloat(data.wd[i]); return isFinite(v)?Math.max(0,Math.min(PIECE_DUR_MAX,v)):(i<nWl?PIECE_DUR_MAX:0); });
+      if(Array.isArray(data.wd)) player.pieceDurs=[0,1,2,3,4,5].map(function(i){ var v=parseFloat(data.wd[i]); return isFinite(v)?Math.max(0,Math.min(pieceDurMax(),v)):(i<nWl?pieceDurMax():0); });
       updatePieceDurBar(); }
     powerups=(data.pu||[]).map(function(p){ return {x:p.x*W,y:p.y*H,r:(p.k==='weapon'||isUpgradeKind(p.k))?15:13,kind:p.k,vy:1.4,t:performance.now()%100000}; }); /* itens/peças/upgrades: só desenho no convidado (kind 'upg:...' viaja no sync) */
   }
