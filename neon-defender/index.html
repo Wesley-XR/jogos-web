@@ -5708,15 +5708,15 @@ var CRYSTAL_PACKS=[
  {amount:1500,price:39.90,sub:'Bônus de +500 cristais',popular:false}
 ];
 var PASS_TIERS=[
- {free:{type:'coins',amount:50,icon:'🪙',label:'50 moedas'},prem:{type:'crystals',amount:20,icon:NCRY,label:'20 Cristais Neon'}},
- {free:{type:'color',id:'pink',icon:'🎨',label:'Cor Rosa'},prem:{type:'coins',amount:120,icon:'🪙',label:'120 moedas'}},
+ {free:{type:'coins',amount:250,icon:'🪙',label:'250 moedas'},prem:{type:'crystals',amount:20,icon:NCRY,label:'20 Cristais Neon'}},
+ {free:{type:'color',id:'pink',icon:'🎨',label:'Cor Rosa'},prem:{type:'coins',amount:600,icon:'🪙',label:'600 moedas'}},
  {free:{type:'crystals',amount:15,icon:NCRY,label:'15 Cristais Neon'},prem:{type:'color',id:'gold',icon:'🎨',label:'Cor Ouro'}},
- {free:{type:'coins',amount:100,icon:'🪙',label:'100 moedas'},prem:{type:'crystals',amount:40,icon:NCRY,label:'40 Cristais Neon'}},
+ {free:{type:'coins',amount:500,icon:'🪙',label:'500 moedas'},prem:{type:'crystals',amount:40,icon:NCRY,label:'40 Cristais Neon'}},
  {free:{type:'color',id:'lime',icon:'🎨',label:'Cor Lima'},prem:{type:'ship',id:'vespa',icon:'🐝',label:'Nave Vespa'}},
- {free:{type:'crystals',amount:25,icon:NCRY,label:'25 Cristais Neon'},prem:{type:'coins',amount:200,icon:'🪙',label:'200 moedas'}},
- {free:{type:'coins',amount:150,icon:'🪙',label:'150 moedas'},prem:{type:'color',id:'violet',icon:'🎨',label:'Cor Violeta'}},
+ {free:{type:'crystals',amount:25,icon:NCRY,label:'25 Cristais Neon'},prem:{type:'coins',amount:1000,icon:'🪙',label:'1.000 moedas'}},
+ {free:{type:'coins',amount:750,icon:'🪙',label:'750 moedas'},prem:{type:'color',id:'violet',icon:'🎨',label:'Cor Violeta'}},
  {free:{type:'crystals',amount:40,icon:NCRY,label:'40 Cristais Neon'},prem:{type:'crystals',amount:80,icon:NCRY,label:'80 Cristais Neon'}},
- {free:{type:'coins',amount:250,icon:'🪙',label:'250 moedas'},prem:{type:'coins',amount:300,icon:'🪙',label:'300 moedas'}},
+ {free:{type:'coins',amount:1250,icon:'🪙',label:'1.250 moedas'},prem:{type:'coins',amount:1500,icon:'🪙',label:'1.500 moedas'}},
  {free:{type:'crystals',amount:60,icon:NCRY,label:'60 Cristais Neon'},prem:{type:'ship',id:'aurora',icon:'🌅',label:'Nave Aurora (exclusiva)'}}
 ];
 var PASS_MISSIONS=[
@@ -5769,7 +5769,7 @@ function grantReward(r){
  if(r.type==='crystals'){ save.crystals+=r.amount; return '✦ +'+r.amount+' Cristais Neon'; }
  if(r.type==='color'){
    if(save.unlockedColors.indexOf(r.id)<0){ save.unlockedColors.push(r.id); return r.icon+' Cor nova desbloqueada! Toque em Equipar pra usar agora.'; }
-   save.coins+=30; return r.icon+' Você já tinha essa cor: +30 moedas';
+   save.coins+=150; return r.icon+' Você já tinha essa cor: +150 moedas';
  }
  if(r.type==='ship'){
    if(save.unlockedShips.indexOf(r.id)<0){ save.unlockedShips.push(r.id); return r.icon+' Nave nova desbloqueada! Toque em Equipar pra usar agora.'; }
@@ -5806,12 +5806,12 @@ function renderStarter(){
    el.innerHTML='<div class="offer-card gold"><div class="offer-icon">🎁</div><div class="offer-body"><b>Pacote Iniciante</b><span>✓ Já resgatado neste aparelho. Obrigado por testar!</span></div></div>';
    return;
  }
- el.innerHTML='<div class="offer-card gold"><div class="offer-icon">🎁</div><div class="offer-body"><b>Pacote Iniciante — oferta única</b><span>150 '+NCRY+' Cristais Neon + 500 🪙 moedas + cor Ouro 🎨. Pra sair voando forte desde o começo.</span></div><button class="price-btn" id="starterBuyBtn" type="button">'+fmtBRL(STARTER_PRICE)+'</button></div>';
+ el.innerHTML='<div class="offer-card gold"><div class="offer-icon">🎁</div><div class="offer-body"><b>Pacote Iniciante — oferta única</b><span>150 '+NCRY+' Cristais Neon + 2.500 🪙 moedas + cor Ouro 🎨. Pra sair voando forte desde o começo.</span></div><button class="price-btn" id="starterBuyBtn" type="button">'+fmtBRL(STARTER_PRICE)+'</button></div>';
  document.getElementById('starterBuyBtn').onclick=function(){
-   openCheckout({icon:'🎁',title:'Pacote Iniciante',desc:'150 Cristais Neon + 500 moedas + cor Ouro. Oferta única por aparelho.',price:STARTER_PRICE,apply:function(){
-     save.proto.starter=true; save.crystals+=150; save.coins+=500;
+   openCheckout({icon:'🎁',title:'Pacote Iniciante',desc:'150 Cristais Neon + 2.500 moedas + cor Ouro. Oferta única por aparelho.',price:STARTER_PRICE,apply:function(){
+     save.proto.starter=true; save.crystals+=150; save.coins+=2500;
      if(save.unlockedColors.indexOf('gold')<0) save.unlockedColors.push('gold');
-     showToast('🎁 Pacote Iniciante resgatado: +150 Cristais Neon +500 🪙 cor Ouro!');
+     showToast('🎁 Pacote Iniciante resgatado: +150 Cristais Neon +2.500 🪙 cor Ouro!');
    }});
  };
 }
@@ -5840,7 +5840,7 @@ function renderOffers(){
  el.innerHTML=
   '<div class="offer-card"><div class="offer-icon">🎟️</div><div class="offer-body"><b>Passe de Batalha Premium</b><span>'+(save.proto.premium?'👑 Premium ativo! A fileira dourada de recompensas já é sua.':'Desbloqueie a fileira dourada de recompensas, com a nave 🌅 Aurora no nível 10.')+'</span></div>'+
   (save.proto.premium?'<button class="price-btn" id="offerPassBtn" type="button">Ver o Passe</button>':'<button class="price-btn" id="offerPassBtn" type="button">'+fmtBRL(PASS_PREMIUM_PRICE)+'</button>')+'</div>'+
-  '<div class="offer-card"><div class="offer-icon">🔁</div><div class="offer-body"><b>Converter cristais em moedas</b><span>Troque 30 '+NCRY+' por 300 🪙 pra gastar nas melhorias permanentes, cores e drone. Seu saldo: '+save.crystals+' '+NCRY+'.</span></div><button class="price-btn" id="convertBtn" type="button"'+(canConvert?'':' disabled')+'>30 '+NCRY+' → 300 🪙</button></div>'+
+  '<div class="offer-card"><div class="offer-icon">🔁</div><div class="offer-body"><b>Converter cristais em moedas</b><span>Troque 30 '+NCRY+' por 1.500 🪙 pra gastar nas melhorias permanentes, cores e drone. Seu saldo: '+save.crystals+' '+NCRY+'.</span></div><button class="price-btn" id="convertBtn" type="button"'+(canConvert?'':' disabled')+'>30 '+NCRY+' → 1.500 🪙</button></div>'+
   '<div class="offer-card"><div class="offer-icon">🚀</div><div class="offer-body"><b>Naves novas: Vespa, Eclipse e Aurora</b><span>Veja as três, compare os atributos e equipe pra testar na partida.</span></div><button class="price-btn" id="offerShipsBtn" type="button">Ver naves</button></div>';
  document.getElementById('offerPassBtn').onclick=function(){
    if(save.proto.premium){ shopTab='passe'; renderShop(); }
@@ -5849,8 +5849,8 @@ function renderOffers(){
  var cv=document.getElementById('convertBtn');
  if(cv) cv.onclick=function(){
    if(save.crystals<30) return;
-   save.crystals-=30; save.coins+=300;
-   showToast('🔁 Convertido: −30 Cristais Neon +300 🪙');
+   save.crystals-=30; save.coins+=1500;
+   showToast('🔁 Convertido: −30 Cristais Neon +1.500 🪙');
    beep(990,0.1,'sine',0.05);
    refreshAfterProtoChange();
  };
