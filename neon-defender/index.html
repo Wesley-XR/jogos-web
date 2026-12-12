@@ -620,6 +620,8 @@ button.hero-pill{font:inherit;color:inherit}
 .upg-row .perm-main{min-width:0}
 .upg-row .perm-desc{font-size:12.5px;line-height:1.3;margin-top:1px}
 .upg-row .buy-btn{flex-shrink:0;min-width:80px;padding:9px 12px;font-size:15.5px;font-family:'Rajdhani',sans-serif}
+.upg-row.drone-locked{opacity:.72;border-style:dashed}
+.drone-perm-hint{font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0}
 .shop-exit{flex:0 0 auto;height:46px;padding:0 15px;border-radius:13px;border:2px solid rgba(255,45,120,.75);background:rgba(58,8,34,.92);color:#ffd7e6;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
 .shop-exit:active{transform:scale(.97)}
 .buy-btn.crystal{background:linear-gradient(155deg,#ff2dc4,#c400ff 58%,#7c3aed);color:#fff;box-shadow:0 0 14px rgba(255,0,200,.45)}
@@ -960,6 +962,9 @@ button.hero-pill{font:inherit;color:inherit}
         <div id="permListCrystals"></div>
         <div class="menu-step">Companheiro</div>
         <div class="upg-row"><div><b>🤖 Drone companheiro</b><span id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn">Comprar</button></div>
+        <div class="menu-step">🤖 Melhorias do drone — pagas com moedas 🪙</div>
+        <p class="drone-perm-hint" id="dronePermHint">Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.</p>
+        <div id="dronePermList"></div>
         <div class="menu-step" style="margin-top:14px">💾 Backup do progresso — arquivo .TXT</div>
         <div class="backup-box">
           <p>Baixe um arquivo <b>.TXT</b> com todo o seu progresso (ranking, moedas, cristais, passe, naves, cores e melhorias). Guarde ele onde quiser: se um dia o save deste aparelho se perder numa atualização, é só <b>importar o arquivo</b> aqui que tudo volta — ranking, moedas e progresso.</p>
@@ -1275,13 +1280,13 @@ var starsFar=[]; for(var fi=0;fi<120;fi++) starsFar.push({x:Math.random()*W,y:Ma
 var starsNear=[]; for(var ni=0;ni<34;ni++) starsNear.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.1+1.7,v:Math.random()*0.9+1.15,tw:Math.random()*6.28});
 var trailAcc=0;
 
-/* TAMANHO DA NAVE (pedido do Wesley): o casco ficou bem maior (x1,55).
-   As pecas de arma NAO mudam a aparencia da nave (decisao do Wesley):
-   a nave fica igual em todos os niveis de arma.
-   SHIP_R e o raio de colisao (o nucleo da nave, um pouco menor que o
-   desenho, pra desviar continuar justo); as margens seguram o casco
-   dentro da tela. */
-var SHIP_SCALE=1.55, SHIP_R=18, SHIP_MARGIN_X=32, SHIP_MARGIN_Y=38;
+/* TAMANHO DA NAVE (pedido do Wesley): casco 2px menor que o anterior
+   (escala do desenho x1,55 -> x1,51; a largura/altura desenhada cai
+   cerca de 2px). As pecas de arma NAO mudam a aparencia da nave
+   (decisao do Wesley): a nave fica igual em todos os niveis de arma.
+   SHIP_R (raio de colisao), as margens da tela e os botoes NAO mudam:
+   so o casco desenhado encolheu, desviar continua justo como antes. */
+var SHIP_SCALE=1.51, SHIP_R=18, SHIP_MARGIN_X=32, SHIP_MARGIN_Y=38;
 /* CURA GUARDADA (pedido do Wesley): no modo SOLO o botao do coracao usa
    uma cura na propria nave. Comeca com 3, guarda ate 5, cada uma
    recupera 30 de vida. Coracao pego com a vida cheia vira +1 guardada.
@@ -2075,9 +2080,30 @@ var SHIP_COLORS=[
 /* Cristal Neon: diamante classico lapidado com brilho neon (symbol
    #ncryDiamond no topo do body), pra usar nos textos montados em JS. */
 var NCRY='<svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>';
+/* ===== MELHORIAS DO DRONE (pedido do Wesley) =====
+   Permanentes, pagas com moedas nos precos novos, so no Hangar e so
+   valem com o drone companheiro desbloqueado: lanca-granada em area,
+   Tesla que salta entre inimigos, EMP que desativa projeteis/minas e
+   trava inimigos perto, cadencia e escudo que regenera o escudo do
+   dono. Os niveis moram em save.perm (mesmo save e mesmo backup .TXT
+   das outras melhorias). No co-op cada jogador manda os niveis do seu
+   drone pro anfitriao, que simula os dois drones. */
+var DRONE_PERM_IDS=['dgrenade','dtesla','demp','drate','dshield'];
+function droneGrenadeRadius(l){ return 64+10*l; }
+function droneGrenadeCd(l){ return Math.max(2400,4200-360*l); }
+function droneTeslaTargets(l){ return 1+l; }
+function droneTeslaCd(l){ return Math.max(2000,3200-220*l); }
+function droneEmpRadius(l){ return 120+22*l; }
+function droneEmpCd(l){ return Math.max(5200,9200-800*l); }
+function droneEmpStun(l){ return 700+220*l; }
+function droneShotInterval(l){ return Math.round(420*Math.pow(0.88,l)); }
+function droneShieldCap(l){ return 14+10*l; }
+function secTxt(ms){ return (ms/1000).toFixed(1).replace('.',',')+'s'; }
 /* Melhorias permanentes pagas com MOEDAS (pedido do Wesley): ficam so
    no Hangar (fora da Loja), sobem de nivel (preco = base x nivel seguinte)
-   e valem pra sempre, com qualquer nave. cur(lvl) = bonus atual. */
+   e valem pra sempre, com qualquer nave. cur(lvl) = bonus atual.
+   As do drone (drone:true) aparecem na secao do companheiro do Hangar,
+   travadas ate desbloquear o drone. */
 var PERM_DEFS=[
  {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano/nível',base:600,max:5,cur:function(l){return '+'+(l*8)+'% dano';}},
  {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima/nível',base:600,max:5,cur:function(l){return '+'+(l*15)+' vida máxima';}},
@@ -2090,6 +2116,11 @@ var PERM_DEFS=[
  {id:'magnet',name:'🧲 Ímã permanente',desc:'+18 de alcance do ímã/nível',base:450,max:5,cur:function(l){return '+'+(l*18)+' alcance do ímã';}},
  {id:'missiles',name:'🚀 Arsenal permanente',desc:'+1 míssil inicial/nível',base:900,max:3,cur:function(l){return '+'+l+(l===1?' míssil inicial':' mísseis iniciais');}},
  {id:'coins',name:'🪙 Fortuna permanente',desc:'+10% de moedas/nível',base:1000,max:5,cur:function(l){return '+'+(l*10)+'% moedas';}},
+ {id:'dgrenade',name:'💣 Lança-granada do drone',desc:'Granada em área contra grupos',base:750,max:5,drone:true,cur:function(l){return 'raio '+droneGrenadeRadius(l)+' • a cada '+secTxt(droneGrenadeCd(l));}},
+ {id:'dtesla',name:'⚡ Tesla do drone',desc:'Raio que salta entre inimigos próximos',base:900,max:5,drone:true,cur:function(l){return 'acerta '+droneTeslaTargets(l)+' inimigos • a cada '+secTxt(droneTeslaCd(l));}},
+ {id:'demp',name:'📡 EMP do drone',desc:'Pulso desativa tiros/minas e trava inimigos perto',base:850,max:5,drone:true,cur:function(l){return 'raio '+droneEmpRadius(l)+' • trava '+secTxt(droneEmpStun(l));}},
+ {id:'drate',name:'🔥 Cadência do drone',desc:'Tiros do drone 12% mais rápidos/nível',base:550,max:5,drone:true,cur:function(l){return 'tiro a cada '+secTxt(droneShotInterval(l));}},
+ {id:'dshield',name:'🛡️ Escudo do drone',desc:'O drone regenera o seu escudo',base:700,max:5,drone:true,cur:function(l){return 'escudo até '+droneShieldCap(l);}},
  /* Melhorias Neon: pagas com CRISTAIS NEON (pedido do Wesley), bonus
     especiais diferentes dos de moedas. currency:'crystals' = saldo de
     cristais; sem currency = moedas. */
@@ -2102,7 +2133,7 @@ var PERM_DEFS=[
 ];
 function permLvl(id){ return (save.perm&&save.perm[id])||0; }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0},coinBank:0,drone:false,daily:{},pendingGlobal:[],proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,daily:{},pendingGlobal:[],proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -2888,7 +2919,15 @@ function colorHex(id){ var wanted=id||shipColorId(); for(var i=0;i<SHIP_COLORS.l
 function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function dailySeed(){ var k=todayKey(),h=0; for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0; return h; }
 function dailyInfo(){ var s=dailySeed(); var th=GALAXY_THEMES[s%GALAXY_THEMES.length]; var mods=['Inimigos 15% mais rápidos, moedas em dobro!','Muitos Dardos hoje — reflexo em dia!','Chefão com ponto fraco maior hoje. Aproveite!','Escudo inicial +30 no Desafio de hoje.']; return {theme:th,mod:mods[s%mods.length],speedMul:(s%4===0?1.15:1),doubleCoins:(s%4===0)}; }
-var runCoins=0, drone={x:400,y:480,lastShot:0,angle:0}, healCd=0, healBeam=0, linkShieldT=0;
+var runCoins=0, healCd=0, healBeam=0, linkShieldT=0;
+/* Drones companheiros: `drone` e o do anfitriao/solo (dono = player) e
+   `remoteDrone` o do convidado (dono = remote). Quem simula os dois e
+   o anfitriao; o convidado manda os niveis do drone dele na mensagem
+   'pos' e recebe posicoes/efeitos no 'state'. */
+function freshDroneState(x,y){ return {x:x,y:y,lastShot:0,angle:0,grenadeAt:0,teslaAt:0,empAt:0,shieldAt:0,shieldPulseUntil:0,seekRef:null}; }
+var drone=freshDroneState(400,480), remoteDrone=freshDroneState(500,480);
+var droneGrenades=[];
+var hostDroneOn=false, hostDroneLevels=null, remoteDroneOn=false, remoteDroneLevels=null;
 var BOSS_LINES=['Vocês ousaram entrar no meu setor? Vão virar poeira estelar!','Meu núcleo é minha força… se conseguirem acertar!','Ninguém passa da minha galáxia. NINGUÉM!','Preparem-se: vou mudar meu ataque… agora!'];
 var stageBannerTimer=null;
 function showStageBanner(){
@@ -3403,14 +3442,19 @@ function resetGame(){
  player={x:W/2,y:startY,r:SHIP_R,hp:baseHp,maxHp:baseHp,shield:Math.min(100,(sd.id==='titan'?0:sd.shield)+permLvl('shield')*10),titanShield:(sd.id==='titan'?sd.shield:0),titanShieldMax:(sd.id==='titan'?sd.shield:35),speed:4.6*sd.speed*(1+permLvl('speed')*0.04),damage:12*sd.dmg*(1+save.perm.dmg*0.08),fireRate:160*sd.rate*Math.pow(0.93,save.perm.rate),lastShot:0,multishot:1,weaponLevel:0,pieceDurs:[0,0,0,0,0,0],partPopUntil:0,mineTimer:1400,fireMissileTimer:500,bombs:(sd.id==='vespa'?4:3)+permLvl('missiles'),heals:healStartTarget(),healAmount:HEAL_AMOUNT+permLvl('heal')*8,warpCd:0,warpFxUntil:0,magnet:((sd.id==='phantom'||sd.id==='aurora')?150:90)+permLvl('magnet')*18,rapidUntil:0,invUntil:0,downed:false,fusionUntil:0,lastWeapon:'',lastWeaponAt:0,healCdUntil:0,critChance:(sd.id==='vespa'?0.15:(sd.id==='eclipse'?0.10:0.05))+permLvl('crit')*0.02,critMult:(sd.id==='eclipse'?2.0:(sd.id==='vespa'?1.8:1.5))+permLvl('ncritdmg')*0.15,reflectChance:permLvl('nreflect')*0.03,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
  cancelWarpAim();
  if(gameMode==='diario' && dailySeed()%4===3) player.shield+=30;
- runCoins=0; drone.x=W/2-68; drone.y=startY; drone.lastShot=0; healBeam=0;
+ runCoins=0; healBeam=0;
+ drone=freshDroneState(W/2-68,startY); remoteDrone=freshDroneState(W/2+68,startY); droneGrenades=[];
+ var resetNow=performance.now();
+ [drone,remoteDrone].forEach(function(d){ d.grenadeAt=resetNow+1700; d.teslaAt=resetNow+1300; d.empAt=resetNow+4200; d.shieldAt=resetNow+700; });
+ hostDroneOn=!!save.drone; hostDroneLevels=localDroneLevels();
+ if(!(coop.enabled&&coop.isHost)) remoteDroneOn=false; /* anfitriao: mantem o que o convidado ja mandou */
  runStartBest=save.best||0; pendingRecord=null; pendingGlobalRecord=null;
  best=save.best||best;
  remote.hp=100; remote.maxHp=100; remote.shield=0; remote.titanShield=(remote.ship==='titan'?35:0); remote.titanInit=(remote.ship==='titan'); remote.titanShieldCdUntil=0; remote.titanShieldFlashUntil=0; remote.titanShieldLastHitAt=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=startY; remote.lastShot=0; remote.weaponLevel=0;
  revive.progress=0; revive.target=null;
  forceField.want=false; forceField.channeling=false; forceField.scale=0; forceField.ripples=[]; forceField.lingerUntil=0; forceField.wasChanneling=false; forceField.remoteOn=false;
  spirals=[]; warpGhosts=[]; vortices=[];
- bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[]; blasts=[]; missiles=[]; fireMissiles=[]; mines=[]; hostileMines=[]; arcs=[]; strikes=[]; warps=[]; rings=[]; pickupFx=[];
+ bullets=[]; ebullets=[]; enemies=[]; particles=[]; powerups=[]; floats=[]; blasts=[]; missiles=[]; fireMissiles=[]; mines=[]; hostileMines=[]; arcs=[]; strikes=[]; warps=[]; rings=[]; pickupFx=[]; droneGrenades=[];
  score=0; combo=1; comboTimer=0; wave=0; toSpawn=0; spawnTimer=0; waveClearTimer=0; killsSinceUpgradeDrop=0; piercerSeen=false; shake=0; flash=0; timeAlive=0;
  sceneryKey=''; /* partida nova: o cenario da onda 1 nasce do zero, mesmo se o bloco for igual ao da partida anterior */
  nextWave();
@@ -4082,6 +4126,286 @@ function empPulse(x,y,opts){
  }
  return nProj+nMine;
 }
+/* ===== DRONE COMPANHEIRO + MELHORIAS (pedido do Wesley) =====
+   O drone segue o dono, atira no inimigo mais perto e recolhe itens.
+   Com as melhorias do Hangar ele tambem: lanca GRANADA em area no
+   grupo mais denso, solta TESLA que salta entre inimigos proximos,
+   dispara EMP periodico que desativa projeteis/minas e TRAVA os
+   inimigos no raio, atira mais rapido (cadencia) e regenera o escudo
+   do dono. Solo/anfitriao simulam; no co-op o anfitriao simula TAMBEM
+   o drone do amigo (niveis dele vem na mensagem 'pos') e manda
+   posicoes, granadas e efeitos pro convidado ver. */
+function localDroneLevels(){ var o={}; DRONE_PERM_IDS.forEach(function(id){ o[id]=permLvl(id); }); return o; }
+function droneLevelsArray(levels){ return DRONE_PERM_IDS.map(function(id){ return Math.max(0,Math.min(5,parseInt(levels&&levels[id],10)||0)); }); }
+function droneLevelsFromArray(arr){ var o={}; DRONE_PERM_IDS.forEach(function(id,i){ o[id]=Array.isArray(arr)?Math.max(0,Math.min(5,parseInt(arr[i],10)||0)):0; }); return o; }
+function droneLvl(levels,id){ return Math.max(0,Math.min(5,parseInt(levels&&levels[id],10)||0)); }
+function sendDroneFx(payload){
+ if(coop.enabled&&coop.isHost&&coop.conn&&coop.connected){ try{ coop.conn.send(Object.assign({t:'dronefx'},payload)); }catch(e){} }
+}
+function droneDamageEnemy(e,dmg,color){
+ if(!e||e.hp<=0||!(dmg>0)) return;
+ var dealt=dmg;
+ if(e.type==='boss'&&(e.shieldHp||0)>0){ var ab=Math.min(e.shieldHp,dealt); e.shieldHp-=ab; dealt-=ab; if(e.shieldHp<=0) addFloat(e.x,e.y-e.r-16,'🛡️ ESCUDO DO CHEFÃO CAIU!','#7dd3fc'); }
+ e.hp-=dealt; e.flash=70;
+ if(dealt>0) addDmgFloat(e.x,e.y-e.r-4,dealt,color||'#e8ecf8');
+ if(e.hp<=0&&!e.droneRewarded){
+   e.droneRewarded=true;
+   var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+(e.type==='boss'?0:0.15)); comboTimer=2600;
+   addFloat(e.x,e.y,'+'+Math.round(pts),e.type==='boss'?'#ffd60a':'#fff');
+   explode(e.x,e.y,e.color,e.type==='boss'?60:18);
+   dropPowerup(e.x,e.y,e);
+   gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3))));
+   beep(e.type==='boss'?90:180,0.09,'triangle',0.05);
+   if(e.type==='boss'){ player.bombs++; showToast('👑 Chefão destruído com ajuda do drone! +1 míssil'); }
+ }
+}
+function pruneDroneKills(){ enemies=enemies.filter(function(e){ return e.hp>0; }); }
+function launchDroneGrenade(d,levels,isRemote,now){
+ var lvl=droneLvl(levels,'dgrenade'); if(lvl<=0) return;
+ var radius=droneGrenadeRadius(lvl), best=null, bestScore=-1e18;
+ enemies.forEach(function(e){
+   if(e.hp<=0||e.y<-10) return;
+   var dist=Math.hypot(e.x-d.x,e.y-d.y); if(dist>560) return;
+   var near=0;
+   enemies.forEach(function(o){ if(o.hp>0&&Math.hypot(o.x-e.x,o.y-e.y)<=radius+o.r) near++; });
+   var sc=near*100-dist*0.08+(e.type==='boss'?35:0);
+   if(sc>bestScore){ bestScore=sc; best=e; }
+ });
+ if(!best){ d.grenadeAt=now+300; return; }
+ d.grenadeAt=now+droneGrenadeCd(lvl);
+ var dist2=Math.hypot(best.x-d.x,best.y-d.y);
+ droneGrenades.push({sx:d.x,sy:d.y,tx:best.x,ty:best.y,x:d.x,y:d.y,t:0,dur:Math.max(430,Math.min(780,dist2*1.55)),arcH:54+dist2*0.16,lvl:lvl,remote:!!isRemote});
+ addRing(d.x,d.y,'#ff9f1a',24,2);
+ beep(520,0.07,'square',0.025);
+}
+function explodeDroneGrenade(g){
+ var radius=droneGrenadeRadius(g.lvl), baseDmg=player.damage*(1.05+0.38*g.lvl);
+ blasts.push({x:g.tx,y:g.ty,r:10,life:0.9,maxR:radius});
+ addRing(g.tx,g.ty,'#ff9f1a',radius,4); addRing(g.tx,g.ty,'#ffd60a',radius*0.55,2.5);
+ explode(g.tx,g.ty,'#ff9f1a',24); explode(g.tx,g.ty,'#ffd60a',10);
+ addFloat(g.tx,g.ty-radius*0.55,'💣 GRANADA DO DRONE','#ffb703',{size:14});
+ shake=Math.max(shake,5); beep(95,0.18,'sawtooth',0.055);
+ enemies.slice().forEach(function(e){
+   var dist=Math.hypot(e.x-g.tx,e.y-g.ty);
+   if(dist<=radius+e.r){
+     var fall=dist<=radius*0.55?1:0.58;
+     droneDamageEnemy(e,baseDmg*fall,'#ffb703');
+   }
+ });
+ pruneDroneKills();
+ sendDroneFx({k:'grenade',x:g.tx/W,y:g.ty/H,r:radius/W});
+}
+function updateDroneGrenades(dt){
+ if(coop.enabled&&!coop.isHost) return; /* convidado: posicoes vem do anfitriao */
+ droneGrenades.forEach(function(g){
+   g.t+=dt;
+   var p=Math.max(0,Math.min(1,g.t/g.dur));
+   g.x=g.sx+(g.tx-g.sx)*p;
+   g.y=g.sy+(g.ty-g.sy)*p-Math.sin(p*Math.PI)*g.arcH;
+   if(particles.length<540&&Math.random()<0.75) particles.push({x:g.x,y:g.y,vx:(Math.random()-0.5)*0.5,vy:0.5+Math.random()*0.5,life:0.42,decay:0.06,color:Math.random()<0.5?'#ff9f1a':'#ffd60a',size:1.8+Math.random()*1.4});
+   if(p>=1&&!g.dead){ g.dead=true; explodeDroneGrenade(g); }
+ });
+ droneGrenades=droneGrenades.filter(function(g){ return !g.dead; });
+}
+function fireDroneTesla(d,levels,now){
+ var lvl=droneLvl(levels,'dtesla'); if(lvl<=0) return;
+ var range=300+28*lvl, first=null, fd=1e18;
+ enemies.forEach(function(e){ if(e.hp<=0||e.y<-10) return; var dist=Math.hypot(e.x-d.x,e.y-d.y); if(dist<fd){ fd=dist; first=e; } });
+ if(!first||fd>range){ d.teslaAt=now+280; return; }
+ d.teslaAt=now+droneTeslaCd(lvl);
+ var jumpRange=155+16*lvl, maxTargets=droneTeslaTargets(lvl);
+ var visited=[], points=[{x:d.x,y:d.y}], cur=first, dmg=player.damage*(0.52+0.20*lvl);
+ while(cur&&visited.length<maxTargets){
+   visited.push(cur); points.push({x:cur.x,y:cur.y});
+   droneDamageEnemy(cur,dmg,'#c4b5fd');
+   explode(cur.x,cur.y,'#a78bfa',7);
+   dmg*=0.78;
+   var next=null, nd=1e18;
+   enemies.forEach(function(e){
+     if(e.hp<=0||visited.indexOf(e)>=0) return;
+     var dist=Math.hypot(e.x-cur.x,e.y-cur.y);
+     if(dist<=jumpRange+e.r&&dist<nd){ nd=dist; next=e; }
+   });
+   cur=next;
+ }
+ for(var i=1;i<points.length;i++) arcs.push({x1:points[i-1].x,y1:points[i-1].y,x2:points[i].x,y2:points[i].y,life:1,color:'#a78bfa',width:3});
+ addFloat(d.x,d.y-30,'⚡ TESLA','#c4b5fd',{size:14});
+ beep(1500,0.08,'sawtooth',0.035); beep(2100,0.06,'square',0.025);
+ pruneDroneKills();
+ sendDroneFx({k:'tesla',pts:points.map(function(pt){ return {x:pt.x/W,y:pt.y/H}; })});
+}
+function fireDroneEmp(d,levels,now){
+ var lvl=droneLvl(levels,'demp'); if(lvl<=0) return;
+ var radius=droneEmpRadius(lvl);
+ var hasTarget=enemies.some(function(e){ return e.hp>0&&Math.hypot(e.x-d.x,e.y-d.y)<=radius+e.r; })||
+   ebullets.some(function(b){ return Math.hypot(b.x-d.x,b.y-d.y)<=radius; })||
+   hostileMines.some(function(hm){ return !hm.dead&&Math.hypot(hm.x-d.x,hm.y-d.y)<=radius; });
+ if(!hasTarget){ d.empAt=now+420; return; }
+ d.empAt=now+droneEmpCd(lvl);
+ var nProj=0,nMine=0,nStun=0,arcN=0;
+ ebullets=ebullets.filter(function(b){
+   if(Math.hypot(b.x-d.x,b.y-d.y)>radius) return true;
+   nProj++;
+   if(arcN<12){ arcs.push({x1:d.x,y1:d.y,x2:b.x,y2:b.y,life:1,color:'#22d3ee',width:2.4}); arcN++; }
+   explode(b.x,b.y,'#67e8f9',3);
+   return false;
+ });
+ hostileMines.forEach(function(hm){
+   if(hm.dead||Math.hypot(hm.x-d.x,hm.y-d.y)>radius) return;
+   hm.dead=true; nMine++;
+   if(arcN<14){ arcs.push({x1:d.x,y1:d.y,x2:hm.x,y2:hm.y,life:1,color:'#22d3ee',width:2.4}); arcN++; }
+   explode(hm.x,hm.y,'#67e8f9',8);
+ });
+ hostileMines=hostileMines.filter(function(hm){ return !hm.dead; });
+ var stunMs=droneEmpStun(lvl);
+ enemies.forEach(function(e){
+   if(e.hp<=0||Math.hypot(e.x-d.x,e.y-d.y)>radius+e.r) return;
+   var dur=e.type==='boss'?Math.round(stunMs*0.4):stunMs;
+   e.stunUntil=Math.max(e.stunUntil||0,now+dur);
+   if(e.shootCd!==undefined) e.shootCd+=dur;
+   if(e.abilityCd!==undefined) e.abilityCd+=dur;
+   if(e.galaxyAtkCd!==undefined) e.galaxyAtkCd+=dur;
+   if(e.lightningCd!==undefined) e.lightningCd+=dur;
+   if(e.shieldCd!==undefined) e.shieldCd+=dur;
+   e.flash=Math.max(e.flash||0,60);
+   nStun++;
+   if(arcN<16){ arcs.push({x1:d.x,y1:d.y,x2:e.x,y2:e.y,life:1,color:'#22d3ee',width:2.4}); arcN++; }
+   explode(e.x,e.y,'#67e8f9',6);
+ });
+ addRing(d.x,d.y,'#22d3ee',radius,4); addRing(d.x,d.y,'#a78bfa',radius*0.68,2.5); addRing(d.x,d.y,'#ffffff',radius*0.4,2);
+ var parts=[];
+ if(nStun) parts.push(nStun+(nStun===1?' inimigo travado':' inimigos travados'));
+ if(nProj) parts.push(nProj+(nProj===1?' projétil desativado':' projéteis desativados'));
+ if(nMine) parts.push(nMine+(nMine===1?' mina desligada':' minas desligadas'));
+ addFloat(d.x,d.y-34,'📡 EMP DO DRONE'+(parts.length?' — '+parts.join(' + '):''),'#67e8f9',{size:14});
+ sweep(2200,300,0.24,'sawtooth',0.026); beep(3000,0.05,'square',0.014);
+ sendDroneFx({k:'emp',x:d.x/W,y:d.y/H,r:radius/W});
+}
+function updateCompanionDrone(d,owner,levels,isRemote,dt,now){
+ if(!owner||owner.downed) return;
+ d.angle+=dt*0.002;
+ var seek=null,seekD=1e9,other=isRemote?drone:remoteDrone;
+ powerups.forEach(function(pp){
+   if(other&&other.seekRef===pp) return;
+   var dist=Math.hypot(pp.x-owner.x,pp.y-owner.y);
+   if(dist<170&&dist<seekD){ seekD=dist; seek=pp; }
+ });
+ d.seekRef=seek;
+ var homeX=owner.x+(isRemote?68:-68), homeY=owner.y+6+Math.sin(d.angle)*8;
+ var tx=seek?seek.x:homeX, ty=seek?seek.y:homeY;
+ var follow=Math.min(1,0.08*(dt/16));
+ d.x+=(tx-d.x)*follow; d.y+=(ty-d.y)*follow;
+ if(seek&&Math.hypot(seek.x-d.x,seek.y-d.y)<20){ seek.x=owner.x; seek.y=owner.y; }
+ var rateLvl=droneLvl(levels,'drate');
+ if(now-d.lastShot>droneShotInterval(rateLvl)&&enemies.length){
+   var ne=null,nd=1e9;
+   enemies.forEach(function(en){ if(en.hp<=0) return; var dist=Math.hypot(en.x-d.x,en.y-d.y); if(dist<nd){ nd=dist; ne=en; } });
+   if(ne){
+     d.lastShot=now;
+     var ang=Math.atan2(ne.y-d.y,ne.x-d.x), spd=7+rateLvl*0.35;
+     bullets.push({x:d.x,y:d.y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:3,dmg:player.damage*0.45*(1+rateLvl*0.05),drone:true,droneRemote:!!isRemote});
+     if(rateLvl>0&&particles.length<540) particles.push({x:d.x+Math.cos(ang)*12,y:d.y+Math.sin(ang)*12,vx:Math.cos(ang)*0.7,vy:Math.sin(ang)*0.7,life:0.28,decay:0.1,color:isRemote?'#ff8fb3':'#b388ff',size:2.6});
+   }
+ }
+ if(droneLvl(levels,'dgrenade')>0&&now>=d.grenadeAt) launchDroneGrenade(d,levels,isRemote,now);
+ if(droneLvl(levels,'dtesla')>0&&now>=d.teslaAt) fireDroneTesla(d,levels,now);
+ if(droneLvl(levels,'demp')>0&&now>=d.empAt) fireDroneEmp(d,levels,now);
+ var shieldLvl=droneLvl(levels,'dshield');
+ if(shieldLvl>0&&now>=d.shieldAt){
+   d.shieldAt=now+900;
+   var cap=droneShieldCap(shieldLvl);
+   if((owner.shield||0)<cap){
+     owner.shield=Math.min(cap,(owner.shield||0)+2+shieldLvl*1.2);
+     d.shieldPulseUntil=now+520;
+     if(Math.random()<0.35) addFloat(owner.x,owner.y-48,'🛡️ ESCUDO DO DRONE','#7dd3fc',{size:13});
+   }
+ }
+}
+function droneStateForSync(d,on,levels){
+ return {on:on?1:0,x:d.x/W,y:d.y/H,lv:droneLevelsArray(levels),sp:performance.now()<(d.shieldPulseUntil||0)?1:0};
+}
+function applySyncedDrone(d,data){
+ if(!data||typeof data!=='object') return null;
+ var x=parseFloat(data.x),y=parseFloat(data.y);
+ if(isFinite(x)) d.x=Math.max(-40,Math.min(W+40,x*W));
+ if(isFinite(y)) d.y=Math.max(-40,Math.min(H+40,y*H));
+ if(data.sp) d.shieldPulseUntil=performance.now()+220;
+ return {on:!!data.on,levels:droneLevelsFromArray(data.lv)};
+}
+function drawDroneGrenades(){
+ droneGrenades.forEach(function(g){
+   var p=g.dur?Math.max(0,Math.min(1,g.t/g.dur)):0.5;
+   ctx.save();
+   ctx.globalAlpha=0.75; ctx.strokeStyle='#ff9f1a'; ctx.lineWidth=1.8; ctx.setLineDash([5,5]);
+   ctx.beginPath(); ctx.arc(g.tx,g.ty,droneGrenadeRadius(g.lvl||1)*(0.35+0.65*p),0,7); ctx.stroke(); ctx.setLineDash([]);
+   ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.55;
+   ctx.drawImage(glowSprite('#ff9f1a'),g.x-20,g.y-20,40,40);
+   ctx.restore();
+   ctx.save(); ctx.translate(g.x,g.y); ctx.rotate(performance.now()/90);
+   ctx.fillStyle='#3a2a12'; ctx.beginPath(); ctx.arc(0,0,7,0,7); ctx.fill();
+   ctx.strokeStyle='#ffb703'; ctx.lineWidth=1.8; ctx.stroke();
+   ctx.fillStyle='#ff6b1a'; ctx.fillRect(-1.6,-10,3.2,5);
+   ctx.fillStyle=Math.sin(performance.now()/70)>0?'#ffffff':'#ff3030'; ctx.beginPath(); ctx.arc(0,-10,2.2,0,7); ctx.fill();
+   ctx.restore();
+ });
+}
+function drawCompanionDrone(d,levels,isRemote,ownerShield){
+ var now=performance.now(), accent=isRemote?'#ff2d78':'#00e5ff', body=isRemote?'#ffd7e6':'#cfd8ff';
+ var shieldLvl=droneLvl(levels,'dshield');
+ ctx.save(); ctx.translate(d.x,d.y);
+ if(shieldLvl>0){
+   var cap=droneShieldCap(shieldLvl), frac=Math.max(0,Math.min(1,(ownerShield||0)/cap));
+   var bubbleR=19+shieldLvl*1.6+Math.sin(now/240)*1.4+(now<(d.shieldPulseUntil||0)?4:0);
+   ctx.save();
+   ctx.globalAlpha=0.13+0.2*frac; ctx.fillStyle='#38bdf8';
+   ctx.beginPath(); ctx.arc(0,0,bubbleR,0,7); ctx.fill();
+   ctx.globalAlpha=0.45+0.45*frac; ctx.strokeStyle='#7dd3fc'; ctx.lineWidth=2;
+   ctx.beginPath(); ctx.arc(0,0,bubbleR,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0.08,frac)); ctx.stroke();
+   ctx.restore();
+ }
+ if(droneLvl(levels,'dgrenade')>0){
+   ctx.save(); ctx.translate(isRemote?-11:11,7); ctx.rotate(isRemote?0.55:-0.55);
+   ctx.fillStyle='#3a2a12'; rr(ctx,-4,-13,8,17,3); ctx.fill();
+   ctx.strokeStyle='#ffb703'; ctx.lineWidth=1.6; ctx.stroke();
+   ctx.fillStyle='#ff9f1a'; ctx.beginPath(); ctx.arc(0,-13,3.4,0,7); ctx.fill();
+   ctx.restore();
+ }
+ if(droneLvl(levels,'drate')>0){
+   ctx.strokeStyle=isRemote?'#ff8fb3':'#b388ff'; ctx.lineWidth=2.6; ctx.lineCap='round';
+   ctx.beginPath(); ctx.moveTo(-6,5); ctx.lineTo(-9,-8); ctx.moveTo(6,5); ctx.lineTo(9,-8); ctx.stroke();
+ }
+ ctx.fillStyle=body; ctx.beginPath(); ctx.arc(0,0,9,0,7); ctx.fill();
+ ctx.fillStyle='#0a1440'; ctx.beginPath(); ctx.arc(0,-1,4,0,7); ctx.fill();
+ ctx.fillStyle=accent; ctx.beginPath(); ctx.arc(0,-1,1.8,0,7); ctx.fill();
+ ctx.strokeStyle=isRemote?'rgba(255,45,120,.75)':'rgba(0,229,255,.7)'; ctx.lineWidth=1.6;
+ ctx.beginPath(); ctx.arc(0,0,13+Math.sin(now/200)*1.5,0,7); ctx.stroke();
+ if(droneLvl(levels,'dtesla')>0){
+   ctx.strokeStyle='#a78bfa'; ctx.lineWidth=2;
+   ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(0,-16); ctx.stroke();
+   ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.55+0.3*Math.sin(now/90);
+   ctx.drawImage(glowSprite('#a78bfa'),-13,-29,26,26); ctx.restore();
+   ctx.fillStyle='#e9d5ff'; ctx.beginPath(); ctx.arc(0,-17,3.6,0,7); ctx.fill();
+   ctx.strokeStyle='#a78bfa'; ctx.beginPath(); ctx.arc(0,-17,6+Math.sin(now/110)*1.2,0,7); ctx.stroke();
+ }
+ if(droneLvl(levels,'demp')>0){
+   var empPulse=0.5+0.5*Math.sin(now/260);
+   ctx.strokeStyle='rgba(34,211,238,'+(0.35+0.55*empPulse)+')'; ctx.lineWidth=1.8;
+   ctx.beginPath(); ctx.arc(0,0,17+empPulse*4,now/500,now/500+4.2); ctx.stroke();
+   ctx.fillStyle='#a5f3fc'; ctx.beginPath(); ctx.arc(isRemote?12:-12,-10,2.4,0,7); ctx.fill();
+ }
+ ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🤖',0,-24);
+ ctx.restore();
+}
+function drawCompanionDrones(){
+ if(state!=='playing') return;
+ if(coop.enabled&&!coop.isHost){
+   if(hostDroneOn) drawCompanionDrone(drone,hostDroneLevels,false,remote.shield);
+   if(save.drone||remoteDroneOn) drawCompanionDrone(remoteDrone,localDroneLevels(),true,player.shield);
+ } else {
+   if(save.drone) drawCompanionDrone(drone,localDroneLevels(),false,player.shield);
+   if(coop.enabled&&remoteDroneOn) drawCompanionDrone(remoteDrone,remoteDroneLevels,true,remote.shield);
+ }
+}
 function warpCooldownMax(){ return Math.round((save.ship==='phantom' ? WARP_PHANTOM_CD : WARP_BASE_CD)*Math.pow(0.92,permLvl('warp'))); }
 function refreshWarpTarget(){
  if(!warpAim.active) return;
@@ -4249,18 +4573,12 @@ function update(dt,now){
    /* RAIO ELETRICO da arma (nv. 3+): entre os disparos, um arco de eletricidade fere o inimigo mais proximo */
    if((player.weaponLevel||0)>=3 && enemies.length){ var ze=null, zd=1e9; enemies.forEach(function(en){ var dd=Math.hypot(en.x-player.x,en.y-player.y); if(dd<zd){ zd=dd; ze=en; } }); if(ze && zd<320){ var zdmg=player.damage*(0.55+0.15*(player.weaponLevel-3))*(fused?1.5:1); if(ze.type==='boss'&&(ze.shieldHp||0)>0){ var zab=Math.min(ze.shieldHp,zdmg); ze.shieldHp-=zab; ze.hp-=(zdmg-zab); } else ze.hp-=zdmg; ze.flash=50; arcs.push({x1:player.x,y1:player.y-18,x2:ze.x,y2:ze.y,life:1}); addDmgFloat(ze.x,ze.y-ze.r-14,zdmg,'#7dd3fc'); if(ze.hp<=0){ score+=ze.score*combo; addFloat(ze.x,ze.y,'+'+Math.round(ze.score*combo),'#ffd60a'); explode(ze.x,ze.y,ze.color,16); dropPowerup(ze.x,ze.y,ze); gainCoins(ze.type==='boss'?60:3); enemies=enemies.filter(function(en){return en!==ze;}); } } }
  }
- // DRONE companheiro: segue, atira no inimigo mais perto e busca itens
- if(save.drone && !player.downed && !(coop.enabled && !coop.isHost)){
-   drone.angle+=dt*0.002;
-   var seek=null, seekD=1e9;
-   powerups.forEach(function(pp){ var dd=Math.hypot(pp.x-player.x,pp.y-player.y); if(dd<170 && dd<seekD){ seekD=dd; seek=pp; } });
-   var tx2 = seek? seek.x : player.x-68, ty2 = seek? seek.y : player.y+6+Math.sin(drone.angle)*8;
-   drone.x+=(tx2-drone.x)*0.08*(dt/16); drone.y+=(ty2-drone.y)*0.08*(dt/16);
-   if(seek && Math.hypot(seek.x-drone.x,seek.y-drone.y)<20){ /* drone recolhe: puxa o item pro jogador */ seek.x=player.x; seek.y=player.y; }
-   if(now-drone.lastShot>420 && enemies.length){
-     var ne=null, nd=1e9; enemies.forEach(function(en){ var dd2=Math.hypot(en.x-drone.x,en.y-drone.y); if(dd2<nd){nd=dd2;ne=en;} });
-     if(ne){ drone.lastShot=now; var ang2=Math.atan2(ne.y-drone.y,ne.x-drone.x); bullets.push({x:drone.x,y:drone.y,vx:Math.cos(ang2)*7,vy:Math.sin(ang2)*7,r:3,dmg:player.damage*0.45,drone:true}); }
-   }
+ // DRONES companheiros: solo/anfitriao simulam o proprio drone e, no
+ // co-op, o anfitriao simula tambem o drone do amigo com os niveis dele
+ if(!(coop.enabled && !coop.isHost)){
+   if(save.drone) updateCompanionDrone(drone,player,localDroneLevels(),false,dt,now);
+   if(coop.enabled && coop.isHost && remoteDroneOn && remote.active) updateCompanionDrone(remoteDrone,remote,remoteDroneLevels,true,dt,now);
+   updateDroneGrenades(dt);
  }
  // escudo de matéria escura VERMELHO da Titã regenera sozinho (só ele; o normal ciano, não)
  if(!(coop.enabled && !coop.isHost)){ regenTitanShield(player,isTitanShip(),dt,now); if(coop.enabled && remote.active) regenTitanShield(remote,remote.ship==='titan',dt,now); }
@@ -4287,7 +4605,15 @@ function update(dt,now){
  // enemies
  enemies.forEach(function(e){
    if(coop.enabled && !coop.isHost) return; /* convidado: posicoes vem do anfitriao */
-   e.t+=dt; if(e.flash>0)e.flash-=dt;
+   if(e.flash>0)e.flash-=dt;
+   if(e.stunUntil&&now<e.stunUntil){
+     /* EMP do drone: inimigo travado nao anda nem atira; encostar nele
+        continua perigoso, igual ao contato normal */
+     if(!player.downed&&Math.hypot(e.x-player.x,e.y-player.y)<e.r+player.r-4){ var ccS=enemyCritDmg(e,e.contactDmg||16); damagePlayer(ccS.dmg,false,e.x,e.y); explode(e.x,e.y,e.color,14); e.hp=0; }
+     else if(coop.enabled&&remote.active&&!remote.downed&&e.hp>0&&Math.hypot(e.x-remote.x,e.y-remote.y)<e.r+remote.r-4){ var ccS2=enemyCritDmg(e,e.contactDmg||16); damageRemote(ccS2.dmg,false,e.x,e.y); explode(e.x,e.y,e.color,14); e.hp=0; }
+     return;
+   }
+   e.t+=dt;
    var spdMul = gameMode==='diario' ? dailyInfo().speedMul : 1;
    if(e.type==='dart'){ e.y+=e.speed*spdMul*(dt/16); e.x+=Math.sin(e.t/220+e.phase)*1.7; }
    else if(e.type==='hunter'){
@@ -4675,20 +5001,23 @@ function update(dt,now){
          rev:revive.progress/3000, revT:revive.target,
          ff:forceField.want?1:0, ffr:forceField.ripples.map(function(rp){return {i:rp.id,x:rp.x/W,y:rp.y/H};}), /* campo de forca + ondulacoes dos impactos absorvidos */
          score:score, wave:wave, toSpawn:toSpawn, hostState:state,
-         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash,wa:e.weakAngle||0,ph:e.phase||1,vx:e.vx||0,vy:e.vy||0,bn:(e.burnUntil&&e.burnUntil>now)?1:0,ch:(e.type==='piercer'&&e.shootCd<700&&e.shootCd>0)?1:0};}), /* ch: Perfurador carregando a lanca, pro convidado ver a mira tambem */
-         bu:bullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W};}),
+         en:enemies.map(function(e){return {x:e.x/W,y:e.y/H,type:e.type,r:e.r/W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash,wa:e.weakAngle||0,ph:e.phase||1,vx:e.vx||0,vy:e.vy||0,bn:(e.burnUntil&&e.burnUntil>now)?1:0,st:(e.stunUntil&&e.stunUntil>now)?1:0,ch:(e.type==='piercer'&&e.shootCd<700&&e.shootCd>0)?1:0};}), /* ch: Perfurador carregando a lanca; st: travado pelo EMP do drone */
+         bu:bullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W,d:b.drone?1:0,dr:b.droneRemote?1:0};}), /* d/dr: tiro de drone (o do amigo em rosa) */
          eb:ebullets.map(function(b){return {x:b.x/W,y:b.y/H,r:b.r/W,k:b.kind||'',cr:b.crit?1:0,vx:b.vx||0,vy:b.vy||0};}), /* vx/vy: direcao, pra lanca perfurante (e o rastro do laser) apontarem certo no convidado */
          hm:hostileMines.map(function(m){return {x:m.x/W,y:m.y/H,s:m.stage};}),
          wl:player.weaponLevel||0, /* nível das peças de arma (compartilhado) */
          wd:(player.pieceDurs||[]).map(function(d){return Math.round(d);}), /* durabilidade de cada peça, pra barrinha do convidado */
-         pu:powerups.map(function(p){return {x:p.x/W,y:p.y/H,k:p.kind};}) /* itens e peças caindo, pro amigo ver */
+         pu:powerups.map(function(p){return {x:p.x/W,y:p.y/H,k:p.kind};}), /* itens e peças caindo, pro amigo ver */
+         dr:droneStateForSync(drone,save.drone,localDroneLevels()), /* drone do anfitriao */
+         rdr:droneStateForSync(remoteDrone,remoteDroneOn,remoteDroneLevels), /* drone do convidado */
+         dg:droneGrenades.map(function(g){return {x:g.x/W,y:g.y/H,tx:g.tx/W,ty:g.ty/H,p:g.dur?Math.min(1,g.t/g.dur):0,lvl:g.lvl,remote:g.remote?1:0};}) /* granadas dos drones voando */
        }); }catch(e){} }
      }
    } else {
      // convidado: manda a propria posicao ~20x/s
      if(now-coop.lastSend>50){
        coop.lastSend=now;
-       if(coop.conn){ try{ coop.conn.send({t:'pos',x:player.x/W,y:player.y/H,ship:save.ship}); }catch(e){} }
+       if(coop.conn){ try{ coop.conn.send({t:'pos',x:player.x/W,y:player.y/H,ship:save.ship,droneOn:save.drone?1:0,droneLv:droneLevelsArray(localDroneLevels())}); }catch(e){} }
      }
    }
  }
@@ -4898,6 +5227,7 @@ function draw(){
    if(e.burnUntil && e.burnUntil>performance.now()){ var bNow=performance.now(), bFl=0.5+0.22*Math.sin(bNow/70+e.x); ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.5*bFl+0.25; var bgs=e.r*4.6; ctx.drawImage(glowSprite('#ff6b1a'),e.x-bgs/2,e.y-bgs/2,bgs,bgs); ctx.restore(); ctx.save(); for(var fl3=0;fl3<3;fl3++){ var fx3=e.x+(fl3-1)*e.r*0.45, fh3=e.r*(0.55+0.3*Math.abs(Math.sin(bNow/90+fl3*1.7+e.x))); ctx.fillStyle=fl3===1?'#ffd60a':'#ff6b1a'; ctx.globalAlpha=0.9; ctx.beginPath(); ctx.moveTo(fx3-4.5,e.y-e.r*0.55); ctx.lineTo(fx3,e.y-e.r*0.55-fh3); ctx.lineTo(fx3+4.5,e.y-e.r*0.55); ctx.closePath(); ctx.fill(); } ctx.fillStyle='#ff9f1a'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🔥',e.x,e.y-e.r-16); ctx.restore(); }
    // hp bar
    if(e.type!=='boss' && e.hp<e.maxHp){ ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2,5); ctx.fillStyle='#a6ff00'; ctx.fillRect(e.x-e.r,e.y-e.r-11,e.r*2*Math.max(0,e.hp/e.maxHp),5); } /* chefao nao tem barrinha em cima: a barra grande dele fica embaixo da arena */
+   if(e.stunUntil&&e.stunUntil>performance.now()){ var stNow=performance.now(); ctx.save(); ctx.strokeStyle='rgba(34,211,238,.9)'; ctx.lineWidth=2; ctx.setLineDash([5,5]); ctx.lineDashOffset=-stNow/24; ctx.beginPath(); ctx.arc(e.x,e.y,e.r+7+Math.sin(stNow/90)*1.6,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#a5f3fc'; ctx.font='bold 13px Rajdhani'; ctx.textAlign='center'; ctx.fillText('⚡ TRAVADO',e.x,e.y-e.r-17); for(var sf=0;sf<3;sf++){ var sfa=stNow/180+sf*2.09; ctx.beginPath(); ctx.arc(e.x+Math.cos(sfa)*(e.r+10),e.y+Math.sin(sfa)*(e.r+10)*0.82,2,0,7); ctx.fill(); } ctx.restore(); }
  });
  // Barra de vida GRANDE do chefao, no topo da arena (campanha e principal)
  var bossNow=null; enemies.forEach(function(e){ if(e.type==='boss') bossNow=e; });
@@ -4913,7 +5243,7 @@ function draw(){
  // bullets
  /* tiros: brilho barato (circulo translucido atras) em vez de shadowBlur,
     que em dezenas de tiros por frame derrubava o FPS no celular */
- bullets.forEach(function(b){ var bc=b.reflected?'#c7d2fe':(b.fused?'#ffd60a':(b.drone?'#b388ff':colorHex()));
+ bullets.forEach(function(b){ var bc=b.reflected?'#c7d2fe':(b.fused?'#ffd60a':(b.drone?(b.droneRemote?'#ff8fb3':'#b388ff'):colorHex()));
    /* rastro luminoso atras do projetil: mais longo e mais vivo */
    ctx.save(); ctx.globalAlpha=0.6; ctx.strokeStyle=bc; ctx.lineWidth=Math.max(1.6,b.r*0.85); ctx.beginPath(); ctx.moveTo(b.x-b.vx*3.1,b.y-b.vy*3.1); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.restore();
    /* halo forte: sprite de brilho somado por cima (lighter) + disco translucido */
@@ -4922,6 +5252,7 @@ function draw(){
    /* corpo do tiro na cor da nave e nucleo branco quente no centro */
    ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*0.55,0,7); ctx.fill(); });
  ebullets.forEach(function(b){ var ec=b.crit?'#ff9f1a':(b.kind==='pierce'?'#e879f9':(b.kind==='ice'?'#7dd3fc':(b.kind==='heavy'?'#ffd60a':(b.kind==='antishield'?'#ff5252':(b.kind==='laser'?'#00ffc8':(b.kind==='shard'?'#fb923c':'#ff6b81')))))); ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.4; var gs2=b.r*6; ctx.drawImage(glowSprite(ec),b.x-gs2/2,b.y-gs2/2,gs2,gs2); ctx.restore(); ctx.fillStyle=ec; ctx.globalAlpha=0.25; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*2.1,0,7); ctx.fill(); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill(); ctx.fillStyle='rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*0.4,0,7); ctx.fill(); if(b.kind==='antishield'){ ctx.strokeStyle='rgba(255,82,82,.85)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(b.x,b.y,b.r+4+Math.sin(performance.now()/90)*1.5,0,7); ctx.stroke(); } if(b.kind==='laser'&&(b.vx||b.vy)){ ctx.strokeStyle='#00ffc8'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(b.x-b.vx*3.2,b.y-b.vy*3.2); ctx.stroke(); } if(b.kind==='pierce'&&(b.vx||b.vy)){ /* lanca branca alongada na direcao do voo, com rastro violeta — da pra ver que ela atravessa tudo */ var paP=Math.atan2(b.vy,b.vx); ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(paP); ctx.fillStyle='#fdf4ff'; ctx.beginPath(); ctx.moveTo(17,0); ctx.lineTo(2,-4.2); ctx.lineTo(-13,-1.8); ctx.lineTo(-17,0); ctx.lineTo(-13,1.8); ctx.lineTo(2,4.2); ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(232,121,249,.9)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-17,0); ctx.lineTo(-30,0); ctx.stroke(); ctx.restore(); } if(b.crit){ ctx.strokeStyle='rgba(255,159,26,.95)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(b.x,b.y,b.r+3.5+Math.sin(performance.now()/80)*1.2,0,7); ctx.stroke(); } });
+ drawDroneGrenades();
  // MIRA DA DOBRA: linha ate o destino + nave-fantasma onde ela vai reaparecer
  if(warpAim.active && state==='playing' && player && !player.downed){
    ctx.save();
@@ -5095,8 +5426,9 @@ function draw(){
    ctx.fillStyle='rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(-2.2,-11.5,2.4,0,7); ctx.fill();
    drawShipIdentity(ctx,save.ship,true);
    ctx.restore();
-   // DRONE companheiro desenhado
-   if(save.drone && state==='playing'){ ctx.save(); ctx.translate(drone.x,drone.y); ctx.fillStyle='#cfd8ff'; ctx.beginPath(); ctx.arc(0,0,9,0,7); ctx.fill(); ctx.fillStyle='#0a1440'; ctx.beginPath(); ctx.arc(0,-1,4,0,7); ctx.fill(); ctx.strokeStyle='rgba(0,229,255,.7)'; ctx.beginPath(); ctx.arc(0,0,13+Math.sin(performance.now()/200)*1.5,0,7); ctx.stroke(); ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🤖',0,-16); ctx.restore(); }
+   // DRONES companheiros desenhados (o seu e o do amigo no co-op),
+   // com os modulos visiveis de cada melhoria comprada
+   drawCompanionDrones();
    // LINK de escudo em dupla + RAIO de cura
    if(coop.enabled && remote.active && state==='playing'){ var ld2=Math.hypot(player.x-remote.x,player.y-remote.y); if(ld2<150 && !player.downed && !remote.downed){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.55)'; ctx.lineWidth=2; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc((player.x+remote.x)/2,(player.y+remote.y)/2,ld2/2+38,0,7); ctx.strokeStyle='rgba(166,255,0,.28)'; ctx.stroke(); ctx.fillStyle='#a6ff00'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🛡️ ESCUDO EM DUPLA', (player.x+remote.x)/2, Math.min(player.y,remote.y)-62); ctx.restore(); } if(healBeam>0){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.9)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.restore(); } }
    /* escudo em dupla (visual): bolha suave cobrindo os dois + energia
@@ -5228,7 +5560,7 @@ function draw(){
  // MINAS INIMIGAS de explosao dupla: circulo sensor vermelho tracejado, corpo espinhudo e luz piscando (rapido na contagem regressiva; no segundo estouro, o anel mostra o raio MAIOR)
  hostileMines.forEach(function(hm){ ctx.save(); var urg= hm.stage>0 ? 60 : 220; ctx.strokeStyle='rgba(255,71,87,.35)'; ctx.lineWidth=1.5; ctx.setLineDash([4,6]); ctx.beginPath(); ctx.arc(hm.x,hm.y,HMINE_TRIGGER,0,7); ctx.stroke(); ctx.setLineDash([]); if(hm.stage>0){ ctx.strokeStyle='rgba(255,71,87,.85)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(hm.x,hm.y, hm.stage===1?HMINE_R1:HMINE_R2,0,7); ctx.stroke(); } ctx.strokeStyle='#7f1d1d'; ctx.lineWidth=3; ctx.beginPath(); for(var sp2=0;sp2<8;sp2++){ var sa2=sp2*Math.PI/4+(hm.t||0)/900; ctx.moveTo(hm.x+Math.cos(sa2)*8,hm.y+Math.sin(sa2)*8); ctx.lineTo(hm.x+Math.cos(sa2)*14,hm.y+Math.sin(sa2)*14); } ctx.stroke(); ctx.fillStyle='#3d0a0a'; ctx.beginPath(); ctx.arc(hm.x,hm.y,10,0,7); ctx.fill(); ctx.strokeStyle='#ff5252'; ctx.lineWidth=1.6; ctx.stroke(); ctx.fillStyle=(Math.sin(performance.now()/urg+hm.x)>0)?'#ff4757':'#5b2333'; ctx.beginPath(); ctx.arc(hm.x,hm.y,3.6,0,7); ctx.fill(); ctx.restore(); });
  // arcos de eletricidade da arma (entre os disparos)
- arcs.forEach(function(a){ ctx.save(); ctx.globalAlpha=Math.max(0,a.life)*0.9; ctx.strokeStyle='#7dd3fc'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(a.x1,a.y1); ctx.lineTo((a.x1+a.x2)/2+(Math.random()*14-7),(a.y1+a.y2)/2+(Math.random()*14-7)); ctx.lineTo(a.x2,a.y2); ctx.stroke(); ctx.strokeStyle='#e0f2fe'; ctx.lineWidth=1; ctx.stroke(); ctx.restore(); });
+ arcs.forEach(function(a){ ctx.save(); ctx.globalAlpha=Math.max(0,a.life)*0.9; ctx.strokeStyle=a.color||'#7dd3fc'; ctx.lineWidth=a.width||2; ctx.beginPath(); ctx.moveTo(a.x1,a.y1); ctx.lineTo((a.x1+a.x2)/2+(Math.random()*14-7),(a.y1+a.y2)/2+(Math.random()*14-7)); ctx.lineTo(a.x2,a.y2); ctx.stroke(); ctx.strokeStyle='#e0f2fe'; ctx.lineWidth=1; ctx.stroke(); ctx.restore(); });
  // efeitos de pegar upgrade (um desenho proprio por tipo)
  drawPickupFx();
  // particles & floats
@@ -5602,24 +5934,27 @@ function renderMenuShips(){
 var hangarReturnToPause=false;
 /* Lista de melhorias permanentes: moedas so no Hangar; Neon (cristais)
    no Hangar e na aba Loja. Nivel, bolinhas, bonus e botao de melhorar. */
-function renderPermList(elId,currency){
+function renderPermList(elId,currency,droneOnly){
  var pl=document.getElementById(elId); if(!pl) return;
  pl.innerHTML='';
  PERM_DEFS.forEach(function(def){
   if((def.currency||'coins')!==currency) return;
+  if(!!def.drone!==!!droneOnly) return; /* drone: so na secao do companheiro; nunca na lista geral nem na Loja */
   var isCry=def.currency==='crystals', bal=isCry?(save.crystals||0):save.coins;
   var max=def.max||5, lvl=permLvl(def.id), cost=lvl>=max?null:def.base*(lvl+1);
   var pips=''; for(var i=0;i<max;i++) pips+=(i<lvl?'●':'○');
-  var row=document.createElement('div'); row.className='upg-row';
+  var droneLocked=!!def.drone&&!save.drone;
+  var row=document.createElement('div'); row.className='upg-row'+(droneLocked?' drone-locked':'');
   /* Resumido: nome sem repetir "permanente" (o título da seção já diz),
      bolinhas do nível ao lado e uma linha só de efeito — o bônus atual
      só aparece depois do 1º nível. Sem "faltam X": o preço está no botão. */
-  row.innerHTML='<div class="perm-main"><b>'+def.name.replace(' permanente','')+'</b><span class="perm-pips" aria-hidden="true">'+pips+'</span><span class="perm-desc">'+def.desc+(lvl>0?' • <span class="perm-cur">agora '+def.cur(lvl)+'</span>':'')+'</span></div>';
+  row.innerHTML='<div class="perm-main"><b>'+def.name.replace(' permanente','')+'</b><span class="perm-pips" aria-hidden="true">'+pips+'</span><span class="perm-desc">'+def.desc+(lvl>0?' • <span class="perm-cur">agora '+def.cur(lvl)+'</span>':'')+(droneLocked?' • 🔒 desbloqueie o drone pra comprar':'')+'</span></div>';
   var btn=document.createElement('button'); btn.className='buy-btn'+(isCry?' crystal':''); btn.type='button';
-  if(cost) btn.innerHTML=cost+' '+(isCry?NCRY:'🪙'); else btn.textContent='MÁXIMO ✓';
-  btn.disabled=!cost||bal<cost;
-  btn.setAttribute('aria-label',def.name+', nível '+lvl+' de '+max+(cost?(', melhorar por '+cost+(isCry?' Cristais Neon':' moedas')):(', no máximo')));
+  if(cost) btn.innerHTML=(droneLocked?'🔒 ':'')+cost+' '+(isCry?NCRY:'🪙'); else btn.textContent='MÁXIMO ✓';
+  btn.disabled=droneLocked||!cost||bal<cost;
+  btn.setAttribute('aria-label',def.name+', nível '+lvl+' de '+max+(droneLocked?', bloqueada até desbloquear o drone companheiro':(cost?(', melhorar por '+cost+(isCry?' Cristais Neon':' moedas')):(', no máximo'))));
   btn.onclick=function(){
+   if(def.drone&&!save.drone){ showToast('🔒 Desbloqueie o drone companheiro primeiro pra comprar '+def.name); return; }
    var l2=permLvl(def.id), c2=l2>=max?null:def.base*(l2+1);
    if(!c2) return;
    var bal2=isCry?(save.crystals||0):save.coins;
@@ -5641,8 +5976,9 @@ function renderHangar(){
  var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts ('+todayKey()+')';
  var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':' — toque pra desbloquear'))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(shipColorId()===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
- renderPermList('permList','coins'); renderPermList('permListCrystals','crystals');
- var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
+ renderPermList('permList','coins'); renderPermList('permListCrystals','crystals'); renderPermList('dronePermList','coins',true);
+ var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Valem pra sempre no seu drone: granada, Tesla, EMP, cadência e escudo. No co-op, cada drone usa as melhorias do seu dono.':'Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.';
+ var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto, recolhe itens próximos e usa as melhorias do drone abaixo.'; } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado! As melhorias do drone foram liberadas logo abaixo.'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
  renderRecords();
  renderMenuShips();
@@ -6133,7 +6469,8 @@ function buildSaveTxt(){
  ensureProto(); lines.push('Cristais Neon: '+save.crystals);
  lines.push('Passe de Batalha: nivel '+passLevel()+'/10 ('+save.proto.xp+' XP)'+(save.proto.premium?' — Premium':''));
  lines.push('Recorde: '+save.best+' pontos'+(save.bestName?(' — '+save.bestName):''));
- lines.push('Melhorias permanentes: '+PERM_DEFS.map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
+ lines.push('Melhorias permanentes: '+PERM_DEFS.filter(function(d){ return !d.drone; }).map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
+ lines.push('Drone companheiro: '+(save.drone?'desbloqueado':'bloqueado')+' — Melhorias do drone: '+PERM_DEFS.filter(function(d){ return d.drone; }).map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
  lines.push('');
  lines.push('RANKING — TOP 10:');
  if(save.records.length){ save.records.forEach(function(r,i){ lines.push((i+1)+'º '+r.n+' — '+r.s+' pts • '+recordModeName(r.m)+' • onda '+r.w+(r.d?(' • '+r.d):'')); }); }
@@ -6303,14 +6640,14 @@ function guestGameOver(data){
 }
 function onCoopDisconnect(){
   if(!coop.connected) return;
-  coop.connected=false; remote.active=false; coop.started=false;
+  coop.connected=false; remote.active=false; coop.started=false; remoteDroneOn=false; hostDroneOn=false;
   setCoopStatus('Seu amigo desconectou. Crie uma sala nova pra jogar de novo.','err');
   showToast('⚠ Amigo desconectou');
   if(state==='playing' && player.downed) gameOver();
 }
 function onCoopData(data){
   if(!data || !data.t) return;
-  if(data.t==='pos' && coop.isHost){ remote.x=data.x*W; remote.y=data.y*H; if(typeof data.ship==='string' && SHIPS.some(function(sh){return sh.id===data.ship;})){ remote.ship=data.ship; if(remote.ship==='titan' && !remote.titanInit){ remote.titanShield=35; remote.titanInit=true; } } }
+  if(data.t==='pos' && coop.isHost){ remote.x=data.x*W; remote.y=data.y*H; if(typeof data.ship==='string' && SHIPS.some(function(sh){return sh.id===data.ship;})){ remote.ship=data.ship; if(remote.ship==='titan' && !remote.titanInit){ remote.titanShield=35; remote.titanInit=true; } } remoteDroneOn=!!data.droneOn; remoteDroneLevels=droneLevelsFromArray(data.droneLv); }
   else if(data.t==='bomb' && coop.isHost){ useRemoteMissile(); }
   else if(data.t==='missile' && !coop.isHost){ var mx=parseFloat(data.x), my=parseFloat(data.y); if(isFinite(mx)&&isFinite(my)) missiles.push({x:mx*W,y:my*H,vx:0,vy:-MISSILE_SPEED,ang:-Math.PI/2,life:4500,trail:0}); }
   else if(data.t==='blast' && !coop.isHost){ var bx=parseFloat(data.x), by=parseFloat(data.y); if(isFinite(bx)&&isFinite(by)){ blasts.push({x:bx*W,y:by*H,r:12,life:1}); explode(bx*W,by*H,'#ffd60a',30); shake=Math.max(shake,10); } }
@@ -6326,6 +6663,21 @@ function onCoopData(data){
       empPulse(wx2*W,wy2*H,{remote:true}); /* EMP da Dobra do amigo: no anfitriao limpa os projeteis de verdade */
       sweep(700,180,0.16,'sawtooth',0.02); sweep(260,1200,0.2,'sine',0.026,0.04);
     } }
+ else if(data.t==='dronefx' && !coop.isHost && state==='playing'){
+    /* efeitos dos drones resolvidos pelo anfitriao: granada, Tesla e EMP */
+    if(data.k==='tesla'&&Array.isArray(data.pts)){
+      var dpts=data.pts.map(function(pt){ return {x:parseFloat(pt.x)*W,y:parseFloat(pt.y)*H}; }).filter(function(pt){ return isFinite(pt.x)&&isFinite(pt.y); });
+      for(var di=1;di<dpts.length;di++){ arcs.push({x1:dpts[di-1].x,y1:dpts[di-1].y,x2:dpts[di].x,y2:dpts[di].y,life:1,color:'#a78bfa',width:3}); explode(dpts[di].x,dpts[di].y,'#a78bfa',7); }
+      if(dpts.length) addFloat(dpts[0].x,dpts[0].y-30,'⚡ TESLA','#c4b5fd',{size:14});
+      beep(1500,0.08,'sawtooth',0.03);
+    } else if(data.k==='emp'){
+      var ex2=parseFloat(data.x)*W, ey2=parseFloat(data.y)*H, er2=Math.max(30,Math.min(W,parseFloat(data.r)*W||120));
+      if(isFinite(ex2)&&isFinite(ey2)){ addRing(ex2,ey2,'#22d3ee',er2,4); addRing(ex2,ey2,'#a78bfa',er2*0.68,2.5); addFloat(ex2,ey2-34,'📡 EMP DO DRONE','#67e8f9',{size:14}); ebullets=ebullets.filter(function(b){ return Math.hypot(b.x-ex2,b.y-ey2)>er2; }); sweep(2200,300,0.24,'sawtooth',0.022); }
+    } else if(data.k==='grenade'){
+      var gx2=parseFloat(data.x)*W, gy2=parseFloat(data.y)*H, gr2=Math.max(24,Math.min(W,parseFloat(data.r)*W||74));
+      if(isFinite(gx2)&&isFinite(gy2)){ blasts.push({x:gx2,y:gy2,r:10,life:0.9,maxR:gr2}); addRing(gx2,gy2,'#ff9f1a',gr2,4); addRing(gx2,gy2,'#ffd60a',gr2*0.55,2.5); explode(gx2,gy2,'#ff9f1a',24); addFloat(gx2,gy2-gr2*0.55,'💣 GRANADA DO DRONE','#ffb703',{size:14}); shake=Math.max(shake,5); beep(95,0.18,'sawtooth',0.045); }
+    }
+  }
  else if(data.t==='msg'){ showToast(data.txt); }
   else if(data.t==='over' && !coop.isHost){ guestGameOver(data); }
   else if(data.t==='state' && !coop.isHost){
@@ -6350,8 +6702,8 @@ function onCoopData(data){
       else { showToast(data.wave%5===0?('⚠ CHEFÃO — ONDA '+data.wave+(gStop?(' • '+gStop.icon+' '+gStop.name):'')):(gStop?(gStop.icon+' '+gStop.name.toUpperCase()+' • ONDA '+data.wave+(gNewScenery?' • cenário novo':' • 2ª onda aqui')):(gNewScenery?('🌌 NOVO CENÁRIO — '+themeOf(data.wave).name+' • ONDA '+data.wave):'ONDA '+data.wave+' • 2ª onda neste cenário'))); var fp2b=document.getElementById('fpsPill'); if(fp2b) fp2b.textContent='Onda '+data.wave+' • '+placeLabel(data.wave)+' • Modo Principal'; }
     }
     else wave=data.wave;
-    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:e.ch?350:99999,weakAngle:e.wa||0,phase:e.ph||1,vx:e.vx||0,vy:e.vy||0,burnUntil:e.bn?performance.now()+900:0,burnDps:0}; });
-    bullets=data.bu.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0}; });
+    enemies=data.en.map(function(e){ return {x:e.x*W,y:e.y*H,type:e.type,r:e.r*W,hp:e.hp,maxHp:e.maxHp,color:e.color,flash:e.flash||0,t:0,shootCd:e.ch?350:99999,weakAngle:e.wa||0,phase:e.ph||1,vx:e.vx||0,vy:e.vy||0,burnUntil:e.bn?performance.now()+900:0,burnDps:0,stunUntil:e.st?performance.now()+260:0}; });
+    bullets=data.bu.map(function(b){ return {x:b.x*W,y:b.y*H,vx:0,vy:0,r:b.r*W,dmg:0,drone:!!b.d,droneRemote:!!b.dr}; });
     ebullets=data.eb.map(function(b){ return {x:b.x*W,y:b.y*H,vx:b.vx||0,vy:b.vy||0,r:b.r*W,dmg:0,kind:b.k||'',crit:!!b.cr}; });
     hostileMines=(data.hm||[]).map(function(m){ return {x:m.x*W,y:m.y*H,t:0,life:9000,stage:m.s||0,stageT:0}; }); /* minas inimigas: so desenho no convidado — quem atualiza e detona e o anfitriao */
     /* peças de arma: nível compartilhado — quando sobe, a nave do convidado
@@ -6367,6 +6719,9 @@ function onCoopData(data){
       if(Array.isArray(data.wd)) player.pieceDurs=[0,1,2,3,4,5].map(function(i){ var v=parseFloat(data.wd[i]); return isFinite(v)?Math.max(0,Math.min(pieceDurMax(),v)):(i<nWl?pieceDurMax():0); });
       updatePieceDurBar(); }
     powerups=(data.pu||[]).map(function(p){ return {x:p.x*W,y:p.y*H,r:(p.k==='weapon'||isUpgradeKind(p.k))?15:13,kind:p.k,vy:1.4,t:performance.now()%100000}; }); /* itens/peças/upgrades: só desenho no convidado (kind 'upg:...' viaja no sync) */
+    var syncHostDrone=applySyncedDrone(drone,data.dr); if(syncHostDrone){ hostDroneOn=syncHostDrone.on; hostDroneLevels=syncHostDrone.levels; }
+    var syncGuestDrone=applySyncedDrone(remoteDrone,data.rdr); if(syncGuestDrone){ remoteDroneOn=syncGuestDrone.on; remoteDroneLevels=syncGuestDrone.levels; }
+    droneGrenades=(Array.isArray(data.dg)?data.dg:[]).map(function(g){ var gl=Math.max(1,Math.min(5,parseInt(g.lvl,10)||1)); return {x:parseFloat(g.x)*W,y:parseFloat(g.y)*H,tx:parseFloat(g.tx)*W,ty:parseFloat(g.ty)*H,t:Math.max(0,Math.min(1,parseFloat(g.p)||0)),dur:1,lvl:gl,remote:!!g.remote}; }).filter(function(g){ return isFinite(g.x)&&isFinite(g.y)&&isFinite(g.tx)&&isFinite(g.ty); });
   }
 }
 function wireConn(c){
