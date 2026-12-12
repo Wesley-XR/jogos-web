@@ -642,7 +642,7 @@ button.hero-pill{font:inherit;color:inherit}
 /* ===== Aviso que ABRE NA HORA na tela de quem esta jogando ===== */
 #broadcastOverlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.78);backdrop-filter:blur(5px)}
 #broadcastOverlay[hidden]{display:none !important}
-.broadcast-box{max-width:420px;width:100%;background:linear-gradient(160deg,#2a1030,#0a1030 70%);border:2px solid var(--pink);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 0 34px rgba(255,45,120,.45),0 18px 50px rgba(0,0,0,.6)}
+.broadcast-box{max-width:420px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;background:linear-gradient(160deg,#2a1030,#0a1030 70%);border:2px solid var(--pink);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 0 34px rgba(255,45,120,.45),0 18px 50px rgba(0,0,0,.6)}
 .broadcast-box .bc-kicker{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ff8fb3}
 .broadcast-box .bc-text{font-size:20px;font-weight:800;line-height:1.35;color:#fff;margin:10px auto 16px;white-space:pre-wrap;word-break:break-word}
 .broadcast-box .btn{width:100%}
@@ -8276,7 +8276,8 @@ if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
         <p>Escreva a mensagem e escolha como enviar:</p>
         <p>📣 <b>Enviar agora</b> — abre na hora na tela de todo mundo que estiver jogando (e de quem entrar nos próximos <b>5 minutos</b>).<br>
         📌 <b>Aviso de 24 horas</b> — fica guardado e abre pra todo mundo que entrar no jogo nas próximas <b>24 horas</b>.</p>
-        <textarea class="owner-msg-input" id="ownerMsgInput" maxlength="200" placeholder="Ex.: Boa jogatina, pessoal! Amanhã tem novidade no jogo 🚀" aria-label="Mensagem para os jogadores"></textarea>
+        <textarea class="owner-msg-input" id="ownerMsgInput" maxlength="1000" placeholder="Ex.: Boa jogatina, pessoal! Amanhã tem novidade no jogo 🚀" aria-label="Mensagem para os jogadores"></textarea>
+        <div id="ownerMsgCount" style="text-align:right;font-size:12.5px;font-weight:700;color:var(--muted);margin:-4px 2px 8px">0 / 1.000 caracteres</div>
         <button class="btn btn-pink" id="ownerMsgSendBtn" type="button" style="height:48px;width:100%">📣 Enviar agora pra quem está jogando (5 min)</button>
         <button class="btn btn-primary" id="ownerMsgLongBtn" type="button" style="height:48px;width:100%;margin-top:8px">📌 Deixar aviso por 24 horas pra quem entrar</button>
         <button class="btn btn-ghost" id="ownerMsgClearBtn" type="button" style="height:42px;width:100%;margin-top:8px">🧹 Limpar o aviso de 24 horas</button>
@@ -8697,7 +8698,7 @@ function onMessage(topic,payload){
   if(data.from===senderId) return; /* quem enviou nao ve o proprio aviso */
   if(typeof data.txt!=='string') return;
   var txt=data.txt.trim();
-  if(!txt||txt.length>300) return;
+  if(!txt||txt.length>1000) return;
   var ts=parseInt(data.ts,10);
   if(!isFinite(ts)) return;
   var age=Date.now()-ts;
@@ -8750,7 +8751,7 @@ function send(isLong){
   if(!txt){ setStatus('Escreva a mensagem primeiro.',false); return; }
   if(!readyOrWarn()) return;
   var now=Date.now();
-  var data={v:1,kind:isLong?'long':'now',id:now.toString(36)+'-'+Math.random().toString(36).slice(2,8),txt:txt.slice(0,200),ts:now,from:senderId};
+  var data={v:1,kind:isLong?'long':'now',id:now.toString(36)+'-'+Math.random().toString(36).slice(2,8),txt:txt.slice(0,1000),ts:now,from:senderId};
   if(isLong) data.exp=now+MAX_AGE_LONG;
   try{
     client.publish(isLong?TOPIC_LONG:TOPIC,JSON.stringify(data),{qos:1,retain:true},function(err){
@@ -8758,7 +8759,7 @@ function send(isLong){
       setStatus(isLong
         ? '📌 Aviso de 24 horas no ar! Quem entrar no jogo nesse período vê o aviso no menu principal.'
         : '✅ Mensagem enviada! Ela acabou de abrir na tela de quem está jogando.',true);
-      if(inputEl) inputEl.value='';
+      if(inputEl){ inputEl.value=''; updateCount(); }
     });
   }catch(e){ setStatus('Não deu pra enviar agora — tenta de novo.',false); }
 }
@@ -8773,6 +8774,12 @@ function clearLong(){
     });
   }catch(e){ setStatus('Não deu pra limpar agora — tenta de novo.',false); }
 }
+function updateCount(){
+  var c=document.getElementById('ownerMsgCount');
+  if(c&&inputEl) c.textContent=(inputEl.value||'').length+' / 1.000 caracteres';
+}
+if(inputEl) inputEl.addEventListener('input',updateCount);
+updateCount();
 if(sendBtn) sendBtn.addEventListener('click',function(){ send(false); });
 if(longBtn) longBtn.addEventListener('click',function(){ send(true); });
 if(clearBtn) clearBtn.addEventListener('click',clearLong);
