@@ -82,7 +82,10 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 @keyframes pdBlink{from{filter:brightness(.6)}to{filter:brightness(1.6)}}
 #pieceDurBar.hit .pd-track{animation:pdHit .3s}
 @keyframes pdHit{0%{transform:translateX(0);border-color:#ff4757;box-shadow:0 0 12px rgba(255,71,87,.8)}35%{transform:translateX(2px)}70%{transform:translateX(-2px)}100%{transform:translateX(0)}}
-.pd-lvl{font-family:'Orbitron',sans-serif;font-size:7px;font-weight:700;letter-spacing:0;color:#eaf6ff;background:rgba(5,8,20,.82);border:1px solid rgba(0,229,255,.45);border-radius:999px;padding:1px 5px;line-height:1.3;text-shadow:0 1px 4px #000;white-space:nowrap;box-shadow:0 0 10px rgba(0,229,255,.25)}
+/* Texto da durabilidade NA VERTICAL, abaixo da barra (pedido do Wesley):
+   a plaquinha desce colada na lateral esquerda, alinhada sob o trilho,
+   em vez de se esticar na horizontal pra dentro da tela. */
+.pd-lvl{writing-mode:vertical-rl;font-family:'Orbitron',sans-serif;font-size:7px;font-weight:700;letter-spacing:.04em;color:#eaf6ff;background:rgba(5,8,20,.82);border:1px solid rgba(0,229,255,.45);border-radius:999px;padding:5px 1px;margin-left:4px;line-height:1.3;text-shadow:0 1px 4px #000;white-space:nowrap;box-shadow:0 0 10px rgba(0,229,255,.25)}
 @media (prefers-reduced-motion:reduce){.pd-seg.low i,#pieceDurBar.hit .pd-track,#pieceDurBar.show{animation:none}}
 /* Vida + escudo do chefão: barrinhas fininhas VERTICAIS na lateral
    DIREITA (pedido do Wesley) — não atrapalham a arena.
