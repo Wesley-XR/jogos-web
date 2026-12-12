@@ -622,6 +622,93 @@ button.hero-pill{font:inherit;color:inherit}
 .upg-row .buy-btn{flex-shrink:0;min-width:80px;padding:9px 12px;font-size:15.5px;font-family:'Rajdhani',sans-serif}
 .upg-row.drone-locked{opacity:.72;border-style:dashed}
 .drone-perm-hint{font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0}
+/* Habilidades do drone (Lanca-granada/Tesla/EMP): SO UMA equipada por
+   vez (pedido do Wesley). Na Loja, a comprada ganha o botao Equipar e
+   a equipada mostra Em uso, com a linha destacada. Cadencia e Escudo
+   sao passivas e continuam valendo juntas, sem botao de equipar. */
+.perm-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.perm-actions .buy-btn{width:100%}
+.equip-btn{min-width:92px;min-height:42px;padding:8px 12px;border-radius:999px;border:2px solid rgba(0,229,255,.75);background:rgba(0,58,84,.6);color:#a5f3fc;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.equip-btn:active{transform:scale(.96)}
+.equip-btn.in-use{border-color:var(--lime);background:rgba(42,84,8,.6);color:#dcffb4;cursor:default;box-shadow:0 0 12px rgba(166,255,0,.28)}
+.equip-btn.in-use:active{transform:none}
+.upg-row.skill-equipped{border-color:rgba(166,255,0,.7);box-shadow:0 0 0 1px rgba(166,255,0,.35),0 0 16px rgba(166,255,0,.14)}
+.perm-equipped{color:#c8ffb0 !important;font-weight:800;display:inline !important}
+/* ===== HANGAR repaginado (pedido do Wesley): a tela estava CORTADA no
+   topo e nao rolava pra cima no celular. Causa: o .overlay generico
+   centraliza o conteudo na vertical (align-items:center) com
+   overflow-y:auto — quando a lista e mais alta que a tela, ela
+   transborda pra cima E pra baixo, e a parte de cima fica fora do
+   alcance da rolagem. Correcao: o Hangar vira uma caixa de altura
+   cheia com CABECALHO FIXO (titulo, saldos e botao Sair sempre
+   visiveis) e uma area propria de rolagem (.hangar-scroll) que comeca
+   do primeiro item e vai ate o fim, com respiro seguro no topo e
+   embaixo (safe-area). So esta tela muda; as outras seguem como estao. */
+#hangarOverlay{align-items:stretch;justify-content:center;overflow:hidden;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.hangar-box{max-width:680px;width:100%;max-height:100%;margin:0 auto;display:flex;flex-direction:column;text-align:left;background:linear-gradient(165deg,rgba(20,28,74,.98),rgba(8,11,30,.98) 72%);border:1.5px solid rgba(0,229,255,.38);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.hangar-head{flex:0 0 auto;padding:12px 14px 10px;background:linear-gradient(180deg,rgba(24,34,88,.98),rgba(13,19,52,.98));border-bottom:1px solid rgba(0,229,255,.28);box-shadow:0 8px 18px rgba(0,0,0,.35);z-index:2}
+.hangar-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hangar-title-row h2{font-size:clamp(24px,6vw,32px);margin:0;line-height:1.05}
+.hangar-exit{flex:0 0 auto;height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,45,120,.75);background:rgba(58,8,34,.92);color:#ffd7e6;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
+.hangar-exit:active{transform:scale(.96)}
+.hangar-balances{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media(min-width:620px){.hangar-balances{grid-template-columns:repeat(4,1fr)}}
+.hangar-bal{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;background:rgba(5,8,20,.85);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px;color:#c7cff5;white-space:nowrap;overflow:hidden}
+.hangar-bal>*{min-width:0}
+.hangar-bal b{font-family:'Orbitron',sans-serif;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.hangar-bal .bal-label{overflow:hidden;text-overflow:ellipsis}
+.hangar-bal.coins{border-color:rgba(255,214,10,.55)} .hangar-bal.coins b{color:var(--yellow)}
+.hangar-bal.crystals{border-color:rgba(255,45,196,.65);box-shadow:0 0 12px rgba(255,0,200,.28)} .hangar-bal.crystals b{color:#ff5ce1;text-shadow:0 0 10px rgba(255,0,200,.8)}
+.hangar-bal.record b{color:var(--yellow)}
+.hangar-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:14px 12px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.65) rgba(255,255,255,.08)}
+.hangar-scroll::-webkit-scrollbar{width:8px}
+.hangar-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:999px}
+.hangar-scroll::-webkit-scrollbar-thumb{background:rgba(0,229,255,.65);border-radius:999px}
+.hangar-intro{font-size:13.5px !important;line-height:1.4 !important;margin:0 2px 14px !important;max-width:none !important;color:#c7cff5 !important;font-weight:600}
+.hangar-sec{margin:0 0 20px}
+.hangar-sec:last-of-type{margin-bottom:14px}
+.hangar-sec-title{display:flex;align-items:center;gap:9px;font-family:'Orbitron',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8fd8ff;margin:0 0 4px;line-height:1.3}
+.hangar-sec-title::after{content:'';flex:1 1 24px;min-width:24px;height:1px;background:linear-gradient(90deg,rgba(0,229,255,.5),rgba(0,229,255,0))}
+.hangar-sec-title.neon{color:#ff8ae2;text-shadow:0 0 12px rgba(255,0,200,.55)}
+.hangar-sec-title.neon::after{background:linear-gradient(90deg,rgba(255,45,196,.55),rgba(255,45,196,0))}
+.hangar-sec-sub{font-size:13px;color:#b9c3ef;font-weight:600;line-height:1.4;margin:0 2px 8px}
+#hangarOverlay .hangar-grid{margin-top:0}
+#hangarOverlay .ship-card{padding:8px 6px 9px;border-radius:14px;min-width:0}
+#hangarOverlay .ship-preview{width:92px;height:67px;margin-bottom:0}
+#hangarOverlay .ship-card b{font-size:13px;line-height:1.2}
+#hangarOverlay .color-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:0}
+.color-chip{display:flex;align-items:center;gap:8px;min-height:46px;padding:7px 11px;border-radius:999px;background:#0f173d;border:2px solid #2a377a;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:14.5px;cursor:pointer;text-align:left;min-width:0}
+.color-chip .chip-dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.65);box-shadow:0 0 9px rgba(255,255,255,.22)}
+.color-chip .chip-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.color-chip .chip-state{flex:0 0 auto;font-size:12px;font-weight:800;color:#9fb4ff;white-space:nowrap}
+.color-chip.selected{border-color:var(--lime);background:#16224f;box-shadow:0 0 0 1px var(--lime)}
+.color-chip.selected .chip-state{color:#c8ffb0}
+.color-chip.locked .chip-state{color:#ffd60a}
+.color-chip:active{transform:scale(.97)}
+#hangarOverlay .upg-row{align-items:center;gap:10px;padding:9px 10px;margin-top:7px;border-radius:14px;background:linear-gradient(155deg,#131c46,#0d1434 78%)}
+#hangarOverlay .upg-row .perm-main{flex:1 1 auto;min-width:0}
+#hangarOverlay .upg-row b{font-size:14px;line-height:1.2}
+#hangarOverlay .upg-row .perm-desc{font-size:13px;line-height:1.32;color:#b9c3ef}
+#hangarOverlay .upg-row .buy-btn{flex:0 0 auto;width:104px;min-width:104px;height:44px;min-height:44px;padding:0 8px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#hangarOverlay .upg-row .buy-btn:active{transform:scale(.96)}
+#hangarOverlay .hangar-records{margin-top:0}
+#hangarOverlay .backup-box{margin-top:0}
+.hangar-foot{text-align:center;margin-top:2px}
+.hangar-foot .btn{width:min(100%,340px);height:50px;font-size:15px}
+#hangarOverlay button:focus-visible,#hangarOverlay .ship-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:400px){
+  .hangar-head{padding:10px 12px 9px}
+  .hangar-scroll{padding-left:10px;padding-right:10px}
+  #hangarOverlay .ship-preview{width:80px;height:58px}
+  #hangarOverlay .upg-row .buy-btn{width:96px;min-width:96px;font-size:14.5px}
+  .hangar-bal{font-size:12.5px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.hangar-exit:active,.color-chip:active,#hangarOverlay .upg-row .buy-btn:active{transform:none}}
+/* Aviso "voltar de novo pra sair": fixo embaixo, acima da barra do
+   celular, visivel sobre splash/menu/telas internas. */
+.exit-toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:120;max-width:min(92vw,420px);background:rgba(5,8,20,.94);border:1.5px solid rgba(0,229,255,.65);border-radius:999px;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15.5px;line-height:1.25;text-align:center;padding:11px 20px;box-shadow:0 14px 38px rgba(0,0,0,.6),0 0 20px rgba(0,229,255,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.exit-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.exit-toast{transition:none;transform:translate(-50%,0)}}
 .shop-exit{flex:0 0 auto;height:46px;padding:0 15px;border-radius:13px;border:2px solid rgba(255,45,120,.75);background:rgba(58,8,34,.92);color:#ffd7e6;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;cursor:pointer}
 .shop-exit:active{transform:scale(.97)}
 .buy-btn.crystal{background:linear-gradient(155deg,#ff2dc4,#c400ff 58%,#7c3aed);color:#fff;box-shadow:0 0 14px rgba(255,0,200,.45)}
@@ -855,6 +942,7 @@ button.hero-pill{font:inherit;color:inherit}
       </div>
     </div>
     <div class="toast" id="toast">Onda 1</div>
+    <div class="exit-toast" id="exitToast" role="status" aria-live="polite"></div>
     <div id="stageBanner" aria-hidden="true"><div class="sb-galaxy" id="sbGalaxy">Galáxia 1</div><div class="sb-name" id="sbName">Nebulosa Azul</div><div class="sb-phase" id="sbPhase">Fase 1 de 5</div></div>
     <div id="coopBanner" role="status"></div>
     <div id="bossSpeech" role="status"><div class="bs-name" id="bossSpeechName">👑 Chefão</div><div class="bs-text" id="bossSpeechText"></div></div>
@@ -943,39 +1031,80 @@ button.hero-pill{font:inherit;color:inherit}
          dos inimigos durante a própria onda. -->
     </div>
 
-    <!-- HANGAR: progresso salvo, naves, cores e melhorias permanentes -->
-    <div class="overlay hidden" id="hangarOverlay">
-      <div class="overlay-box" style="max-width:680px;text-align:left">
-        <h2 style="text-align:center">🛠️ Hangar</h2>
-        <p style="text-align:center">Moedas: <b style="color:#ffd60a" id="hangarCoins">0 🪙</b> • Cristais Neon: <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b style="color:#ff5ce1;text-shadow:0 0 10px rgba(255,0,200,.8)" id="hangarCrystals">0</b> • Recorde salvo: <b id="hangarBest">0</b><span id="hangarBestName"></span> • Desafio de hoje: <b id="hangarDailyBest">—</b><br><span style="font-size:13px">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho.</span></p>
-        <div class="menu-step" style="margin-top:6px">🏆 Ranking deste aparelho — os 10 maiores recordes locais, com o nome de quem fez</div>
-        <div class="hangar-records" id="hangarRecords"><span class="rec-empty">Nenhum recorde registrado ainda. Bata o recorde e digite seu nome no fim da partida!</span></div>
-        <div class="menu-step" style="margin-top:6px">Suas naves — cada uma com arma e habilidade própria</div>
-        <div class="hangar-grid" id="shipList"></div>
-        <div class="menu-step">Cor da nave selecionada — cada nave tem a sua</div>
-        <div class="color-row" id="colorList"></div>
-        <div class="menu-step">🛠️ Melhorias permanentes — pagas com moedas 🪙 (valem pra sempre)</div>
-        <p style="font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0">Valem pra sempre, com qualquer nave.</p>
-        <div id="permList"></div>
-        <div class="menu-step" style="color:#ff8ae2;text-shadow:0 0 12px rgba(255,0,200,.55)"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — pagas com Cristais Neon</div>
-        <p style="font-size:13px;color:#c7cff5;font-weight:600;line-height:1.4;margin:2px 2px 0">Bônus especiais, valem pra sempre.</p>
-        <div id="permListCrystals"></div>
-        <div class="menu-step">Companheiro</div>
-        <div class="upg-row"><div><b>🤖 Drone companheiro</b><span id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn">Comprar</button></div>
-        <div class="menu-step">🤖 Melhorias do drone — pagas com moedas 🪙</div>
-        <p class="drone-perm-hint" id="dronePermHint">Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.</p>
-        <div id="dronePermList"></div>
-        <div class="menu-step" style="margin-top:14px">💾 Backup do progresso — arquivo .TXT</div>
-        <div class="backup-box">
-          <p>Baixe um arquivo <b>.TXT</b> com todo o seu progresso (ranking, moedas, cristais, passe, naves, cores e melhorias). Guarde ele onde quiser: se um dia o save deste aparelho se perder numa atualização, é só <b>importar o arquivo</b> aqui que tudo volta — ranking, moedas e progresso.</p>
-          <div class="backup-row">
-            <button class="btn btn-primary" id="exportSaveBtn" type="button">⬇ Exportar save (.TXT)</button>
-            <button class="btn btn-ghost" id="importSaveBtn" type="button">⬆ Importar save (.TXT)</button>
+    <!-- HANGAR: progresso salvo, naves, cores e melhorias permanentes.
+         Cabecalho fixo (titulo, saldos e Sair sempre visiveis) + lista
+         que rola do comeco ao fim em .hangar-scroll — nada cortado no
+         topo, nem escondido atras de barra ou botao. -->
+    <div class="overlay hidden" id="hangarOverlay" role="dialog" aria-modal="true" aria-label="Hangar">
+      <div class="overlay-box hangar-box">
+        <header class="hangar-head">
+          <div class="hangar-title-row">
+            <h2>🛠️ Hangar</h2>
+            <button class="hangar-exit" id="hangarExitBtn" type="button" aria-label="Sair do Hangar e voltar">✕ Sair</button>
           </div>
-          <input type="file" id="importSaveFile" accept=".txt,text/plain" hidden aria-label="Escolher o arquivo .TXT do save para importar">
-          <div class="backup-status" id="backupStatus" role="status"></div>
+          <div class="hangar-balances">
+            <span class="hangar-bal coins"><span aria-hidden="true">🪙</span><span class="bal-label">Moedas</span><b id="hangarCoins">0</b></span>
+            <span class="hangar-bal crystals"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg><span class="bal-label">Cristais Neon</span><b id="hangarCrystals">0</b></span>
+            <span class="hangar-bal record"><span aria-hidden="true">🏆</span><span class="bal-label">Recorde</span><b><span id="hangarBest">0</span><span id="hangarBestName"></span></b></span>
+            <span class="hangar-bal daily"><span aria-hidden="true">📅</span><span class="bal-label">Desafio</span><b id="hangarDailyBest">—</b></span>
+          </div>
+        </header>
+        <div class="hangar-scroll" id="hangarScroll">
+          <p class="hangar-intro">Ganhe moedas destruindo inimigos (chefão vale muito!). O progresso fica salvo neste aparelho. Role pra ver naves, cor, melhorias e o drone. ↓</p>
+
+          <section class="hangar-sec" aria-label="Suas naves">
+            <h3 class="hangar-sec-title">🚀 Suas naves</h3>
+            <p class="hangar-sec-sub">Cada uma com arma e habilidade própria — toque numa nave pra equipar ou desbloquear.</p>
+            <div class="hangar-grid" id="shipList"></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Cor da nave selecionada">
+            <h3 class="hangar-sec-title">🎨 Cor da nave selecionada</h3>
+            <p class="hangar-sec-sub">Cada nave tem a sua cor. Toque numa cor desbloqueada pra equipar, ou compre com moedas.</p>
+            <div class="color-row" id="colorList"></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Melhorias permanentes pagas com moedas">
+            <h3 class="hangar-sec-title">🛠️ Melhorias permanentes — moedas 🪙</h3>
+            <p class="hangar-sec-sub">Valem pra sempre, com qualquer nave.</p>
+            <div id="permList"></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Drone companheiro e suas melhorias">
+            <h3 class="hangar-sec-title">🤖 Drone companheiro</h3>
+            <p class="hangar-sec-sub">Desbloqueie o drone aqui: Cadência e Escudo dele são passivas com moedas no Hangar e valem juntas; as habilidades — Lança-granada, Tesla e EMP — ficam na Loja, com Cristais Neon, e só uma fica equipada por vez.</p>
+            <div class="upg-row"><div class="perm-main"><b>🤖 Drone companheiro</b><span class="perm-desc" id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn" type="button">Comprar</button></div>
+            <p class="hangar-sec-sub" id="dronePermHint" style="margin-top:10px">Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.</p>
+            <div id="dronePermList"></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Melhorias permanentes Neon pagas com Cristais Neon">
+            <h3 class="hangar-sec-title neon"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — Cristais Neon</h3>
+            <p class="hangar-sec-sub">Bônus especiais, valem pra sempre.</p>
+            <div id="permListCrystals"></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Ranking deste aparelho">
+            <h3 class="hangar-sec-title">🏆 Ranking deste aparelho</h3>
+            <p class="hangar-sec-sub">Os 10 maiores recordes locais, com o nome de quem fez.</p>
+            <div class="hangar-records" id="hangarRecords"><span class="rec-empty">Nenhum recorde registrado ainda. Bata o recorde e digite seu nome no fim da partida!</span></div>
+          </section>
+
+          <section class="hangar-sec" aria-label="Backup do progresso em arquivo TXT">
+            <h3 class="hangar-sec-title">💾 Backup do progresso — arquivo .TXT</h3>
+            <div class="backup-box">
+              <p>Baixe um arquivo <b>.TXT</b> com todo o seu progresso (ranking, moedas, cristais, passe, naves, cores e melhorias). Guarde ele onde quiser: se um dia o save deste aparelho se perder numa atualização, é só <b>importar o arquivo</b> aqui que tudo volta — ranking, moedas e progresso.</p>
+              <div class="backup-row">
+                <button class="btn btn-primary" id="exportSaveBtn" type="button">⬇ Exportar save (.TXT)</button>
+                <button class="btn btn-ghost" id="importSaveBtn" type="button">⬆ Importar save (.TXT)</button>
+              </div>
+              <input type="file" id="importSaveFile" accept=".txt,text/plain" hidden aria-label="Escolher o arquivo .TXT do save para importar">
+              <div class="backup-status" id="backupStatus" role="status"></div>
+            </div>
+          </section>
+
+          <div class="hangar-foot"><button class="btn btn-primary" id="hangarCloseBtn" type="button">✓ Voltar ao menu</button></div>
         </div>
-        <div style="text-align:center;margin-top:16px"><button class="btn btn-primary" id="hangarCloseBtn" style="height:48px">✓ Voltar ao menu</button></div>
       </div>
     </div>
 
@@ -1009,7 +1138,10 @@ button.hero-pill{font:inherit;color:inherit}
           <div class="shop-sec-title crystal-title"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — pagas com Cristais Neon</div>
           <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px">Bônus <b>especiais</b>, valem <b>pra sempre</b>.</p>
           <div id="permListShopCrystals"></div>
-          <p style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;margin:14px 2px 0">Moedas 🪙 você ganha jogando; Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> servem pras naves novas, melhorias Neon e conversão em moedas.</p>
+          <div class="shop-sec-title crystal-title">🤖 Habilidades do drone — Cristais Neon • só uma equipada por vez</div>
+          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px" id="shopDronePermHint">Lança-granada, Tesla e EMP são habilidades: só UMA fica equipada por vez — equipar uma tira a outra. Comprar ou subir de nível não troca a equipada. Só funcionam com o drone companheiro desbloqueado no Hangar.</p>
+          <div id="permListShopDroneCrystals"></div>
+          <p style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;margin:14px 2px 0">Moedas 🪙 você ganha jogando; Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> servem pras naves novas, melhorias Neon, as melhores melhorias do drone e conversão em moedas.</p>
         </section>
 
         <section class="shop-section" id="tabPasse" hidden>
@@ -1156,7 +1288,7 @@ button.hero-pill{font:inherit;color:inherit}
         </div>
         <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou, no menu inicial, tocar no modo e escolher a nave na tela seguinte. A troca vale a partir da próxima partida.</p>
         <div class="pause-info">
-          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira abre um <b>portal espiral</b> no destino (energia convergindo pra ele, pilar de luz e a nave <b>carregando</b> com brilho e anel contraindo) e, ao teleportar, a nave <b>implode num redemoinho violeta</b> deixando um <b>fantasma dela</b> se desfazendo, cruza uma <b>fenda de energia</b> com filamentos tremulando e <b>explode em luz ciano</b> na chegada — o amigo também vê o teleporte bonito na sua nave — e a chegada solta um <b>⚡ pulso eletromagnético (EMP)</b> que <b>desativa os projéteis inimigos num raio ao redor</b> (tiro comum, laser, gelo, pesado, fragmento, míssil anti-escudo e até a lança perfurante morrem no pulso, e <b>mina inimiga dentro do raio desliga sem explodir</b>) — na mira, o <b>círculo tracejado ciano</b> mostra o raio e marca os projéteis que vão ser desativados, então dá pra dobrar pra dentro da chuva de tiros e limpar a área — e a nave <b>fica no destino</b> mesmo com o dedo de movimento ainda segurando a tela (não volta pro dedo; arraste a partir dali pra controlar de onde ela parou) • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Rota Solar ☀️🪐:</b> as <b>primeiras 24 ondas</b> são a <b>saída do nosso Sistema Solar</b>, na ordem do Sol pra fora, com <b>cenário novo a cada 2 ondas</b> — cada parada dura <b>2 ondas</b>: ☀️ <b>Sol</b> (grandão, pulsando) → 🪨 <b>Mercúrio</b> craterado → 🟠 <b>Vênus</b> dourado (chefão na onda 5!) → 🌍 <b>Terra</b> azul com a Lua → 🔴 <b>Marte</b> (chefão na onda 10!) → ☄️ <b>Cinturão de Asteroides</b> cheio de rochas → 🟤 <b>Júpiter</b> com a Grande Mancha Vermelha e suas luas → 🪐 <b>Saturno</b> e seus anéis (chefão na onda 15!) → 🔵 <b>Urano</b> deitado, com anéis em pé → 🔷 <b>Netuno</b> azul profundo (chefão na onda 20!) → ❄️ <b>Cinturão de Kuiper</b>, com Plutão e seu coração de gelo → 🚀 <b>Saída do Sistema Solar</b>, com a Via Láctea e uma sonda tipo Voyager. O <b>Sol ao fundo vai encolhendo</b> a cada parada, os <b>pontinhos no canto da tela</b> mostram onde você está na rota, e cada parada é anunciada na tela. <b>Da onda 25 em diante</b> você já saiu: entram as <b>galáxias</b> (cenário novo <b>a cada 2 ondas</b>, em <b>todos os modos</b> — planetas com anéis, de lava, gasosos listrados, nebulosas e estrelas coloridas, asteroides e estrelas cadentes) e o <b>Gargântua</b> reina <b>grandão no meio da tela</b>, com o disco dourado passando atrás e na frente do buraco negro, jatos de luz nos polos, detritos orbitando e galáxias espirais distantes. São 5 cenários de galáxia que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida — enquanto ele cura, gera um <b>🛡️ campo de força</b> em volta dos dois que <b>absorve qualquer dano</b>: tiro comum, perfurante, anti-escudo, contato, mina e raio morrem na bolha (com ondulação no impacto), inimigo comum nem entra — bate e é empurrado pra fora — e o campo fica de pé um instante depois do revive pra proteger a volta. É só ficar pertinho e curar sem medo! Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Cura guardada 💚 (solo):</b> você começa a partida com <b>3 curas</b> (guarda até 5) — toque no botão do <b>coração 💚</b>, no <b>cantinho ao lado do botão de Dobra</b> (ou tecla <b>Q</b>) pra usar uma e recuperar <b>+30 de vida</b> na hora (mais, se você tiver a melhoria permanente 💚 <b>Cura</b>, até +70), com o efeito de cura verde. O <b>numerozinho verde no botão</b> mostra quantas restam, e com a vida cheia ele <b>não gasta</b> a cura. Pegar um <b>coração ❤️ com a vida cheia</b> guarda <b>+1 cura</b> pra usar depois. E <b>a cada onda nova os corações recarregam</b>: as curas guardadas <b>voltam pra 3</b> — ou mais, com a melhoria Neon 💚 <b>Corações Neon</b>, até 5 (se você tiver mais guardadas que isso, mantém as suas) — gastou tudo numa onda, na próxima já tem cura de novo. E a nave já <b>começa a partida acima do botão de Dobra</b>, sem ficar escondida atrás dele</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (bolha suave com energia fluindo entre as naves, regenera o escudo dos dois). Se um cair, durante o resgate ele vira o <b>campo de força</b> que absorve qualquer dano (ver Co-op). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s — e <b>recarrega a cada onda nova</b>, igual aos corações do solo)</li><li><b>Escudo de matéria escura da Titã 🔴:</b> é <b>vermelho escuro com brilho</b> e <b>separado do escudo normal</b> (ciano, dos itens) — cada um tem sua própria barra no topo. Ele é <b>só frontal</b> (o arco vermelho escuro brilhando na frente da nave), bloqueia <b>um golpe por vez</b> (450ms pra se recompor) e é o <b>único que defende os mísseis anti-escudo</b> do Lançador. Ele se <b>regenera sozinho</b> depois de alguns segundos sem bloquear; item e upgrade de escudo enchem só o escudo normal ciano, que protege em todas as direções (inclusive costas e lados da Titã)</li><li><b>Recordes 🏆🌐:</b> seu recorde local é gravado <b>durante a partida</b> e no fim do jogo, salvo só neste aparelho. No fim da partida, digite seu nome pra registrar o recorde local e <b>enviar a pontuação ao ranking global compartilhado</b> (nome e pontos ficam visíveis pra todos os jogadores). Mesmo sem bater o recorde local, dá pra enviar aquela pontuação ao global — cada jogador tem <b>um registro só</b> no global: enviar de novo atualiza o mesmo registro, e só quando a pontuação é maior, então vale sempre o seu recorde. Toque nas pílulas <b>Local</b> e <b>Global</b> do menu pra ver os dois Top 10</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo normal</b>, acertando direto a vida — só o <b>escudo de matéria escura da Titã</b> consegue defendê-los, se vierem pela frente dela — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Perfurador 🗡️:</b> o inimigo <b>violeta com uma lança</b> só aparece nos <b>níveis mais altos (da onda 11 em diante, ainda na Rota Solar, no Cinturão de Asteroides)</b> e fica mais comum conforme você avança. Ele paira no alto, <b>carrega a lança com uma mira tracejada</b> apontada pra você e dispara o <b>disparo perfurante</b>: <b>dano alto</b> que <b>atravessa o escudo normal, o escudo de matéria escura da Titã e a própria nave</b>, seguindo reto — no co-op, pode acertar os dois se ficarem alinhados! Nenhum escudo comum segura: a defesa é <b>sair da mira</b> (ou uma Dobra) enquanto ele carrega — as exceções são o <b>🛡️ campo de força</b> do resgate em dupla, que absorve até o perfurante enquanto o aliado caído é curado, e o <b>⚡ pulso EMP da Dobra</b>, que desativa a lança se ela estiver no raio quando você reaparecer, e a cadência dele é lenta de propósito. O perfurante não sai crítico, mas o dano na vida desgasta a durabilidade da peça de arma como qualquer golpe que fura os escudos (e um perfurante cheio pode quebrar a peça do topo de uma vez); o <b>Refletir Projétil 🪞</b> ainda pode devolvê-lo</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo e míssil que cair vale ouro, então não desperdice! <b>Exceção: os corações ❤️ de vida caem bem mais</b> (mais de 3x mais que antes) e, ao pegar um, a nave ganha um <b>efeito de cura verde 💚</b>: coração verde pulsante, anéis expandindo, coraçõezinhos subindo e a linha do batimento</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Peças de Arma 🧲🔫:</b> cada melhoria de arma é uma <b>peça que cai dos inimigos (10% de chance; chefão garante uma)</b> e <b>voa como imã</b> pra sua nave, <b>acoplando na nave</b> (a aparência da nave <b>não muda</b>): canhões laterais, canhão central, bobina de Tesla, pods de minas, tubos de míssil de fogo e potência máxima. Toda nave começa com <b>1 tiro</b>: a 1ª peça sobe pra <b>2 tiros</b>, a 2ª pra <b>3 tiros (máx.)</b>, a 3ª dá aos 3 tiros um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza — e a 6ª peça dá a <b>potência máxima 👑</b>, fortalecendo míssil de fogo, raio e minas. ⚠️ <b>Durabilidade das peças 🔫:</b> a <b>barra fininha na lateral da tela</b> (centralizada, um segmentinho colorido por peça) mostra a durabilidade dos upgrades da arma — ela <b>só aparece depois que você pega a primeira peça</b>. Se um golpe passar dos escudos e acertar a <b>vida</b> da nave, ele <b>desgasta a peça do topo</b> — a barrinha desce conforme o dano e pisca quando está quase quebrando; quando a durabilidade <b>zera</b>, a peça <b>quebra em estilhaços</b> e a arma volta <b>1 nível</b> (perde aquela melhoria). Golpe segurado pelo escudo normal ou pelo de matéria escura <b>não desgasta nada</b>, e um golpe gigante quebra no máximo <b>1 peça</b> de cada vez. No co-op o nível é compartilhado, então dano na vida de qualquer uma das naves quebra a peça das duas. Não deixe a peça sair da tela: ela é atraída como imã quando você chega perto! A nave ficou <b>bem maior</b> e continua com a <b>mesma aparência</b> em todos os níveis de arma — dá pra ver casco, asas e cabine o tempo todo.</li><li><b>Upgrades em drop ⬆️:</b> <b>não tem mais menu de escolha entre uma onda e outra</b> — todos os upgrades que ficavam naquele menu agora <b>caem dos inimigos</b> durante a onda: <b>🔫 Dano +25%</b>, <b>⚡ Cadência +20%</b>, <b>🚀 Velocidade +15%</b>, <b>❤️ Vida Máxima +25</b> (cura 25), <b>🛡️ Escudo normal +40</b>, <b>🚀 +2 Mísseis</b>, <b>🧲 Ímã de Itens</b>, <b>💥 Dano Crítico</b> (+8% de chance e +35% de dano crítico; você já começa com 5% e x1,5) e <b>🪞 Refletir Projétil</b> (+10% de chance, até 50%, devolve o tiro inimigo mirado no inimigo mais próximo, sem te causar dano — vale até pro míssil anti-escudo). Cada um cai como um <b>medalhão brilhante com o nome escrito embaixo</b>, com <b>5% de chance por inimigo destruído</b> (o <b>chefão garante um</b>, além da peça de arma, e se <b>20 inimigos</b> morrerem sem cair nenhum, o próximo garante um) e <b>voa como ímã</b> pra sua nave quando você chega perto — é só encostar pra pegar, sem parar o jogo. <b>Cada upgrade tem um efeito próprio ao pegar</b> (visual e som): dano explode em espinhos laranja, crítico estoura numa estrela, cadência solta raios, velocidade sobe setas, vida sobe cruzes verdes, escudo fecha uma bolha, mísseis decolam, ímã pulsa arcos magnéticos e refletir gira um prisma — e a <b>peça de arma</b> tem o dela, bem diferente: uma <b>implosão magnética hexagonal</b> contraindo sobre a nave quando acopla. Os que têm teto (crítico, refletir, cadência, velocidade, ímã e escudo cheio) <b>param de cair</b> quando chegam no máximo. Entre uma onda e outra há só um <b>respiro rapidinho</b> pra recolher o que caiu, e a próxima onda já começa. Seus valores de crítico e refletir ficam aqui na pausa</li><li><b>Escalada:</b> os inimigos ficam <b>um pouco mais difíceis a cada onda</b>: +4% de vida e dano (acumulando), um pouco mais rápidos e atirando um pouco mais rápido — por isso pegar as peças de arma importa! Eles também têm <b>dano crítico 💥</b> (o tiro/contato pode sair <b>laranja, maior e com dano multiplicado</b> — chance e multiplicador crescem a cada onda e galáxia) e <b>defesa crítica 🛡️</b> (chance de <b>anular o bônus do seu crítico</b>, com aviso na tela; Tanque e chefão defendem mais)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior). <b>Ataques novos por galáxia:</b> conforme você avança, o chefão desbloqueia ataques que entram no rodízio — <b>Galáxia 2: 🌀 Rajada Espiral</b>, <b>Galáxia 3: 🚀 Míssil Anti-Escudo</b> perseguidor, <b>Galáxia 4: ⭕ Anel Duplo</b> e <b>Galáxia 5: ☄️ Chuva de Fragmentos</b> caindo sobre você; da 6ª em diante eles voltam mais fortes e mais rápidos, o leque de tiros cresce e o tiro mirado entra da 3ª galáxia</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar — segue você, atira junto e recolhe itens</li><li><b>Melhorias permanentes 🛠️🪙:</b> só no <b>Hangar</b>, pagas com as <b>moedas que você ganha jogando</b> — sobem de nível (preço maior a cada nível) e valem <b>pra sempre</b>, com qualquer nave: 🔫 <b>Dano</b> +8%/nível, ❤️ <b>Blindagem</b> +15 de vida/nível, ⚡ <b>Cadência</b> 7% mais rápido/nível, 💨 <b>Propulsão</b> +4% de velocidade/nível, 🛡️ <b>Escudo</b> começa a partida com +10 de escudo normal/nível, 💥 <b>Crítico</b> +2% de chance/nível, 💚 <b>Cura</b> a cura guardada recupera +8 de vida/nível (30 → 70), 🌀 <b>Dobra</b> recarrega 8% mais rápido/nível, 🧲 <b>Ímã</b> +18 de alcance/nível, 🚀 <b>Arsenal</b> +1 míssil inicial/nível (máx. 3) e 🪙 <b>Fortuna</b> +10% de moedas ganhas/nível. Quase todas vão até o nível 5.</li><li><b>Melhorias permanentes Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>:</b> também no <b>Hangar</b> e na aba <b>Loja</b>, mas pagas com <b style="color:#ff5ce1">Cristais Neon</b> (pacotes e Passe) — bônus especiais, pra sempre: 🪞 <b>Prisma Neon</b> +3% de chance de refletir projétil/nível, 💥 <b>Fúria Neon</b> +0,15x de dano crítico/nível, ⚡ <b>Pulso Neon</b> raio do pulso EMP da Dobra +15%/nível, 🔫 <b>Liga Neon</b> peças de arma com +30% de durabilidade/nível, 🚀 <b>Ogiva Neon</b> +15% de dano do míssil/nível e 💚 <b>Corações Neon</b> +1 cura guardada ao começar e na recarga de cada onda/nível (máx. 2, de 3 até 5). Tudo fica salvo neste aparelho e no backup .TXT</li><li><b>Hangar:</b> moedas 🪙 das batalhas também compram naves, cores e o drone — tudo fica salvo neste aparelho</li><li><b>Loja 🛒 e Passe de Batalha 🎟️:</b> no menu inicial (e na escolha de nave) — a <b>Loja</b> tem pacotes de <b>Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg></b> (agora um <b style="color:#ff5ce1">diamante com brilho neon</b>, fazendo jus ao nome), pacote iniciante, conversão de cristais em moedas e as <b>melhorias permanentes Neon pagas com Cristais Neon</b> (as pagas com moedas 🪙 ficam só no <b>Hangar</b>); o <b>Passe</b> (Temporada 1: Gargântua) tem <b>10 níveis</b>: vença ondas (+30 XP, chefão +90), complete as <b>missões do dia</b> e resgate recompensas <b>grátis</b> e da fileira <b>Premium 👑</b> (cores com prévia na sua nave, cristais, moedas e as naves <b>🐝 Vespa</b> e <b>🌅 Aurora</b> — depois de resgatar uma cor ou nave, o botão vira <b>Equipar</b> pra usar na hora, e ao selecionar uma nave no Hangar ou na aba Naves da Loja, as <b>cores desbloqueadas</b> aparecem nela pra trocar a cor junto com a nave (na tela de escolha de naves, use o botão <b>🎨 Skins da nave</b>) — e <b>cada nave guarda a sua própria cor</b>: mudar a cor de uma não muda a das outras; o botão <b>🎨 Skins</b> na escolha de nave abre a <b>lista com rolagem de todas as skins</b> — desbloqueadas e bloqueadas, com prévia na nave atual, o estado de cada uma e como desbloquear). As naves novas <b>Vespa</b> (120 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) e <b>Eclipse</b> (260 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) também estão na escolha de nave e no Hangar. ⚠️ Nesta versão a compra é <b>simulada</b> (protótipo): nenhum pagamento real é feito — na Play Store usaria o pagamento do Google Play</li></ul></div>
+          <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Botão voltar ↩️:</b> durante a partida ele <b>pausa</b>; em telas internas (Hangar, Loja, Skins…) ele <b>volta</b>; na <b>tela inicial</b>, toque <b>duas vezes seguidas</b> pra sair — no primeiro toque aparece o aviso <b>“Toque em voltar de novo pra sair”</b></li><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Dobra espacial:</b> segure o analógico 🌀, arraste pra escolher direção e distância e <b>solte pra teleportar</b> (no teclado: segure <b>Shift</b>, mire com WASD/setas e solte o Shift) — a mira abre um <b>portal espiral</b> no destino (energia convergindo pra ele, pilar de luz e a nave <b>carregando</b> com brilho e anel contraindo) e, ao teleportar, a nave <b>implode num redemoinho violeta</b> deixando um <b>fantasma dela</b> se desfazendo, cruza uma <b>fenda de energia</b> com filamentos tremulando e <b>explode em luz ciano</b> na chegada — o amigo também vê o teleporte bonito na sua nave — e a chegada solta um <b>⚡ pulso eletromagnético (EMP)</b> que <b>desativa os projéteis inimigos num raio ao redor</b> (tiro comum, laser, gelo, pesado, fragmento, míssil anti-escudo e até a lança perfurante morrem no pulso, e <b>mina inimiga dentro do raio desliga sem explodir</b>) — na mira, o <b>círculo tracejado ciano</b> mostra o raio e marca os projéteis que vão ser desativados, então dá pra dobrar pra dentro da chuva de tiros e limpar a área — e a nave <b>fica no destino</b> mesmo com o dedo de movimento ainda segurando a tela (não volta pro dedo; arraste a partir dali pra controlar de onde ela parou) • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Rota Solar ☀️🪐:</b> as <b>primeiras 24 ondas</b> são a <b>saída do nosso Sistema Solar</b>, na ordem do Sol pra fora, com <b>cenário novo a cada 2 ondas</b> — cada parada dura <b>2 ondas</b>: ☀️ <b>Sol</b> (grandão, pulsando) → 🪨 <b>Mercúrio</b> craterado → 🟠 <b>Vênus</b> dourado (chefão na onda 5!) → 🌍 <b>Terra</b> azul com a Lua → 🔴 <b>Marte</b> (chefão na onda 10!) → ☄️ <b>Cinturão de Asteroides</b> cheio de rochas → 🟤 <b>Júpiter</b> com a Grande Mancha Vermelha e suas luas → 🪐 <b>Saturno</b> e seus anéis (chefão na onda 15!) → 🔵 <b>Urano</b> deitado, com anéis em pé → 🔷 <b>Netuno</b> azul profundo (chefão na onda 20!) → ❄️ <b>Cinturão de Kuiper</b>, com Plutão e seu coração de gelo → 🚀 <b>Saída do Sistema Solar</b>, com a Via Láctea e uma sonda tipo Voyager. O <b>Sol ao fundo vai encolhendo</b> a cada parada, os <b>pontinhos no canto da tela</b> mostram onde você está na rota, e cada parada é anunciada na tela. <b>Da onda 25 em diante</b> você já saiu: entram as <b>galáxias</b> (cenário novo <b>a cada 2 ondas</b>, em <b>todos os modos</b> — planetas com anéis, de lava, gasosos listrados, nebulosas e estrelas coloridas, asteroides e estrelas cadentes) e o <b>Gargântua</b> reina <b>grandão no meio da tela</b>, com o disco dourado passando atrás e na frente do buraco negro, jatos de luz nos polos, detritos orbitando e galáxias espirais distantes. São 5 cenários de galáxia que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>Modo Campanha:</b> cada galáxia tem <b>5 fases</b> e a fase 5 é o <b>CHEFÃO</b> do estágio — grandão, com muita vida e dano forte (agora com <b>50% mais vida que antes e 15% mais dano</b>). Cada galáxia nova deixa tudo mais difícil e o chefão fica <b>maior e mais perigoso</b> que o anterior</li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida — enquanto ele cura, gera um <b>🛡️ campo de força</b> em volta dos dois que <b>absorve qualquer dano</b>: tiro comum, perfurante, anti-escudo, contato, mina e raio morrem na bolha (com ondulação no impacto), inimigo comum nem entra — bate e é empurrado pra fora — e o campo fica de pé um instante depois do revive pra proteger a volta. É só ficar pertinho e curar sem medo! Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Cura guardada 💚 (solo):</b> você começa a partida com <b>3 curas</b> (guarda até 5) — toque no botão do <b>coração 💚</b>, no <b>cantinho ao lado do botão de Dobra</b> (ou tecla <b>Q</b>) pra usar uma e recuperar <b>+30 de vida</b> na hora (mais, se você tiver a melhoria permanente 💚 <b>Cura</b>, até +70), com o efeito de cura verde. O <b>numerozinho verde no botão</b> mostra quantas restam, e com a vida cheia ele <b>não gasta</b> a cura. Pegar um <b>coração ❤️ com a vida cheia</b> guarda <b>+1 cura</b> pra usar depois. E <b>a cada onda nova os corações recarregam</b>: as curas guardadas <b>voltam pra 3</b> — ou mais, com a melhoria Neon 💚 <b>Corações Neon</b>, até 5 (se você tiver mais guardadas que isso, mantém as suas) — gastou tudo numa onda, na próxima já tem cura de novo. E a nave já <b>começa a partida acima do botão de Dobra</b>, sem ficar escondida atrás dele</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (bolha suave com energia fluindo entre as naves, regenera o escudo dos dois). Se um cair, durante o resgate ele vira o <b>campo de força</b> que absorve qualquer dano (ver Co-op). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s — e <b>recarrega a cada onda nova</b>, igual aos corações do solo)</li><li><b>Escudo de matéria escura da Titã 🔴:</b> é <b>vermelho escuro com brilho</b> e <b>separado do escudo normal</b> (ciano, dos itens) — cada um tem sua própria barra no topo. Ele é <b>só frontal</b> (o arco vermelho escuro brilhando na frente da nave), bloqueia <b>um golpe por vez</b> (450ms pra se recompor) e é o <b>único que defende os mísseis anti-escudo</b> do Lançador. Ele se <b>regenera sozinho</b> depois de alguns segundos sem bloquear; item e upgrade de escudo enchem só o escudo normal ciano, que protege em todas as direções (inclusive costas e lados da Titã)</li><li><b>Recordes 🏆🌐:</b> seu recorde local é gravado <b>durante a partida</b> e no fim do jogo, salvo só neste aparelho. No fim da partida, digite seu nome pra registrar o recorde local e <b>enviar a pontuação ao ranking global compartilhado</b> (nome e pontos ficam visíveis pra todos os jogadores). Mesmo sem bater o recorde local, dá pra enviar aquela pontuação ao global — cada jogador tem <b>um registro só</b> no global: enviar de novo atualiza o mesmo registro, e só quando a pontuação é maior, então vale sempre o seu recorde. Toque nas pílulas <b>Local</b> e <b>Global</b> do menu pra ver os dois Top 10</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou uma <b>Dobra</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo normal</b>, acertando direto a vida — só o <b>escudo de matéria escura da Titã</b> consegue defendê-los, se vierem pela frente dela — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira — o perigo vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Perfurador 🗡️:</b> o inimigo <b>violeta com uma lança</b> só aparece nos <b>níveis mais altos (da onda 11 em diante, ainda na Rota Solar, no Cinturão de Asteroides)</b> e fica mais comum conforme você avança. Ele paira no alto, <b>carrega a lança com uma mira tracejada</b> apontada pra você e dispara o <b>disparo perfurante</b>: <b>dano alto</b> que <b>atravessa o escudo normal, o escudo de matéria escura da Titã e a própria nave</b>, seguindo reto — no co-op, pode acertar os dois se ficarem alinhados! Nenhum escudo comum segura: a defesa é <b>sair da mira</b> (ou uma Dobra) enquanto ele carrega — as exceções são o <b>🛡️ campo de força</b> do resgate em dupla, que absorve até o perfurante enquanto o aliado caído é curado, e o <b>⚡ pulso EMP da Dobra</b>, que desativa a lança se ela estiver no raio quando você reaparecer, e a cadência dele é lenta de propósito. O perfurante não sai crítico, mas o dano na vida desgasta a durabilidade da peça de arma como qualquer golpe que fura os escudos (e um perfurante cheio pode quebrar a peça do topo de uma vez); o <b>Refletir Projétil 🪞</b> ainda pode devolvê-lo</li><li><b>Drops mais raros 📦:</b> os itens caem com <b>menos frequência</b> agora — cada escudo e míssil que cair vale ouro, então não desperdice! <b>Exceção: os corações ❤️ de vida caem bem mais</b> (mais de 3x mais que antes) e, ao pegar um, a nave ganha um <b>efeito de cura verde 💚</b>: coração verde pulsante, anéis expandindo, coraçõezinhos subindo e a linha do batimento</li><li><b>Chefão — raio e escudo:</b> todo chefão só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!) e levanta um <b>🛡️ escudo</b> que absorve dano por um tempo — com o escudo de pé, o ponto fraco não funciona</li><li><b>Peças de Arma 🧲🔫:</b> cada melhoria de arma é uma <b>peça que cai dos inimigos (10% de chance; chefão garante uma)</b> e <b>voa como imã</b> pra sua nave, <b>acoplando na nave</b> (a aparência da nave <b>não muda</b>): canhões laterais, canhão central, bobina de Tesla, pods de minas, tubos de míssil de fogo e potência máxima. Toda nave começa com <b>1 tiro</b>: a 1ª peça sobe pra <b>2 tiros</b>, a 2ª pra <b>3 tiros (máx.)</b>, a 3ª dá aos 3 tiros um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza — e a 6ª peça dá a <b>potência máxima 👑</b>, fortalecendo míssil de fogo, raio e minas. ⚠️ <b>Durabilidade das peças 🔫:</b> a <b>barra fininha na lateral da tela</b> (centralizada, um segmentinho colorido por peça) mostra a durabilidade dos upgrades da arma — ela <b>só aparece depois que você pega a primeira peça</b>. Se um golpe passar dos escudos e acertar a <b>vida</b> da nave, ele <b>desgasta a peça do topo</b> — a barrinha desce conforme o dano e pisca quando está quase quebrando; quando a durabilidade <b>zera</b>, a peça <b>quebra em estilhaços</b> e a arma volta <b>1 nível</b> (perde aquela melhoria). Golpe segurado pelo escudo normal ou pelo de matéria escura <b>não desgasta nada</b>, e um golpe gigante quebra no máximo <b>1 peça</b> de cada vez. No co-op o nível é compartilhado, então dano na vida de qualquer uma das naves quebra a peça das duas. Não deixe a peça sair da tela: ela é atraída como imã quando você chega perto! A nave ficou <b>bem maior</b> e continua com a <b>mesma aparência</b> em todos os níveis de arma — dá pra ver casco, asas e cabine o tempo todo.</li><li><b>Upgrades em drop ⬆️:</b> <b>não tem mais menu de escolha entre uma onda e outra</b> — todos os upgrades que ficavam naquele menu agora <b>caem dos inimigos</b> durante a onda: <b>🔫 Dano +25%</b>, <b>⚡ Cadência +20%</b>, <b>🚀 Velocidade +15%</b>, <b>❤️ Vida Máxima +25</b> (cura 25), <b>🛡️ Escudo normal +40</b>, <b>🚀 +2 Mísseis</b>, <b>🧲 Ímã de Itens</b>, <b>💥 Dano Crítico</b> (+8% de chance e +35% de dano crítico; você já começa com 5% e x1,5) e <b>🪞 Refletir Projétil</b> (+10% de chance, até 50%, devolve o tiro inimigo mirado no inimigo mais próximo, sem te causar dano — vale até pro míssil anti-escudo). Cada um cai como um <b>medalhão brilhante com o nome escrito embaixo</b>, com <b>5% de chance por inimigo destruído</b> (o <b>chefão garante um</b>, além da peça de arma, e se <b>20 inimigos</b> morrerem sem cair nenhum, o próximo garante um) e <b>voa como ímã</b> pra sua nave quando você chega perto — é só encostar pra pegar, sem parar o jogo. <b>Cada upgrade tem um efeito próprio ao pegar</b> (visual e som): dano explode em espinhos laranja, crítico estoura numa estrela, cadência solta raios, velocidade sobe setas, vida sobe cruzes verdes, escudo fecha uma bolha, mísseis decolam, ímã pulsa arcos magnéticos e refletir gira um prisma — e a <b>peça de arma</b> tem o dela, bem diferente: uma <b>implosão magnética hexagonal</b> contraindo sobre a nave quando acopla. Os que têm teto (crítico, refletir, cadência, velocidade, ímã e escudo cheio) <b>param de cair</b> quando chegam no máximo. Entre uma onda e outra há só um <b>respiro rapidinho</b> pra recolher o que caiu, e a próxima onda já começa. Seus valores de crítico e refletir ficam aqui na pausa</li><li><b>Escalada:</b> os inimigos ficam <b>um pouco mais difíceis a cada onda</b>: +4% de vida e dano (acumulando), um pouco mais rápidos e atirando um pouco mais rápido — por isso pegar as peças de arma importa! Eles também têm <b>dano crítico 💥</b> (o tiro/contato pode sair <b>laranja, maior e com dano multiplicado</b> — chance e multiplicador crescem a cada onda e galáxia) e <b>defesa crítica 🛡️</b> (chance de <b>anular o bônus do seu crítico</b>, com aviso na tela; Tanque e chefão defendem mais)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões agora têm <b>50% mais vida que antes</b> e <b>15% mais dano</b> (tiro e contato). <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior). <b>Ataques novos por galáxia:</b> conforme você avança, o chefão desbloqueia ataques que entram no rodízio — <b>Galáxia 2: 🌀 Rajada Espiral</b>, <b>Galáxia 3: 🚀 Míssil Anti-Escudo</b> perseguidor, <b>Galáxia 4: ⭕ Anel Duplo</b> e <b>Galáxia 5: ☄️ Chuva de Fragmentos</b> caindo sobre você; da 6ª em diante eles voltam mais fortes e mais rápidos, o leque de tiros cresce e o tiro mirado entra da 3ª galáxia</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar (2.000 🪙) — segue você, atira junto e recolhe itens. Melhorias dele: <b>Cadência e Escudo com moedas no Hangar</b>; as melhores — <b>💣 Lança-granada (40), ⚡ Tesla (45) e 📡 EMP (40)</b> — com <b style="color:#ff5ce1">Cristais Neon na Loja</b>, travadas até desbloquear o drone. Das três habilidades, <b>só UMA fica equipada por vez</b>: na Loja, toque em <b>Equipar</b> pra trocar (a equipada mostra <b>✓ Em uso</b> e equipar outra tira a atual); comprar ou subir de nível <b>não</b> troca a equipada. <b>Cadência e Escudo</b> são melhorias passivas e <b>valem juntas</b> sempre</li><li><b>Melhorias permanentes 🛠️🪙:</b> só no <b>Hangar</b>, pagas com as <b>moedas que você ganha jogando</b> — sobem de nível (preço maior a cada nível) e valem <b>pra sempre</b>, com qualquer nave: 🔫 <b>Dano</b> +8%/nível, ❤️ <b>Blindagem</b> +15 de vida/nível, ⚡ <b>Cadência</b> 7% mais rápido/nível, 💨 <b>Propulsão</b> +4% de velocidade/nível, 🛡️ <b>Escudo</b> começa a partida com +10 de escudo normal/nível, 💥 <b>Crítico</b> +2% de chance/nível, 💚 <b>Cura</b> a cura guardada recupera +8 de vida/nível (30 → 70), 🌀 <b>Dobra</b> recarrega 8% mais rápido/nível, 🧲 <b>Ímã</b> +18 de alcance/nível, 🚀 <b>Arsenal</b> +1 míssil inicial/nível (máx. 3) e 🪙 <b>Fortuna</b> +10% de moedas ganhas/nível. Quase todas vão até o nível 5.</li><li><b>Melhorias permanentes Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>:</b> também no <b>Hangar</b> e na aba <b>Loja</b>, mas pagas com <b style="color:#ff5ce1">Cristais Neon</b> (pacotes e Passe) — bônus especiais, pra sempre: 🪞 <b>Prisma Neon</b> +3% de chance de refletir projétil/nível, 💥 <b>Fúria Neon</b> +0,15x de dano crítico/nível, ⚡ <b>Pulso Neon</b> raio do pulso EMP da Dobra +15%/nível, 🔫 <b>Liga Neon</b> peças de arma com +30% de durabilidade/nível, 🚀 <b>Ogiva Neon</b> +15% de dano do míssil/nível e 💚 <b>Corações Neon</b> +1 cura guardada ao começar e na recarga de cada onda/nível (máx. 2, de 3 até 5). Tudo fica salvo neste aparelho e no backup .TXT</li><li><b>Hangar:</b> moedas 🪙 das batalhas também compram naves, cores e o drone — tudo fica salvo neste aparelho</li><li><b>Loja 🛒 e Passe de Batalha 🎟️:</b> no menu inicial (e na escolha de nave) — a <b>Loja</b> tem pacotes de <b>Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg></b> (agora um <b style="color:#ff5ce1">diamante com brilho neon</b>, fazendo jus ao nome), pacote iniciante, conversão de cristais em moedas e as <b>melhorias permanentes Neon pagas com Cristais Neon</b> (as pagas com moedas 🪙 ficam só no <b>Hangar</b>); o <b>Passe</b> (Temporada 1: Gargântua) tem <b>10 níveis</b>: vença ondas (+30 XP, chefão +90), complete as <b>missões do dia</b> e resgate recompensas <b>grátis</b> e da fileira <b>Premium 👑</b> (cores com prévia na sua nave, cristais, moedas e as naves <b>🐝 Vespa</b> e <b>🌅 Aurora</b> — depois de resgatar uma cor ou nave, o botão vira <b>Equipar</b> pra usar na hora, e ao selecionar uma nave no Hangar ou na aba Naves da Loja, as <b>cores desbloqueadas</b> aparecem nela pra trocar a cor junto com a nave (na tela de escolha de naves, use o botão <b>🎨 Skins da nave</b>) — e <b>cada nave guarda a sua própria cor</b>: mudar a cor de uma não muda a das outras; o botão <b>🎨 Skins</b> na escolha de nave abre a <b>lista com rolagem de todas as skins</b> — desbloqueadas e bloqueadas, com prévia na nave atual, o estado de cada uma e como desbloquear). As naves novas <b>Vespa</b> (120 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) e <b>Eclipse</b> (260 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) também estão na escolha de nave e no Hangar. ⚠️ Nesta versão a compra é <b>simulada</b> (protótipo): nenhum pagamento real é feito — na Play Store usaria o pagamento do Google Play</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> voa na sua direção e te caça pela tela</div><div class="legend-row"><span class="dot" style="background:#ff5252;color:#ff5252"></span><b>Lançador</b> mísseis anti-escudo (ignoram o escudo normal; só o escudo de matéria escura da Titã defende) • <span class="dot" style="background:#00ffc8;color:#00ffc8"></span><b>Laser</b> lasers de dano alto</div><div class="legend-row"><span class="dot" style="background:#e879f9;color:#e879f9"></span><b>Perfurador</b> 🗡️ da onda 11 em diante: disparo perfurante atravessa escudos e a nave, dano alto — desvie da mira</div><div class="legend-row">❤️ Vida &nbsp; 🛡️ Escudo normal (ciano) &nbsp; 🔴 Escudo de matéria escura da Titã &nbsp; ⭐ Tiro rápido &nbsp; 🚀 +1 Míssil</div></div></div>
         </div>
         <p style="font-size:13px;color:var(--muted)">Para instalar como app: menu do navegador → Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.</p>
@@ -2081,14 +2213,20 @@ var SHIP_COLORS=[
    #ncryDiamond no topo do body), pra usar nos textos montados em JS. */
 var NCRY='<svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>';
 /* ===== MELHORIAS DO DRONE (pedido do Wesley) =====
-   Permanentes, pagas com moedas nos precos novos, so no Hangar e so
-   valem com o drone companheiro desbloqueado: lanca-granada em area,
-   Tesla que salta entre inimigos, EMP que desativa projeteis/minas e
-   trava inimigos perto, cadencia e escudo que regenera o escudo do
-   dono. Os niveis moram em save.perm (mesmo save e mesmo backup .TXT
-   das outras melhorias). No co-op cada jogador manda os niveis do seu
-   drone pro anfitriao, que simula os dois drones. */
+   Permanentes e so valem com o drone companheiro desbloqueado:
+   Cadencia e Escudo pagas com moedas no Hangar; as melhores —
+   lanca-granada em area, Tesla que salta entre inimigos e EMP que
+   desativa projeteis/minas e trava inimigos perto — pagas com
+   Cristais Neon na Loja (pedido do Wesley). Os niveis moram em save.perm (mesmo save e mesmo backup .TXT
+   das outras melhorias). Lanca-granada, Tesla e EMP sao HABILIDADES:
+   so UMA fica equipada por vez (save.droneSkill, mesmo save e backup
+   .TXT) — equipar uma desequipa a outra, e comprar/subir de nivel nao
+   equipa sozinho se outra ja estiver equipada. Cadencia e Escudo sao
+   passivas e valem juntas. No co-op cada jogador manda os niveis do
+   seu drone (so a habilidade equipada dele) pro anfitriao, que simula
+   os dois drones. */
 var DRONE_PERM_IDS=['dgrenade','dtesla','demp','drate','dshield'];
+var DRONE_SKILL_IDS=['dgrenade','dtesla','demp']; /* habilidades: uma equipada por vez */
 function droneGrenadeRadius(l){ return 64+10*l; }
 function droneGrenadeCd(l){ return Math.max(2400,4200-360*l); }
 function droneTeslaTargets(l){ return 1+l; }
@@ -2102,8 +2240,8 @@ function secTxt(ms){ return (ms/1000).toFixed(1).replace('.',',')+'s'; }
 /* Melhorias permanentes pagas com MOEDAS (pedido do Wesley): ficam so
    no Hangar (fora da Loja), sobem de nivel (preco = base x nivel seguinte)
    e valem pra sempre, com qualquer nave. cur(lvl) = bonus atual.
-   As do drone (drone:true) aparecem na secao do companheiro do Hangar,
-   travadas ate desbloquear o drone. */
+   As do drone (drone:true) travam ate desbloquear o drone: as de
+   moedas na secao do companheiro do Hangar, as de cristais na Loja. */
 var PERM_DEFS=[
  {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano/nível',base:600,max:5,cur:function(l){return '+'+(l*8)+'% dano';}},
  {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima/nível',base:600,max:5,cur:function(l){return '+'+(l*15)+' vida máxima';}},
@@ -2116,11 +2254,15 @@ var PERM_DEFS=[
  {id:'magnet',name:'🧲 Ímã permanente',desc:'+18 de alcance do ímã/nível',base:450,max:5,cur:function(l){return '+'+(l*18)+' alcance do ímã';}},
  {id:'missiles',name:'🚀 Arsenal permanente',desc:'+1 míssil inicial/nível',base:900,max:3,cur:function(l){return '+'+l+(l===1?' míssil inicial':' mísseis iniciais');}},
  {id:'coins',name:'🪙 Fortuna permanente',desc:'+10% de moedas/nível',base:1000,max:5,cur:function(l){return '+'+(l*10)+'% moedas';}},
- {id:'dgrenade',name:'💣 Lança-granada do drone',desc:'Granada em área contra grupos',base:750,max:5,drone:true,cur:function(l){return 'raio '+droneGrenadeRadius(l)+' • a cada '+secTxt(droneGrenadeCd(l));}},
- {id:'dtesla',name:'⚡ Tesla do drone',desc:'Raio que salta entre inimigos próximos',base:900,max:5,drone:true,cur:function(l){return 'acerta '+droneTeslaTargets(l)+' inimigos • a cada '+secTxt(droneTeslaCd(l));}},
- {id:'demp',name:'📡 EMP do drone',desc:'Pulso desativa tiros/minas e trava inimigos perto',base:850,max:5,drone:true,cur:function(l){return 'raio '+droneEmpRadius(l)+' • trava '+secTxt(droneEmpStun(l));}},
- {id:'drate',name:'🔥 Cadência do drone',desc:'Tiros do drone 12% mais rápidos/nível',base:550,max:5,drone:true,cur:function(l){return 'tiro a cada '+secTxt(droneShotInterval(l));}},
- {id:'dshield',name:'🛡️ Escudo do drone',desc:'O drone regenera o seu escudo',base:700,max:5,drone:true,cur:function(l){return 'escudo até '+droneShieldCap(l);}},
+ /* As MELHORES do drone (pedido do Wesley): pagas com CRISTAIS NEON
+    na Loja, nao com moedas no Hangar. Niveis ja comprados com moedas
+    continuam valendo (mesmos ids em save.perm, sem cobrar de novo);
+    so os proximos niveis custam cristais. */
+ {id:'dgrenade',name:'💣 Lança-granada do drone',desc:'Habilidade: granada em área contra grupos',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneGrenadeRadius(l)+' • a cada '+secTxt(droneGrenadeCd(l));}},
+ {id:'dtesla',name:'⚡ Tesla do drone',desc:'Habilidade: raio que salta entre inimigos próximos',base:45,max:5,drone:true,currency:'crystals',cur:function(l){return 'acerta '+droneTeslaTargets(l)+' inimigos • a cada '+secTxt(droneTeslaCd(l));}},
+ {id:'demp',name:'📡 EMP do drone',desc:'Habilidade: pulso desativa tiros/minas e trava inimigos perto',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneEmpRadius(l)+' • trava '+secTxt(droneEmpStun(l));}},
+ {id:'drate',name:'🔥 Cadência do drone',desc:'Passiva: tiros do drone 12% mais rápidos/nível',base:550,max:5,drone:true,cur:function(l){return 'tiro a cada '+secTxt(droneShotInterval(l));}},
+ {id:'dshield',name:'🛡️ Escudo do drone',desc:'Passiva: o drone regenera o seu escudo',base:700,max:5,drone:true,cur:function(l){return 'escudo até '+droneShieldCap(l);}},
  /* Melhorias Neon: pagas com CRISTAIS NEON (pedido do Wesley), bonus
     especiais diferentes dos de moedas. currency:'crystals' = saldo de
     cristais; sem currency = moedas. */
@@ -2132,8 +2274,33 @@ var PERM_DEFS=[
  {id:'nheals',name:'💚 Corações Neon',desc:'+1 cura guardada/nível',base:60,max:2,currency:'crystals',cur:function(l){return (3+l)+' curas';}}
 ];
 function permLvl(id){ return (save.perm&&save.perm[id])||0; }
+/* ===== HABILIDADE EQUIPADA DO DRONE: UMA POR VEZ (pedido do Wesley) =====
+   save.droneSkill guarda o id da habilidade equipada ('dgrenade',
+   'dtesla' ou 'demp'; '' = nenhuma ainda). Equipar uma desequipa a
+   outra automaticamente, porque so existe um campo. Comprar/subir de
+   nivel NAO equipa sozinho se outra ja estiver equipada (a primeira
+   habilidade comprada, sem nenhuma equipada, ja entra equipada pra o
+   drone nao ficar sem habilidade). Na partida so a equipada funciona:
+   localDroneLevels() zera as outras antes de simular/desenhar/enviar
+   pro co-op. Cadencia (drate) e Escudo (dshield) sao passivas e nao
+   passam por aqui: valem juntas sempre. */
+function isDroneSkill(id){ return DRONE_SKILL_IDS.indexOf(id)>=0; }
+function droneSkillDef(id){ for(var i=0;i<PERM_DEFS.length;i++){ if(PERM_DEFS[i].id===id) return PERM_DEFS[i]; } return null; }
+function equippedDroneSkill(){ var id=(save&&typeof save.droneSkill==='string')?save.droneSkill:''; return (isDroneSkill(id)&&permLvl(id)>0)?id:''; }
+function bestOwnedDroneSkill(){ var best='',bestLvl=0; DRONE_SKILL_IDS.forEach(function(id){ var l=permLvl(id); if(l>bestLvl){ bestLvl=l; best=id; } }); return best; }
+function equipDroneSkill(id){
+ if(!isDroneSkill(id)||permLvl(id)<=0) return false;
+ if(equippedDroneSkill()===id) return true;
+ save.droneSkill=id; /* equipar esta tira a outra: so um campo */
+ persistSave(); renderHangar();
+ var so=document.getElementById('shopOverlay'); if(so&&!so.classList.contains('hidden')) renderShop();
+ beep(880,0.09,'sine',0.05);
+ var def=droneSkillDef(id);
+ showToast('🤖 '+(def?def.name:'Habilidade')+' equipada no drone — a outra saiu. Só uma por vez!');
+ return true;
+}
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,daily:{},pendingGlobal:[],proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -2172,6 +2339,13 @@ function applySaveObject(p){
  PERM_DEFS.forEach(function(def){ save.perm[def.id]=(p.perm&&typeof p.perm==='object')?Math.min(def.max||5,Math.max(0,parseInt(p.perm[def.id],10)||0)):0; });
  var cb=parseFloat(p.coinBank); save.coinBank=(isFinite(cb)&&cb>0&&cb<1)?cb:0; /* fracao de moeda do bonus Fortuna */
  save.drone=!!p.drone;
+ /* Habilidade equipada do drone (save e backup .TXT): vale a gravada,
+    se for uma das tres e ja estiver comprada. Save antigo, de quando
+    as tres funcionavam juntas (sem droneSkill), equipa a de maior
+    nivel — o jogador nao fica sem habilidade e troca na Loja quando
+    quiser. Sem nenhuma comprada, fica '' (nenhuma equipada). */
+ var rawSkill=(typeof p.droneSkill==='string')?p.droneSkill:'';
+ save.droneSkill=(isDroneSkill(rawSkill)&&save.perm[rawSkill]>0)?rawSkill:bestOwnedDroneSkill();
  save.daily=(p.daily&&typeof p.daily==='object'&&!Array.isArray(p.daily))?p.daily:{};
  /* Pontuacoes aguardando envio ao ranking global (ex.: Firebase
     recusou a escrita): ficam guardadas no save e sao reenviadas
@@ -4135,9 +4309,20 @@ function empPulse(x,y,opts){
    do dono. Solo/anfitriao simulam; no co-op o anfitriao simula TAMBEM
    o drone do amigo (niveis dele vem na mensagem 'pos') e manda
    posicoes, granadas e efeitos pro convidado ver. */
-function localDroneLevels(){ var o={}; DRONE_PERM_IDS.forEach(function(id){ o[id]=permLvl(id); }); return o; }
+/* Niveis que a PARTIDA usa (simular, desenhar o acessorio no drone e
+   mandar pro co-op): as habilidades nao equipadas entram zeradas, entao
+   so a equipada funciona — mesmo com as tres compradas. Cadencia e
+   Escudo (passivas) passam inteiros e valem juntos. */
+function localDroneLevels(){ var o={}; DRONE_PERM_IDS.forEach(function(id){ o[id]=permLvl(id); }); var eq=equippedDroneSkill(); DRONE_SKILL_IDS.forEach(function(id){ if(id!==eq) o[id]=0; }); return o; }
 function droneLevelsArray(levels){ return DRONE_PERM_IDS.map(function(id){ return Math.max(0,Math.min(5,parseInt(levels&&levels[id],10)||0)); }); }
-function droneLevelsFromArray(arr){ var o={}; DRONE_PERM_IDS.forEach(function(id,i){ o[id]=Array.isArray(arr)?Math.max(0,Math.min(5,parseInt(arr[i],10)||0)):0; }); return o; }
+function droneLevelsFromArray(arr){ var o={}; DRONE_PERM_IDS.forEach(function(id,i){ o[id]=Array.isArray(arr)?Math.max(0,Math.min(5,parseInt(arr[i],10)||0)):0; });
+ /* Co-op: cada jogador usa a SUA habilidade equipada. O cliente novo ja
+    manda so a equipada; se vier mais de uma com nivel (cliente antigo,
+    de quando as tres valiam juntas), fica so a de maior nivel e as
+    outras zeram — nunca duas habilidades ao mesmo tempo. */
+ var best='',bestLvl=0; DRONE_SKILL_IDS.forEach(function(id){ if(o[id]>bestLvl){ bestLvl=o[id]; best=id; } });
+ DRONE_SKILL_IDS.forEach(function(id){ if(id!==best) o[id]=0; });
+ return o; }
 function droneLvl(levels,id){ return Math.max(0,Math.min(5,parseInt(levels&&levels[id],10)||0)); }
 function sendDroneFx(payload){
  if(coop.enabled&&coop.isHost&&coop.conn&&coop.connected){ try{ coop.conn.send(Object.assign({t:'dronefx'},payload)); }catch(e){} }
@@ -5944,11 +6129,13 @@ function renderPermList(elId,currency,droneOnly){
   var max=def.max||5, lvl=permLvl(def.id), cost=lvl>=max?null:def.base*(lvl+1);
   var pips=''; for(var i=0;i<max;i++) pips+=(i<lvl?'●':'○');
   var droneLocked=!!def.drone&&!save.drone;
-  var row=document.createElement('div'); row.className='upg-row'+(droneLocked?' drone-locked':'');
+  var skillEq=isDroneSkill(def.id)&&equippedDroneSkill()===def.id;
+  var skillState=isDroneSkill(def.id)?(skillEq?' • <span class="perm-equipped">✓ equipada</span>':(lvl>0?' • guardada — toque em Equipar pra usar':' • só uma equipada por vez')):'';
+  var row=document.createElement('div'); row.className='upg-row'+(droneLocked?' drone-locked':'')+(skillEq?' skill-equipped':'');
   /* Resumido: nome sem repetir "permanente" (o título da seção já diz),
      bolinhas do nível ao lado e uma linha só de efeito — o bônus atual
      só aparece depois do 1º nível. Sem "faltam X": o preço está no botão. */
-  row.innerHTML='<div class="perm-main"><b>'+def.name.replace(' permanente','')+'</b><span class="perm-pips" aria-hidden="true">'+pips+'</span><span class="perm-desc">'+def.desc+(lvl>0?' • <span class="perm-cur">agora '+def.cur(lvl)+'</span>':'')+(droneLocked?' • 🔒 desbloqueie o drone pra comprar':'')+'</span></div>';
+  row.innerHTML='<div class="perm-main"><b>'+def.name.replace(' permanente','')+'</b><span class="perm-pips" aria-hidden="true">'+pips+'</span><span class="perm-desc">'+def.desc+(lvl>0?' • <span class="perm-cur">agora '+def.cur(lvl)+'</span>':'')+skillState+(droneLocked?' • 🔒 desbloqueie o drone pra comprar':'')+'</span></div>';
   var btn=document.createElement('button'); btn.className='buy-btn'+(isCry?' crystal':''); btn.type='button';
   if(cost) btn.innerHTML=(droneLocked?'🔒 ':'')+cost+' '+(isCry?NCRY:'🪙'); else btn.textContent='MÁXIMO ✓';
   btn.disabled=droneLocked||!cost||bal<cost;
@@ -5960,25 +6147,45 @@ function renderPermList(elId,currency,droneOnly){
    var bal2=isCry?(save.crystals||0):save.coins;
    if(bal2<c2){ showToast(isCry?('✦ Cristais Neon insuficientes — faltam '+(c2-bal2)+' pra '+def.name):('🪙 Moedas insuficientes — faltam '+(c2-bal2)+' pra '+def.name)); return; }
    if(isCry) save.crystals-=c2; else save.coins-=c2;
-   save.perm[def.id]=l2+1; persistSave();
+   var eqBefore=equippedDroneSkill();
+   save.perm[def.id]=l2+1;
+   /* Habilidade do drone: comprar/subir de nivel NAO equipa sozinho se
+      outra ja estiver equipada. So a primeira, sem nenhuma equipada,
+      ja entra equipada. Pra trocar, e o botao Equipar. */
+   var autoEq=false;
+   if(isDroneSkill(def.id)&&!eqBefore){ save.droneSkill=def.id; autoEq=true; }
+   persistSave();
    renderHangar(); updateMenuUI();
    var so=document.getElementById('shopOverlay'); if(so&&!so.classList.contains('hidden')) renderShop();
    beep(990,0.1,'sine',0.05);
-   showToast('⬆️ '+def.name+' agora é nível '+(l2+1)+' ('+def.cur(l2+1)+') — vale pra sempre!');
+   var skillExtra='';
+   if(isDroneSkill(def.id)) skillExtra=autoEq?' — já ficou equipada no drone (só uma por vez)!':(equippedDroneSkill()===def.id?' — continua equipada no drone.':' — toque em Equipar pra usar; só uma fica equipada por vez.');
+   showToast('⬆️ '+def.name+' agora é nível '+(l2+1)+' ('+def.cur(l2+1)+')'+(skillExtra||' — vale pra sempre!'));
   };
-  row.appendChild(btn); pl.appendChild(row);
+  if(isDroneSkill(def.id)&&lvl>0){
+   var actions=document.createElement('div'); actions.className='perm-actions';
+   var eqBtn=document.createElement('button'); eqBtn.type='button';
+   eqBtn.className='equip-btn'+(skillEq?' in-use':'');
+   eqBtn.textContent=skillEq?'✓ Em uso':'Equipar';
+   eqBtn.disabled=skillEq;
+   eqBtn.setAttribute('aria-pressed',String(skillEq));
+   eqBtn.setAttribute('aria-label',skillEq?(def.name+', equipada no drone — só uma habilidade por vez'):('Equipar '+def.name+' no drone — a habilidade atual sai, só uma por vez'));
+   eqBtn.onclick=function(){ equipDroneSkill(def.id); };
+   actions.appendChild(eqBtn); actions.appendChild(btn); row.appendChild(actions);
+  } else row.appendChild(btn);
+  pl.appendChild(row);
  });
 }
 function renderHangar(){
- var hc=document.getElementById('hangarCoins'); if(hc) hc.textContent=save.coins+' 🪙';
+ var hc=document.getElementById('hangarCoins'); if(hc) hc.textContent=save.coins;
  var hcr=document.getElementById('hangarCrystals'); if(hcr) hcr.textContent=(save.crystals||0);
  var hb=document.getElementById('hangarBest'); if(hb) hb.textContent=save.best;
- var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts ('+todayKey()+')';
+ var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts';
  var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':' — toque pra desbloquear'))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
- var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(shipColorId()===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
+ var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var inUse=shipColorId()===c.id; var d=document.createElement('button'); d.type='button'; d.className='color-chip'+(inUse?' selected':'')+(ownedC?'':' locked'); d.innerHTML='<span class="chip-dot" style="background:'+c.hex+'" aria-hidden="true"></span><span class="chip-name">'+c.name+'</span><span class="chip-state">'+(inUse?'✓ Em uso':(ownedC?'Equipar':'🔒 '+c.cost+' 🪙'))+'</span>'; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name+(inUse?', em uso nesta nave':(ownedC?', desbloqueada, toque para equipar':', bloqueada, comprar por '+c.cost+' moedas'))); d.setAttribute('aria-pressed',String(inUse)); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
  renderPermList('permList','coins'); renderPermList('permListCrystals','crystals'); renderPermList('dronePermList','coins',true);
- var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Valem pra sempre no seu drone: granada, Tesla, EMP, cadência e escudo. No co-op, cada drone usa as melhorias do seu dono.':'Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.';
- var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto, recolhe itens próximos e usa as melhorias do drone abaixo.'; } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado! As melhorias do drone foram liberadas logo abaixo.'); }; } }
+ var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Cadência e Escudo são passivas com moedas e valem juntas. Lança-granada, Tesla e EMP são habilidades da Loja (Cristais Neon): só uma fica equipada por vez — troque pelo botão Equipar lá. No co-op, cada drone usa a habilidade equipada do seu dono.':'Desbloqueie o drone companheiro pra comprar Cadência e Escudo (passivas, valem juntas) com moedas aqui — e as habilidades Lança-granada, Tesla e EMP na Loja, com Cristais Neon, uma equipada por vez.';
+ var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd){ var eqNow=equippedDroneSkill(); dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos. '+(eqNow?('Habilidade equipada: '+droneSkillDef(eqNow).name+' — só uma por vez, troque na Loja. Cadência e Escudo valem juntos.'):'Nenhuma habilidade equipada ainda — compre Lança-granada, Tesla ou EMP na Loja. Cadência e Escudo valem juntos.'); } } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado! Cadência e Escudo (passivas) aqui no Hangar; habilidades Lança-granada, Tesla e EMP na Loja — só uma equipada por vez.'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
  renderRecords();
  renderMenuShips();
@@ -5988,9 +6195,18 @@ function openHangar(fromPause){
  renderHangar(); renderMenuShips();
  if(fromPause){ var po=document.getElementById('pauseOverlay'); if(po) po.classList.add('hidden'); }
  document.getElementById('hangarOverlay').classList.remove('hidden');
+ /* Sempre abre do comeco: titulo/saldos no cabecalho fixo e o primeiro
+    item da lista visivel, sem herdar a rolagem da visita anterior. */
+ var hs=document.getElementById('hangarScroll'); if(hs) hs.scrollTop=0;
+}
+function closeHangar(){
+ document.getElementById('hangarOverlay').classList.add('hidden');
+ if(hangarReturnToPause && state==='paused'){ document.getElementById('pauseOverlay').classList.remove('hidden'); }
+ hangarReturnToPause=false; updateMenuUI();
 }
 var hgB=document.getElementById('hangarBtn'); if(hgB) hgB.onclick=function(){ openHangar(false); };
-var hgC=document.getElementById('hangarCloseBtn'); if(hgC) hgC.onclick=function(){ document.getElementById('hangarOverlay').classList.add('hidden'); if(hangarReturnToPause && state==='paused'){ document.getElementById('pauseOverlay').classList.remove('hidden'); } hangarReturnToPause=false; updateMenuUI(); };
+var hgC=document.getElementById('hangarCloseBtn'); if(hgC) hgC.onclick=closeHangar;
+var hgX=document.getElementById('hangarExitBtn'); if(hgX) hgX.onclick=closeHangar;
 var phB=document.getElementById('pauseHangarBtn'); if(phB) phB.onclick=function(){ openHangar(true); };
 var srB=document.getElementById('saveRecordBtn'); if(srB) srB.onclick=function(){ saveRecordWithName(); };
 function openRankings(){ renderRecords(); renderGlobalRanking(); if(globalRanking.status==='error') refreshGlobalRanking().catch(function(){}); var ro=document.getElementById('rankOverlay'); if(ro) ro.classList.remove('hidden'); beep(760,0.06,'sine',0.04); }
@@ -6134,7 +6350,9 @@ function renderShop(){
    if(btn){ btn.classList.toggle('active',on); btn.setAttribute('aria-selected',String(on)); }
    if(sec) sec.hidden=!on;
  });
- renderStarter(); renderPacks(); renderOffers(); renderPermList('permListShopCrystals','crystals'); /* moedas: so no Hangar (pedido do Wesley) */ renderPass(); renderProtoShips();
+ renderStarter(); renderPacks(); renderOffers(); renderPermList('permListShopCrystals','crystals'); renderPermList('permListShopDroneCrystals','crystals',true); /* moedas: so no Hangar; as melhores do drone: cristais aqui na Loja (pedido do Wesley) */
+ var sdh=document.getElementById('shopDronePermHint'); if(sdh) sdh.textContent=save.drone?'Lança-granada, Tesla e EMP são habilidades: só UMA fica equipada por vez — equipar uma tira a outra. Comprar ou subir de nível não troca a equipada; pra trocar, toque em Equipar. Cadência e Escudo são passivas no Hangar e valem juntas.':'🔒 Travadas até desbloquear o drone companheiro no Hangar (2.000 🪙). Depois, só uma habilidade fica equipada por vez — equipar uma tira a outra.';
+ renderPass(); renderProtoShips();
 }
 function renderStarter(){
  var el=document.getElementById('starterOffer'); if(!el) return;
@@ -6471,6 +6689,8 @@ function buildSaveTxt(){
  lines.push('Recorde: '+save.best+' pontos'+(save.bestName?(' — '+save.bestName):''));
  lines.push('Melhorias permanentes: '+PERM_DEFS.filter(function(d){ return !d.drone; }).map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
  lines.push('Drone companheiro: '+(save.drone?'desbloqueado':'bloqueado')+' — Melhorias do drone: '+PERM_DEFS.filter(function(d){ return d.drone; }).map(function(d){ return d.name+' Nv.'+permLvl(d.id)+'/'+(d.max||5); }).join(' • '));
+ var eqSkillTxt=equippedDroneSkill();
+ lines.push('Habilidade equipada do drone: '+(eqSkillTxt?droneSkillDef(eqSkillTxt).name:'nenhuma ainda')+' (só uma por vez — equipar outra tira a atual; Cadência e Escudo são passivas e valem juntas)');
  lines.push('');
  lines.push('RANKING — TOP 10:');
  if(save.records.length){ save.records.forEach(function(r,i){ lines.push((i+1)+'º '+r.n+' — '+r.s+' pts • '+recordModeName(r.m)+' • onda '+r.w+(r.d?(' • '+r.d):'')); }); }
@@ -6531,6 +6751,101 @@ document.getElementById('startBtn').onclick=startGame;
 document.getElementById('restartBtn').onclick=startGame;
 document.getElementById('menuBtn').onclick=function(){ document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('startOverlay').classList.remove('hidden'); showMainPanel(); state='menu'; };
 document.getElementById('resumeBtn').onclick=togglePause;
+/* ===== Botao VOLTAR 2x pra sair (pedido do Wesley) =====
+   Uma entrada "sentinela" no historico intercepta o voltar do
+   Android/navegador (popstate) sem sair do jogo:
+   - Tela interna aberta (Hangar, Loja, Skins, ranking, checkout,
+     dono, aviso, balao de detalhes): o voltar FECHA a tela de cima
+     e a sentinela e recolocada — voltar continua voltando.
+   - Durante a partida: o voltar PAUSA. Pausado: o voltar continua.
+     Fim de jogo: o voltar volta ao menu. Escolha de nave: volta
+     aos modos (igual ao botao interno "← Modos", que segue normal).
+   - Tela inicial (splash ou menu principal): o 1o voltar so mostra
+     "Toque em voltar de novo pra sair" e arma a saida por 2s SEM
+     recolocar a sentinela — o 2o voltar nesse prazo sai de verdade
+     (volta pra pagina anterior ou fecha o app instalado). Se o
+     prazo passar, ou o jogador tocar/teclar em qualquer coisa, a
+     saida desarma e a sentinela volta: o proximo voltar avisa de
+     novo, nunca fecha de uma vez. */
+var exitArmUntil=0, exitArmTimer=null, backGuardOn=false;
+function pushBackGuard(){
+ try{ history.pushState({neonDefenderBackGuard:true},''); backGuardOn=true; }catch(e){ backGuardOn=false; }
+}
+function setExitToast(on){
+ var el=document.getElementById('exitToast'); if(!el) return;
+ el.textContent=on?'Toque em voltar de novo pra sair':'';
+ el.classList.toggle('show',!!on);
+}
+function disarmExit(restoreGuard){
+ if(exitArmTimer){ clearTimeout(exitArmTimer); exitArmTimer=null; }
+ exitArmUntil=0; setExitToast(false);
+ if(restoreGuard&&!backGuardOn) pushBackGuard();
+}
+function armExit(){
+ exitArmUntil=Date.now()+2000;
+ setExitToast(true);
+ try{ if(navigator.vibrate) navigator.vibrate(35); }catch(e){}
+ beep(520,0.07,'sine',0.035);
+ if(exitArmTimer) clearTimeout(exitArmTimer);
+ exitArmTimer=setTimeout(function(){ disarmExit(true); },2000);
+}
+function backOverlayOpen(id){
+ var el=document.getElementById(id);
+ return !!el&&!el.hidden&&!el.classList.contains('hidden');
+}
+/* Trata o voltar como navegacao interna. Retorna true se ele foi
+   consumido aqui (fechar/pausar/voltar); false = tela inicial. */
+function handleBackInternal(){
+ if(backOverlayOpen('broadcastOverlay')){ document.getElementById('broadcastOverlay').hidden=true; return true; }
+ if(backOverlayOpen('ownerOverlay')){ document.getElementById('ownerOverlay').hidden=true; return true; }
+ if(backOverlayOpen('checkoutOverlay')){ if(!checkoutBusy) closeCheckout(); return true; }
+ var bubble=document.querySelector('.info-bubble');
+ if(bubble&&!bubble.hidden){ closeInfoBubble(); return true; }
+ if(backOverlayOpen('skinsOverlay')){ closeSkins(); return true; }
+ if(backOverlayOpen('hangarOverlay')){ closeHangar(); return true; }
+ if(backOverlayOpen('shopOverlay')){ closeShop(); return true; }
+ if(backOverlayOpen('rankOverlay')){ document.getElementById('rankOverlay').classList.add('hidden'); return true; }
+ if(state==='playing'){ togglePause(); return true; }
+ if(state==='paused'){ togglePause(); return true; }
+ if(state==='over'||backOverlayOpen('overOverlay')){
+  document.getElementById('overOverlay').classList.add('hidden');
+  document.getElementById('startOverlay').classList.remove('hidden');
+  showMainPanel(); state='menu'; updateMenuUI(); return true;
+ }
+ var shipPanel=document.getElementById('shipMenuPanel');
+ if(backOverlayOpen('startOverlay')&&shipPanel&&!shipPanel.hidden){ showMainPanel(); beep(620,0.05,'sine',0.03); return true; }
+ return false;
+}
+window.addEventListener('popstate',function(ev){
+ /* Avancar (forward) de volta pra sentinela: so desarma a saida. */
+ if(ev.state&&ev.state.neonDefenderBackGuard){ backGuardOn=true; disarmExit(false); return; }
+ backGuardOn=false;
+ if(handleBackInternal()){ disarmExit(false); pushBackGuard(); return; }
+ /* Tela inicial: 1o voltar avisa e arma; o 2o em ate 2s nem chega
+    aqui — sem sentinela no caminho, ele sai/fecha de verdade. */
+ armExit();
+});
+/* Tocou ou teclou depois do aviso: nao quer mais sair. Desarma e
+   recoloca a sentinela, pra um voltar futuro nao fechar de surpresa
+   (ex.: abrir o Hangar e apertar voltar tem que fechar o Hangar). */
+document.addEventListener('pointerdown',function(ev){
+ /* Botoes laterais do mouse (voltar/avancar) nao cancelam o aviso. */
+ if(exitArmUntil&&ev.button!==3&&ev.button!==4) disarmExit(true);
+},true);
+document.addEventListener('keydown',function(ev){
+ /* Voltar pelo teclado (Alt+seta / tecla voltar) tambem nao cancela:
+    ele e justamente o 2o toque que sai. */
+ if(!exitArmUntil) return;
+ if(ev.key==='BrowserBack'||ev.key==='GoBack'||(ev.altKey&&ev.key==='ArrowLeft')) return;
+ disarmExit(true);
+},true);
+/* Sair da tela cheia no meio da partida (voltar do Android costuma
+   sair da tela cheia antes de virar popstate): pausa em vez de
+   deixar a partida correndo sem o jogador ver. */
+document.addEventListener('fullscreenchange',function(){
+ if(!document.fullscreenElement&&state==='playing') togglePause();
+});
+pushBackGuard();
 document.getElementById('pauseBtn').onclick=togglePause;
 var pbIn=document.getElementById('pauseBtnIn'); if(pbIn) pbIn.onclick=togglePause;
 bindAction('healBtnIn',useHealRay); /* pointerdown: cura na hora, mesmo com o outro dedo segurando a nave */
