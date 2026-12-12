@@ -87,15 +87,18 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
    z-index 8, ACIMA dos botões da tela (7) e dos controles touch (6),
    só abaixo das telas de menu (9); ancorada entre o HUD do topo e os
    botões de baixo (termina bem acima da Pausa, nunca embaixo dela);
-   trilhos um pouco mais largos e fundo mais fechado pra enxergar. */
-#bossSideBar{position:absolute;right:8px;top:calc(72px + env(safe-area-inset-top,0px));bottom:calc(104px + var(--safe-bottom));z-index:8;display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+   trilhos um pouco mais largos e fundo mais fechado pra enxergar.
+   Depois o Wesley achou "um baita barrão" e pediu fina como a barra
+   de durabilidade das peças: trilhos de 4px (igual .pd-seg), cápsula
+   enxuta e ícones pequenos — o brilho continua pra enxergar. */
+#bossSideBar{position:absolute;right:6px;top:calc(72px + env(safe-area-inset-top,0px));bottom:calc(104px + var(--safe-bottom));z-index:8;display:none;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
 #bossSideBar.show{display:flex;animation:bsIn .35s ease-out}
 @keyframes bsIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
-#bossSideBar .bs-ico{font-size:15px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,45,120,.95))}
-.bs-tracks{flex:1;min-height:0;display:flex;flex-direction:row;gap:4px;padding:6px 5px;background:rgba(5,8,20,.88);border:1.5px solid rgba(255,71,87,.75);border-radius:999px;backdrop-filter:blur(6px);box-shadow:0 0 16px rgba(255,45,120,.45)}
-.bs-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
-.bs-track{position:relative;flex:1;min-height:70px;width:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-.bs-track.shield{width:6px}
+#bossSideBar .bs-ico{font-size:11px;line-height:1;filter:drop-shadow(0 0 5px rgba(255,45,120,.95))}
+.bs-tracks{flex:1;min-height:0;display:flex;flex-direction:row;gap:3px;padding:4px 2px;background:rgba(5,8,20,.82);border:1px solid rgba(255,71,87,.75);border-radius:999px;backdrop-filter:blur(6px);box-shadow:0 0 10px rgba(255,45,120,.45)}
+.bs-col{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;width:6px}
+.bs-track{position:relative;flex:1;min-height:70px;width:4px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.bs-track.shield{width:4px}
 .bs-track i{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:999px;transform-origin:bottom;transform:scaleY(1)}
 .bs-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),rgba(3,5,18,.55) calc(10% - 1px) 10%)}
 #bossHpFill{background:linear-gradient(0deg,#7f1d1d,#ff2d55 55%,#ff8fb3);box-shadow:0 0 8px rgba(255,45,120,.9)}
@@ -104,7 +107,7 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 #bossSideBar.shield-up .bs-tracks{border-color:rgba(125,211,252,.8)}
 #bossSideBar.low .bs-tracks{border-color:rgba(255,90,90,.95);box-shadow:0 0 16px rgba(255,60,60,.55)}
 #bossSideBar.low #bossHpFill{animation:pdBlink .45s ease-in-out infinite alternate}
-.bs-lbl{font-size:11px;line-height:1}
+.bs-lbl{font-size:8px;line-height:1}
 @media (prefers-reduced-motion:reduce){#bossSideBar.show,#bossSideBar.low #bossHpFill{animation:none}}
 #stageBanner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(.96);z-index:8;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;max-width:92%}
 #stageBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
