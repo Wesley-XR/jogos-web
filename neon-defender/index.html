@@ -2051,9 +2051,9 @@ function modeLabel(){ var st=solarStop(wave); return gameMode==='campanha' ? ((s
 /* ===== PROGRESSO SALVO + NAVES + HANGAR + DESAFIO DO DIA ===== */
 var SHIPS=[
  {id:'interceptor',name:'⚡ Interceptor',desc:'Rápida e ágil, cadência alta. Ideal pra desviar e atacar sem parar.',speed:1.18,dmg:0.85,rate:0.9,shots:1,hp:0,shield:0,cost:0,ability:'Velocidade + cadência'},
- {id:'titan',name:'🛡️ Titã',desc:'Lenta e pesada, tiro forte e escudo de MATÉRIA ESCURA vermelho escuro com brilho, frontal, separado do escudo normal ciano: ele se regenera sozinho e é o único que defende os mísseis anti-escudo — mas só o que vem pela frente, um golpe por vez.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:300,ability:'Tiro forte + escudo de matéria escura'},
- {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, a Dobra recarrega rápido e o ímã é maior. Ótima com o drone.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:180,ability:'Dobra rápida + ímã'},
- {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. A nave dos recordes.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:600,ability:'Dano alto'},
+ {id:'titan',name:'🛡️ Titã',desc:'Lenta e pesada, tiro forte e escudo de MATÉRIA ESCURA vermelho escuro com brilho, frontal, separado do escudo normal ciano: ele se regenera sozinho e é o único que defende os mísseis anti-escudo — mas só o que vem pela frente, um golpe por vez.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:1500,ability:'Tiro forte + escudo de matéria escura'},
+ {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, a Dobra recarrega rápido e o ímã é maior. Ótima com o drone.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:900,ability:'Dobra rápida + ímã'},
+ {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. A nave dos recordes.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:3000,ability:'Dano alto'},
  {id:'vespa',name:'🐝 Vespa',desc:'Pequena, nervosa e rapidíssima: a maior cadência do jogo, já nasce com +10% de chance de crítico e 1 míssil extra. Em troca, tem pouca vida — é pra quem desvia bem.',speed:1.28,dmg:0.75,rate:0.78,shots:1,hp:-10,shield:0,cost:120,currency:'crystals',isNew:true,ability:'Cadência extrema + crítico'},
  {id:'eclipse',name:'🌑 Eclipse',desc:'Nave sombria de dano pesado: crítico que dói de verdade (dano x2,0) e escudo normal reforçado de fábrica. Lenta no gatilho, brutal no impacto.',speed:0.98,dmg:1.35,rate:1.08,shots:1,hp:20,shield:25,cost:260,currency:'crystals',isNew:true,ability:'Crítico pesado + escudo'},
  {id:'aurora',name:'🌅 Aurora',desc:'A nave lendária do Passe de Batalha: rápida, forte, com escudo e ímã grande — equilíbrio de campeã em tudo, sem ponto fraco.',speed:1.08,dmg:1.25,rate:0.92,shots:1,hp:25,shield:15,cost:0,currency:'pass',isNew:true,ability:'Equilíbrio lendário + ímã'}
@@ -2067,10 +2067,10 @@ var SHIPS=[
    nave), entao skin nova nao quebra save antigo. */
 var SHIP_COLORS=[
  {id:'cyan',name:'Ciano',hex:'#00e5ff',cost:0,unlock:'Cor inicial de todas as naves — já vem com você.'},
- {id:'pink',name:'Rosa',hex:'#ff2d78',cost:80,unlock:'Compre por 80 🪙 ou resgate grátis no Passe de Batalha (nível 2).'},
- {id:'lime',name:'Lima',hex:'#a6ff00',cost:80,unlock:'Compre por 80 🪙 ou resgate grátis no Passe de Batalha (nível 5).'},
- {id:'gold',name:'Ouro',hex:'#ffd60a',cost:150,unlock:'Compre por 150 🪙, resgate no Passe Premium (nível 3) ou no Pacote Iniciante da Loja.'},
- {id:'violet',name:'Violeta',hex:'#b388ff',cost:150,unlock:'Compre por 150 🪙 ou resgate no Passe Premium (nível 7).'}
+ {id:'pink',name:'Rosa',hex:'#ff2d78',cost:400,unlock:'Compre por 400 🪙 ou resgate grátis no Passe de Batalha (nível 2).'},
+ {id:'lime',name:'Lima',hex:'#a6ff00',cost:400,unlock:'Compre por 400 🪙 ou resgate grátis no Passe de Batalha (nível 5).'},
+ {id:'gold',name:'Ouro',hex:'#ffd60a',cost:750,unlock:'Compre por 750 🪙, resgate no Passe Premium (nível 3) ou no Pacote Iniciante da Loja.'},
+ {id:'violet',name:'Violeta',hex:'#b388ff',cost:750,unlock:'Compre por 750 🪙 ou resgate no Passe Premium (nível 7).'}
 ];
 /* Cristal Neon: diamante classico lapidado com brilho neon (symbol
    #ncryDiamond no topo do body), pra usar nos textos montados em JS. */
@@ -2079,17 +2079,17 @@ var NCRY='<svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncr
    no Hangar (fora da Loja), sobem de nivel (preco = base x nivel seguinte)
    e valem pra sempre, com qualquer nave. cur(lvl) = bonus atual. */
 var PERM_DEFS=[
- {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano/nível',base:120,max:5,cur:function(l){return '+'+(l*8)+'% dano';}},
- {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima/nível',base:120,max:5,cur:function(l){return '+'+(l*15)+' vida máxima';}},
- {id:'rate',name:'⚡ Cadência permanente',desc:'Tiros 7% mais rápidos/nível',base:140,max:5,cur:function(l){return 'tiros '+(l*7)+'% mais rápidos';}},
- {id:'speed',name:'💨 Propulsão permanente',desc:'+4% de velocidade/nível',base:100,max:5,cur:function(l){return '+'+(l*4)+'% velocidade';}},
- {id:'shield',name:'🛡️ Escudo permanente',desc:'+10 de escudo inicial/nível',base:110,max:5,cur:function(l){return '+'+(l*10)+' escudo inicial';}},
- {id:'crit',name:'💥 Crítico permanente',desc:'+2% de crítico/nível',base:160,max:5,cur:function(l){return '+'+(l*2)+'% crítico';}},
- {id:'heal',name:'💚 Cura permanente',desc:'+8 na cura guardada/nível',base:130,max:5,cur:function(l){return 'cura de '+(30+l*8);}},
- {id:'warp',name:'🌀 Dobra permanente',desc:'Recarga da Dobra −8%/nível',base:150,max:5,cur:function(l){return 'recarga −'+Math.round((1-Math.pow(0.92,l))*100)+'%';}},
- {id:'magnet',name:'🧲 Ímã permanente',desc:'+18 de alcance do ímã/nível',base:90,max:5,cur:function(l){return '+'+(l*18)+' alcance do ímã';}},
- {id:'missiles',name:'🚀 Arsenal permanente',desc:'+1 míssil inicial/nível',base:180,max:3,cur:function(l){return '+'+l+(l===1?' míssil inicial':' mísseis iniciais');}},
- {id:'coins',name:'🪙 Fortuna permanente',desc:'+10% de moedas/nível',base:200,max:5,cur:function(l){return '+'+(l*10)+'% moedas';}},
+ {id:'dmg',name:'🔫 Dano permanente',desc:'+8% de dano/nível',base:600,max:5,cur:function(l){return '+'+(l*8)+'% dano';}},
+ {id:'hp',name:'❤️ Blindagem permanente',desc:'+15 de vida máxima/nível',base:600,max:5,cur:function(l){return '+'+(l*15)+' vida máxima';}},
+ {id:'rate',name:'⚡ Cadência permanente',desc:'Tiros 7% mais rápidos/nível',base:700,max:5,cur:function(l){return 'tiros '+(l*7)+'% mais rápidos';}},
+ {id:'speed',name:'💨 Propulsão permanente',desc:'+4% de velocidade/nível',base:500,max:5,cur:function(l){return '+'+(l*4)+'% velocidade';}},
+ {id:'shield',name:'🛡️ Escudo permanente',desc:'+10 de escudo inicial/nível',base:550,max:5,cur:function(l){return '+'+(l*10)+' escudo inicial';}},
+ {id:'crit',name:'💥 Crítico permanente',desc:'+2% de crítico/nível',base:800,max:5,cur:function(l){return '+'+(l*2)+'% crítico';}},
+ {id:'heal',name:'💚 Cura permanente',desc:'+8 na cura guardada/nível',base:650,max:5,cur:function(l){return 'cura de '+(30+l*8);}},
+ {id:'warp',name:'🌀 Dobra permanente',desc:'Recarga da Dobra −8%/nível',base:750,max:5,cur:function(l){return 'recarga −'+Math.round((1-Math.pow(0.92,l))*100)+'%';}},
+ {id:'magnet',name:'🧲 Ímã permanente',desc:'+18 de alcance do ímã/nível',base:450,max:5,cur:function(l){return '+'+(l*18)+' alcance do ímã';}},
+ {id:'missiles',name:'🚀 Arsenal permanente',desc:'+1 míssil inicial/nível',base:900,max:3,cur:function(l){return '+'+l+(l===1?' míssil inicial':' mísseis iniciais');}},
+ {id:'coins',name:'🪙 Fortuna permanente',desc:'+10% de moedas/nível',base:1000,max:5,cur:function(l){return '+'+(l*10)+'% moedas';}},
  /* Melhorias Neon: pagas com CRISTAIS NEON (pedido do Wesley), bonus
     especiais diferentes dos de moedas. currency:'crystals' = saldo de
     cristais; sem currency = moedas. */
@@ -5642,7 +5642,7 @@ function renderHangar(){
  var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':' — toque pra desbloquear'))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var d=document.createElement('button'); d.className='color-dot'+(shipColorId()===c.id?' selected':''); d.style.background=c.hex; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
  renderPermList('permList','coins'); renderPermList('permListCrystals','crystals');
- var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='200 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 200 moedas'); db.disabled=save.coins<200; db.onclick=function(){ if(save.coins<200) return; save.coins-=200; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
+ var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd) dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos.'; } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado!'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
  renderRecords();
  renderMenuShips();
