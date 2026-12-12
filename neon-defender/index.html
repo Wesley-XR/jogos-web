@@ -630,15 +630,6 @@ button.hero-pill{font:inherit;color:inherit}
 .owner-self h4{font-family:'Orbitron',sans-serif;font-size:14.5px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-align:center}
 .owner-self p{font-size:13.5px;text-align:center}
 .owner-self .btn{width:100%}
-.owner-self-note{font-size:12.5px !important;color:var(--muted) !important;line-height:1.45;margin-top:8px !important}
-/* ===== Dono: conectar o ranking global no Firebase ===== */
-.owner-firebase ol{color:#c7cff5;font-size:13.5px;line-height:1.45;margin:6px 0 10px;padding-left:20px}
-.owner-firebase li{margin:4px 0}
-.owner-code-input{width:100%;min-height:92px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(3,5,18,.78);color:#dbe7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.4;padding:10px;margin-bottom:8px;resize:vertical}
-.owner-code-input:focus{outline:none;border-color:var(--cyan)}
-.owner-firebase .btn{width:100%;height:46px;margin-bottom:8px}
-.owner-firebase-status{font-size:13.5px;font-weight:700;min-height:18px;text-align:center;margin:6px 0 0;color:#c7cff5}
-.owner-firebase-status.ok{color:var(--lime)} .owner-firebase-status.err{color:#ff7d9c}
 /* ===== Aviso que ABRE NA HORA na tela de quem esta jogando ===== */
 #broadcastOverlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.78);backdrop-filter:blur(5px)}
 #broadcastOverlay[hidden]{display:none !important}
@@ -3046,7 +3037,6 @@ function normalizeGlobalEntry(raw,key){
 function renderGlobalRanking(){
  var bestEl=document.getElementById('globalBest'), nameEl=document.getElementById('globalBestName');
  var statusEl=document.getElementById('globalRankStatus'), list=document.getElementById('globalRankList');
- var ownerStatus=document.getElementById('ownerFirebaseStatus');
  var top=globalRanking.entries && globalRanking.entries[0];
  if(bestEl){
    if(globalRanking.status==='ready' && top) bestEl.textContent=top.s+' pts';
@@ -3094,16 +3084,6 @@ function renderGlobalRanking(){
      else if(globalRanking.status==='error') empty.textContent=globalRanking.error || 'Não deu pra carregar o ranking global agora.';
      else empty.textContent='Ranking global aguardando a conexão do Firebase. O ranking deste aparelho continua funcionando normalmente.';
      list.appendChild(empty);
-   }
- }
- if(ownerStatus){
-   if(globalRanking.status==='ready' && globalRanking.source==='teste') ownerStatus.innerHTML='✅ <b>Conectado em teste neste aparelho.</b> O ranking global já responde aqui nesta sessão.';
-   else if(globalRanking.status==='ready') ownerStatus.innerHTML='✅ <b>Ranking global conectado.</b> Ele é compartilhado entre todos os jogadores e atualiza em tempo real.';
-   else if(globalRanking.status==='loading') ownerStatus.textContent='Conectando ao Firebase…';
-   else if(globalRanking.status==='error') ownerStatus.textContent='⚠️ '+(globalRanking.error || 'Não deu pra conectar ao Firebase agora.');
-   else ownerStatus.innerHTML='⚠️ <b>Ainda não conectado.</b> A configuração já está embutida; confira a internet e tente atualizar o ranking.';
-   if(Array.isArray(save.pendingGlobal) && save.pendingGlobal.length){
-     ownerStatus.innerHTML+='<br>⏳ <b>'+save.pendingGlobal.length+' pontuação(ões) guardada(s) neste aparelho</b> aguardando reenvio — sobem sozinhas, com onda e galáxia/região, assim que a conexão com o Firebase responder.';
    }
  }
  updateRecordGlobalButton();
@@ -8205,7 +8185,6 @@ if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
   <div class="owner-box">
     <h3>🔒 Área do dono</h3>
     <div id="ownerLocked">
-      <p>Digite o seu código pra ver quantas pessoas já acessaram o jogo.</p>
       <input class="owner-input" id="ownerCodeInput" type="password" autocomplete="off" placeholder="Seu código" aria-label="Código do dono">
       <div class="owner-err" id="ownerError" role="alert"></div>
       <div class="owner-row">
@@ -8221,67 +8200,15 @@ if(voiceBtnInEl) voiceBtnInEl.onclick=toggleVoice;
         <h4>👤 Meus acessos</h4>
         <p id="ownerSelfStatus">Verificando este aparelho…</p>
         <button class="btn btn-ghost" id="ownerSelfToggleBtn" type="button" style="height:48px">🚫 Não contar minhas visitas neste aparelho</button>
-        <p class="owner-self-note">Sim, é isso mesmo: cada abertura nova do jogo soma +1 — inclusive as suas. Com a exclusão ligada, as suas próximas aberturas <b>neste aparelho e neste navegador/app</b> não somam mais. O que você já contou antes continua no total (não dá pra apagar o passado). Se você também abre o jogo em outro aparelho ou navegador, ligue a exclusão lá também.</p>
-      </div>
-      <div class="owner-msg owner-firebase">
-        <h4>🌐 Ranking global (Firebase)</h4>
-        <p id="ownerFirebaseStatus">Verificando a conexão do ranking global…</p>
-        <p>A configuração do projeto <b>neon-defender-60aa5</b> já está embutida no jogo. Cada jogador tem <b>um registro só</b> no ranking global, em <b>/ranking/&lt;nome sem espaços e em minúsculas&gt;</b>: <b>{name, score, wave, place}</b> — nome, pontos, <b>onda</b> e <b>galáxia/região</b> onde ele chegou naquela pontuação. Enviar de novo <b>atualiza o mesmo registro</b>, e só quando a pontuação nova é <b>maior</b> que a que já está lá (onda e região mudam junto, só ao bater o recorde) — vale sempre o recorde do jogador. Registro antigo, só com nome e pontos, continua valendo e aparece sem onda/galáxia até o jogador bater o próprio recorde.</p>
-        <p>⚠️ <b>Pra onda e galáxia/região começarem a salvar, republique as regras abaixo uma vez</b> (elas passam a aceitar os campos <b>wave</b> e <b>place</b>). Até republicar, nada quebra: os pontos continuam subindo do jeito antigo e a onda/região ficam guardadas no aparelho, completando o registro sozinhas depois que as regras novas entrarem.</p>
-        <p><b>Republicar as regras (1 minuto, no console do Firebase):</b></p>
-        <ol>
-          <li>Toque em <b>📋 Copiar regras</b> aqui embaixo.</li>
-          <li>Abra <b>console.firebase.google.com</b> → projeto <b>neon-defender-60aa5</b> → <b>Realtime Database</b> → aba <b>Rules</b> (Regras).</li>
-          <li>Apague o que estiver lá, <b>cole as regras copiadas</b> e toque em <b>Publish</b> (Publicar).</li>
-          <li>Volte ao jogo e abra o ranking: a partir daí, enviar pontuação atualiza o mesmo registro do jogador (só se for maior), já com onda e galáxia/região, e os detalhes guardados completam os registros sozinhos.</li>
-        </ol>
-        <label for="firebaseRulesText" style="font-weight:800;color:#fff">Regras do ranking (copie e publique)</label>
-        <textarea class="owner-code-input" id="firebaseRulesText" readonly aria-label="Regras do Realtime Database para o ranking global">{
-  "rules": {
-    ".read": true,
-    "ranking": {
-      ".indexOn": ["score"],
-      "$entry": {
-        ".write": "newData.exists() && newData.child('score').isNumber() && (!data.exists() || (data.child('score').isNumber() && (newData.child('score').val() > data.child('score').val() || (newData.child('score').val() == data.child('score').val() && newData.child('name').val() == data.child('name').val() && !data.hasChild('place') && newData.hasChild('place')))))",
-        ".validate": "newData.hasChildren(['name', 'score'])",
-        "name": {
-          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
-        },
-        "score": {
-          ".validate": "newData.isNumber()"
-        },
-        "wave": {
-          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000"
-        },
-        "place": {
-          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
-        },
-        "$other": {
-          ".validate": false
-        }
-      }
-    }
-  }
-}</textarea>
-        <button class="btn btn-ghost" id="firebaseRulesCopyBtn" type="button">📋 Copiar regras</button>
-        <label for="firebaseConfigInput" style="font-weight:800;color:#fff">Testar outra configuração (opcional)</label>
-        <textarea class="owner-code-input" id="firebaseConfigInput" placeholder="Só se quiser testar outro projeto: cole aqui o firebaseConfig inteiro…" aria-label="Configuração Firebase do app Web"></textarea>
-        <button class="btn btn-primary" id="firebaseTestBtn" type="button">🔌 Testar conexão neste aparelho</button>
-        <button class="btn btn-yellow" id="firebaseConfigCopyBtn" type="button">📋 Copiar configuração colada acima</button>
-        <p class="owner-self-note">A configuração Web do Firebase é um identificador público do projeto, não é a senha da sua conta. Nunca cole aqui senha, código de verificação ou chave privada/service account.</p>
-        <div class="owner-firebase-status" id="ownerFirebaseActionStatus" role="status"></div>
       </div>
       <div class="owner-msg">
         <h4>💬 Mensagem pros jogadores</h4>
-        <p>Escreva a mensagem e escolha como enviar:</p>
-        <p>📣 <b>Enviar agora</b> — abre na hora na tela de todo mundo que estiver jogando (e de quem entrar nos próximos <b>5 minutos</b>).<br>
-        📌 <b>Aviso de 24 horas</b> — fica guardado e abre pra todo mundo que entrar no jogo nas próximas <b>24 horas</b>.</p>
-        <textarea class="owner-msg-input" id="ownerMsgInput" maxlength="1000" placeholder="Ex.: Boa jogatina, pessoal! Amanhã tem novidade no jogo 🚀" aria-label="Mensagem para os jogadores"></textarea>
+        <textarea class="owner-msg-input" id="ownerMsgInput" maxlength="1000" placeholder="Mensagem para os jogadores" aria-label="Mensagem para os jogadores"></textarea>
         <div id="ownerMsgCount" style="text-align:right;font-size:12.5px;font-weight:700;color:var(--muted);margin:-4px 2px 8px">0 / 1.000 caracteres</div>
-        <button class="btn btn-pink" id="ownerMsgSendBtn" type="button" style="height:48px;width:100%">📣 Enviar agora pra quem está jogando (5 min)</button>
-        <button class="btn btn-primary" id="ownerMsgLongBtn" type="button" style="height:48px;width:100%;margin-top:8px">📌 Deixar aviso por 24 horas pra quem entrar</button>
-        <button class="btn btn-ghost" id="ownerMsgClearBtn" type="button" style="height:42px;width:100%;margin-top:8px">🧹 Limpar o aviso de 24 horas</button>
-        <div class="owner-msg-status" id="ownerMsgStatus" role="status">Conectando ao serviço de mensagens…</div>
+        <button class="btn btn-pink" id="ownerMsgSendBtn" type="button" style="height:48px;width:100%">📣 Enviar agora (5 min)</button>
+        <button class="btn btn-primary" id="ownerMsgLongBtn" type="button" style="height:48px;width:100%;margin-top:8px">📌 Aviso de 24 horas</button>
+        <button class="btn btn-ghost" id="ownerMsgClearBtn" type="button" style="height:42px;width:100%;margin-top:8px">🧹 Limpar aviso de 24 horas</button>
+        <div class="owner-msg-status" id="ownerMsgStatus" role="status">Conectando…</div>
       </div>
       <div class="owner-row" style="margin-top:12px">
         <button class="btn btn-ghost" id="ownerCloseBtn2" type="button" style="height:48px">Fechar</button>
@@ -8448,8 +8375,8 @@ function updateSelfUI(){
   var ex=isOwnerExcluded();
   if(selfStatusEl){
     selfStatusEl.innerHTML= ex
-      ? '✅ <b>Neste aparelho, suas visitas NÃO são contadas.</b> Pode abrir o jogo quantas vezes quiser que o total não sobe por você.'
-      : ('⚠️ <b>Neste aparelho, suas visitas AINDA são contadas</b> — cada abertura nova soma +1.'+(countedThisSession?' Esta abertura de agora, por exemplo, já contou.':''));
+      ? '✅ Suas visitas <b>não</b> são contadas neste aparelho.'
+      : '⚠️ Suas visitas <b>ainda</b> são contadas neste aparelho.';
   }
   if(selfToggleBtn) selfToggleBtn.textContent= ex ? '↩ Voltar a contar minhas visitas neste aparelho' : '🚫 Não contar minhas visitas neste aparelho';
 }
@@ -8491,14 +8418,14 @@ function loadCount(){
   fetch(API+'/get/'+NS+'/'+KEY).then(function(r){ return r.json(); }).then(function(d){
     if(d&&typeof d.value==='number'&&d.value>=0){
       if(countEl) countEl.textContent=d.value.toLocaleString('pt-BR');
-      if(noteEl) noteEl.textContent='Total de acessos desde que o contador foi ligado. Só você vê isto aqui.';
+      if(noteEl) noteEl.textContent='Total de acessos.';
     } else {
       if(countEl) countEl.textContent='0';
-      if(noteEl) noteEl.textContent='Nenhum acesso contado ainda — o contador acabou de ser ligado.';
+      if(noteEl) noteEl.textContent='Nenhum acesso contado ainda.';
     }
   }).catch(function(){
     if(countEl) countEl.textContent='—';
-    if(noteEl) noteEl.textContent='Não deu pra buscar agora (sem internet?). Fecha e tenta de novo.';
+    if(noteEl) noteEl.textContent='Não deu pra buscar agora. Tenta de novo.';
   });
 }
 if(entryBtn) entryBtn.addEventListener('click',openOwner);
@@ -8507,77 +8434,6 @@ var cb=document.getElementById('ownerCloseBtn'); if(cb) cb.addEventListener('cli
 var cb2=document.getElementById('ownerCloseBtn2'); if(cb2) cb2.addEventListener('click',closeOwner);
 if(input) input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); unlock(); } });
 if(overlay) overlay.addEventListener('click',function(e){ if(e.target===overlay) closeOwner(); });
-})();
-</script>
-
-<script>
-/* ===== DONO: testar e copiar a configuracao do Firebase =====
-   O teste conecta o ranking global somente nesta sessao e neste
-   aparelho. Pra valer pra todos os jogadores, a configuracao precisa
-   ser embutida no codigo publicado do jogo. */
-(function(){
-"use strict";
-var api=window.NeonDefenderGlobalRanking;
-if(!api) return;
-var actionStatus=document.getElementById('ownerFirebaseActionStatus');
-var rulesEl=document.getElementById('firebaseRulesText');
-var configEl=document.getElementById('firebaseConfigInput');
-var rulesCopyBtn=document.getElementById('firebaseRulesCopyBtn');
-var testBtn=document.getElementById('firebaseTestBtn');
-var configCopyBtn=document.getElementById('firebaseConfigCopyBtn');
-function setAction(msg,kind){
-  if(!actionStatus) return;
-  actionStatus.textContent=msg||'';
-  actionStatus.className='owner-firebase-status'+(kind==='ok'?' ok':kind==='err'?' err':'');
-}
-if(api.render) api.render();
-if(rulesCopyBtn) rulesCopyBtn.addEventListener('click',function(){
-  if(!rulesEl) return;
-  api.copyText(rulesEl.value,rulesEl).then(function(ok){
-    setAction(ok?'✅ Regras copiadas. Cole na aba Rules do Realtime Database e publique.':'Não consegui copiar automaticamente — toque no texto das regras, selecione tudo e copie.',ok?'ok':'err');
-  });
-});
-if(testBtn) testBtn.addEventListener('click',function(){
-  var cfg=configEl?api.parseConfigText(configEl.value):null;
-  if(!cfg){
-    setAction('Não reconheci a configuração. Cole o firebaseConfig inteiro, incluindo apiKey, databaseURL, projectId e appId. Se databaseURL não aparecer, crie o Realtime Database antes de registrar o app Web ou copie também a URL do banco.','err');
-    if(configEl) configEl.focus();
-    return;
-  }
-  testBtn.disabled=true;
-  testBtn.textContent='⏳ Testando conexão…';
-  setAction('Conectando ao Firebase e buscando o ranking global…','');
-  api.connectFromText(configEl.value).then(function(){
-    setAction('✅ Conexão aprovada neste aparelho! (A configuração oficial já está embutida no jogo; este teste vale só nesta sessão.)','ok');
-  }).catch(function(err){
-    var state=api.getState ? api.getState() : null;
-    var detail=(state && state.error) ? state.error : 'Confira a configuração, as regras publicadas e a internet.';
-    setAction('⚠ Não conectou ainda. '+detail,'err');
-  }).then(function(){
-    testBtn.disabled=false;
-    testBtn.textContent='🔌 Testar conexão neste aparelho';
-    if(api.render) api.render();
-  });
-});
-if(configCopyBtn) configCopyBtn.addEventListener('click',function(){
-  var raw=configEl?configEl.value.trim():'';
-  if(!raw){
-    setAction('Cole primeiro a configuração do Firebase na caixa acima.','err');
-    if(configEl) configEl.focus();
-    return;
-  }
-  var cfg=api.parseConfigText(raw);
-  var text=cfg?JSON.stringify(cfg,null,2):raw;
-  api.copyText(text,configEl).then(function(ok){
-    if(!ok){
-      setAction('Não consegui copiar automaticamente — toque no texto da configuração, selecione tudo e copie.','err');
-    } else if(cfg){
-      setAction('✅ Configuração copiada.','ok');
-    } else {
-      setAction('Copiei o texto, mas ele parece incompleto. Confira se veio o firebaseConfig inteiro, com databaseURL.','err');
-    }
-  });
-});
 })();
 </script>
 
@@ -8720,21 +8576,21 @@ function onMessage(topic,payload){
 }
 function connect(){
   if(!window.mqtt){
-    setStatus('O serviço de mensagens não carregou — confira a internet e recarregue a página.',false);
+    setStatus('Sem conexão. Recarrega a página.',false);
     return;
   }
   try{
     client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:senderId,reconnectPeriod:3000,connectTimeout:10000,clean:true});
   }catch(e){
-    setStatus('Não deu pra conectar ao serviço de mensagens agora.',false);
+    setStatus('Não deu pra conectar agora.',false);
     return;
   }
   client.on('connect',function(){
     connected=true;
     try{ client.subscribe([TOPIC,TOPIC_LONG],{qos:1}); }catch(e){}
-    setStatus('Pronto: aviso imediato abre na hora; o de 24h espera quem entrar. ✔',true);
+    setStatus('Pronto ✔',true);
   });
-  client.on('reconnect',function(){ connected=false; setStatus('Reconectando ao serviço de mensagens…'); });
+  client.on('reconnect',function(){ connected=false; setStatus('Reconectando…'); });
   client.on('close',function(){ connected=false; });
   client.on('offline',function(){ connected=false; });
   client.on('error',function(){});
@@ -8742,7 +8598,7 @@ function connect(){
 }
 function readyOrWarn(){
   if(client&&connected) return true;
-  setStatus('Ainda conectando… espera uns segundos e toca de novo.',false);
+  setStatus('Conectando… tenta de novo em instantes.',false);
   try{ if(client&&client.reconnect) client.reconnect(); }catch(e){}
   return false;
 }
@@ -8756,9 +8612,7 @@ function send(isLong){
   try{
     client.publish(isLong?TOPIC_LONG:TOPIC,JSON.stringify(data),{qos:1,retain:true},function(err){
       if(err){ setStatus('Não deu pra enviar agora — tenta de novo.',false); return; }
-      setStatus(isLong
-        ? '📌 Aviso de 24 horas no ar! Quem entrar no jogo nesse período vê o aviso no menu principal.'
-        : '✅ Mensagem enviada! Ela acabou de abrir na tela de quem está jogando.',true);
+      setStatus(isLong ? '📌 Aviso de 24 horas no ar ✔' : '✅ Mensagem enviada ✔',true);
       if(inputEl){ inputEl.value=''; updateCount(); }
     });
   }catch(e){ setStatus('Não deu pra enviar agora — tenta de novo.',false); }
@@ -8770,7 +8624,7 @@ function clearLong(){
     client.publish(TOPIC_LONG,'',{qos:1,retain:true},function(err){
       if(err){ setStatus('Não deu pra limpar agora — tenta de novo.',false); return; }
       pendingLong=null;
-      setStatus('🧹 Aviso de 24 horas limpo. Quem entrar agora não vê mais esse aviso.',true);
+      setStatus('🧹 Aviso de 24 horas limpo ✔',true);
     });
   }catch(e){ setStatus('Não deu pra limpar agora — tenta de novo.',false); }
 }
