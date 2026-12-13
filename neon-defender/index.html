@@ -1805,10 +1805,12 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 
           <section class="hangar-sec" aria-label="Drone companheiro e suas melhorias">
             <h3 class="hangar-sec-title">🤖 Drone companheiro</h3>
-            <p class="hangar-sec-sub">Cadência e Escudo: passivas com moedas. Habilidades: na Loja, uma por vez.</p>
+            <p class="hangar-sec-sub">Cadência e Escudo: passivas com moedas. Habilidades abaixo, uma por vez.</p>
             <div class="upg-row"><div class="perm-main"><b>🤖 Drone companheiro</b><span class="perm-desc" id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn" type="button">Comprar</button></div>
             <p class="hangar-sec-sub" id="dronePermHint" style="margin-top:10px">Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.</p>
             <div id="dronePermList"></div>
+            <p class="hangar-sec-sub" style="margin-top:12px">🤖 Habilidades do drone — Cristais Neon • só uma equipada por vez</p>
+            <div id="permListHangarDroneCrystals"></div>
           </section>
 
           <section class="hangar-sec" aria-label="Melhorias permanentes Neon pagas com Cristais Neon">
@@ -1864,17 +1866,8 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 
         <section class="shop-section" id="tabLoja">
           <div id="starterOffer"></div>
-          <div class="shop-sec-title crystal-title"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Cristais Neon — moeda da loja</div>
-          <div class="pack-grid" id="crystalPacks"></div>
-          <div class="shop-sec-title">⭐ Ofertas</div>
-          <div id="shopOffers"></div>
-          <div class="shop-sec-title crystal-title"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Melhorias permanentes Neon — pagas com Cristais Neon</div>
-          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px">Bônus <b>especiais</b>, valem <b>pra sempre</b>.</p>
-          <div id="permListShopCrystals"></div>
-          <div class="shop-sec-title crystal-title">🤖 Habilidades do drone — Cristais Neon • só uma equipada por vez</div>
-          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px" id="shopDronePermHint">Lança-granada, Tesla e EMP são habilidades: só UMA fica equipada por vez — equipar uma tira a outra. Comprar ou subir de nível não troca a equipada. Só funcionam com o drone companheiro desbloqueado no Hangar.</p>
-          <div id="permListShopDroneCrystals"></div>
-          <p style="font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px 0">🪙 Moedas: jogando. 💎 Cristais: naves novas, melhorias Neon e conversão.</p>
+          <p style="font-size:13.5px;color:#c7cff5;font-weight:600;margin:14px 2px 0">🛠️ Melhorias e habilidades do drone: só no <b>Hangar</b>.</p>
+          <p style="font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px 0">🪙 Moedas: jogando. 💎 Cristais: naves novas e conversão.</p>
         </section>
 
         <section class="shop-section" id="tabPasse" hidden>
@@ -10234,8 +10227,8 @@ function renderHangar(){
  var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts';
  var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':(s.currency==='campaign'?' — vença o Imperador Dourado na fase 37':' — toque pra desbloquear')))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ if(c.legendary&&c.ship!==save.ship) return; /* lendaria so na nave dela */ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var inUse=shipColorId()===c.id; var d=document.createElement('button'); d.type='button'; d.className='color-chip'+(inUse?' selected':'')+(ownedC?'':' locked'); d.innerHTML='<span class="chip-dot" style="background:'+c.hex+'" aria-hidden="true"></span><span class="chip-name">'+c.name+'</span><span class="chip-state">'+(inUse?'✓ Em uso':(ownedC?'Equipar':'🔒 '+c.cost+' 🪙'))+'</span>'; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name+(inUse?', em uso nesta nave':(ownedC?', desbloqueada, toque para equipar':', bloqueada, comprar por '+c.cost+' moedas'))); d.setAttribute('aria-pressed',String(inUse)); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
- renderPermList('permList','coins'); renderPermList('permListCrystals','crystals'); renderPermList('dronePermList','coins',true);
- var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Habilidades do drone: só uma equipada por vez — troque na Loja. No co-op, cada drone usa a habilidade equipada do seu dono.':'Desbloqueie o drone companheiro pra comprar Cadência e Escudo (passivas, valem juntas) com moedas aqui — e as habilidades Lança-granada, Tesla e EMP na Loja, com Cristais Neon, uma equipada por vez.';
+ renderPermList('permList','coins'); renderPermList('permListCrystals','crystals'); renderPermList('dronePermList','coins',true); renderPermList('permListHangarDroneCrystals','crystals',true);
+ var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Habilidades do drone: só uma equipada por vez — troque aqui no Hangar. No co-op, cada drone usa a habilidade equipada do seu dono.':'Desbloqueie o drone companheiro pra comprar Cadência e Escudo (passivas, valem juntas) com moedas aqui — e as habilidades Lança-granada, Tesla e EMP na Loja, com Cristais Neon, uma equipada por vez.';
  var db=document.getElementById('droneBuyBtn'); if(db){ if(save.drone){ db.textContent='✓ Ativo'; db.disabled=true; var dd=document.getElementById('droneDesc'); if(dd){ var eqNow=equippedDroneSkill(); dd.textContent='Ativo! Segue você, atira junto e recolhe itens próximos. '+(eqNow?('Habilidade equipada: '+droneSkillDef(eqNow).name+' — só uma por vez, troque na Loja. Cadência e Escudo valem juntos.'):'Nenhuma habilidade equipada ainda — compre Lança-granada, Tesla ou EMP na Loja. Cadência e Escudo valem juntos.'); } } else { db.textContent='2000 🪙'; db.setAttribute('aria-label','Desbloquear drone companheiro por 2000 moedas'); db.disabled=save.coins<2000; db.onclick=function(){ if(save.coins<2000) return; save.coins-=2000; save.drone=true; persistSave(); renderHangar(); showToast('🤖 Drone companheiro ativado! Cadência e Escudo (passivas) aqui no Hangar; habilidades Lança-granada, Tesla e EMP na Loja — só uma equipada por vez.'); }; } }
  var mc2=document.getElementById('menuCoins'); if(mc2) mc2.textContent=save.coins;
  renderRecords();
@@ -10402,7 +10395,7 @@ function renderShop(){
    if(btn){ btn.classList.toggle('active',on); btn.setAttribute('aria-selected',String(on)); }
    if(sec) sec.hidden=!on;
  });
- renderStarter(); renderPacks(); renderOffers(); renderPermList('permListShopCrystals','crystals'); renderPermList('permListShopDroneCrystals','crystals',true); /* moedas: so no Hangar; as melhores do drone: cristais aqui na Loja (pedido do Wesley) */
+ renderStarter(); renderPacks(); renderOffers(); /* melhorias: so no Hangar (pedido do Juan) */
  var sdh=document.getElementById('shopDronePermHint'); if(sdh) sdh.textContent=save.drone?'Só UMA habilidade equipada por vez — toque em Equipar pra trocar. Cadência e Escudo são passivas no Hangar e valem juntas.':'🔒 Travadas até desbloquear o drone companheiro no Hangar (2.000 🪙). Depois, só uma habilidade fica equipada por vez — equipar uma tira a outra.';
  renderPass(); renderProtoShips();
 }
