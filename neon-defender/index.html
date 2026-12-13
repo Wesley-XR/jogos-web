@@ -1525,6 +1525,10 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 
 /* cores so na aba Skins: sem bolinhas nos cartoes */
 .ship-color-picker{display:none !important}
+
+/* skins dentro do card: sem botao solto */
+#skinsBtn{display:none !important}
+.ship-btn-row{display:flex;gap:6px;width:100%;justify-content:center;margin-top:6px}.ship-btn-row .up-info{flex:1;display:inline-flex !important;justify-content:center;margin:0 !important;padding:3px 2px !important;font-size:12px !important;min-width:0}
 </style>
 
 </head>
@@ -10057,16 +10061,18 @@ function skinUnlockText(c){
  if(c.cost>0) return 'Compre por '+c.cost+' \uD83E\uDE99 no Hangar ou aqui nas Skins.';
  return 'Cor inicial de todas as naves.';
 }
+var skinsShipId=null; /* skins dentro do card de cada nave */
 function renderSkins(){
  var list=document.getElementById('skinList'); if(!list) return;
+ if(!skinsShipId) skinsShipId=save.ship;
  var keepScroll=list.scrollTop;
- var shipName=shipDef().name, current=shipColorId(save.ship), unlockedCount=0;
+ var shipName=shipDef(skinsShipId).name, current=shipColorId(skinsShipId), unlockedCount=0;
  var sub=document.getElementById('skinsShipLabel');
- if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse) e 🐝 <b>Ferrão Real</b> (🐝 Vespa) e 👻 Eco Espectral (👻 Phantom) e 🌟 Coroa de Super🌟 Nova (🌟 Nova) e 🌅 Tecelã Boreal (🌅 Aurora) e 🕊️ Selo das Estrelas (🕊️ Mensageira).';
+ if(sub) sub.innerHTML='Skins da <b>'+shipName+'</b> — toque numa desbloqueada pra equipar.';
  list.innerHTML='';
  var legendPreviewCanvas=null, legendPreviewId=null, visibleSkins=0;
  SHIP_COLORS.forEach(function(c){
-  if(c.legendary&&c.ship!==save.ship) return; /* lendaria so aparece na nave dela */
+  if(c.legendary&&c.ship!==skinsShipId) return; /* lendaria so aparece na nave dela */
   visibleSkins++;
   var owned=save.unlockedColors.indexOf(c.id)>=0;
   var equipped=owned&&current===c.id;
@@ -10085,7 +10091,7 @@ function renderSkins(){
    ((!owned&&c.cost>0)?'<button type="button" class="skin-buy">Comprar por '+c.cost+' 🪙</button>':'')+
    '</span>'+(owned?'':'<span class="skin-lock-badge" aria-hidden="true">🔒</span>');
   var tapSkin=function(){
-   if(owned){ equipColor(c.id,save.ship); renderSkins(); }
+   if(owned){ equipColor(c.id,skinsShipId); renderSkins(); renderHangar(); renderMenuShips(); }
    else { showToast('🔒 Skin '+c.name+' bloqueada — '+skinUnlockText(c)); beep(420,0.08,'sine',0.04); }
   };
   card.onclick=tapSkin;
@@ -10093,7 +10099,7 @@ function renderSkins(){
   var buyBtn=card.querySelector('.skin-buy');
   if(buyBtn) buyBtn.onclick=function(ev){ ev.stopPropagation(); buySkin(c); };
   list.appendChild(card);
-  drawShipPreview(card.querySelector('canvas'),save.ship,true,c.id);
+  drawShipPreview(card.querySelector('canvas'),skinsShipId,true,c.id);
   if(c.legendary){ legendPreviewCanvas=card.querySelector('canvas'); legendPreviewId=c.id; }
  });
  /* previa da lendaria ANIMADA enquanto o painel de Skins esta aberto */
@@ -10104,7 +10110,7 @@ function renderSkins(){
      if(!ov || ov.classList.contains('hidden') || !legendPreviewCanvas.isConnected){
        clearInterval(window.__fenixPrevTimer); window.__fenixPrevTimer=null; return;
      }
-     drawShipPreview(legendPreviewCanvas,save.ship,true,legendPreviewId);
+     drawShipPreview(legendPreviewCanvas,skinsShipId,true,legendPreviewId);
    },60);
  }
  var count=document.getElementById('skinsCount');
@@ -10112,15 +10118,16 @@ function renderSkins(){
  list.scrollTop=keepScroll;
 }
 function buySkin(c){
- if(save.unlockedColors.indexOf(c.id)>=0){ equipColor(c.id,save.ship); renderSkins(); return; }
+ if(save.unlockedColors.indexOf(c.id)>=0){ equipColor(c.id,skinsShipId||save.ship); renderSkins(); return; }
  if(save.coins<c.cost){ showToast('🪙 Moedas insuficientes pra skin '+c.name+' — faltam '+(c.cost-save.coins)+' 🪙 (você tem '+save.coins+').'); beep(420,0.08,'sine',0.04); return; }
  save.coins-=c.cost; save.unlockedColors.push(c.id);
- setShipColor(c.id,save.ship); persistSave();
+ setShipColor(c.id,skinsShipId||save.ship); persistSave();
  renderHangar(); updateMenuUI(); renderSkins();
  beep(990,0.12,'sine',0.05);
- showToast('🎨 Skin '+c.name+' desbloqueada e equipada na '+shipDef().name+'!');
+ showToast('🎨 Skin '+c.name+' desbloqueada e equipada na '+shipDef(skinsShipId||save.ship).name+'!');
 }
-function openSkins(){
+function openSkins(shipId){
+ skinsShipId=shipId||save.ship;
  closeInfoBubble();
  var ov=document.getElementById('skinsOverlay'); if(ov) ov.classList.remove('hidden');
  renderSkins(); /* depois de mostrar: a lista mede a altura e sabe se precisa rolar */
@@ -10158,10 +10165,11 @@ function renderMenuShips(){
    b.setAttribute('role','button'); b.setAttribute('tabindex','0');
    b.setAttribute('aria-pressed',String(save.ship===s.id));
    b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s)));
-   b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview-sm" width="114" height="84" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span class="ship-cost">'+(owned?(save.ship===s.id?'Em uso':'Toque pra equipar'):'🔒 '+shipPriceText(s))+'</span></span>';
+   b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview-sm" width="114" height="84" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓':'')+'</b><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button>'+'<button type="button" class="up-info ship-skins-btn" aria-label="Skins da nave '+s.name+'">🎨 Skins</button></span>'+'<span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span class="ship-cost">'+(owned?(save.ship===s.id?'Em uso':'Toque pra equipar'):'🔒 '+shipPriceText(s))+'</span></span>';
    b.onclick=function(){ chooseShip(s); };
    b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } };
-   wireShipInfo(b,list,s.name); /* sem bolinhas de cor aqui: o botao Skins la em cima abre a lista completa */
+   wireShipInfo(b,list,s.name);
+   var skb=b.querySelector('.ship-skins-btn'); if(skb) skb.onclick=function(ev){ ev.stopPropagation(); openSkins(s.id); };
    list.appendChild(b);
    drawShipPreview(b.querySelector('canvas'),s.id,owned);
  });
@@ -10232,7 +10240,7 @@ function renderHangar(){
  var hcr=document.getElementById('hangarCrystals'); if(hcr) hcr.textContent=(save.crystals||0);
  var hb=document.getElementById('hangarBest'); if(hb) hb.textContent=save.best;
  var hd=document.getElementById('hangarDailyBest'); if(hd) hd.textContent=(save.daily[todayKey()]||0)+' pts';
- var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button><span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':(s.currency==='campaign'?' — vença o Imperador Dourado na fase 37':' — toque pra desbloquear')))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
+ var sl=document.getElementById('shipList'); if(sl){ sl.innerHTML=''; SHIPS.forEach(function(s){ var owned=save.unlockedShips.indexOf(s.id)>=0; var b=document.createElement('div'); b.className='ship-card'+(save.ship===s.id?' selected':'')+(owned?'':' locked'); b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-pressed',String(save.ship===s.id)); b.setAttribute('aria-label','Nave '+s.name+(owned?(save.ship===s.id?', em uso':', toque para equipar'):', bloqueada, '+shipPriceText(s))); b.innerHTML=(s.isNew?'<span class="ship-new-badge">NOVO</span>':'')+'<canvas class="ship-preview" width="156" height="114" aria-hidden="true"></canvas><b>'+s.name+(save.ship===s.id?' ✓ Em uso':'')+'</b>'+(save.ship===s.id?unlockedColorPickerHTML(s.name,s.id):'')+'<span class="ship-btn-row"><button type="button" class="up-info" aria-expanded="false" aria-label="Detalhes da nave '+s.name+'"><span class="up-info-i">i</span>Detalhes</button>'+'<button type="button" class="up-info ship-skins-btn" aria-label="Skins da nave '+s.name+'">🎨 Skins</button></span>'+'<span class="ship-details"><span class="ship-ability">'+s.ability+'</span><span>'+s.desc+'</span><span style="margin-top:4px;color:#ffd60a;font-weight:800">'+(owned?'Toque pra equipar':'🔒 '+shipPriceText(s)+(s.currency==='pass'?' — resgate no Passe':(s.currency==='campaign'?' — vença o Imperador Dourado na fase 37':' — toque pra desbloquear')))+'</span></span>'; b.onclick=function(){ chooseShip(s); }; var skb2=b.querySelector('.ship-skins-btn'); if(skb2) skb2.onclick=function(ev){ ev.stopPropagation(); openSkins(s.id); }; b.onkeydown=function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); chooseShip(s); } }; wireShipInfo(b,sl,s.name); wireShipColorPicker(b); sl.appendChild(b); drawShipPreview(b.querySelector('canvas'),s.id,owned); }); }
  var cl=document.getElementById('colorList'); if(cl){ cl.innerHTML=''; SHIP_COLORS.forEach(function(c){ if(c.legendary&&c.ship!==save.ship) return; /* lendaria so na nave dela */ var ownedC=save.unlockedColors.indexOf(c.id)>=0; var inUse=shipColorId()===c.id; var d=document.createElement('button'); d.type='button'; d.className='color-chip'+(inUse?' selected':'')+(ownedC?'':' locked'); d.innerHTML='<span class="chip-dot" style="background:'+c.hex+'" aria-hidden="true"></span><span class="chip-name">'+c.name+'</span><span class="chip-state">'+(inUse?'✓ Em uso':(ownedC?'Equipar':'🔒 '+c.cost+' 🪙'))+'</span>'; d.title=c.name+(ownedC?'':' — '+c.cost+' moedas'); d.setAttribute('aria-label','Cor '+c.name+(inUse?', em uso nesta nave':(ownedC?', desbloqueada, toque para equipar':', bloqueada, comprar por '+c.cost+' moedas'))); d.setAttribute('aria-pressed',String(inUse)); d.onclick=function(){ if(ownedC){ setShipColor(c.id); } else if(save.coins>=c.cost){ save.coins-=c.cost; save.unlockedColors.push(c.id); setShipColor(c.id); } else { showToast('🪙 Moedas insuficientes pra cor '+c.name); return; } persistSave(); renderHangar(); updateMenuUI(); }; cl.appendChild(d); }); }
  renderPermList('permList','coins'); renderPermList('permListCrystals','crystals'); renderPermList('dronePermList','coins',true); renderPermList('permListHangarDroneCrystals','crystals',true);
  var dph=document.getElementById('dronePermHint'); if(dph) dph.textContent=save.drone?'Habilidades do drone: só uma equipada por vez — troque aqui no Hangar. No co-op, cada drone usa a habilidade equipada do seu dono.':'Desbloqueie o drone companheiro pra comprar Cadência e Escudo (passivas, valem juntas) com moedas aqui — e as habilidades Lança-granada, Tesla e EMP na Loja, com Cristais Neon, uma equipada por vez.';
