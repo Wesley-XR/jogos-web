@@ -3105,7 +3105,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor','eclipse'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3121,6 +3121,7 @@ function applySaveObject(p){
  save.color=(colorIds.indexOf(p.color)>=0)?p.color:'cyan';
  save.unlockedShips=Array.isArray(p.unlockedShips)?p.unlockedShips.filter(function(id){ return shipIds.indexOf(id)>=0||['vespa','eclipse','aurora'].indexOf(id)>=0; }):['interceptor'];
  if(save.unlockedShips.indexOf('interceptor')<0) save.unlockedShips.unshift('interceptor');
+ if(save.unlockedShips.indexOf('eclipse')<0) save.unlockedShips.push('eclipse'); /* TESTE: Eclipse liberada pra experimentar a skin lendaria Olho do Eclipse */
  if(save.unlockedShips.indexOf(save.ship)<0) save.ship='interceptor';
  save.unlockedColors=Array.isArray(p.unlockedColors)?p.unlockedColors.filter(function(id){ return colorIds.indexOf(id)>=0; }):['cyan'];
  if(save.unlockedColors.indexOf('cyan')<0) save.unlockedColors.unshift('cyan');
