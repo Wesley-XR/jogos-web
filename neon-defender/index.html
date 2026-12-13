@@ -1616,7 +1616,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   function hideSplash(){
     if(done) return; done=true;
     try{ var de=document.documentElement; if(de.requestFullscreen && !document.fullscreenElement){ var pr=de.requestFullscreen({navigationUI:'hide'}); if(pr&&pr.catch) pr.catch(function(){ try{de.requestFullscreen().catch(function(){});}catch(e){} }); } }catch(e){}
-    sp.classList.add('hide');
+    sp.classList.add('hide'); var sv=sp.querySelector('.splash-video'); if(sv){ try{sv.pause();}catch(e){} }
     setTimeout(function(){ sp.classList.add('gone'); },700);
   }
   sp.addEventListener('click',hideSplash);
