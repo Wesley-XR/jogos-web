@@ -1920,7 +1920,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <div class="shop-sec-title">⭐ Ofertas</div>
           <div id="shopOffers"></div>
           <p style="font-size:13.5px;color:#c7cff5;font-weight:600;margin:14px 2px 0">🛠️ Melhorias e habilidades do drone: só no <b>Hangar</b>.</p>
-          <p style="font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px 0">🪙 Moedas: jogando. 💎 Cristais: naves novas e conversão.</p>
+          <p style="font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px 0">🪙 Moedas: jogando. 💎 Cristais: naves novas e lendárias.</p>
         </section>
 
         <section class="shop-section" id="tabPasse" hidden>
@@ -10525,7 +10525,7 @@ function renderPacks(){
  Array.prototype.forEach.call(el.querySelectorAll('[data-pack]'),function(btn){
    btn.onclick=function(){
      var p=CRYSTAL_PACKS[parseInt(btn.getAttribute('data-pack'),10)];
-     openCheckout({icon:NCRY,title:p.amount+' Cristais Neon',desc:p.sub+'. Use nas naves novas ou converta em moedas.',price:p.price,apply:function(){
+     openCheckout({icon:NCRY,title:p.amount+' Cristais Neon',desc:p.sub+'. Use nas naves novas e nas skins lendárias.',price:p.price,apply:function(){
        save.crystals+=p.amount;
        showToast('✦ +'+p.amount+' Cristais Neon! Saldo: '+save.crystals);
      }});
@@ -10538,7 +10538,6 @@ function renderOffers(){
  el.innerHTML=
   '<div class="offer-card"><div class="offer-icon">🎟️</div><div class="offer-body"><b>Passe de Batalha Premium</b><span>'+(save.proto.premium?'👑 Premium ativo! A fileira dourada de recompensas já é sua.':'Desbloqueie a fileira dourada de recompensas, com a nave 🌅 Aurora no nível 10.')+'</span></div>'+
   (save.proto.premium?'<button class="price-btn" id="offerPassBtn" type="button">Ver o Passe</button>':'<button class="price-btn" id="offerPassBtn" type="button">'+fmtBRL(PASS_PREMIUM_PRICE)+'</button>')+'</div>'+
-  '<div class="offer-card"><div class="offer-icon">🔁</div><div class="offer-body"><b>Converter cristais em moedas</b><span>Troque 30 '+NCRY+' por 1.500 🪙 pra gastar nas melhorias permanentes, cores e drone. Seu saldo: '+save.crystals+' '+NCRY+'.</span></div><button class="price-btn" id="convertBtn" type="button"'+(canConvert?'':' disabled')+'>30 '+NCRY+' → 1.500 🪙</button></div>'+
   '<div class="offer-card"><div class="offer-icon">🚀</div><div class="offer-body"><b>Naves novas: Vespa, Eclipse e Aurora</b><span>Veja as três, compare os atributos e equipe pra testar na partida.</span></div><button class="price-btn" id="offerShipsBtn" type="button">Ver naves</button></div>';
  document.getElementById('offerPassBtn').onclick=function(){
    if(save.proto.premium){ shopTab='passe'; renderShop(); }
