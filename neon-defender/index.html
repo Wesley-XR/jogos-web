@@ -2400,6 +2400,7 @@ var abilityFx=[], abilityWasps=[], veyraReturns=[], eclipseUntil=0, eclipseCaste
 var coop={enabled:false,isHost:false,peer:null,conn:null,remoteId:null,connected:false,voiceOn:false,localStream:null,call:null,lastSend:0,lastState:0,started:false};
 var remote={x:200,y:530,r:SHIP_R,hp:100,maxHp:100,shield:0,titanShield:0,titanShieldMax:35,ship:'',titanInit:false,bombs:3,downed:false,active:false,lastShot:0,damage:12,critChance:0.05,critMult:1.5,invisibleUntil:0,nextCrit:false,tempShield:0,tempShieldUntil:0,hpInit:false,titanShieldCdUntil:0,titanShieldFlashUntil:0,titanShieldLastHitAt:0};
 var revive={progress:0,target:null};
+var duoShield={hp:60,max:60,hitAt:0,hitX:0,hitY:0}; function duoLinked(){ return coop.enabled&&remote.active&&!player.downed&&!remote.downed&&Math.hypot(player.x-remote.x,player.y-remote.y)<170; } function duoAbsorb(holder,dmg,pierce){ if(pierce||dmg<=0||!duoLinked()||duoShield.hp<=0) return dmg; var a=Math.min(duoShield.hp,dmg); duoShield.hp-=a; duoShield.hitAt=performance.now(); duoShield.hitX=holder.x; duoShield.hitY=holder.y-30; addRing(holder.x,holder.y,'#a6ff00',58,3); addFloat(holder.x,holder.y-66,'🛡️ -'+Math.round(a),'#a6ff00',{size:13}); return dmg-a; }
 /* CAMPO DE FORCA da dupla (pedido do Wesley): quando um aliado cai e o
    outro fica pertinho curando (revive), gera uma bolha de energia em
    volta dos dois que ABSORVE QUALQUER DANO — tiro comum, perfurante,
@@ -6021,7 +6022,7 @@ function resetGame(){
  if(!(coop.enabled&&coop.isHost)) remoteDroneOn=false; /* anfitriao: mantem o que o convidado ja mandou */
  runStartBest=save.best||0; pendingRecord=null; pendingGlobalRecord=null;
  best=save.best||best;
- remote.hp=100; remote.maxHp=100; remote.shield=0; remote.titanShield=(remote.ship==='titan'?35:0); remote.titanInit=(remote.ship==='titan'); remote.titanShieldCdUntil=0; remote.titanShieldFlashUntil=0; remote.titanShieldLastHitAt=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=startY; remote.lastShot=0; remote.weaponLevel=0; remote.invisibleUntil=0; remote.nextCrit=false; remote.tempShield=0; remote.tempShieldUntil=0; remote.hpInit=false; remoteAbilityReadyAt=0;
+ duoShield.hp=duoShield.max; remote.hp=100; remote.maxHp=100; remote.shield=0; remote.titanShield=(remote.ship==='titan'?35:0); remote.titanInit=(remote.ship==='titan'); remote.titanShieldCdUntil=0; remote.titanShieldFlashUntil=0; remote.titanShieldLastHitAt=0; remote.bombs=3; remote.downed=false; remote.x=W/2-70; remote.y=startY; remote.lastShot=0; remote.weaponLevel=0; remote.invisibleUntil=0; remote.nextCrit=false; remote.tempShield=0; remote.tempShieldUntil=0; remote.hpInit=false; remoteAbilityReadyAt=0;
  revive.progress=0; revive.target=null;
  forceField.want=false; forceField.channeling=false; forceField.scale=0; forceField.ripples=[]; forceField.lingerUntil=0; forceField.wasChanneling=false; forceField.remoteOn=false;
  spirals=[]; warpGhosts=[]; vortices=[]; wormholeFx=[]; warpTransit=null; remoteWarpTransit=null;
@@ -6632,6 +6633,7 @@ function damagePlayer(dmg,bypassShield,srcX,srcY,pierce){
     anti-escudo inclusos), sem quebrar combo nem desgastar peca */
  if(forceField.want && coop.enabled){ ffAbsorb(srcX!==undefined?srcX:player.x,srcY!==undefined?srcY:player.y-40); return {hp:0,titan:0,ff:true}; }
  if(performance.now()<player.invUntil) return {hp:0,titan:0};
+ dmg=duoAbsorb(player,dmg,pierce); if(dmg<=0) return {hp:0,titan:0,duo:true};
  var dmgTaken=dmg;
  /* 1) escudo de matéria escura VERMELHO da Titã — entra até contra anti-escudo */
  var red= pierce ? {left:dmg,absorbed:0,why:''} : absorbTitanShield(player,isTitanShip(),dmg,srcX,srcY);
@@ -6668,7 +6670,8 @@ function damageRemote(dmg,bypassShield,srcX,srcY,pierce){
  dmg*=ENEMY_DMG_MUL;
  if(!remote.active || remote.downed) return {hp:0,titan:0};
  if(forceField.want && coop.enabled){ ffAbsorb(srcX!==undefined?srcX:remote.x,srcY!==undefined?srcY:remote.y-40); return {hp:0,titan:0,ff:true}; }
- if(performance.now()<(remote.invUntil||0)) return {hp:0,titan:0}; /* protecao ao reviver, igual a do anfitriao */
+ if(performance.now()<(remote.invUntil||0)) return {hp:0,titan:0};
+ dmg=duoAbsorb(remote,dmg,pierce); if(dmg<=0) return {hp:0,titan:0,duo:true};
  var dmgTakenR=dmg;
  var red= pierce ? {left:dmg,absorbed:0,why:''} : absorbTitanShield(remote,remote.ship==='titan',dmg,srcX,srcY);
  dmg=red.left;
@@ -8230,7 +8233,7 @@ function update(dt,now){
  // Co-op LINK: naves perto = escudo em dupla (regenera escudo NORMAL dos dois)
  if(coop.enabled && coop.isHost && remote.active && !player.downed && !remote.downed){
    var linkD=Math.hypot(player.x-remote.x,player.y-remote.y);
-   if(linkD<150){ player.shield=Math.min(100,player.shield+dt*0.006); remote.shield=Math.min(100,(remote.shield||0)+dt*0.006); }
+   if(linkD<170){ duoShield.hp=Math.min(duoShield.max,duoShield.hp+dt*0.012); player.shield=Math.min(100,player.shield+dt*0.006); remote.shield=Math.min(100,(remote.shield||0)+dt*0.006); }
  }
  if(healBeam>0) healBeam-=dt;
  updateForceField(dt,now); /* campo de forca do resgate: decide/geometria antes das colisoes */
@@ -9678,7 +9681,7 @@ function draw(){
    // com os modulos visiveis de cada melhoria comprada
    drawCompanionDrones();
    // LINK de escudo em dupla + RAIO de cura
-   if(coop.enabled && remote.active && state==='playing'){ var ld2=Math.hypot(player.x-remote.x,player.y-remote.y); if(ld2<150 && !player.downed && !remote.downed){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.55)'; ctx.lineWidth=2; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc((player.x+remote.x)/2,(player.y+remote.y)/2,ld2/2+38,0,7); ctx.strokeStyle='rgba(166,255,0,.28)'; ctx.stroke(); ctx.fillStyle='#a6ff00'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🛡️ ESCUDO EM DUPLA', (player.x+remote.x)/2, Math.min(player.y,remote.y)-62); ctx.restore(); } if(healBeam>0){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.9)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.restore(); } }
+   if(coop.enabled && remote.active && state==='playing'){ var ld2=Math.hypot(player.x-remote.x,player.y-remote.y); if(ld2<170 && !player.downed && !remote.downed){ var mx=(player.x+remote.x)/2,my=(player.y+remote.y)/2,duoR=ld2/2+44,pct=duoShield.hp/duoShield.max,tt=performance.now()/1000,hitAge=performance.now()-duoShield.hitAt; ctx.save(); var grad=ctx.createRadialGradient(mx,my,duoR*0.2,mx,my,duoR); grad.addColorStop(0,'rgba(166,255,0,0.02)'); grad.addColorStop(0.8,'rgba(0,229,255,'+(0.05+0.08*pct)+')'); grad.addColorStop(1,'rgba(166,255,0,'+(0.10+0.16*pct)+')'); ctx.fillStyle=grad; ctx.beginPath(); ctx.arc(mx,my,duoR,0,7); ctx.fill(); ctx.strokeStyle='rgba(166,255,0,'+(0.35+0.45*pct)+')'; ctx.lineWidth=2.5; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(mx,my,duoR,tt*0.7,tt*0.7+Math.PI*1.5); ctx.stroke(); ctx.strokeStyle='rgba(0,229,255,.65)'; ctx.beginPath(); ctx.arc(mx,my,duoR-5,-tt*0.9,-tt*0.9+Math.PI*1.2); ctx.stroke(); ctx.shadowBlur=0; for(var hi2=0;hi2<6;hi2++){ var ha=tt*0.5+hi2*Math.PI/3; ctx.strokeStyle='rgba(166,255,0,.35)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(mx+Math.cos(ha)*duoR*0.82,my+Math.sin(ha)*duoR*0.82,9,0,7); ctx.stroke(); } ctx.strokeStyle='rgba(166,255,0,.5)'; ctx.setLineDash([5,7]); ctx.lineDashOffset=-tt*30; ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.setLineDash([]); if(hitAge<450){ ctx.strokeStyle='rgba(255,255,255,'+(0.9-hitAge/500)+')'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(duoShield.hitX,duoShield.hitY,14+hitAge/9,0,7); ctx.stroke(); } ctx.fillStyle='#a6ff00'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('🛡️ ESCUDO EM DUPLA '+Math.round(pct*100)+'%',mx,my-duoR-8); ctx.restore(); } if(healBeam>0){ ctx.save(); ctx.strokeStyle='rgba(166,255,0,.9)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(player.x,player.y); ctx.lineTo(remote.x,remote.y); ctx.stroke(); ctx.restore(); } }
    /* escudo em dupla (visual): bolha suave cobrindo os dois + energia
       fluindo de uma nave pra outra nos dois sentidos */
    if(coop.enabled && remote.active && state==='playing' && !player.downed && !remote.downed){
@@ -11946,7 +11949,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v52';
+      var APP_VER='v53';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
