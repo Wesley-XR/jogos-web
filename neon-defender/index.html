@@ -1847,6 +1847,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
             <button class="btn btn-pink" id="createRoomBtn">＋ Criar sala</button>
             <input class="coop-code-input" id="joinCodeInput" maxlength="4" placeholder="Código da sala" autocomplete="off" autocapitalize="characters">
             <button class="btn btn-ghost" id="joinRoomBtn">Entrar na sala</button>
+            <button class="btn btn-ghost" id="botRoomBtn" type="button">🤖 Jogar com bot (teste)</button>
           </div>
           <div class="coop-mycode" id="myCodeBox" hidden></div>
           <div class="voice-row">
@@ -8706,6 +8707,13 @@ function update(dt,now){
  /* ===== Co-op: tiro do amigo, revive e sincronizacao (anfitriao manda no jogo) ===== */
  if(coop.enabled && coop.connected && remote.active){
    if(coop.isHost){
+     if(coop.bot && !remote.downed){
+       var btx=player.downed?player.x:Math.max(50,Math.min(W-50,player.x-110+Math.sin(now/900)*55));
+       var bty=player.downed?player.y:Math.max(H*0.45,Math.min(H-90,player.y+Math.cos(now/1100)*35));
+       enemyBullets.forEach(function(b){ if(Math.hypot(b.x-remote.x,b.y-remote.y)<85) btx+=remote.x<b.x?-90:90; });
+       remote.x+=(btx-remote.x)*Math.min(1,dt/260);
+       remote.y+=(bty-remote.y)*Math.min(1,dt/260);
+     }
      // tiro automatico da nave do amigo
      if(!remote.downed && now-remote.lastShot>rate){
        remote.lastShot=now;
@@ -11184,7 +11192,7 @@ function updateCoopBanner(){
   b.innerHTML=html; b.classList.add('show');
 }
 function genRoomCode(){ var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789', s=''; for(var i=0;i<4;i++) s+=abc.charAt(Math.floor(Math.random()*abc.length)); return s; }
-function cleanupPeer(){ try{ if(coop.peer) coop.peer.destroy(); }catch(e){} coop.peer=null; coop.conn=null; coop.connected=false; coop.remoteId=null; }
+function cleanupPeer(){ try{ if(coop.peer) coop.peer.destroy(); }catch(e){} coop.peer=null; coop.conn=null; coop.connected=false; coop.remoteId=null; coop.bot=false; }
 function startCoopGame(){
   openFullscreen();
   ['startOverlay','overOverlay','pauseOverlay'].forEach(function(id){ document.getElementById(id).classList.add('hidden'); });
@@ -11440,6 +11448,12 @@ function toggleVoice(){
   }).catch(function(){ setCoopStatus('Permissão do microfone negada — sem voz, mas o jogo em dupla continua normal.','err'); });
 }
 var crb=document.getElementById('createRoomBtn'); if(crb) crb.onclick=createRoom;
+var botBtn=document.getElementById('botRoomBtn'); if(botBtn) botBtn.onclick=function(){
+  coop.enabled=true; coop.isHost=true; coop.connected=true; coop.bot=true; coop.conn=null;
+  remote.active=true; remote.ship='titan'; remote.downed=false; remote.hp=100; remote.maxHp=100;
+  var st=document.getElementById('coopStatus'); if(st){ st.textContent='🤖 Bot conectado! Escolha a nave e toque em Jogar pra testar a dupla.'; st.className='coop-status ok'; }
+  beep(880,0.1,'sine',0.05);
+};
 var jrb=document.getElementById('joinRoomBtn'); if(jrb) jrb.onclick=joinRoom;
 var jci=document.getElementById('joinCodeInput'); if(jci) jci.addEventListener('input',function(){ jci.value=jci.value.toUpperCase(); });
 if(voiceToggleBtnEl) voiceToggleBtnEl.onclick=toggleVoice;
@@ -11932,7 +11946,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v48';
+      var APP_VER='v49';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
