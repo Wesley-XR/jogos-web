@@ -1636,19 +1636,37 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   var cv=document.getElementById('splashFx'), ctx=cv.getContext('2d'), raf=0, parts=[];
   function sizeFx(){ cv.width=Math.min(720,innerWidth); cv.height=Math.min(1280,innerHeight); }
   sizeFx(); window.addEventListener('resize',sizeFx);
-  for(var i=0;i<70;i++) parts.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.8,s:0.008+Math.random()*0.03,tw:Math.random()*6.28,hue:Math.random()<0.7?'165,248,255':(Math.random()<0.5?'255,45,120':'255,214,10')});
+  for(var i=0;i<150;i++){ var d=Math.random(); parts.push({x:Math.random(),y:Math.random(),r:0.5+d*2.2,s:0.006+d*0.035,tw:Math.random()*6.28,depth:0.3+d*1.4,hue:Math.random()<0.7?'165,248,255':(Math.random()<0.5?'255,45,120':'255,214,10')}); }
   var meteors=[]; function spawnMeteor(){ meteors.push({x:-0.15,y:0.30+Math.random()*0.22,vx:0.55+Math.random()*0.35,vy:0.10+Math.random()*0.08,life:1}); } setInterval(function(){ if(!done&&Math.random()<0.8) spawnMeteor(); },1400); spawnMeteor();
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(t){
     cx+=(tx-cx)*0.05; cy+=(ty-cy)*0.05;
-    if(img) img.style.transform='scale(1.06) translate('+(-cx*14)+'px,'+(-cy*10)+'px)';
-    if(content) content.style.transform='translate('+(cx*8)+'px,'+(cy*6)+'px)';
+    if(img) img.style.transform='scale(1.09) translate('+(-cx*22)+'px,'+(-cy*16)+'px)';
+    if(content) content.style.transform='translate('+(cx*12)+'px,'+(cy*9+Math.sin(t/1600)*4)+'px)';
     ctx.clearRect(0,0,cv.width,cv.height);
     parts.forEach(function(p){
       p.y-=p.s/60; if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
       var a=0.35+0.65*Math.abs(Math.sin(t/700+p.tw));
-      ctx.beginPath(); ctx.arc(p.x*cv.width+cx*20*p.r,p.y*cv.height,p.r,0,7);
+      ctx.beginPath(); ctx.arc(p.x*cv.width+cx*36*p.depth,p.y*cv.height+cy*24*p.depth,p.r,0,7);
       ctx.fillStyle='rgba('+p.hue+','+a+')'; ctx.fill();
+    });
+    /* nebulosas coloridas derivando em camadas */
+    var nebs=[['0,229,255',0.16,0.22,0.55],['255,45,120',0.84,0.30,0.48],['124,58,237',0.50,0.78,0.62],['255,170,0',0.78,0.82,0.40]];
+    nebs.forEach(function(n,i){
+      var nx=(n[1]+Math.sin(t/5200+i*1.7)*0.03)*cv.width+cx*(14+i*10);
+      var ny=(n[2]+Math.cos(t/6100+i*2.1)*0.025)*cv.height+cy*(10+i*7);
+      var nr=n[3]*cv.width*(1+0.06*Math.sin(t/2400+i));
+      var ng=ctx.createRadialGradient(nx,ny,0,nx,ny,nr);
+      ng.addColorStop(0,'rgba('+n[0]+',0.20)'); ng.addColorStop(0.55,'rgba('+n[0]+',0.07)'); ng.addColorStop(1,'rgba('+n[0]+',0)');
+      ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(nx,ny,nr,0,7); ctx.fill();
+    });
+    /* estrelas grandes com cruz de brilho */
+    parts.forEach(function(p){
+      if(p.depth<1.35) return;
+      var sx=p.x*cv.width+cx*36*p.depth, sy=p.y*cv.height+cy*24*p.depth;
+      var tw=0.5+0.5*Math.sin(t/480+p.tw), L=7+9*tw;
+      ctx.strokeStyle='rgba(255,255,255,'+(0.55*tw)+')'; ctx.lineWidth=1.1; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(sx-L,sy); ctx.lineTo(sx+L,sy); ctx.moveTo(sx,sy-L); ctx.lineTo(sx,sy+L); ctx.stroke();
     });
     meteors=meteors.filter(function(m){ return m.life>0&&m.x<1.25; });
     meteors.forEach(function(m){
@@ -11914,7 +11932,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v47';
+      var APP_VER='v48';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
