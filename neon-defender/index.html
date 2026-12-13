@@ -107,6 +107,7 @@ h1 span{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.7)}
 .bs-track{position:relative;flex:1;min-height:70px;width:4px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
 .bs-track.shield{width:4px}
 .bs-track i{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:999px;transform-origin:bottom;transform:scaleY(1)}
+.bs-track.hp::before{content:"";position:absolute;left:-2px;right:-2px;top:34%;height:2px;background:#fff;box-shadow:0 22px 0 #fff;z-index:2;opacity:.9}
 .bs-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),rgba(3,5,18,.55) calc(10% - 1px) 10%)}
 #bossHpFill{background:linear-gradient(0deg,#7f1d1d,#ff2d55 55%,#ff8fb3);box-shadow:0 0 8px rgba(255,45,120,.9)}
 #bossShieldFill{background:linear-gradient(0deg,#0077b6,#00e5ff 55%,#c8fbff);box-shadow:0 0 8px rgba(0,229,255,.9)}
@@ -1665,7 +1666,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
       <span class="bs-ico">👑</span>
       <div class="bs-tracks">
         <div class="bs-col shield"><div class="bs-track shield"><i id="bossShieldFill"></i></div><span class="bs-lbl">🛡️</span></div>
-        <div class="bs-col"><div class="bs-track"><i id="bossHpFill"></i></div><span class="bs-lbl">🩷</span></div>
+        <div class="bs-col"><div class="bs-track hp"><i id="bossHpFill"></i></div><span class="bs-lbl">🩷</span></div>
       </div>
     </div>
     <!-- Botões DENTRO da tela: Míssil canto inferior esquerdo, Dobra
@@ -1748,7 +1749,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="menu-extra-btn" id="statsBtn" type="button" title="Suas estatísticas">📊 Estatísticas</button>
           <button class="menu-extra-btn" id="musicBtn" type="button" title="Ligar ou desligar a música de fundo">🎵 Música <span id="musicState">Ligada</span></button>
         </div>
-        <button class="owner-entry" id="ownerEntryBtn" type="button">🔒 Área do dono</button>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="owner-entry" id="ownerEntryBtn" type="button">🔒 Área do dono</button><button class="owner-entry" id="menuSettingsBtn" type="button">⚙️ Configurações</button><button class="owner-entry" id="dailyRewardBtn" type="button">🎁 Recompensa diária</button></div>
         <p class="tap-hint">Toque em um modo para continuar</p>
       </div>
       <!-- Etapa 2: solo ou duo, ANTES da nave (dica do Wesley) — tocar
@@ -2100,6 +2101,21 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
     </div>
 
     <!-- PAUSE: só aqui aparecem todas as outras informações -->
+    
+    <div class="overlay hidden" id="settingsOverlay">
+      <div class="overlay-box" style="max-width:440px">
+        <h2>⚙️ Configurações</h2>
+        <div class="pause-settings">
+          <h3>🔊 Áudio</h3>
+          <div class="set-row"><label for="musicVolRange2">🎵 Música</label><input type="range" id="musicVolRange2" min="0" max="100" step="5" value="100"><output id="musicVolOut2">100%</output></div>
+          <div class="set-row"><label for="sfxVolRange2">💥 Efeitos</label><input type="range" id="sfxVolRange2" min="0" max="100" step="5" value="100"><output id="sfxVolOut2">100%</output></div>
+          <h3 style="margin-top:12px">🎮 Jogo</h3>
+          <div class="set-row"><button class="btn btn-ghost" id="vibrateBtn2" type="button">📳 Vibração ligada</button><button class="btn btn-ghost" id="fullscreenBtn2" type="button">⛶ Tela cheia</button></div>
+        </div>
+        <button class="btn btn-primary" id="settingsCloseBtn" type="button" style="margin-top:10px">Fechar</button>
+      </div>
+    </div>
+    <button id="updateBanner" type="button" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:300;border:1px solid rgba(0,229,255,.6);border-radius:999px;background:linear-gradient(90deg,#00e5ff,#7c3aed);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:15px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.55);cursor:pointer">🔄 Nova versão disponível — toque pra atualizar</button>
     <div class="overlay hidden" id="pauseOverlay">
       <div class="overlay-box">
         <h2>⏸ Pausado</h2>
@@ -3280,29 +3296,29 @@ var SHIP_COLORS=[
     fantasma, tiros de chama e animacao propria na habilidade.
     Liberada de graca pra testar (applySaveObject garante o desbloqueio);
     ainda NAO e oficial nem foi pro GitHub. */
- {id:'fenix',name:'🔥 Fênix Astral',hex:'#c084fc',cost:0,legendary:true,ship:'interceptor',swatch:'linear-gradient(135deg,#ffd60a,#b388ff)',legendDesc:'Casco de cristal dourado e violeta, anel rúnico girando, rastro fantasma, tiros de chama com impacto lendário e animação própria ao usar a habilidade. <b>Só pra ⚡ Interceptor.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'fenix',name:'🔥 Fênix Astral',hex:'#c084fc',cost:12000,legendary:true,ship:'interceptor',swatch:'linear-gradient(135deg,#ffd60a,#b388ff)',legendDesc:'Casco de cristal dourado e violeta, anel rúnico girando, rastro fantasma, tiros de chama com impacto lendário e animação própria ao usar a habilidade. <b>Só pra ⚡ Interceptor.</b>',unlock:'Skin lendária — 12.000 moedas.'},
  /* SKIN LENDARIA DA TITA EM TESTE (conceito "Singularidade Carmesim"):
     mesmo nivel de tratamento da Fenix Astral, tema proprio — placas
     de obsidiana flutuando, nucleo gravitacional, anel de acrecao
     vermelho/laranja, rastro de poeira estelar em espiral, tiros de
     nucleo denso e animacao propria no Pulso Gravitacional. So visual. */
- {id:'singularidade',name:'🕳️ Singularidade Carmesim',hex:'#dc2626',cost:0,legendary:true,ship:'titan',swatch:'linear-gradient(135deg,#450a0a,#dc2626 55%,#f97316)',legendDesc:'Placas de obsidiana flutuando ao redor de um núcleo gravitacional, anel de acreção vermelho e laranja girando, rastro de poeira estelar em espiral, tiros de núcleo denso com marca de acreção e animação própria ao usar a habilidade. <b>Só pra 🛡️ Titã.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'singularidade',name:'🕳️ Singularidade Carmesim',hex:'#dc2626',cost:12000,legendary:true,ship:'titan',swatch:'linear-gradient(135deg,#450a0a,#dc2626 55%,#f97316)',legendDesc:'Placas de obsidiana flutuando ao redor de um núcleo gravitacional, anel de acreção vermelho e laranja girando, rastro de poeira estelar em espiral, tiros de núcleo denso com marca de acreção e animação própria ao usar a habilidade. <b>Só pra 🛡️ Titã.</b>',unlock:'Skin lendária — 12.000 moedas.'},
  /* SKIN LENDARIA DA ECLIPSE EM TESTE (conceito "Olho do Eclipse"):
     casco preto fosco com asas de lua crescente prateadas, disco de
     eclipse com coroa brilhante e olho dourado que pisca no centro,
     rastro de sombra com cinza lunar, tiros de mini eclipse e
     animacao propria no Eclipse Total. So visual. */
- {id:'olhoeclipse',name:'👁️ Olho do Eclipse',hex:'#e5e7eb',cost:0,legendary:true,ship:'eclipse',swatch:'linear-gradient(135deg,#030712,#9ca3af 55%,#facc15)',legendDesc:'Casco preto fosco com asas de lua crescente prateadas, disco de eclipse com coroa brilhante e olho dourado que pisca, rastro de sombra com cinza lunar, tiros de mini eclipse com marca de sombra e animação própria ao usar a habilidade. <b>Só pra 🌑 Eclipse.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'olhoeclipse',name:'👁️ Olho do Eclipse',hex:'#e5e7eb',cost:12000,legendary:true,ship:'eclipse',swatch:'linear-gradient(135deg,#030712,#9ca3af 55%,#facc15)',legendDesc:'Casco preto fosco com asas de lua crescente prateadas, disco de eclipse com coroa brilhante e olho dourado que pisca, rastro de sombra com cinza lunar, tiros de mini eclipse com marca de sombra e animação própria ao usar a habilidade. <b>Só pra 🌑 Eclipse.</b>',unlock:'Skin lendária — 12.000 moedas.'},
  /* SKIN LENDARIA DA VESPA EM TESTE (conceito "Ferrao Real"):
     vespa rainha mecanica de quitina preta e ouro, coroa, olhos
     compostos verde-lima, quatro asas translucidas batendo rapido,
     rastro de favos hexagonais, tiros-ferrao e animacao propria
     no Enxame. So visual. */
- {id:'ferraoreal',name:'🐝 Ferrão Real',hex:'#facc15',cost:0,legendary:true,ship:'vespa',swatch:'linear-gradient(135deg,#111827,#facc15 55%,#a6ff00)',legendDesc:'Vespa rainha de quitina preta e ouro com coroa, olhos compostos verde-lima, quatro asas translúcidas batendo rápido, rastro de favos hexagonais dourados, tiros-ferrão com marca de favo rachando e animação própria ao usar a habilidade. <b>Só pra 🐝 Vespa.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
- {id:'ecoespectral',name:'👻 Eco Espectral',hex:'#a78bfa',cost:0,legendary:true,ship:'phantom',swatch:'linear-gradient(135deg,#1e1b4b,#a78bfa 55%,#22d3ee)',legendDesc:'Casco translúcido de vidro fumê com placas flutuando desconectadas, eco fantasma atrasado do movimento, núcleo espectral turquesa, rastro de névoa violeta, tiros-lâmina espectrais com marca de eco e animação própria ao usar a habilidade. <b>Só pra 👻 Phantom.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
- {id:'coroasupernova',name:'🌟 Coroa de Supernova',hex:'#fbbf24',cost:0,legendary:true,ship:'nova',swatch:'linear-gradient(135deg,#fff7ed,#fbbf24 55%,#f97316)',legendDesc:'Casco branco cerâmico com detalhes dourados, mini estrela pulsante cercada por pétalas de coroa solar, erupções de plasma nas juntas, rastro de faíscas solares, tiros de mini sol com marca de coroa e animação própria ao usar a habilidade. <b>Só pra 🌟 Nova.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
- {id:'tecelaboreal',name:'🌅 Tecelã Boreal',hex:'#34d399',cost:0,legendary:true,ship:'aurora',swatch:'linear-gradient(135deg,#ecfdf5,#34d399 45%,#22d3ee 75%,#f472b6)',legendDesc:'Casco perolado iridescente com asas-véu curvas, fitas de aurora boreal verde-ciano-rosa fluindo das asas, cristais de gelo nas pontas, rastro de fitas de luz, tiros-pétala com marca de aurora e animação própria ao usar a habilidade. <b>Só pra 🌅 Aurora.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
- {id:'seloestrelas',name:'🕊️ Selo das Estrelas',hex:'#93c5fd',cost:0,legendary:true,ship:'mensageira',swatch:'linear-gradient(135deg,#fffbeb,#f59e0b 45%,#60a5fa 80%)',legendDesc:'Casco marfim com linhas douradas, asas curvas de ave com penas de luz, anéis de transmissão Veyra girando com glifos, núcleo azul-celeste em forma de selo, rastro de constelações, tiros-cometa selados com marca de selo e animação própria ao usar a habilidade. <b>Só pra 🕊️ Mensageira.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
+ {id:'ferraoreal',name:'🐝 Ferrão Real',hex:'#facc15',cost:12000,legendary:true,ship:'vespa',swatch:'linear-gradient(135deg,#111827,#facc15 55%,#a6ff00)',legendDesc:'Vespa rainha de quitina preta e ouro com coroa, olhos compostos verde-lima, quatro asas translúcidas batendo rápido, rastro de favos hexagonais dourados, tiros-ferrão com marca de favo rachando e animação própria ao usar a habilidade. <b>Só pra 🐝 Vespa.</b>',unlock:'Skin lendária — 12.000 moedas.'},
+ {id:'ecoespectral',name:'👻 Eco Espectral',hex:'#a78bfa',cost:12000,legendary:true,ship:'phantom',swatch:'linear-gradient(135deg,#1e1b4b,#a78bfa 55%,#22d3ee)',legendDesc:'Casco translúcido de vidro fumê com placas flutuando desconectadas, eco fantasma atrasado do movimento, núcleo espectral turquesa, rastro de névoa violeta, tiros-lâmina espectrais com marca de eco e animação própria ao usar a habilidade. <b>Só pra 👻 Phantom.</b>',unlock:'Skin lendária — 12.000 moedas.'},
+ {id:'coroasupernova',name:'🌟 Coroa de Supernova',hex:'#fbbf24',cost:12000,legendary:true,ship:'nova',swatch:'linear-gradient(135deg,#fff7ed,#fbbf24 55%,#f97316)',legendDesc:'Casco branco cerâmico com detalhes dourados, mini estrela pulsante cercada por pétalas de coroa solar, erupções de plasma nas juntas, rastro de faíscas solares, tiros de mini sol com marca de coroa e animação própria ao usar a habilidade. <b>Só pra 🌟 Nova.</b>',unlock:'Skin lendária — 12.000 moedas.'},
+ {id:'tecelaboreal',name:'🌅 Tecelã Boreal',hex:'#34d399',cost:12000,legendary:true,ship:'aurora',swatch:'linear-gradient(135deg,#ecfdf5,#34d399 45%,#22d3ee 75%,#f472b6)',legendDesc:'Casco perolado iridescente com asas-véu curvas, fitas de aurora boreal verde-ciano-rosa fluindo das asas, cristais de gelo nas pontas, rastro de fitas de luz, tiros-pétala com marca de aurora e animação própria ao usar a habilidade. <b>Só pra 🌅 Aurora.</b>',unlock:'Skin lendária — 12.000 moedas.'},
+ {id:'seloestrelas',name:'🕊️ Selo das Estrelas',hex:'#93c5fd',cost:12000,legendary:true,ship:'mensageira',swatch:'linear-gradient(135deg,#fffbeb,#f59e0b 45%,#60a5fa 80%)',legendDesc:'Casco marfim com linhas douradas, asas curvas de ave com penas de luz, anéis de transmissão Veyra girando com glifos, núcleo azul-celeste em forma de selo, rastro de constelações, tiros-cometa selados com marca de selo e animação própria ao usar a habilidade. <b>Só pra 🕊️ Mensageira.</b>',unlock:'Skin lendária — 12.000 moedas.'}
 ];
 /* Skin lendaria pertence a UMA nave (campo ship): vale so nela. */
 function legendarySkinShip(colorId){ for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===colorId&&SHIP_COLORS[i].legendary) return SHIP_COLORS[i].ship||null; return null; }
@@ -3398,7 +3414,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal','ecoespectral','coroasupernova','tecelaboreal','seloestrelas'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,musicVol:100,sfxVol:100,vibrateOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,musicVol:100,sfxVol:100,vibrateOn:true,dailyReward:{last:'',streak:0},achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3417,14 +3433,6 @@ function applySaveObject(p){
  if(save.unlockedShips.indexOf(save.ship)<0) save.ship='interceptor';
  save.unlockedColors=Array.isArray(p.unlockedColors)?p.unlockedColors.filter(function(id){ return colorIds.indexOf(id)>=0; }):['cyan'];
  if(save.unlockedColors.indexOf('cyan')<0) save.unlockedColors.unshift('cyan');
- if(save.unlockedColors.indexOf('fenix')<0) save.unlockedColors.push('fenix'); /* TESTE: skin lendaria Fenix Astral liberada pra experimentar */
- if(save.unlockedColors.indexOf('singularidade')<0) save.unlockedColors.push('singularidade'); /* TESTE: skin lendaria Singularidade Carmesim (Tita) liberada pra experimentar */
- if(save.unlockedColors.indexOf('olhoeclipse')<0) save.unlockedColors.push('olhoeclipse'); /* TESTE: skin lendaria Olho do Eclipse liberada pra experimentar */
- if(save.unlockedColors.indexOf('ferraoreal')<0) save.unlockedColors.push('ferraoreal'); /* TESTE: skin lendaria Ferrao Real (Vespa) liberada pra experimentar */
- if(save.unlockedColors.indexOf('ecoespectral')<0) save.unlockedColors.push('ecoespectral'); /* TESTE: skin lendaria 👻 Eco Espectral liberada pra experimentar */
- if(save.unlockedColors.indexOf('coroasupernova')<0) save.unlockedColors.push('coroasupernova'); /* TESTE: skin lendaria 🌟 Coroa de Supernova liberada pra experimentar */
- if(save.unlockedColors.indexOf('tecelaboreal')<0) save.unlockedColors.push('tecelaboreal'); /* TESTE: skin lendaria 🌅 Tecelã Boreal liberada pra experimentar */
- if(save.unlockedColors.indexOf('seloestrelas')<0) save.unlockedColors.push('seloestrelas'); /* TESTE: skin lendaria 🕊️ Selo das Estrelas liberada pra experimentar */
  if(save.unlockedColors.indexOf(save.color)<0) save.color='cyan';
  /* COR INDIVIDUAL POR NAVE (pedido do Wesley): save.shipColors[nave]
     guarda a cor de cada nave; trocar a cor de uma nao muda as outras.
@@ -3457,7 +3465,7 @@ function applySaveObject(p){
     nada do progresso antigo se perde; tudo vai junto no backup .TXT) */
  save.campaign={wave:(p.campaign&&typeof p.campaign==='object')?Math.min(CAMPAIGN_WAVES,Math.max(0,parseInt(p.campaign.wave,10)||0)):0}; /* fase salva pra continuar a campanha */
  save.tutorialDone=!!p.tutorialDone;
- save.musicOn=p.musicOn!==false; save.musicVol=(typeof p.musicVol==='number')?Math.max(0,Math.min(100,p.musicVol)):100; save.sfxVol=(typeof p.sfxVol==='number')?Math.max(0,Math.min(100,p.sfxVol)):100; save.vibrateOn=p.vibrateOn!==false; /* musica ligada por padrao; so desliga se o jogador desligou */
+ save.musicOn=p.musicOn!==false; save.musicVol=(typeof p.musicVol==='number')?Math.max(0,Math.min(100,p.musicVol)):100; save.sfxVol=(typeof p.sfxVol==='number')?Math.max(0,Math.min(100,p.sfxVol)):100; save.vibrateOn=p.vibrateOn!==false; if(p.dailyReward&&typeof p.dailyReward==='object') save.dailyReward={last:String(p.dailyReward.last||''),streak:Math.max(0,Math.min(30,+p.dailyReward.streak||0))}; /* musica ligada por padrao; so desliga se o jogador desligou */
  save.achievements={};
  if(p.achievements&&typeof p.achievements==='object'&&!Array.isArray(p.achievements)){ Object.keys(p.achievements).slice(0,40).forEach(function(k){ if(/^[a-z0-9_]{1,30}$/.test(k)) save.achievements[k]=(typeof p.achievements[k]==='string')?p.achievements[k].slice(0,10):true; }); }
  save.stats={kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0};
@@ -4711,7 +4719,7 @@ function drawLegendaryShip(c,now,invFlash){
    var ox=Math.cos(oa)*48, oy=Math.sin(oa)*40-4+Math.sin(now/420+oi*2)*3;
    c.save(); c.translate(ox,oy); c.rotate(oa+Math.PI/2);
    c.fillStyle=oi%2?'rgba(255,214,10,.92)':'rgba(216,180,254,.92)';
-   c.shadowColor=oi%2?'#ffd60a':'#c084fc'; c.shadowBlur=8;
+   c.shadowColor=oi%2?'#ffd60a':'#c084fc'; c.shadowBlur=0;
    c.beginPath(); c.moveTo(0,-6.5); c.lineTo(3,0); c.lineTo(0,6.5); c.lineTo(-3,0); c.closePath(); c.fill();
    c.restore(); }
  if(invFlash){ c.save(); c.globalAlpha=0.72; c.fillStyle='#ffffff';
@@ -4891,7 +4899,7 @@ function drawSingularidadeShip(c,now,invFlash){
  for(var oi=0;oi<4;oi++){ var oa=-now/1100+oi*1.571;
   var ox=Math.cos(oa)*57, oy=Math.sin(oa)*45+2+Math.sin(now/460+oi*2)*2.5;
   c.save(); c.translate(ox,oy); c.rotate(oa+now/700);
-  c.fillStyle='#160a0e'; c.shadowColor='#dc2626'; c.shadowBlur=7;
+  c.fillStyle='#160a0e'; c.shadowColor='#dc2626'; c.shadowBlur=0;
   c.beginPath(); c.moveTo(0,-6); c.lineTo(3.6,1); c.lineTo(0,6.5); c.lineTo(-3.6,1); c.closePath(); c.fill();
   c.shadowBlur=0; c.strokeStyle='rgba(248,113,113,.85)'; c.lineWidth=1.1; c.stroke();
   c.restore(); }
@@ -4939,7 +4947,7 @@ function drawOlhoEclipseShip(c,now,invFlash){
   c.save(); c.scale(sg,1); c.translate(7,2); c.rotate(-flare*0.14+Math.sin(now/820+sg)*0.02);
   var wg=c.createLinearGradient(0,-34,52,30);
   wg.addColorStop(0,'#111827'); wg.addColorStop(0.55,'#030712'); wg.addColorStop(1,'#1f2937');
-  c.fillStyle=wg; c.shadowColor='#e5e7eb'; c.shadowBlur=8+14*flare;
+  c.fillStyle=wg; c.shadowColor='#e5e7eb'; c.shadowBlur=0+14*flare;
   /* crescente: arco externo grande menos arco interno (evenodd) */
   c.beginPath();
   c.arc(14,0,40,-1.25,1.45,false);
@@ -5018,7 +5026,7 @@ function drawOlhoEclipseShip(c,now,invFlash){
  for(var oi=0;oi<3;oi++){ var oa=now/1500+oi*2.094;
   var ox=Math.cos(oa)*50, oy=Math.sin(oa)*42+Math.sin(now/520+oi*2)*2.5;
   c.save(); c.translate(ox,oy); c.rotate(oa);
-  c.fillStyle='rgba(203,213,225,.9)'; c.shadowColor='#e5e7eb'; c.shadowBlur=6;
+  c.fillStyle='rgba(203,213,225,.9)'; c.shadowColor='#e5e7eb'; c.shadowBlur=0;
   c.beginPath(); c.moveTo(0,-4.5); c.lineTo(2.4,0); c.lineTo(0,4.5); c.lineTo(-2.4,0); c.closePath(); c.fill();
   c.restore(); }
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
@@ -5048,7 +5056,7 @@ function drawFerraoRealShip(c,now,invFlash){
   var fx2=Math.cos(fa)*fr, fy2=Math.sin(fa)*fr*0.82+Math.sin(now/480+fi)*3;
   c.save(); c.translate(fx2,fy2); c.rotate(fa+now/2600);
   c.globalAlpha=0.4+0.4*pulse+0.3*flare; c.strokeStyle=fi%2?'#facc15':'#a6ff00';
-  c.lineWidth=1.6; c.shadowColor='#facc15'; c.shadowBlur=7;
+  c.lineWidth=1.6; c.shadowColor='#facc15'; c.shadowBlur=0;
   var fs=6+flare*3+(fi%2)*2;
   c.beginPath();
   for(var fh=0;fh<6;fh++){ var fha=fh*Math.PI/3; if(fh===0) c.moveTo(Math.cos(fha)*fs,Math.sin(fha)*fs); else c.lineTo(Math.cos(fha)*fs,Math.sin(fha)*fs); }
@@ -5063,7 +5071,7 @@ function drawFerraoRealShip(c,now,invFlash){
    wgrad.addColorStop(0.5,'rgba(186,230,253,.34)');
    wgrad.addColorStop(1,'rgba(196,181,253,.16)');
    c.fillStyle=wgrad; c.strokeStyle='rgba(250,204,21,.85)'; c.lineWidth=1.4;
-   c.shadowColor='#facc15'; c.shadowBlur=6+10*flare;
+   c.shadowColor='#facc15'; c.shadowBlur=0+10*flare;
    c.beginPath();
    c.moveTo(0,0);
    c.quadraticCurveTo(wg2[2]*0.55,-wg2[3],wg2[2],-wg2[3]*0.25);
@@ -5139,7 +5147,7 @@ function drawFerraoRealShip(c,now,invFlash){
  /* CABECA com olhos compostos verde-lima e antenas */
  var hg2=c.createLinearGradient(0,-46,0,-20);
  hg2.addColorStop(0,'#1f2937'); hg2.addColorStop(1,'#030712');
- c.fillStyle=hg2; c.shadowColor='#a6ff00'; c.shadowBlur=8+12*flare;
+ c.fillStyle=hg2; c.shadowColor='#a6ff00'; c.shadowBlur=0+12*flare;
  c.beginPath(); c.ellipse(0,-33,13.5,12,0,0,7); c.fill(); c.shadowBlur=0;
  c.strokeStyle='rgba(250,204,21,.9)'; c.lineWidth=1.7; c.stroke();
  [-1,1].forEach(function(sg){
@@ -5147,7 +5155,7 @@ function drawFerraoRealShip(c,now,invFlash){
   c.strokeStyle='#854d0e'; c.lineWidth=2.4; c.lineCap='round';
   c.beginPath(); c.moveTo(sg*5,-43);
   c.quadraticCurveTo(sg*17,-56,sg*27,-52+Math.sin(now/380+sg*2)*2.5); c.stroke();
-  c.fillStyle='#a6ff00'; c.shadowColor='#a6ff00'; c.shadowBlur=8;
+  c.fillStyle='#a6ff00'; c.shadowColor='#a6ff00'; c.shadowBlur=0;
   c.beginPath(); c.arc(sg*27,-52+Math.sin(now/380+sg*2)*2.5,2.4,0,7); c.fill(); c.shadowBlur=0;
   /* olho composto: elipse lima com favinhos dentro */
   var eg2=c.createRadialGradient(sg*6-2,-38,1,sg*6,-34,9);
@@ -5183,7 +5191,7 @@ function drawFerraoRealShip(c,now,invFlash){
   c.fillStyle='rgba(224,242,254,.8)';
   c.save(); c.rotate(-0.7-vflap*0.3); c.beginPath(); c.ellipse(-5,-2,5.5,2.2,-0.5,0,7); c.fill(); c.restore();
   c.save(); c.rotate(0.7+vflap*0.3); c.beginPath(); c.ellipse(5,-2,5.5,2.2,0.5,0,7); c.fill(); c.restore();
-  c.fillStyle='#facc15'; c.shadowColor='#facc15'; c.shadowBlur=6;
+  c.fillStyle='#facc15'; c.shadowColor='#facc15'; c.shadowBlur=0;
   c.beginPath(); c.ellipse(0,0,3.8,6,0,0,7); c.fill(); c.shadowBlur=0;
   c.fillStyle='#111827'; c.fillRect(-3.4,-1,6.8,1.8); c.fillRect(-3,2.4,6,1.6);
   c.fillStyle='#a6ff00'; c.beginPath(); c.arc(0,-5,2.2,0,7); c.fill();
@@ -5230,7 +5238,7 @@ function drawEcoEspectralShip(c,now,invFlash){
   var pg=c.createLinearGradient(px-pl[2],py,px+pl[2],py+pl[3]);
   pg.addColorStop(0,'rgba(237,233,254,.92)'); pg.addColorStop(0.5,'rgba(167,139,250,.72)'); pg.addColorStop(1,'rgba(30,27,75,.9)');
   c.fillStyle=pg; c.strokeStyle='rgba(224,231,255,.95)'; c.lineWidth=1.4;
-  c.shadowColor='#a78bfa'; c.shadowBlur=7+10*flare;
+  c.shadowColor='#a78bfa'; c.shadowBlur=0+10*flare;
   c.beginPath();
   c.moveTo(px,py); c.lineTo(px+pl[2],py+pl[3]*0.45); c.lineTo(px,py+pl[3]); c.lineTo(px-pl[2],py+pl[3]*0.45);
   c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
@@ -5251,7 +5259,7 @@ function drawEcoEspectralShip(c,now,invFlash){
   var rx=Math.cos(ra)*44, ry=Math.sin(ra)*38-2+Math.sin(now/500+ri*2)*3;
   c.save(); c.translate(rx,ry); c.rotate(ra);
   c.globalAlpha=0.55+0.4*pulse; c.strokeStyle=ri%2?'#22d3ee':'#c4b5fd'; c.lineWidth=1.6;
-  c.shadowColor='#a78bfa'; c.shadowBlur=7;
+  c.shadowColor='#a78bfa'; c.shadowBlur=0;
   c.beginPath(); c.moveTo(0,-6); c.lineTo(4.5,0); c.lineTo(0,6); c.lineTo(-4.5,0); c.closePath(); c.stroke();
   c.beginPath(); c.moveTo(0,-6); c.lineTo(0,6); c.stroke(); c.restore(); }
  c.restore();
@@ -5318,7 +5326,7 @@ function drawCoroaSupernovaShip(c,now,invFlash){
   var pg=c.createLinearGradient(starR,0,starR+17+flare*8,0);
   pg.addColorStop(0,'#fde68a'); pg.addColorStop(0.6,'#f59e0b'); pg.addColorStop(1,'rgba(249,115,22,.25)');
   c.fillStyle=pg; c.strokeStyle='rgba(217,119,6,.9)'; c.lineWidth=1.3;
-  c.shadowColor='#fbbf24'; c.shadowBlur=8+12*flare;
+  c.shadowColor='#fbbf24'; c.shadowBlur=0+12*flare;
   c.beginPath(); c.moveTo(starR-2,0);
   c.quadraticCurveTo(starR+9,-6.5,starR+17+flare*8,0);
   c.quadraticCurveTo(starR+9,6.5,starR-2,0); c.closePath(); c.fill(); c.stroke();
@@ -5337,7 +5345,7 @@ function drawCoroaSupernovaShip(c,now,invFlash){
  for(var oi=0;oi<4;oi++){ var oa=-now/1250+oi*1.571;
   var ox=Math.cos(oa)*48, oy=Math.sin(oa)*40+Math.sin(now/460+oi*2)*2.5;
   c.save(); c.translate(ox,oy); c.rotate(oa);
-  c.fillStyle=oi%2?'#f97316':'#fde68a'; c.shadowColor='#fbbf24'; c.shadowBlur=8;
+  c.fillStyle=oi%2?'#f97316':'#fde68a'; c.shadowColor='#fbbf24'; c.shadowBlur=0;
   c.beginPath(); c.moveTo(0,-5); c.lineTo(2.2,0); c.lineTo(0,5); c.lineTo(-2.2,0); c.closePath(); c.fill();
   c.restore(); }
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
@@ -5406,7 +5414,7 @@ function drawTecelaBorealShip(c,now,invFlash){
  for(var pi=0;pi<6;pi++){ var pa=now/3000+pi*Math.PI/3;
   c.save(); c.translate(0,-3); c.rotate(pa);
   c.fillStyle='rgba(110,231,183,.75)'; c.strokeStyle='rgba(236,253,245,.9)'; c.lineWidth=1.1;
-  c.shadowColor='#34d399'; c.shadowBlur=7+10*flare;
+  c.shadowColor='#34d399'; c.shadowBlur=0+10*flare;
   c.beginPath(); c.moveTo(9,0); c.quadraticCurveTo(16,-5,22+flare*6,0);
   c.quadraticCurveTo(16,5,9,0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
  c.save(); c.globalCompositeOperation='lighter';
@@ -5422,7 +5430,7 @@ function drawTecelaBorealShip(c,now,invFlash){
   var ox=Math.cos(oa)*47, oy=Math.sin(oa)*39+Math.sin(now/520+oi*2)*3;
   c.save(); c.translate(ox,oy); c.rotate(oa+Math.PI/2);
   c.fillStyle=['#6ee7b7','#67e8f9','#f9a8d4','#a7f3d0'][oi];
-  c.shadowColor='#34d399'; c.shadowBlur=8; c.globalAlpha=0.85;
+  c.shadowColor='#34d399'; c.shadowBlur=0; c.globalAlpha=0.85;
   c.beginPath(); c.moveTo(0,-6); c.quadraticCurveTo(4.4,0,0,6);
   c.quadraticCurveTo(-4.4,0,0,-6); c.closePath(); c.fill(); c.restore(); }
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
@@ -5447,7 +5455,7 @@ function drawSeloEstrelasShip(c,now,invFlash){
  stars.forEach(function(st,idx){ if(idx===0) c.moveTo(st[0],st[1]); else c.lineTo(st[0],st[1]); });
  c.closePath(); c.stroke();
  stars.forEach(function(st,idx){
-  c.fillStyle=idx%2?'#bfdbfe':'#fde68a'; c.shadowColor='#60a5fa'; c.shadowBlur=8;
+  c.fillStyle=idx%2?'#bfdbfe':'#fde68a'; c.shadowColor='#60a5fa'; c.shadowBlur=0;
   c.beginPath(); c.arc(st[0],st[1],idx%3===0?2.6:1.8,0,7); c.fill(); });
  c.restore();
  /* asas curvas de ave com penas de luz */
@@ -5457,7 +5465,7 @@ function drawSeloEstrelasShip(c,now,invFlash){
    var fg=c.createLinearGradient(4,-20+fi*9,56-fi*5,26);
    fg.addColorStop(0,'rgba(255,251,235,.97)'); fg.addColorStop(0.55,'rgba(254,243,199,.88)'); fg.addColorStop(1,'rgba(147,197,253,.6)');
    c.fillStyle=fg; c.strokeStyle='rgba(217,119,6,.85)'; c.lineWidth=1.4;
-   c.shadowColor='#f59e0b'; c.shadowBlur=7+12*flare;
+   c.shadowColor='#f59e0b'; c.shadowBlur=0+12*flare;
    c.beginPath(); c.moveTo(5,-24+fi*10);
    c.quadraticCurveTo(32-fi*3,-22+fi*11,56-fi*6,8+fi*7);
    c.quadraticCurveTo(34-fi*3,10+fi*8,14,6+fi*7);
@@ -5488,7 +5496,7 @@ function drawSeloEstrelasShip(c,now,invFlash){
   c.save(); c.translate(0,-3); c.rotate((ri?-1:1)*now/(ri?2600:1900));
   c.strokeStyle=ri?'rgba(96,165,250,.85)':'rgba(245,158,11,.9)';
   c.lineWidth=ri?1.6:2.2; c.setLineDash(ri?[4,9]:[13,8]);
-  c.shadowColor=ri?'#60a5fa':'#f59e0b'; c.shadowBlur=8+12*flare;
+  c.shadowColor=ri?'#60a5fa':'#f59e0b'; c.shadowBlur=0+12*flare;
   c.beginPath(); c.ellipse(0,0,rr+flare*7,(rr+flare*7)*0.72,ri?0.5:-0.35,0,7); c.stroke();
   c.setLineDash([]); c.shadowBlur=0;
   for(var gi=0;gi<6;gi++){ var ga=gi*Math.PI/3;
@@ -5510,7 +5518,7 @@ function drawSeloEstrelasShip(c,now,invFlash){
  c.strokeStyle='rgba(255,251,235,.95)'; c.lineWidth=1.4;
  c.beginPath(); c.arc(0,-3,9,0,7); c.stroke();
  /* estrela do selo */
- c.fillStyle='#fffbeb'; c.shadowColor='#f59e0b'; c.shadowBlur=8;
+ c.fillStyle='#fffbeb'; c.shadowColor='#f59e0b'; c.shadowBlur=0;
  c.beginPath();
  for(var spi=0;spi<10;spi++){ var spa=-Math.PI/2+spi*Math.PI/5, spr=spi%2?3.2:7.2;
   var spx=Math.cos(spa)*spr, spy=-3+Math.sin(spa)*spr;
@@ -5563,7 +5571,7 @@ function drawWeaponPiece(p){
  }
  ctx.restore();
  ctx.save(); ctx.font='800 11px Rajdhani, sans-serif'; ctx.textAlign='center';
- ctx.shadowColor='rgba(0,0,0,.95)'; ctx.shadowBlur=4; ctx.fillStyle='#ffffff';
+ ctx.shadowColor='rgba(0,0,0,.95)'; ctx.shadowBlur=0; ctx.fillStyle='#ffffff';
  ctx.fillText('🧲 ARMA Nv.'+lvl,p.x,p.y+35); ctx.restore();
 }
 /* ===== NOVOS UPGRADES: DANO CRITICO e REFLETIR PROJETIL =====
@@ -5723,7 +5731,7 @@ function drawUpgradeDrop(p){
  ctx.font='17px sans-serif'; ctx.textAlign='center'; ctx.fillText(u.icon,0,6);
  ctx.restore();
  ctx.save(); ctx.font='800 11px Rajdhani, sans-serif'; ctx.textAlign='center';
- ctx.shadowColor='rgba(0,0,0,.95)'; ctx.shadowBlur=4; ctx.fillStyle='#ffffff';
+ ctx.shadowColor='rgba(0,0,0,.95)'; ctx.shadowBlur=0; ctx.fillStyle='#ffffff';
  ctx.fillText(u.name,p.x,p.y+36); ctx.restore();
 }
 
@@ -6147,7 +6155,7 @@ function drawForceField(){
    ctx.restore();
  }
  ctx.globalAlpha=ff.scale; ctx.fillStyle='#d9ffb0'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center';
- ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=5;
+ ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=0;
  ctx.fillText('🛡️ CAMPO DE FORÇA — DANO ABSORVIDO',ff.cx,ff.cy-R-12);
  ctx.shadowBlur=0;
  ctx.restore();
@@ -7624,7 +7632,7 @@ function drawAbilityWasps(){
    ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(-1.8,-9,1.2,0,7); ctx.arc(1.8,-9,1.2,0,7); ctx.fill();
    ctx.strokeStyle='#fef9c3'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(0,16); ctx.stroke();
    if(ferraoRealOn()){ /* vespinhas da rainha: coroinha dourada + olho lima */
-     ctx.fillStyle='#facc15'; ctx.shadowColor='#facc15'; ctx.shadowBlur=6;
+     ctx.fillStyle='#facc15'; ctx.shadowColor='#facc15'; ctx.shadowBlur=0;
      ctx.beginPath(); ctx.moveTo(-4,-11); ctx.lineTo(-4,-15); ctx.lineTo(-1.8,-12.4); ctx.lineTo(0,-16.4); ctx.lineTo(1.8,-12.4); ctx.lineTo(4,-15); ctx.lineTo(4,-11); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
      ctx.fillStyle='#a6ff00'; ctx.beginPath(); ctx.arc(-1.8,-9,1.35,0,7); ctx.arc(1.8,-9,1.35,0,7); ctx.fill(); }
    ctx.restore();
@@ -8837,7 +8845,7 @@ function draw(){
    ctx.restore(); }
  // powerups
  powerups.forEach(function(p){ if(p.kind==='weapon'){ drawWeaponPiece(p); return; } if(isUpgradeKind(p.kind)){ drawUpgradeDrop(p); return; } var em=p.kind==='heart'?'❤️':p.kind==='shield'?'🛡️':p.kind==='rapid'?'⭐':p.kind==='laser'?'🔆':p.kind==='triple'?'🔱':p.kind==='coin'?'🪙':'🚀'; /* brilho bem mais forte: dois halos somados (lighter) pulsando na cor do item */ var pc={heart:'#ff6b81',shield:'#00e5ff',rapid:'#ffd60a',laser:'#ff9f1a',triple:'#7dd3fc',coin:'#ffd60a',bomb:'#ffb703'}[p.kind]||'#ffffff'; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.30+0.12*Math.sin(p.t/150); ctx.drawImage(glowSprite(pc),p.x-58,p.y-58,116,116); ctx.globalAlpha=0.55+0.2*Math.sin(p.t/150); ctx.drawImage(glowSprite(pc),p.x-34,p.y-34,68,68); ctx.restore(); var bobY=Math.sin(p.t/260)*3.2;
-   ctx.save(); ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=5; ctx.shadowOffsetY=2;
+   ctx.save(); ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=0; ctx.shadowOffsetY=2;
    ctx.font=(22+Math.sin(p.t/200)*1.6)+'px sans-serif'; ctx.textAlign='center'; ctx.fillText(em,p.x,p.y+7+bobY); ctx.restore();
    /* anel de coleta girando em segmentos + anel externo na cor do item */
    ctx.save(); ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=1.8; ctx.lineCap='round';
@@ -9269,7 +9277,7 @@ function draw(){
      ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
      ctx.fillStyle='#111827';
      ctx.fillRect(-3.4,-1,6.8,2.2); ctx.fillRect(-3,3.4,6,2);
-     ctx.fillStyle='#a6ff00'; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=8;
+     ctx.fillStyle='#a6ff00'; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=0;
      ctx.beginPath(); ctx.moveTo(-1.8,-8); ctx.lineTo(0,-15.5); ctx.lineTo(1.8,-8); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
      ctx.restore(); ctx.globalAlpha=1; return;
    }
@@ -9376,7 +9384,7 @@ function draw(){
 
      ctx.save(); ctx.rotate(fNow2/800);
      ctx.strokeStyle='rgba(245,158,11,.95)'; ctx.lineWidth=2; ctx.setLineDash([7,5]);
-     ctx.shadowColor='#f59e0b'; ctx.shadowBlur=8;
+     ctx.shadowColor='#f59e0b'; ctx.shadowBlur=0;
      ctx.beginPath(); ctx.arc(0,0,10.5,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
      ctx.restore();
      var bgd=ctx.createRadialGradient(-2,-4,1,0,0,9);
@@ -9647,7 +9655,7 @@ function draw(){
      ctx.shadowBlur=0;
      ctx.beginPath(); ctx.arc(player.x,player.y,shR+12,-Math.PI/2-1.22,-Math.PI/2+1.22);
      ctx.strokeStyle=tHas?'rgba(185,28,28,.4)':'rgba(127,29,29,.16)'; ctx.lineWidth=1.5; ctx.stroke();
-     if(tHas){ ctx.fillStyle='rgba(252,165,165,.95)'; ctx.shadowColor='#dc2626'; ctx.shadowBlur=8; ctx.font='bold 10px Rajdhani'; ctx.textAlign='center';
+     if(tHas){ ctx.fillStyle='rgba(252,165,165,.95)'; ctx.shadowColor='#dc2626'; ctx.shadowBlur=0; ctx.font='bold 10px Rajdhani'; ctx.textAlign='center';
        ctx.fillText('🔴 TITÃ',player.x,player.y-shR-16); }
      ctx.restore();
    }
@@ -9772,7 +9780,7 @@ function draw(){
    } else if(p.streak){ /* faisca: risco de luz na direcao do voo */
      ctx.globalAlpha=la; ctx.strokeStyle=p.color; ctx.lineWidth=Math.max(0.7,p.size*la); ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*2.6,p.y-p.vy*2.6); ctx.stroke();
    } else if(p.hex){ /* favo hexagonal girando (rastro/marca do Ferrao Real) */
-     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.globalAlpha=la*0.95; ctx.strokeStyle=p.color; ctx.lineWidth=1.7; ctx.shadowColor=p.color; ctx.shadowBlur=6; ctx.beginPath();
+     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.globalAlpha=la*0.95; ctx.strokeStyle=p.color; ctx.lineWidth=1.7; ctx.shadowColor=p.color; ctx.shadowBlur=0; ctx.beginPath();
      for(var hx=0;hx<6;hx++){ var ha2=hx*Math.PI/3; if(hx===0) ctx.moveTo(Math.cos(ha2)*p.size,Math.sin(ha2)*p.size); else ctx.lineTo(Math.cos(ha2)*p.size,Math.sin(ha2)*p.size); }
      ctx.closePath(); ctx.stroke(); ctx.restore();
    } else if(p.shard){ /* destroco: pedacinho irregular girando */
@@ -9939,7 +9947,7 @@ function drawShipPreview(cv,id,owned,forcedColorId){
  if(owned) drawShipDetails(c);
  drawCockpit(c,owned);
  // detalhes por nave
- if(id==='titan'){ /* escudo de matéria escura VERMELHO só FRONTAL: arco superior, não o círculo inteiro */ c.beginPath(); c.arc(0,0,51,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle=owned?'rgba(153,27,27,.96)':'rgba(160,170,200,.4)'; c.lineWidth=4; if(owned){c.shadowColor='#dc2626'; c.shadowBlur=14;} c.stroke(); c.shadowBlur=0; if(owned){c.beginPath(); c.arc(0,0,51,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle='rgba(248,113,113,.9)'; c.lineWidth=1.3; c.shadowColor='#dc2626'; c.shadowBlur=8; c.stroke(); c.shadowBlur=0;} c.beginPath(); c.arc(0,0,57,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle=owned?'rgba(185,28,28,.4)':'rgba(160,170,200,.2)'; c.lineWidth=1.5; c.stroke(); }
+ if(id==='titan'){ /* escudo de matéria escura VERMELHO só FRONTAL: arco superior, não o círculo inteiro */ c.beginPath(); c.arc(0,0,51,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle=owned?'rgba(153,27,27,.96)':'rgba(160,170,200,.4)'; c.lineWidth=4; if(owned){c.shadowColor='#dc2626'; c.shadowBlur=14;} c.stroke(); c.shadowBlur=0; if(owned){c.beginPath(); c.arc(0,0,51,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle='rgba(248,113,113,.9)'; c.lineWidth=1.3; c.shadowColor='#dc2626'; c.shadowBlur=0; c.stroke(); c.shadowBlur=0;} c.beginPath(); c.arc(0,0,57,-Math.PI/2-1.22,-Math.PI/2+1.22); c.strokeStyle=owned?'rgba(185,28,28,.4)':'rgba(160,170,200,.2)'; c.lineWidth=1.5; c.stroke(); }
  if(id==='nova'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-20,0,20].forEach(function(x){ c.beginPath(); c.arc(x,0,3.2,0,7); c.fill(); }); }
  if(id==='interceptor'){ c.fillStyle=owned?'#fff':'#c6cbdf'; [-20,20].forEach(function(x){ c.beginPath(); c.arc(x,6,3,0,7); c.fill(); }); }
  if(id==='phantom'){ c.strokeStyle=owned?'rgba(255,255,255,.55)':'rgba(200,205,225,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(-18,32); c.lineTo(-27,41); c.moveTo(18,32); c.lineTo(27,41); c.stroke(); }
@@ -10985,7 +10993,31 @@ document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.t
  var vb=document.getElementById('vibrateBtn'); if(vb) vb.onclick=function(){ save.vibrateOn=save.vibrateOn===false?true:false; syncSettings(); persistSave(); if(save.vibrateOn&&navigator.vibrate) navigator.vibrate(35); };
  var fb=document.getElementById('fullscreenBtn'); if(fb) fb.onclick=function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else openFullscreen(); }catch(e){} };
  syncSettings();
+ var so=document.getElementById('settingsOverlay');
+ function sync2(){ var mv=document.getElementById('musicVolRange2'),sv=document.getElementById('sfxVolRange2'); if(mv){mv.value=save.musicVol;document.getElementById('musicVolOut2').textContent=save.musicVol+'%';} if(sv){sv.value=save.sfxVol;document.getElementById('sfxVolOut2').textContent=save.sfxVol+'%';} var vb=document.getElementById('vibrateBtn2'); if(vb) vb.textContent=save.vibrateOn!==false?'📳 Vibração ligada':'📴 Vibração desligada'; }
+ var msb=document.getElementById('menuSettingsBtn'); if(msb) msb.onclick=function(){ sync2(); so.classList.remove('hidden'); };
+ var scb=document.getElementById('settingsCloseBtn'); if(scb) scb.onclick=function(){ so.classList.add('hidden'); syncSettings(); };
+ var mv2=document.getElementById('musicVolRange2'); if(mv2) mv2.oninput=function(){ save.musicVol=+this.value; document.getElementById('musicVolOut2').textContent=this.value+'%'; if(save.musicVol>0&&save.musicOn===false){save.musicOn=true;refreshExtraMenu();} refreshMusic(); persistSave(); };
+ var sv2=document.getElementById('sfxVolRange2'); if(sv2){ sv2.oninput=function(){ save.sfxVol=+this.value; document.getElementById('sfxVolOut2').textContent=this.value+'%'; persistSave(); }; sv2.onchange=function(){ if(soundOn&&save.sfxVol>0) beep(880,0.08,'sine',0.06); }; }
+ var vb2=document.getElementById('vibrateBtn2'); if(vb2) vb2.onclick=function(){ save.vibrateOn=save.vibrateOn===false?true:false; sync2(); persistSave(); if(save.vibrateOn&&navigator.vibrate) navigator.vibrate(35); };
+ var fb2=document.getElementById('fullscreenBtn2'); if(fb2) fb2.onclick=function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else openFullscreen(); }catch(e){} };
+ /* Recompensa diaria */
+ function todayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+ var drb=document.getElementById('dailyRewardBtn');
+ function refreshDailyBtn(){ if(!drb) return; var done=save.dailyReward&&save.dailyReward.last===todayKey(); drb.textContent=done?'🎁 Recompensa de hoje ✓':'🎁 Recompensa diária'; }
+ if(drb) drb.onclick=function(){
+   var today=todayKey(); if(save.dailyReward.last===today){ showToast('🎁 Você já resgatou hoje. Volte amanhã! Sequência: '+save.dailyReward.streak+' dia(s)'); return; }
+   var y=new Date(); y.setDate(y.getDate()-1);
+   save.dailyReward.streak=(save.dailyReward.last===todayKey(y))?Math.min(7,save.dailyReward.streak+1):1;
+   save.dailyReward.last=today;
+   var coins=200*save.dailyReward.streak; save.coins+=coins;
+   var msg='🎁 Dia '+save.dailyReward.streak+': +'+coins+' moedas!';
+   if(save.dailyReward.streak>=7){ save.crystals+=20; msg+=' +20 Cristais Neon!'; }
+   persistSave(); updateMenuUI(); refreshDailyBtn(); showToast(msg); beep(990,0.12,'sine',0.06);
+ };
+ refreshDailyBtn();
 })();
+
 
 // ===== controles touch (celular) =====
 var touchControlsEl=document.getElementById('touchControls');
@@ -11808,7 +11840,12 @@ if(isStandalone) document.documentElement.classList.add('standalone');
    HTTPS ou sem suporte, falha em silencio. */
 try{
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(reg){
+      function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } }
+      if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
+      reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
+      setInterval(function(){ reg.update().catch(function(){}); },60000);
+    }).catch(function(){});
   }
 }catch(e){}
 
