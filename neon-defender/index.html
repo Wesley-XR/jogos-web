@@ -470,6 +470,18 @@ html.standalone .footer-note{display:none}
 .skin-card.legendary-ferraoreal{border-color:#facc15;background:linear-gradient(160deg,rgba(66,46,4,.97),rgba(10,8,2,.97) 78%);box-shadow:0 0 24px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.18)}
 .skin-card.legendary-ferraoreal .skin-legend-badge{color:#1a1400;background:linear-gradient(90deg,#facc15,#a6ff00);box-shadow:0 0 12px rgba(250,204,21,.55)}
 .skin-card.legendary-ferraoreal .skin-desc{color:#fef3c7}
+.skin-card.legendary-ecoespectral{border-color:#a78bfa;background:linear-gradient(160deg,rgba(46,16,101,.97),rgba(5,3,18,.97) 78%);box-shadow:0 0 24px #a78bfa66,inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-ecoespectral .skin-legend-badge{color:#160b2e;background:linear-gradient(90deg,#a78bfa,#22d3ee);box-shadow:0 0 12px #a78bfa88}
+.skin-card.legendary-ecoespectral .skin-desc{color:#ede9fe}
+.skin-card.legendary-coroasupernova{border-color:#fbbf24;background:linear-gradient(160deg,rgba(69,26,3,.97),rgba(12,6,2,.97) 78%);box-shadow:0 0 24px #fbbf2466,inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-coroasupernova .skin-legend-badge{color:#2a1200;background:linear-gradient(90deg,#fde68a,#f97316);box-shadow:0 0 12px #fbbf2488}
+.skin-card.legendary-coroasupernova .skin-desc{color:#fef3c7}
+.skin-card.legendary-tecelaboreal{border-color:#34d399;background:linear-gradient(160deg,rgba(6,40,34,.97),rgba(3,10,18,.97) 78%);box-shadow:0 0 24px #34d39966,inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-tecelaboreal .skin-legend-badge{color:#04241c;background:linear-gradient(90deg,#34d399,#22d3ee 60%,#f472b6);box-shadow:0 0 12px #34d39988}
+.skin-card.legendary-tecelaboreal .skin-desc{color:#d1fae5}
+.skin-card.legendary-seloestrelas{border-color:#93c5fd;background:linear-gradient(160deg,rgba(30,41,82,.97),rgba(6,8,20,.97) 78%);box-shadow:0 0 24px #93c5fd66,inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-seloestrelas .skin-legend-badge{color:#1c1204;background:linear-gradient(90deg,#f59e0b,#93c5fd);box-shadow:0 0 12px #93c5fd88}
+.skin-card.legendary-seloestrelas .skin-desc{color:#dbeafe}
 .skin-legend-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:.04em;color:#2a1a00;background:linear-gradient(90deg,#ffd60a,#ffb703);box-shadow:0 0 12px rgba(255,214,10,.55);vertical-align:middle}
 .skin-desc{color:#e9d5ff;font-size:13px;line-height:1.35;font-weight:600;margin-top:4px;display:block}
 .skins-foot{margin-top:10px;text-align:center;flex-shrink:0}
@@ -1414,6 +1426,36 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   #shipMenuPanel .menu-ship-card{padding:7px 4px 8px}
   #shipMenuPanel #startBtn{height:50px}
 }
+
+/* ===== REPAGINADA HANGAR + LOJA =====
+   Mesmo sistema do menu: vidro escuro, bordas finas, selecionado
+   em ciano, um acento por area (dourado moedas, rosa cristais). */
+.hangar-box,.shop-box{border:1px solid rgba(148,184,255,.26);border-radius:24px;background:linear-gradient(170deg,rgba(16,24,60,.96),rgba(6,9,26,.98) 78%);box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09)}
+.shop-box{border-color:rgba(255,45,196,.32)}
+.hangar-head{background:linear-gradient(180deg,rgba(20,30,76,.92),rgba(10,15,42,.92));border-bottom:1px solid rgba(148,184,255,.2)}
+.hangar-title-row h2,.shop-head h2{font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.hangar-exit,.shop-exit{border:1px solid rgba(255,45,120,.6);border-radius:999px;background:linear-gradient(160deg,rgba(70,16,52,.9),rgba(16,10,38,.94));box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.1)}
+.hangar-bal,.shop-bal{background:rgba(4,7,22,.72);border:1px solid rgba(148,184,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.hangar-bal.coins,.shop-bal.coins{border-color:rgba(255,214,10,.42)}
+.hangar-bal.crystals,.shop-bal.crystals{border-color:rgba(255,45,196,.5);box-shadow:0 0 14px rgba(255,0,200,.2),inset 0 1px 0 rgba(255,255,255,.06)}
+#hangarOverlay .ship-card,.pack-card,.offer-card,#hangarOverlay .upg-row,.upg-row{border:1px solid rgba(148,184,255,.24);border-radius:18px;background:linear-gradient(165deg,rgba(18,27,64,.88),rgba(7,11,30,.93) 82%);box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+#hangarOverlay .ship-card.selected,.ship-card.selected{border-color:rgba(0,229,255,.9);background:linear-gradient(165deg,rgba(14,48,80,.94),rgba(7,16,38,.95) 82%);box-shadow:0 0 0 1px rgba(0,229,255,.55),0 14px 32px rgba(0,0,0,.44),0 0 26px rgba(0,229,255,.2)}
+#hangarOverlay .ship-preview-sm,.ship-card .ship-preview-sm{border-radius:12px}
+.color-chip{border:1px solid rgba(148,184,255,.28);background:rgba(8,13,36,.78)}
+.color-chip.selected{border-color:rgba(0,229,255,.9);background:rgba(14,48,80,.9);box-shadow:0 0 0 1px rgba(0,229,255,.5),0 0 18px rgba(0,229,255,.2)}
+.color-chip.selected .chip-state{color:#a5f3fc}
+.upg-row.skill-equipped{border-color:rgba(0,229,255,.75);box-shadow:0 0 0 1px rgba(0,229,255,.4),0 0 18px rgba(0,229,255,.18)}
+.buy-btn{background:linear-gradient(92deg,#ffd60a,#ffb703);color:#241a00;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.buy-btn.crystal{background:linear-gradient(92deg,#ff2dc4,#c400ff 60%,#7c3aed);color:#fff;box-shadow:0 8px 22px rgba(255,0,200,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.shop-tabs{border:1px solid rgba(148,184,255,.24);border-radius:16px;background:rgba(4,7,22,.82);padding:5px;gap:5px}
+.shop-tab{border:1px solid transparent;border-radius:12px;background:transparent;color:#b9c3ef}
+.shop-tab.active{border-color:rgba(0,229,255,.65);background:linear-gradient(160deg,rgba(14,48,80,.95),rgba(10,16,44,.95));color:#fff;box-shadow:0 0 18px rgba(0,229,255,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.pack-card.popular{border-color:rgba(255,45,196,.85);box-shadow:0 0 0 1px rgba(255,45,196,.45),0 14px 32px rgba(0,0,0,.44),0 0 26px rgba(255,0,200,.28)}
+.price-btn{background:linear-gradient(92deg,#00c853,#00e676);border-radius:999px;box-shadow:0 10px 24px rgba(0,200,83,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.offer-card.gold{border-color:rgba(255,183,3,.6);background:linear-gradient(165deg,rgba(64,40,6,.92),rgba(20,13,4,.95) 82%)}
+.hangar-sec-title,.shop-sec-title{color:#8fd8ff}
+.shop-sec-title.crystal-title,.hangar-sec-title.neon{color:#ff8ae2}
+#hangarCloseBtn,#shopCloseBtn{height:52px;border:none;border-radius:16px;background:linear-gradient(92deg,#00c2ff,#00e5ff 38%,#7c3aed 105%);color:#04121f;font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 28px rgba(0,229,255,.3),inset 0 1px 0 rgba(255,255,255,.45)}
 </style>
 
 </head>
@@ -1756,7 +1798,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
             <span class="shop-bal crystals"><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b id="shopCrystals">0</b> Cristais Neon</span>
           </div>
         </div>
-        <div class="proto-banner">🧪 <b>Protótipo pra teste:</b> nenhum pagamento de verdade é feito aqui — a tela de compra é simulada. Quando o jogo for publicado na <b>Play Store</b>, as compras usariam o pagamento do Google Play (cartão, Pix etc.).</div>
+        <div class="proto-banner">🧪 <b>Protótipo pra teste:</b> nenhum pagamento de verdade é feito aqui — a tela de compra é simulada. Quando o jogo for publicado na <b>Play Store</b>, as compras usariam o pagamento do Google Play (cartão, Pix etc.). <a href="privacidade.html" target="_blank" rel="noopener" style="color:#8fd8ff">Política de Privacidade</a></div>
         <div class="shop-tabs" role="tablist" aria-label="Loja, passe de batalha e naves novas">
           <button class="shop-tab active" id="tabBtnLoja" type="button" role="tab">🛒 Loja</button>
           <button class="shop-tab" id="tabBtnPasse" type="button" role="tab">🎟️ Passe</button>
@@ -1989,6 +2031,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="btn btn-ghost" id="musicBtnPause">🎵 Música ligada</button>
         </div>
         <button class="btn btn-ghost" id="pauseHelpBtn" type="button" aria-expanded="false" aria-controls="pauseInfo">ℹ️ Como jogar</button>
+        <button class="btn btn-ghost" id="replayTutorialBtn" type="button">🎓 Rever tutorial</button>
         <div class="pause-info" id="pauseInfo" hidden>
           <div class="card"><h3>🎮 Como jogar</h3><ul><li><b>Botão voltar ↩️:</b> durante a partida ele <b>pausa</b>; em telas internas (Hangar, Loja, Skins…) ele <b>volta</b>; na <b>tela inicial</b>, toque <b>duas vezes seguidas</b> pra sair — no primeiro toque aparece o aviso <b>“Toque em voltar de novo pra sair”</b></li><li><b>Mover:</b> WASD / setas — no celular, arraste o dedo na tela</li><li><b>Habilidade da nave:</b> o botão grande centralizado embaixo muda conforme a nave equipada (no teclado, <b>Shift</b>). <b>⚡ Interceptor — 🌀 Dobra:</b> segure, arraste pra mirar e solte pra teleportar pelos buracos de minhoca; a chegada solta um ⚡ pulso EMP que desativa projéteis e minas ao redor (recarga 1,7s). Nas outras naves é só <b>tocar</b>: <b>🛡️ Titã — 🪐 Pulso Gravitacional</b> empurra inimigos e tiros pra longe (7s); <b>👻 Phantom — 👻 Invisibilidade</b> some por 2,8s, os inimigos param de mirar nela e o próximo disparo sai crítico (8s); <b>🌟 Nova — ☀️ Supernova</b> causa dano em todos os inimigos da tela (18s); <b>🐝 Vespa — 🐝 Enxame</b> solta 6 vespinhas teleguiadas que picam os inimigos próximos (9s); <b>🌑 Eclipse — 🌑 Eclipse Total</b> escurece a tela por 3,5s, deixando os inimigos lentos e sem atirar (14s); <b>🌅 Aurora — 🌈 Aurora Boreal</b> cura você e o aliado e dá escudo temporário pros dois (12s); <b>🕊️ Mensageira — 🕳️ Salto Veyra</b> abre um buraco de minhoca que suga todos os tiros inimigos da tela e devolve todos de uma vez (11s). No co-op, cada jogador usa a habilidade da própria nave • <b>Míssil:</b> E (a nave lança um míssil que persegue o inimigo mais próximo e explode ao chegar perto — o círculo tracejado laranja é o <b>raio sensor</b>, metade do raio da explosão; o anel amarelo mostra o alcance da explosão; dano da explosão reduzido em 20%; agora com <b>mira travada</b> desenhada no alvo, rastro de <b>fumaça</b> e o sensor <b>girando e piscando vermelho</b> quando está prestes a detonar) • <b>Pausar:</b> P</li><li><b>Combo:</b> destrua sem tomar dano pra multiplicar até x8</li><li><b>Modo Principal:</b> ondas infinitas, chefão a cada 5 ondas, até onde você aguentar — e aqui também vale o <b>menu de naves</b> do menu inicial e do Hangar nesta pausa</li><li><b>Inimigo que passar:</b> se um inimigo sair por baixo da tela, ele <b>volta por cima</b> — a onda só termina quando todos forem destruídos</li><li><b>Rota Solar ☀️🪐 (Galáxia 1 Via Láctea da Campanha; no Principal e no Desafio do Dia, o começo infinito):</b> as <b>primeiras 12 ondas</b> são a <b>saída do nosso Sistema Solar</b>, na ordem do Sol pra fora, com <b>1 onda em cada parada</b> — uma após a outra: ☀️ <b>Sol</b> (grandão, pulsando) → 🪨 <b>Mercúrio</b> craterado → 🟠 <b>Vênus</b> dourado → 🌍 <b>Terra</b> azul com a Lua → 🔴 <b>Marte</b> (chefão na onda 5!) → ☄️ <b>Cinturão de Asteroides</b> cheio de rochas → 🟤 <b>Júpiter</b> com a Grande Mancha Vermelha e suas luas → 🪐 <b>Saturno</b> e seus anéis → 🔵 <b>Urano</b> deitado, com anéis em pé → 🔷 <b>Netuno</b> azul profundo (chefão na onda 10!) → ❄️ <b>Cinturão de Kuiper</b>, com Plutão e seu coração de gelo → 🚀 <b>Saída do Sistema Solar</b>, com a Via Láctea e uma sonda tipo Voyager. Pra parada não passar rápido demais, cada onda da rota traz <b>mais inimigos</b> (+55%, e o chefão da rota vem com <b>escolta</b>), nascendo um pouco mais rápido — ritmo e dificuldade mantidos. O <b>Sol ao fundo vai encolhendo</b> a cada parada, os <b>pontinhos no canto da tela</b> mostram onde você está na rota (parada X de 12), e cada parada é anunciada na tela. <b>Da onda 13 em diante</b> você já saiu: entram as <b>galáxias</b> infinitas do Principal (cenário novo <b>a cada 2 ondas</b> — planetas com anéis, de lava, gasosos listrados, nebulosas e estrelas coloridas, asteroides e estrelas cadentes) e o <b>Gargântua</b> reina <b>grandão no meio da tela</b>, com o disco dourado passando atrás e na frente do buraco negro, jatos de luz nos polos, detritos orbitando e galáxias espirais distantes. São 5 cenários de galáxia que se repetem com variação: Nebulosa Azul ❄️, Setor Carmesim 🌋, Fronteira Esmeralda 🌿, Abismo Violeta 🔮 e Núcleo Dourado ☀️</li><li><b>💾 Progresso da Campanha salvo:</b> a fase em que você está fica <b>salva neste aparelho</b> (e no backup .TXT). Parou no meio? No menu, o cartão da Campanha mostra onde você parou e, na escolha da nave, você decide: <b>▶ Continuar campanha</b> de onde parou ou <b>↺ Recomeçar do zero</b>. Vale também se perder ou fechar o jogo no meio da fase — você volta pra aquela fase. Na pausa, <b>🏠 Salvar e voltar ao menu</b> guarda tudo e sai da partida</li><li><b>🎵 Música, 🏅 Conquistas e 📊 Estatísticas:</b> no menu inicial — a música neon toca no menu e na partida (botão 🎵 liga/desliga, e o 🔊 Som da pausa desliga tudo); conquistas desbloqueiam jogando (primeiro chefão, Galáxia 3, vencer a campanha, jogar em dupla…) com aviso na tela; as estatísticas somam tempo jogado, inimigos destruídos, chefões vencidos e sua melhor onda. Na <b>primeira partida</b>, balõezinhos ensinam a mover, usar a habilidade e o míssil — dá pra pular</li><li><b>Modo Campanha:</b> história com <b>começo, meio e fim</b> — a <b>Galáxia 1 é a Via Láctea</b>, com <b>12 ondas</b>: a <b>travessia do Sistema Solar</b>, <b>uma parada por onda</b> (Sol → Mercúrio → Vênus → Terra → Marte, chefão → Cinturão de Asteroides → Júpiter → Saturno → Urano → Netuno, chefão → Cinturão de Kuiper → Saída), com <b>mais inimigos por onda</b> pra parada não passar rápido demais. Depois dela vêm as outras galáxias, <b>5 fases cada</b>: <b>2 Nebulosa Azul</b> (fases 13–17), <b>3 Setor Carmesim</b> (18–22), <b>4 Fronteira Esmeralda</b> (23–27), <b>5 Abismo Violeta</b> (28–32) e <b>6 Núcleo Dourado</b> (33–37) — <b>37 fases no total</b>, cada galáxia com cenário e chefão próprios, grandão e com muita vida. A campanha <b>termina de vez</b> ao vencer o <b>Imperador Dourado na fase 37</b>: nada de galáxias em ciclos — o modo infinito, separado, é o <b>Modo Principal</b></li><li><b>História da Campanha 📡☀️:</b> os <b>Veyra</b> interceptaram o sinal de paz da Terra, entenderam “estamos chegando” e vieram <b>apagar o nosso Sol</b>! Só no <b>Modo Campanha</b>, no começo de cada galáxia (fases 1, 13, 18, 23, 28 e 33) aparece uma <b>tela curta de história</b> com <b>Continuar</b> e <b>Pular</b> — a partida espera você ler. Os chefões falam ligados ao enredo (o <b>Orbe do Abismo</b> duvida da guerra; o <b>Imperador Dourado</b> rejeita a verdade). Ao vencer o Imperador na <b>fase 37</b>, primeiro roda o <b>vídeo final</b> (explosão, buraco de minhoca e volta pra Terra, com botão Pular), depois aparece o <b>prêmio</b>: a nave <b>🕊️ Mensageira</b> desbloqueada, o presente de paz dos Veyra — salva no aparelho e no backup .TXT — com as opções de <b>equipar a Mensageira</b>, <b>jogar a campanha de novo</b> ou <b>voltar ao menu</b></li><li><b>Co-op:</b> quem cair fica no chão com um <b>SOS bem chamativo</b> 🆘 (plaquinha grande pulsando, anéis de alerta expandindo e pontinhos guiando o amigo até a nave caída) — o amigo voa até ele e fica perto por 3s pra <b>curar/reviver</b> com 50 de vida — enquanto ele cura, gera um <b>🛡️ campo de força</b> em volta dos dois que <b>absorve qualquer dano</b>: tiro comum, perfurante, anti-escudo, contato, mina e raio morrem na bolha (com ondulação no impacto), inimigo comum nem entra — bate e é empurrado pra fora — e o campo fica de pé um instante depois do revive pra proteger a volta. É só ficar pertinho e curar sem medo! Se os dois caírem, é fim de jogo. Voz pelo botão 🎙️</li><li><b>Cura guardada 💚 (solo):</b> você começa a partida com <b>3 curas</b> (guarda até 5) — toque no botão do <b>coração 💚</b>, no <b>cantinho ao lado do botão da habilidade</b> (ou tecla <b>Q</b>) pra usar uma e recuperar <b>+30 de vida</b> na hora (mais, se você tiver a melhoria permanente 💚 <b>Cura</b>, até +70), com o efeito de cura verde. O <b>numerozinho verde no botão</b> mostra quantas restam, e com a vida cheia ele <b>não gasta</b> a cura. Pegar um <b>coração ❤️ com a vida cheia</b> guarda <b>+1 cura</b> pra usar depois. E <b>a cada onda nova os corações recarregam</b>: as curas guardadas <b>voltam pra 3</b> — ou mais, com a melhoria Neon 💚 <b>Corações Neon</b>, até 5 (se você tiver mais guardadas que isso, mantém as suas) — gastou tudo numa onda, na próxima já tem cura de novo. E a nave já <b>começa a partida acima do botão da habilidade</b>, sem ficar escondida atrás dele</li><li><b>Em dupla:</b> fiquem juntinhos (&lt;150px) pra ativar o <b>🛡️ Escudo em Dupla</b> (bolha suave com energia fluindo entre as naves, regenera o escudo dos dois). Se um cair, durante o resgate ele vira o <b>campo de força</b> que absorve qualquer dano (ver Co-op). Botão 💚 Curar / tecla <b>Q</b> = <b>raio de cura</b> no amigo (+28 de vida, alcance 260px, recarga 8s — e <b>recarrega a cada onda nova</b>, igual aos corações do solo)</li><li><b>Escudo de matéria escura da Titã 🔴:</b> é <b>vermelho escuro com brilho</b> e <b>separado do escudo normal</b> (ciano, dos itens) — cada um tem sua própria barra no topo. Ele é <b>só frontal</b> (o arco vermelho escuro brilhando na frente da nave), bloqueia <b>um golpe por vez</b> (450ms pra se recompor) e é o <b>único que defende os mísseis anti-escudo</b> do Lançador. Ele se <b>regenera sozinho</b> depois de alguns segundos sem bloquear; item e upgrade de escudo enchem só o escudo normal ciano, que protege em todas as direções (inclusive costas e lados da Titã)</li><li><b>Recordes 🏆🌐:</b> seu recorde local é gravado <b>durante a partida</b> e no fim do jogo, salvo só neste aparelho. No fim da partida, digite seu nome pra registrar o recorde local e <b>enviar a pontuação ao ranking global compartilhado</b> (nome, pontos, <b>onda e galáxia/região</b> onde você chegou ficam visíveis pra todos os jogadores; onda e região só mudam quando você bate o recorde). Mesmo sem bater o recorde local, dá pra enviar aquela pontuação ao global — cada jogador tem <b>um registro só</b> no global: enviar de novo atualiza o mesmo registro, e só quando a pontuação é maior, então vale sempre o seu recorde. Toque nas pílulas <b>Local</b> e <b>Global</b> do menu pra ver os dois Top 10</li><li><b>Perseguidor 🟠:</b> o inimigo <b>laranja</b> não desce reto — ele <b>voa na sua direção</b> e fica te caçando pela tela, virando em curva atrás de você, agora com <b>velocidade dobrada</b>. Desvie com movimento brusco ou com a <b>habilidade da sua nave</b> e destrua ele rápido, senão ele te alcança!</li><li><b>Lançador 🔴:</b> o inimigo <b>vermelho</b> lança <b>mísseis anti-escudo</b> que <b>perseguem</b> sua nave e <b>ignoram o escudo normal</b>, acertando direto a vida — só o <b>escudo de matéria escura da Titã</b> consegue defendê-los, se vierem pela frente dela — desvie em curva até ele se perder ou destrua o lançador rápido (aparece da onda 3)</li><li><b>Nave Laser 🟢:</b> a nave <b>verde-menta</b> dispara <b>lasers rápidos de dano alto</b> — não fique parado na mira dela (aparece da onda 4)</li><li><b>Mineiro 🔴💣:</b> o inimigo <b>vermelho espinhudo</b> não atira, mas <b>persegue a sua nave</b>: ele deriva na sua direção e, de tempos em tempos, dá um <b>salto curto pra perto de você</b> — o <b>círculo tracejado vermelho com 💣</b> mostra onde ele vai cair, então <b>saia de perto ou mate ele durante o aviso</b>. O perigo maior vem <b>depois</b> que ele morre: ele <b>solta uma mina</b> que desce devagar pela arena. Se você entrar no <b>círculo vermelho</b> dela (ou ela envelhecer), ela detona <b>DUAS vezes</b>: um estouro menor e, logo depois, um <b>maior</b> — fuja dos dois! Dá pra <b>atirar na mina de longe</b> pra detonar com segurança, e a explosão também fere os outros inimigos (aparece da onda 3)</li><li><b>Perfurador 🗡️:</b> o inimigo <b>violeta com uma lança</b> só aparece nos <b>níveis mais altos (da onda 11 em diante, no fim da Rota Solar — Cinturão de Kuiper/Saída — e nas galáxias)</b> e fica mais comum conforme você avança. Ele paira no alto, <b>carrega a lança com uma mira tracejada</b> apontada pra você e dispara o <b>disparo perfurante</b>: <b>dano alto</b> que <b>atravessa o escudo normal, o escudo de matéria escura da Titã e a própria nave</b>, seguindo reto — no co-op, pode acertar os dois se ficarem alinhados! Nenhum escudo comum segura: a defesa é <b>sair da mira</b> (ou usar a habilidade da sua nave) enquanto ele carrega — as exceções são o <b>🛡️ campo de força</b> do resgate em dupla, que absorve até o perfurante enquanto o aliado caído é curado, e o <b>⚡ pulso EMP da Dobra do Interceptor</b>, que desativa a lança se ela estiver no raio quando você reaparecer, e a cadência dele é lenta de propósito. O perfurante não sai crítico, mas o dano na vida desgasta a durabilidade da peça de arma como qualquer golpe que fura os escudos (e um perfurante cheio pode quebrar a peça do topo de uma vez); o <b>Refletir Projétil 🪞</b> ainda pode devolvê-lo</li><li><b>Drops mais raros 📦:</b> quase todos os drops caem com <b>metade da frequência</b> — medalhões de melhoria, itens comuns e corações ❤️ (as garantias do chefão continuam); a <b>peça de arma</b> é a exceção: subiu pra <b>7%</b> e <b>para de cair no nível máximo</b> — cada item que cair vale ouro, então não desperdice! Ao pegar um coração, a nave ganha um <b>efeito de cura verde 💚</b>: coração verde pulsante, anéis expandindo, coraçõezinhos subindo e a linha do batimento</li><li><b>Chefão — escudo primeiro, depois a vida:</b> todo chefão <b>já entra com o 🛡️ escudo levantado</b> — tem que <b>derrubar o escudo inteiro</b> pra só depois começar a tirar a <b>vida</b> dele (nenhum dano fura o escudo, e o <b>ponto fraco fica protegido</b>, apagado, enquanto o escudo estiver de pé). De tempos em tempos ele levanta outro escudo. Ele só começa a invocar <b>⚡ raios depois de perder 50% da vida</b> (saia do círculo azul marcado no chão antes de cair!). A <b>vida dele</b> fica na <b>barrinha fininha vertical rosa na lateral direita</b> da tela, e o <b>escudo</b> na <b>barrinha ciano do ladinho dela</b>, já cheia quando ele aparece</li><li><b>Peças de Arma 🧲🔫:</b> cada melhoria de arma é uma <b>peça que cai dos inimigos (7% de chance; chefão garante uma)</b> — e no <b>nível máximo (6) ela para de cair</b>, nem a garantida do chefão (peça que já estava caindo vira moedas 🪙) e <b>voa como imã</b> pra sua nave, <b>acoplando na nave</b> (a aparência da nave <b>não muda</b>): canhões laterais, canhão central, bobina de Tesla, pods de minas, tubos de míssil de fogo e potência máxima. Toda nave começa com <b>1 tiro</b>: a 1ª peça sobe pra <b>2 tiros</b>, a 2ª pra <b>3 tiros (máx.)</b>, a 3ª dá aos 3 tiros um <b>raio de eletricidade</b> que fere o inimigo mais próximo entre os disparos, depois a nave passa a soltar <b>minas de proximidade pequenas</b> que explodem sozinhas perto dos inimigos, e no <b>NÍVEL 5</b> — <b>sem perder o raio nem as minas</b> — a nave passa a lançar sem parar um <b>mini-míssil de fogo 🔥</b>: menor e mais ágil que o míssil grande, ele persegue o inimigo, explode em chamas numa área pequena e deixa ele <b>pegando fogo, com dano contínuo</b> por alguns segundos — dá pra ver as labaredas, as brasas subindo e os números de dano laranja queimando o inimigo até ele apagar ou virar cinza — e a 6ª peça dá a <b>potência máxima 👑</b>, fortalecendo míssil de fogo, raio e minas. ⚠️ <b>Durabilidade das peças 🔫:</b> a <b>barra fininha na lateral da tela</b> (centralizada, um segmentinho colorido por peça) mostra a durabilidade dos upgrades da arma — ela <b>só aparece depois que você pega a primeira peça</b>. Se um golpe passar dos escudos e acertar a <b>vida</b> da nave, ele <b>desgasta a peça do topo</b> — a barrinha desce conforme o dano e pisca quando está quase quebrando; quando a durabilidade <b>zera</b>, a peça <b>quebra em estilhaços</b> e a arma volta <b>1 nível</b> (perde aquela melhoria). Golpe segurado pelo escudo normal ou pelo de matéria escura <b>não desgasta nada</b>, e um golpe gigante quebra no máximo <b>1 peça</b> de cada vez. No co-op o nível é compartilhado, então dano na vida de qualquer uma das naves quebra a peça das duas. Não deixe a peça sair da tela: ela é atraída como imã quando você chega perto! A nave ficou <b>bem maior</b> e continua com a <b>mesma aparência</b> em todos os níveis de arma — dá pra ver casco, asas e cabine o tempo todo.</li><li><b>Upgrades em drop ⬆️:</b> <b>não tem mais menu de escolha entre uma onda e outra</b> — todos os upgrades que ficavam naquele menu agora <b>caem dos inimigos</b> durante a onda: <b>🔫 Dano +25%</b>, <b>⚡ Cadência +20%</b>, <b>🚀 Velocidade +15%</b>, <b>❤️ Vida Máxima +25</b> (cura 25), <b>🛡️ Escudo normal +40</b>, <b>🚀 +2 Mísseis</b>, <b>💥 Dano Crítico</b> (+8% de chance e +35% de dano crítico, até 50% de chance e dano x3,5; você já começa com 5% e x1,5) , <b>🪞 Refletir Projétil</b> (+10% de chance, até 40%, devolve o tiro inimigo mirado no inimigo mais próximo, sem te causar dano — vale até pro míssil anti-escudo) e <b>🧱 Defesa +6%</b> (blindagem que reduz o dano que chega na vida depois dos escudos, até <b>30%</b> — vale até pro disparo perfurante e pro anti-escudo, e também poupa a peça de arma). Cada um cai como um <b>medalhão brilhante com o nome escrito embaixo</b>, com <b>2,5% de chance por inimigo destruído</b> (o <b>chefão garante um</b>, além da peça de arma, e se <b>40 inimigos</b> morrerem sem cair nenhum, o próximo garante um) e <b>voa como ímã</b> pra sua nave quando você chega perto — é só encostar pra pegar, sem parar o jogo. <b>Cada upgrade tem um efeito próprio ao pegar</b> (visual e som): dano explode em espinhos laranja, crítico estoura numa estrela, cadência solta raios, velocidade sobe setas, vida sobe cruzes verdes, escudo fecha uma bolha, mísseis decolam, refletir gira um prisma e defesa fecha placas de blindagem bronze em volta da nave — e a <b>peça de arma</b> tem o dela, bem diferente: uma <b>implosão magnética hexagonal</b> contraindo sobre a nave quando acopla. ⛔ <b>Todas as melhorias têm teto</b> pra nave não ficar invencível nas galáxias altas: dano até <b>x2,5</b> do inicial, vida máxima até <b>+200</b>, mísseis guardados até <b>10</b>, crítico até <b>50%</b> e dano <b>x3,5</b>, refletir até <b>40%</b>, defesa até <b>30%</b>, e cadência, velocidade e escudo também param num máximo. Melhoria que bateu no teto <b>para de cair</b> — se pegar uma antiga já no máximo, ela vira <b>moedas 🪙</b>. Quem continua crescendo sem parar são os inimigos! Entre uma onda e outra há só um <b>respiro rapidinho</b> pra recolher o que caiu, e a próxima onda já começa. Seus valores de defesa, crítico e refletir ficam aqui na pausa</li><li><b>Escalada:</b> os inimigos ficam <b>um pouco mais difíceis a cada onda</b>: +4% de vida (acumulando; na Campanha, com teto), um pouco mais rápidos e atirando um pouco mais rápido — por isso pegar as peças de arma importa! O <b>dano</b> deles também cresce, mas na <b>Campanha</b> cresce mais devagar (+2% por onda, com teto) e o <b>dano crítico 💥</b> deles tem teto menor (x1,75) — assim, nem o contato crítico do Imperador Dourado mata de uma vez uma nave com vida e escudo razoáveis pro fim da campanha. No Principal infinito, a escalada continua sem teto. Eles também têm <b>defesa crítica 🛡️</b> (chance de <b>anular o bônus do seu crítico</b>, com aviso na tela; Tanque e chefão defendem mais)</li><li><b>Chefão:</b> acerte o <b>ponto brilhante amarelo ◎</b> — dano x3! Ele muda de ataque em 66% e 33% de vida e fala antes da luta. Chefões têm <b>vida bem reforçada</b>, <b>15% mais dano</b> (tiro e contato) e <b>já entram com o escudo levantado</b> — derrube o escudo primeiro, só depois a vida cai. <b>Cada chefão tem aparência e habilidade próprias</b> da sua galáxia: ❄️ <b>Sentinela de Gelo</b> (anel de gelo; fragmentos que deixam sua nave <b>lenta por 1,2s</b>), 🌋 <b>Devorador de Lava</b> (chifres; explode num <b>anel de fogo</b> de 12 tiros), 🌿 <b>Titã Esmeralda</b> (hexágono blindado; <b>invoca drones</b>), 🔮 <b>Orbe do Abismo</b> (espinhos e orbes; <b>some e reaparece</b> em outro ponto) e ☀️ <b>Imperador Dourado</b> (coroa; <b>tiro pesado</b> mirado e com dano maior). <b>Ataques novos por galáxia:</b> conforme você avança, o chefão desbloqueia ataques que entram no rodízio — <b>Galáxia 2: 🌀 Rajada Espiral</b>, <b>Galáxia 3: 🚀 Míssil Anti-Escudo</b> perseguidor, <b>Galáxia 4: ⭕ Anel Duplo</b> e <b>Galáxia 5: ☄️ Chuva de Fragmentos</b> caindo sobre você; da 6ª em diante eles voltam mais fortes e mais rápidos, o leque de tiros cresce e o tiro mirado entra da 3ª galáxia</li><li><b>Fusão:</b> pegue 2 itens de arma diferentes em até 10s (⭐ rápido, 🔆 laser, 🔱 triplo) = <b>arma especial por 3s</b></li><li><b>Drone 🤖:</b> desbloqueie no Hangar (2.000 🪙) — segue você, atira junto e recolhe itens. Melhorias dele: <b>Cadência e Escudo com moedas no Hangar</b>; as melhores — <b>💣 Lança-granada (40), ⚡ Tesla (45) e 📡 EMP (40)</b> — com <b style="color:#ff5ce1">Cristais Neon na Loja</b>, travadas até desbloquear o drone. Das três habilidades, <b>só UMA fica equipada por vez</b>: na Loja, toque em <b>Equipar</b> pra trocar (a equipada mostra <b>✓ Em uso</b> e equipar outra tira a atual); comprar ou subir de nível <b>não</b> troca a equipada. <b>Cadência e Escudo</b> são melhorias passivas e <b>valem juntas</b> sempre</li><li><b>Melhorias permanentes 🛠️🪙:</b> só no <b>Hangar</b>, pagas com as <b>moedas que você ganha jogando</b> — sobem de nível (preço maior a cada nível) e valem <b>pra sempre</b>, com qualquer nave: 🔫 <b>Dano</b> +8%/nível, ❤️ <b>Blindagem</b> +15 de vida/nível, ⚡ <b>Cadência</b> 7% mais rápido/nível, 💨 <b>Propulsão</b> +4% de velocidade/nível, 🛡️ <b>Escudo</b> começa a partida com +10 de escudo normal/nível, 💥 <b>Crítico</b> +2% de chance/nível, 💚 <b>Cura</b> a cura guardada recupera +8 de vida/nível (30 → 70), ✨ <b>Habilidade</b> recarrega 8% mais rápido/nível, 🧲 <b>Ímã</b> +18 de alcance/nível, 🚀 <b>Arsenal</b> +1 míssil inicial/nível (máx. 3) e 🪙 <b>Fortuna</b> +10% de moedas ganhas/nível. Quase todas vão até o nível 5.</li><li><b>Melhorias permanentes Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>:</b> também no <b>Hangar</b> e na aba <b>Loja</b>, mas pagas com <b style="color:#ff5ce1">Cristais Neon</b> (pacotes e Passe) — bônus especiais, pra sempre: 🪞 <b>Prisma Neon</b> +3% de chance de refletir projétil/nível, 💥 <b>Fúria Neon</b> +0,15x de dano crítico/nível, ⚡ <b>Pulso Neon</b> raio do pulso EMP da Dobra do Interceptor +15%/nível, 🔫 <b>Liga Neon</b> peças de arma com +30% de durabilidade/nível, 🚀 <b>Ogiva Neon</b> +15% de dano do míssil/nível e 💚 <b>Corações Neon</b> +1 cura guardada ao começar e na recarga de cada onda/nível (máx. 2, de 3 até 5). Tudo fica salvo neste aparelho e no backup .TXT</li><li><b>Hangar:</b> moedas 🪙 das batalhas também compram naves, cores e o drone — tudo fica salvo neste aparelho</li><li><b>Loja 🛒 e Passe de Batalha 🎟️:</b> no menu inicial (e na escolha de nave) — a <b>Loja</b> tem pacotes de <b>Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg></b> (agora um <b style="color:#ff5ce1">diamante com brilho neon</b>, fazendo jus ao nome), pacote iniciante, conversão de cristais em moedas e as <b>melhorias permanentes Neon pagas com Cristais Neon</b> (as pagas com moedas 🪙 ficam só no <b>Hangar</b>); o <b>Passe</b> (Temporada 1: Gargântua) tem <b>10 níveis</b>: vença ondas (+30 XP, chefão +90), complete as <b>missões do dia</b> e resgate recompensas <b>grátis</b> e da fileira <b>Premium 👑</b> (cores com prévia na sua nave, cristais, moedas e as naves <b>🐝 Vespa</b> e <b>🌅 Aurora</b> — depois de resgatar uma cor ou nave, o botão vira <b>Equipar</b> pra usar na hora, e ao selecionar uma nave no Hangar ou na aba Naves da Loja, as <b>cores desbloqueadas</b> aparecem nela pra trocar a cor junto com a nave (na tela de escolha de naves, use o botão <b>🎨 Skins da nave</b>) — e <b>cada nave guarda a sua própria cor</b>: mudar a cor de uma não muda a das outras; o botão <b>🎨 Skins</b> na escolha de nave abre a <b>lista com rolagem de todas as skins</b> — desbloqueadas e bloqueadas, com prévia na nave atual, o estado de cada uma e como desbloquear); e em <b>TESTE</b> a skin lendária 🔥 <b>Fênix Astral</b> ⭐ — casco de cristal dourado e violeta com anel rúnico, rastro fantasma, tiros de chama e animação própria ao usar a habilidade, liberada pra experimentar, <b>só na ⚡ Interceptor</b> (só visual, não muda dano nem vida). As naves novas <b>Vespa</b> (120 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) e <b>Eclipse</b> (260 <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg>) também estão na escolha de nave e no Hangar. ⚠️ Nesta versão a compra é <b>simulada</b> (protótipo): nenhum pagamento real é feito — na Play Store usaria o pagamento do Google Play</li></ul></div>
           <div class="card"><h3>👾 Inimigos &amp; itens</h3><div class="legend"><div class="legend-row"><span class="dot" style="background:#ff2d78;color:#ff2d78"></span><b>Drone</b> lento • <span class="dot" style="background:#ffd60a;color:#ffd60a"></span><b>Dardo</b> rápido</div><div class="legend-row"><span class="dot" style="background:#a6ff00;color:#a6ff00"></span><b>Tanque</b> muita vida • <span class="dot" style="background:#b388ff;color:#b388ff"></span><b>Atirador</b> atira</div><div class="legend-row"><span class="dot" style="background:#ff6b1a;color:#ff6b1a"></span><b>Perseguidor</b> voa na sua direção e te caça pela tela</div><div class="legend-row"><span class="dot" style="background:#ff5252;color:#ff5252"></span><b>Lançador</b> mísseis anti-escudo (ignoram o escudo normal; só o escudo de matéria escura da Titã defende) • <span class="dot" style="background:#00ffc8;color:#00ffc8"></span><b>Laser</b> lasers de dano alto</div><div class="legend-row"><span class="dot" style="background:#e879f9;color:#e879f9"></span><b>Perfurador</b> 🗡️ da onda 11 em diante: disparo perfurante atravessa escudos e a nave, dano alto — desvie da mira</div><div class="legend-row"><span class="dot" style="background:#38bdf8;color:#38bdf8"></span><b>Sentinela de Gelo</b> ❄️ Nebulosa Azul: tem <b>escudo próprio</b> (derrube ele primeiro) e atira fragmentos que deixam a nave lenta • <span class="dot" style="background:#fb7185;color:#fb7185"></span><b>Enxame</b> 🌋 Setor Carmesim: rápido, em zigue-zague — ao morrer, <b>se divide em dois</b> menores</div>
@@ -2062,7 +2105,8 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 "use strict";
 var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
 var W=900,H=620;
-var renderDprCap=2, perfFrames=0, perfTime=0, perfGoodStreak=0; /* resolucao adaptativa: comeca nitida e se ajusta ao aparelho durante a partida */
+var renderDprCap=2, perfFrames=0, perfTime=0, perfGoodStreak=0;
+var perfParticleScale=1; /* qualidade adaptativa de particulas: 1 cheio, 0.6 medio, 0.35 leve (celular fraco) */ /* resolucao adaptativa: comeca nitida e se ajusta ao aparelho durante a partida */
 /* O mundo (W x H) acompanha a proporcao REAL da arena na tela.
    Antes W/H eram fixos e o canvas era esticado para 100% x 100%,
    com escala X diferente da Y — a nave, o escudo e as estrelas
@@ -3153,7 +3197,11 @@ var SHIP_COLORS=[
     compostos verde-lima, quatro asas translucidas batendo rapido,
     rastro de favos hexagonais, tiros-ferrao e animacao propria
     no Enxame. So visual. */
- {id:'ferraoreal',name:'🐝 Ferrão Real',hex:'#facc15',cost:0,legendary:true,ship:'vespa',swatch:'linear-gradient(135deg,#111827,#facc15 55%,#a6ff00)',legendDesc:'Vespa rainha de quitina preta e ouro com coroa, olhos compostos verde-lima, quatro asas translúcidas batendo rápido, rastro de favos hexagonais dourados, tiros-ferrão com marca de favo rachando e animação própria ao usar a habilidade. <b>Só pra 🐝 Vespa.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
+ {id:'ferraoreal',name:'🐝 Ferrão Real',hex:'#facc15',cost:0,legendary:true,ship:'vespa',swatch:'linear-gradient(135deg,#111827,#facc15 55%,#a6ff00)',legendDesc:'Vespa rainha de quitina preta e ouro com coroa, olhos compostos verde-lima, quatro asas translúcidas batendo rápido, rastro de favos hexagonais dourados, tiros-ferrão com marca de favo rachando e animação própria ao usar a habilidade. <b>Só pra 🐝 Vespa.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'ecoespectral',name:'👻 Eco Espectral',hex:'#a78bfa',cost:0,legendary:true,ship:'phantom',swatch:'linear-gradient(135deg,#1e1b4b,#a78bfa 55%,#22d3ee)',legendDesc:'Casco translúcido de vidro fumê com placas flutuando desconectadas, eco fantasma atrasado do movimento, núcleo espectral turquesa, rastro de névoa violeta, tiros-lâmina espectrais com marca de eco e animação própria ao usar a habilidade. <b>Só pra 👻 Phantom.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'coroasupernova',name:'🌟 Coroa de Supernova',hex:'#fbbf24',cost:0,legendary:true,ship:'nova',swatch:'linear-gradient(135deg,#fff7ed,#fbbf24 55%,#f97316)',legendDesc:'Casco branco cerâmico com detalhes dourados, mini estrela pulsante cercada por pétalas de coroa solar, erupções de plasma nas juntas, rastro de faíscas solares, tiros de mini sol com marca de coroa e animação própria ao usar a habilidade. <b>Só pra 🌟 Nova.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'tecelaboreal',name:'🌅 Tecelã Boreal',hex:'#34d399',cost:0,legendary:true,ship:'aurora',swatch:'linear-gradient(135deg,#ecfdf5,#34d399 45%,#22d3ee 75%,#f472b6)',legendDesc:'Casco perolado iridescente com asas-véu curvas, fitas de aurora boreal verde-ciano-rosa fluindo das asas, cristais de gelo nas pontas, rastro de fitas de luz, tiros-pétala com marca de aurora e animação própria ao usar a habilidade. <b>Só pra 🌅 Aurora.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ {id:'seloestrelas',name:'🕊️ Selo das Estrelas',hex:'#93c5fd',cost:0,legendary:true,ship:'mensageira',swatch:'linear-gradient(135deg,#fffbeb,#f59e0b 45%,#60a5fa 80%)',legendDesc:'Casco marfim com linhas douradas, asas curvas de ave com penas de luz, anéis de transmissão Veyra girando com glifos, núcleo azul-celeste em forma de selo, rastro de constelações, tiros-cometa selados com marca de selo e animação própria ao usar a habilidade. <b>Só pra 🕊️ Mensageira.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
 ];
 /* Skin lendaria pertence a UMA nave (campo ship): vale so nela. */
 function legendarySkinShip(colorId){ for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===colorId&&SHIP_COLORS[i].legendary) return SHIP_COLORS[i].ship||null; return null; }
@@ -3249,7 +3297,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal','ecoespectral','coroasupernova','tecelaboreal','seloestrelas'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3272,6 +3320,10 @@ function applySaveObject(p){
  if(save.unlockedColors.indexOf('singularidade')<0) save.unlockedColors.push('singularidade'); /* TESTE: skin lendaria Singularidade Carmesim (Tita) liberada pra experimentar */
  if(save.unlockedColors.indexOf('olhoeclipse')<0) save.unlockedColors.push('olhoeclipse'); /* TESTE: skin lendaria Olho do Eclipse liberada pra experimentar */
  if(save.unlockedColors.indexOf('ferraoreal')<0) save.unlockedColors.push('ferraoreal'); /* TESTE: skin lendaria Ferrao Real (Vespa) liberada pra experimentar */
+ if(save.unlockedColors.indexOf('ecoespectral')<0) save.unlockedColors.push('ecoespectral'); /* TESTE: skin lendaria 👻 Eco Espectral liberada pra experimentar */
+ if(save.unlockedColors.indexOf('coroasupernova')<0) save.unlockedColors.push('coroasupernova'); /* TESTE: skin lendaria 🌟 Coroa de Supernova liberada pra experimentar */
+ if(save.unlockedColors.indexOf('tecelaboreal')<0) save.unlockedColors.push('tecelaboreal'); /* TESTE: skin lendaria 🌅 Tecelã Boreal liberada pra experimentar */
+ if(save.unlockedColors.indexOf('seloestrelas')<0) save.unlockedColors.push('seloestrelas'); /* TESTE: skin lendaria 🕊️ Selo das Estrelas liberada pra experimentar */
  if(save.unlockedColors.indexOf(save.color)<0) save.color='cyan';
  /* COR INDIVIDUAL POR NAVE (pedido do Wesley): save.shipColors[nave]
     guarda a cor de cada nave; trocar a cor de uma nao muda as outras.
@@ -4117,6 +4169,46 @@ function legendarySkinOn(){ return save.ship==='interceptor'&&shipColorId(save.s
 function singularidadeOn(){ return save.ship==='titan'&&shipColorId(save.ship)==='singularidade'; } /* SO na Tita */
 function olhoEclipseOn(){ return save.ship==='eclipse'&&shipColorId(save.ship)==='olhoeclipse'; } /* SO na Eclipse */
 function ferraoRealOn(){ return save.ship==='vespa'&&shipColorId(save.ship)==='ferraoreal'; } /* SO na Vespa */
+function ecoEspectralOn(){ return save.ship==='phantom'&&shipColorId(save.ship)==='ecoespectral'; } /* SO na phantom */
+function coroaSupernovaOn(){ return save.ship==='nova'&&shipColorId(save.ship)==='coroasupernova'; } /* SO na nova */
+function tecelaBorealOn(){ return save.ship==='aurora'&&shipColorId(save.ship)==='tecelaboreal'; } /* SO na aurora */
+function seloEstrelasOn(){ return save.ship==='mensageira'&&shipColorId(save.ship)==='seloestrelas'; } /* SO na mensageira */
+var seloFxUntil=0;
+var SELO_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
+function triggerSeloEstrelasAbilityFx(x,y){
+ seloFxUntil=performance.now()+1250;
+ addRing(x,y,'#f59e0b',134,3.5); addRing(x,y,'#60a5fa',94,2.5);
+ explode(x,y,'#f59e0b',16); explode(x,y,'#60a5fa',10);
+ addFloat(x,y-86,'🕊️ SELO DAS ESTRELAS','#bfdbfe',{size:16});
+ sweep(784,1568,0.6,'sine',0.036); beep(1318,0.28,'sine',0.026);
+}
+var tecelaFxUntil=0;
+var TECELA_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
+function triggerTecelaBorealAbilityFx(x,y){
+ tecelaFxUntil=performance.now()+1250;
+ addRing(x,y,'#34d399',134,3.5); addRing(x,y,'#22d3ee',94,2.5);
+ explode(x,y,'#34d399',16); explode(x,y,'#22d3ee',10);
+ addFloat(x,y-86,'🌅 TECELÃ BOREAL','#6ee7b7',{size:16});
+ sweep(660,1320,0.6,'sine',0.038); beep(1174,0.26,'sine',0.028);
+}
+var coroaFxUntil=0;
+var COROA_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
+function triggerCoroaSupernovaAbilityFx(x,y){
+ coroaFxUntil=performance.now()+1250;
+ addRing(x,y,'#fbbf24',134,3.5); addRing(x,y,'#f97316',94,2.5);
+ explode(x,y,'#fbbf24',16); explode(x,y,'#f97316',10);
+ addFloat(x,y-86,'🌟 COROA DE SUPERNOVA','#fde68a',{size:16});
+ sweep(520,1560,0.55,'triangle',0.04); beep(1046,0.24,'sine',0.03);
+}
+var ecoFxUntil=0;
+var ECO_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
+function triggerEcoEspectralAbilityFx(x,y){
+ ecoFxUntil=performance.now()+1250;
+ addRing(x,y,'#a78bfa',134,3.5); addRing(x,y,'#22d3ee',94,2.5);
+ explode(x,y,'#a78bfa',16); explode(x,y,'#22d3ee',10);
+ addFloat(x,y-86,'👻 ECO ESPECTRAL','#c4b5fd',{size:16});
+ sweep(1400,320,0.55,'sine',0.04); beep(880,0.22,'sine',0.026);
+}
 var ferraoFxUntil=0;    /* fim da animacao de habilidade do Ferrao Real */
 var FERRAO_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
 function triggerFerraoRealAbilityFx(x,y){
@@ -4998,6 +5090,334 @@ function drawFerraoRealShip(c,now,invFlash){
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
   c.beginPath(); c.moveTo(0,-46); c.lineTo(16,-10); c.lineTo(52,14); c.lineTo(14,12);
   c.lineTo(0,58); c.lineTo(-14,12); c.lineTo(-52,14); c.lineTo(-16,-10); c.closePath(); c.fill(); c.restore(); }
+}
+function drawEcoEspectralShip(c,now,invFlash){
+ var fxP=ecoFxUntil>now?1-(ecoFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/420);
+ var bob=Math.sin(now/640)*2.2;
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.26+0.10*pulse+0.30*flare; c.drawImage(glowSprite('#a78bfa'),-84,-84,168,168);
+ c.globalAlpha=0.16+0.08*pulse+0.26*flare; c.drawImage(glowSprite('#22d3ee'),-48,-48,96,96);
+ c.restore();
+ /* ECO atrasado: copias translucidas deslocadas do casco */
+ [2,1].forEach(function(k){
+  c.save(); c.translate(Math.sin(now/520-k)*4*k, 10*k+bob*0.4);
+  c.globalAlpha=0.13+0.10*flare; c.fillStyle=k===1?'#a78bfa':'#22d3ee';
+  c.beginPath(); c.moveTo(0,-48); c.lineTo(13,-8); c.lineTo(48,26); c.lineTo(12,16);
+  c.lineTo(0,42); c.lineTo(-12,16); c.lineTo(-48,26); c.lineTo(-13,-8); c.closePath(); c.fill();
+  c.restore();
+ });
+ c.save(); c.translate(0,bob);
+ /* asas-lamina de cristal fantasma */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.rotate(Math.sin(now/760+sg)*0.03-flare*0.10);
+  var wg=c.createLinearGradient(6,0,54,26);
+  wg.addColorStop(0,'rgba(196,181,253,.75)'); wg.addColorStop(0.6,'rgba(124,58,237,.38)'); wg.addColorStop(1,'rgba(34,211,238,.14)');
+  c.fillStyle=wg; c.strokeStyle='rgba(224,231,255,.9)'; c.lineWidth=1.5;
+  c.shadowColor='#a78bfa'; c.shadowBlur=9+14*flare;
+  c.beginPath(); c.moveTo(6,-16); c.quadraticCurveTo(34,-8,54,24); c.quadraticCurveTo(30,16,12,14);
+  c.quadraticCurveTo(8,0,6,-16); c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+  c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+  c.strokeStyle='rgba(165,243,252,'+(0.4+0.4*pulse)+')'; c.lineWidth=1.3;
+  c.beginPath(); c.moveTo(10,-10); c.quadraticCurveTo(30,-4,48,18); c.stroke(); c.restore();
+  c.restore();
+ });
+ /* placas flutuando desconectadas */
+ [[0,-46,9,20],[-11,-18,8,16],[11,-18,8,16],[-9,14,7,15],[9,14,7,15],[0,26,7,16]].forEach(function(pl,pi){
+  var px=pl[0]+Math.sin(now/700+pi*1.9)*1.8, py=pl[1]+Math.cos(now/620+pi*2.3)*2.2-flare*3;
+  var pg=c.createLinearGradient(px-pl[2],py,px+pl[2],py+pl[3]);
+  pg.addColorStop(0,'rgba(237,233,254,.92)'); pg.addColorStop(0.5,'rgba(167,139,250,.72)'); pg.addColorStop(1,'rgba(30,27,75,.9)');
+  c.fillStyle=pg; c.strokeStyle='rgba(224,231,255,.95)'; c.lineWidth=1.4;
+  c.shadowColor='#a78bfa'; c.shadowBlur=7+10*flare;
+  c.beginPath();
+  c.moveTo(px,py); c.lineTo(px+pl[2],py+pl[3]*0.45); c.lineTo(px,py+pl[3]); c.lineTo(px-pl[2],py+pl[3]*0.45);
+  c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+ });
+ /* nucleo espectral turquesa pulsante */
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.55+0.35*pulse+0.3*flare; c.drawImage(glowSprite('#22d3ee'),-34,-38,68,68);
+ c.restore();
+ var cg=c.createRadialGradient(-2,-8,1,0,-4,13);
+ cg.addColorStop(0,'#ecfeff'); cg.addColorStop(0.45,'#22d3ee'); cg.addColorStop(1,'#164e63');
+ c.fillStyle=cg; c.shadowColor='#22d3ee'; c.shadowBlur=14+18*flare;
+ c.beginPath(); c.ellipse(0,-4,8.5,12.5,0,0,7); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(207,250,254,.95)'; c.lineWidth=1.6; c.stroke();
+ c.fillStyle='#083344'; c.beginPath(); c.ellipse(0,-4,2.6,6.5,0,0,7); c.fill();
+ c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.arc(-2.6,-10,1.7,0,7); c.fill();
+ /* runas flutuantes */
+ for(var ri=0;ri<4;ri++){ var ra=now/1700+ri*1.571;
+  var rx=Math.cos(ra)*44, ry=Math.sin(ra)*38-2+Math.sin(now/500+ri*2)*3;
+  c.save(); c.translate(rx,ry); c.rotate(ra);
+  c.globalAlpha=0.55+0.4*pulse; c.strokeStyle=ri%2?'#22d3ee':'#c4b5fd'; c.lineWidth=1.6;
+  c.shadowColor='#a78bfa'; c.shadowBlur=7;
+  c.beginPath(); c.moveTo(0,-6); c.lineTo(4.5,0); c.lineTo(0,6); c.lineTo(-4.5,0); c.closePath(); c.stroke();
+  c.beginPath(); c.moveTo(0,-6); c.lineTo(0,6); c.stroke(); c.restore(); }
+ c.restore();
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-48); c.lineTo(14,-6); c.lineTo(50,24); c.lineTo(12,16);
+  c.lineTo(0,42); c.lineTo(-12,16); c.lineTo(-50,24); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
+}
+function drawCoroaSupernovaShip(c,now,invFlash){
+ var fxP=coroaFxUntil>now?1-(coroaFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/300);
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.34+0.14*pulse+0.32*flare; c.drawImage(glowSprite('#fbbf24'),-88,-88,176,176);
+ c.globalAlpha=0.18+0.10*pulse+0.28*flare; c.drawImage(glowSprite('#f97316'),-52,-52,104,104);
+ c.restore();
+ /* erupcoes solares vazando das juntas */
+ c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ for(var ei=0;ei<8;ei++){ var ea=now/2600+ei*Math.PI/4;
+  var er1=30, er2=42+Math.sin(now/210+ei*2.1)*7+flare*16;
+  c.strokeStyle=ei%2?'rgba(249,115,22,.75)':'rgba(251,191,36,.9)';
+  c.lineWidth=ei%2?2:3;
+  c.beginPath(); c.moveTo(Math.cos(ea)*er1,Math.sin(ea)*er1-2);
+  c.quadraticCurveTo(Math.cos(ea+0.16)*(er1+er2)/2,Math.sin(ea+0.16)*(er1+er2)/2-2,Math.cos(ea)*er2,Math.sin(ea)*er2-2);
+  c.stroke(); }
+ c.restore();
+ /* asas brancas ceramicas com bordas douradas */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.rotate(Math.sin(now/820+sg)*0.02-flare*0.08);
+  var wg=c.createLinearGradient(4,-24,54,30);
+  wg.addColorStop(0,'#ffffff'); wg.addColorStop(0.55,'#fef3c7'); wg.addColorStop(1,'#f59e0b');
+  c.fillStyle=wg; c.strokeStyle='rgba(217,119,6,.95)'; c.lineWidth=1.8;
+  c.shadowColor='#fbbf24'; c.shadowBlur=10+16*flare;
+  c.beginPath(); c.moveTo(5,-22);
+  c.quadraticCurveTo(30,-16,54,22); c.quadraticCurveTo(38,26,24,20);
+  c.quadraticCurveTo(12,14,7,4); c.quadraticCurveTo(4,-10,5,-22);
+  c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+  c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+  c.strokeStyle='rgba(249,115,22,'+(0.45+0.4*pulse)+')'; c.lineWidth=2;
+  c.beginPath(); c.moveTo(12,-14); c.quadraticCurveTo(30,-8,48,16); c.stroke();
+  c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=1.3;
+  c.beginPath(); c.moveTo(10,-4); c.quadraticCurveTo(24,0,38,14); c.stroke(); c.restore();
+  /* ponta incandescente */
+  c.save(); c.globalCompositeOperation='lighter';
+  c.globalAlpha=0.5+0.4*pulse; c.drawImage(glowSprite('#f97316'),40,8,30,30); c.restore();
+  c.restore();
+ });
+ /* casco central branco com espinha dourada */
+ var hg=c.createLinearGradient(0,-50,0,44);
+ hg.addColorStop(0,'#ffffff'); hg.addColorStop(0.45,'#fef3c7'); hg.addColorStop(1,'#f59e0b');
+ c.fillStyle=hg; c.shadowColor='#fbbf24'; c.shadowBlur=13+18*flare;
+ c.beginPath(); c.moveTo(0,-50);
+ c.quadraticCurveTo(10,-30,13,-12); c.quadraticCurveTo(14,10,8,30); c.lineTo(0,44);
+ c.lineTo(-8,30); c.quadraticCurveTo(-14,10,-13,-12); c.quadraticCurveTo(-10,-30,0,-50);
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(217,119,6,.95)'; c.lineWidth=1.9; c.stroke();
+ c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ c.strokeStyle='rgba(249,115,22,'+(0.5+0.4*pulse)+')'; c.lineWidth=2;
+ c.beginPath(); c.moveTo(0,-46); c.lineTo(0,-26); c.stroke();
+ c.beginPath(); c.moveTo(0,24); c.lineTo(0,40); c.stroke(); c.restore();
+ /* PETALAS da coroa solar ao redor da estrela */
+ var starR=13+Math.sin(now/280)*1.6+flare*5;
+ for(var pi=0;pi<8;pi++){ var pa=now/3400+pi*Math.PI/4;
+  c.save(); c.translate(0,-2); c.rotate(pa);
+  var pg=c.createLinearGradient(starR,0,starR+17+flare*8,0);
+  pg.addColorStop(0,'#fde68a'); pg.addColorStop(0.6,'#f59e0b'); pg.addColorStop(1,'rgba(249,115,22,.25)');
+  c.fillStyle=pg; c.strokeStyle='rgba(217,119,6,.9)'; c.lineWidth=1.3;
+  c.shadowColor='#fbbf24'; c.shadowBlur=8+12*flare;
+  c.beginPath(); c.moveTo(starR-2,0);
+  c.quadraticCurveTo(starR+9,-6.5,starR+17+flare*8,0);
+  c.quadraticCurveTo(starR+9,6.5,starR-2,0); c.closePath(); c.fill(); c.stroke();
+  c.restore(); }
+ /* mini estrela pulsante no centro */
+ c.save(); c.translate(0,-2); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.65+0.3*pulse; c.drawImage(glowSprite('#fff7ed'),-40,-40,80,80);
+ c.restore();
+ var sg2=c.createRadialGradient(-3,-6,1,0,-2,starR+3);
+ sg2.addColorStop(0,'#ffffff'); sg2.addColorStop(0.4,'#fde68a'); sg2.addColorStop(0.78,'#f59e0b'); sg2.addColorStop(1,'#ea580c');
+ c.fillStyle=sg2; c.shadowColor='#fbbf24'; c.shadowBlur=18+22*flare;
+ c.beginPath(); c.arc(0,-2,starR,0,7); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(255,251,235,.95)'; c.lineWidth=1.8; c.stroke();
+ c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.arc(-4,-7,3,0,7); c.fill();
+ /* faiscas orbitando */
+ for(var oi=0;oi<4;oi++){ var oa=-now/1250+oi*1.571;
+  var ox=Math.cos(oa)*48, oy=Math.sin(oa)*40+Math.sin(now/460+oi*2)*2.5;
+  c.save(); c.translate(ox,oy); c.rotate(oa);
+  c.fillStyle=oi%2?'#f97316':'#fde68a'; c.shadowColor='#fbbf24'; c.shadowBlur=8;
+  c.beginPath(); c.moveTo(0,-5); c.lineTo(2.2,0); c.lineTo(0,5); c.lineTo(-2.2,0); c.closePath(); c.fill();
+  c.restore(); }
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-50); c.lineTo(14,-6); c.lineTo(52,22); c.lineTo(12,18);
+  c.lineTo(0,44); c.lineTo(-12,18); c.lineTo(-52,22); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
+}
+function drawTecelaBorealShip(c,now,invFlash){
+ var fxP=tecelaFxUntil>now?1-(tecelaFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/460);
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.28+0.11*pulse+0.30*flare; c.drawImage(glowSprite('#34d399'),-86,-86,172,172);
+ c.globalAlpha=0.15+0.08*pulse+0.24*flare; c.drawImage(glowSprite('#f472b6'),-50,-30,100,100);
+ c.restore();
+ /* FITAS DE AURORA fluindo das asas pra tras */
+ var ribbonCols=['#34d399','#22d3ee','#f472b6'];
+ [-1,1].forEach(function(sg){
+  ribbonCols.forEach(function(col,ri){
+   c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+   c.strokeStyle=col; c.globalAlpha=0.34+0.22*pulse+0.3*flare;
+   c.lineWidth=5.5-ri*1.3; c.shadowColor=col; c.shadowBlur=10;
+   var sway=Math.sin(now/540+ri*1.4+sg)*7, sway2=Math.sin(now/430+ri*2+sg)*11;
+   c.beginPath(); c.moveTo(sg*(16+ri*7),6+ri*5);
+   c.bezierCurveTo(sg*(34+ri*6),26+sway,sg*(18+ri*5),44+sway2,sg*(30+ri*7),66+flare*16+sway);
+   c.stroke(); c.restore();
+  });
+ });
+ /* asas-veu curvas peroladas */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.rotate(Math.sin(now/900+sg)*0.025-flare*0.09);
+  var wg=c.createLinearGradient(4,-26,56,30);
+  wg.addColorStop(0,'rgba(255,255,255,.96)'); wg.addColorStop(0.45,'rgba(209,250,229,.85)');
+  wg.addColorStop(0.78,'rgba(165,243,252,.7)'); wg.addColorStop(1,'rgba(249,168,212,.55)');
+  c.fillStyle=wg; c.strokeStyle='rgba(236,253,245,.95)'; c.lineWidth=1.7;
+  c.shadowColor='#34d399'; c.shadowBlur=10+16*flare;
+  c.beginPath(); c.moveTo(5,-26);
+  c.quadraticCurveTo(34,-24,56,14); c.quadraticCurveTo(42,24,26,18);
+  c.quadraticCurveTo(12,12,7,0); c.quadraticCurveTo(4,-14,5,-26);
+  c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+  c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+  c.strokeStyle='rgba(52,211,153,'+(0.45+0.4*pulse)+')'; c.lineWidth=2;
+  c.beginPath(); c.moveTo(11,-18); c.quadraticCurveTo(30,-16,49,10); c.stroke();
+  c.strokeStyle='rgba(244,114,182,.65)'; c.lineWidth=1.4;
+  c.beginPath(); c.moveTo(10,-6); c.quadraticCurveTo(26,-4,40,12); c.stroke(); c.restore();
+  /* cristal de gelo na ponta */
+  c.save(); c.translate(53,13); c.rotate(0.7);
+  c.fillStyle='rgba(207,250,254,.95)'; c.strokeStyle='#67e8f9'; c.lineWidth=1.2;
+  c.shadowColor='#22d3ee'; c.shadowBlur=9;
+  c.beginPath(); c.moveTo(0,-9); c.lineTo(3.6,0); c.lineTo(0,9); c.lineTo(-3.6,0); c.closePath(); c.fill(); c.stroke();
+  c.restore(); c.restore();
+ });
+ /* casco perolado iridescente */
+ var hg=c.createLinearGradient(-14,-50,14,44);
+ hg.addColorStop(0,'#ffffff'); hg.addColorStop(0.35,'#ecfdf5'); hg.addColorStop(0.65,'#a5f3fc'); hg.addColorStop(1,'#f9a8d4');
+ c.fillStyle=hg; c.shadowColor='#34d399'; c.shadowBlur=13+18*flare;
+ c.beginPath(); c.moveTo(0,-50);
+ c.quadraticCurveTo(10,-30,13,-12); c.quadraticCurveTo(14,10,8,30); c.lineTo(0,44);
+ c.lineTo(-8,30); c.quadraticCurveTo(-14,10,-13,-12); c.quadraticCurveTo(-10,-30,0,-50);
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(236,253,245,.95)'; c.lineWidth=1.8; c.stroke();
+ c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ c.strokeStyle='rgba(52,211,153,'+(0.5+0.4*pulse)+')'; c.lineWidth=2;
+ c.beginPath(); c.moveTo(0,-46); c.lineTo(0,-26); c.stroke();
+ c.beginPath(); c.moveTo(0,24); c.lineTo(0,40); c.stroke(); c.restore();
+ /* nucleo de luz verde-menta com petalas */
+ for(var pi=0;pi<6;pi++){ var pa=now/3000+pi*Math.PI/3;
+  c.save(); c.translate(0,-3); c.rotate(pa);
+  c.fillStyle='rgba(110,231,183,.75)'; c.strokeStyle='rgba(236,253,245,.9)'; c.lineWidth=1.1;
+  c.shadowColor='#34d399'; c.shadowBlur=7+10*flare;
+  c.beginPath(); c.moveTo(9,0); c.quadraticCurveTo(16,-5,22+flare*6,0);
+  c.quadraticCurveTo(16,5,9,0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.6+0.3*pulse; c.drawImage(glowSprite('#6ee7b7'),-36,-39,72,72); c.restore();
+ var cg=c.createRadialGradient(-3,-9,1,0,-3,13);
+ cg.addColorStop(0,'#ffffff'); cg.addColorStop(0.45,'#6ee7b7'); cg.addColorStop(1,'#065f46');
+ c.fillStyle=cg; c.shadowColor='#34d399'; c.shadowBlur=15+20*flare;
+ c.beginPath(); c.ellipse(0,-3,9,12.5,0,0,7); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(236,253,245,.95)'; c.lineWidth=1.7; c.stroke();
+ c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.arc(-3,-9,2.4,0,7); c.fill();
+ /* petalas de luz orbitando */
+ for(var oi=0;oi<4;oi++){ var oa=now/1450+oi*1.571;
+  var ox=Math.cos(oa)*47, oy=Math.sin(oa)*39+Math.sin(now/520+oi*2)*3;
+  c.save(); c.translate(ox,oy); c.rotate(oa+Math.PI/2);
+  c.fillStyle=['#6ee7b7','#67e8f9','#f9a8d4','#a7f3d0'][oi];
+  c.shadowColor='#34d399'; c.shadowBlur=8; c.globalAlpha=0.85;
+  c.beginPath(); c.moveTo(0,-6); c.quadraticCurveTo(4.4,0,0,6);
+  c.quadraticCurveTo(-4.4,0,0,-6); c.closePath(); c.fill(); c.restore(); }
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-50); c.lineTo(14,-6); c.lineTo(54,16); c.lineTo(12,18);
+  c.lineTo(0,44); c.lineTo(-12,18); c.lineTo(-54,16); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
+}
+function drawSeloEstrelasShip(c,now,invFlash){
+ var fxP=seloFxUntil>now?1-(seloFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/500);
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.27+0.10*pulse+0.30*flare; c.drawImage(glowSprite('#60a5fa'),-86,-86,172,172);
+ c.globalAlpha=0.16+0.08*pulse+0.26*flare; c.drawImage(glowSprite('#f59e0b'),-50,-50,100,100);
+ c.restore();
+ /* constelacao ao redor: estrelas ligadas por fios de luz */
+ var stars=[];
+ for(var si=0;si<7;si++){ var sa=now/5200+si*0.898;
+  stars.push([Math.cos(sa)*(46+(si%3)*7),Math.sin(sa)*40+Math.sin(now/700+si*2.2)*3]); }
+ c.save(); c.globalCompositeOperation='lighter';
+ c.strokeStyle='rgba(147,197,253,'+(0.3+0.3*pulse)+')'; c.lineWidth=1.1;
+ c.beginPath();
+ stars.forEach(function(st,idx){ if(idx===0) c.moveTo(st[0],st[1]); else c.lineTo(st[0],st[1]); });
+ c.closePath(); c.stroke();
+ stars.forEach(function(st,idx){
+  c.fillStyle=idx%2?'#bfdbfe':'#fde68a'; c.shadowColor='#60a5fa'; c.shadowBlur=8;
+  c.beginPath(); c.arc(st[0],st[1],idx%3===0?2.6:1.8,0,7); c.fill(); });
+ c.restore();
+ /* asas curvas de ave com penas de luz */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.rotate(Math.sin(now/980+sg)*0.03-flare*0.10);
+  for(var fi=0;fi<4;fi++){
+   var fg=c.createLinearGradient(4,-20+fi*9,56-fi*5,26);
+   fg.addColorStop(0,'rgba(255,251,235,.97)'); fg.addColorStop(0.55,'rgba(254,243,199,.88)'); fg.addColorStop(1,'rgba(147,197,253,.6)');
+   c.fillStyle=fg; c.strokeStyle='rgba(217,119,6,.85)'; c.lineWidth=1.4;
+   c.shadowColor='#f59e0b'; c.shadowBlur=7+12*flare;
+   c.beginPath(); c.moveTo(5,-24+fi*10);
+   c.quadraticCurveTo(32-fi*3,-22+fi*11,56-fi*6,8+fi*7);
+   c.quadraticCurveTo(34-fi*3,10+fi*8,14,6+fi*7);
+   c.quadraticCurveTo(6,-4+fi*8,5,-24+fi*10);
+   c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+  }
+  c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+  c.strokeStyle='rgba(96,165,250,'+(0.45+0.4*pulse)+')'; c.lineWidth=1.8;
+  c.beginPath(); c.moveTo(10,-18); c.quadraticCurveTo(32,-16,51,6); c.stroke(); c.restore();
+  c.restore();
+ });
+ /* casco marfim com linhas douradas */
+ var hg=c.createLinearGradient(0,-50,0,44);
+ hg.addColorStop(0,'#fffbeb'); hg.addColorStop(0.45,'#fef3c7'); hg.addColorStop(1,'#dbeafe');
+ c.fillStyle=hg; c.shadowColor='#60a5fa'; c.shadowBlur=13+18*flare;
+ c.beginPath(); c.moveTo(0,-50);
+ c.quadraticCurveTo(10,-30,13,-12); c.quadraticCurveTo(14,10,8,30); c.lineTo(0,44);
+ c.lineTo(-8,30); c.quadraticCurveTo(-14,10,-13,-12); c.quadraticCurveTo(-10,-30,0,-50);
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(217,119,6,.95)'; c.lineWidth=1.9; c.stroke();
+ c.save(); c.lineCap='round';
+ c.strokeStyle='rgba(217,119,6,.75)'; c.lineWidth=1.4;
+ c.beginPath(); c.moveTo(-8,-28); c.quadraticCurveTo(0,-20,8,-28); c.stroke();
+ c.beginPath(); c.moveTo(-9,16); c.quadraticCurveTo(0,24,9,16); c.stroke();
+ c.restore();
+ /* ANEIS DE TRANSMISSAO Veyra girando com glifos */
+ [30,40].forEach(function(rr,ri){
+  c.save(); c.translate(0,-3); c.rotate((ri?-1:1)*now/(ri?2600:1900));
+  c.strokeStyle=ri?'rgba(96,165,250,.85)':'rgba(245,158,11,.9)';
+  c.lineWidth=ri?1.6:2.2; c.setLineDash(ri?[4,9]:[13,8]);
+  c.shadowColor=ri?'#60a5fa':'#f59e0b'; c.shadowBlur=8+12*flare;
+  c.beginPath(); c.ellipse(0,0,rr+flare*7,(rr+flare*7)*0.72,ri?0.5:-0.35,0,7); c.stroke();
+  c.setLineDash([]); c.shadowBlur=0;
+  for(var gi=0;gi<6;gi++){ var ga=gi*Math.PI/3;
+   var gx=Math.cos(ga)*(rr+flare*7), gy=Math.sin(ga)*(rr+flare*7)*0.72;
+   c.save(); c.translate(gx,gy); c.rotate(ga);
+   c.fillStyle=ri?'#bfdbfe':'#fde68a';
+   c.beginPath(); c.moveTo(0,-3.6); c.lineTo(2.6,0); c.lineTo(0,3.6); c.lineTo(-2.6,0); c.closePath(); c.fill();
+   c.restore(); }
+  c.restore();
+ });
+ /* nucleo azul-celeste: o SELO */
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.6+0.3*pulse; c.drawImage(glowSprite('#60a5fa'),-38,-41,76,76); c.restore();
+ var cg=c.createRadialGradient(-3,-9,1,0,-3,14);
+ cg.addColorStop(0,'#eff6ff'); cg.addColorStop(0.45,'#60a5fa'); cg.addColorStop(1,'#1e3a8a');
+ c.fillStyle=cg; c.shadowColor='#60a5fa'; c.shadowBlur=16+20*flare;
+ c.beginPath(); c.arc(0,-3,12.5,0,7); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='#f59e0b'; c.lineWidth=2.2; c.stroke();
+ c.strokeStyle='rgba(255,251,235,.95)'; c.lineWidth=1.4;
+ c.beginPath(); c.arc(0,-3,9,0,7); c.stroke();
+ /* estrela do selo */
+ c.fillStyle='#fffbeb'; c.shadowColor='#f59e0b'; c.shadowBlur=8;
+ c.beginPath();
+ for(var spi=0;spi<10;spi++){ var spa=-Math.PI/2+spi*Math.PI/5, spr=spi%2?3.2:7.2;
+  var spx=Math.cos(spa)*spr, spy=-3+Math.sin(spa)*spr;
+  if(spi===0) c.moveTo(spx,spy); else c.lineTo(spx,spy); }
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-50); c.lineTo(14,-6); c.lineTo(54,18); c.lineTo(12,18);
+  c.lineTo(0,44); c.lineTo(-12,18); c.lineTo(-54,18); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
 }
 /* A peça caindo: módulo de metal com o símbolo do próximo nível, anel
    magnético tracejado girando e plaquinha "ARMA Nv.X" — dá pra ver de
@@ -5881,6 +6301,54 @@ function ferraoRealHitFx(x,y,e,big){
  particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#a6ff00',size:big?9:6,glow:true});
  addRing(x,y,'#facc15',big?66:45,2.4);
  if(big){ addRing(x,y,'#a6ff00',42,2); shake=Math.max(shake,2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO 👻 Eco Espectral (so visual, dano igual) */
+function ecoespectralHitFx(x,y,e,big){
+ if(e) e.ecoespectralMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.4:4.0)+(i%2?0:1.1);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#22d3ee':(i%2?'#a78bfa':'#67e8f9'),size:1.8,streak:true,drag:0.88}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#a78bfa',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#22d3ee',size:big?9:6,glow:true});
+ addRing(x,y,'#a78bfa',big?66:45,2.4);
+ if(big){ addRing(x,y,'#22d3ee',42,2); shake=Math.max(shake,2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO 🌟 Coroa de Supernova (so visual, dano igual) */
+function coroasupernovaHitFx(x,y,e,big){
+ if(e) e.coroasupernovaMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.4:4.0)+(i%2?0:1.1);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#f97316':(i%2?'#fbbf24':'#fff7ed'),size:1.8,streak:true,drag:0.88}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#fbbf24',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#f97316',size:big?9:6,glow:true});
+ addRing(x,y,'#fbbf24',big?66:45,2.4);
+ if(big){ addRing(x,y,'#f97316',42,2); shake=Math.max(shake,2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO 🌅 Tecelã Boreal (so visual, dano igual) */
+function tecelaborealHitFx(x,y,e,big){
+ if(e) e.tecelaborealMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.4:4.0)+(i%2?0:1.1);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#22d3ee':(i%2?'#34d399':'#f472b6'),size:1.8,streak:true,drag:0.88}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#34d399',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#22d3ee',size:big?9:6,glow:true});
+ addRing(x,y,'#34d399',big?66:45,2.4);
+ if(big){ addRing(x,y,'#22d3ee',42,2); shake=Math.max(shake,2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO 🕊️ Selo das Estrelas (so visual, dano igual) */
+function seloestrelasHitFx(x,y,e,big){
+ if(e) e.seloestrelasMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.4:4.0)+(i%2?0:1.1);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#60a5fa':(i%2?'#f59e0b':'#fffbeb'),size:1.8,streak:true,drag:0.88}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#f59e0b',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#60a5fa',size:big?9:6,glow:true});
+ addRing(x,y,'#f59e0b',big?66:45,2.4);
+ if(big){ addRing(x,y,'#60a5fa',42,2); shake=Math.max(shake,2); }
  if(particles.length>560) particles.splice(0,particles.length-560);
 }
 /* Onda de choque: anel que expande e some — explosao, escudo, coleta, dobra */
@@ -6908,6 +7376,10 @@ function useShipAbility(){
  if(singularidadeOn()) triggerSingularidadeAbilityFx(player.x,player.y); /* animacao propria da Singularidade (teste) */
  if(olhoEclipseOn()) triggerOlhoEclipseAbilityFx(player.x,player.y); /* animacao propria do Olho do Eclipse (teste) */
  if(ferraoRealOn()) triggerFerraoRealAbilityFx(player.x,player.y); /* animacao propria do Ferrao Real (teste) */
+ if(ecoEspectralOn()) triggerEcoEspectralAbilityFx(player.x,player.y); /* animacao propria 👻 Eco Espectral (teste) */
+ if(coroaSupernovaOn()) triggerCoroaSupernovaAbilityFx(player.x,player.y); /* animacao propria 🌟 Coroa de Supernova (teste) */
+ if(tecelaBorealOn()) triggerTecelaBorealAbilityFx(player.x,player.y); /* animacao propria 🌅 Tecelã Boreal (teste) */
+ if(seloEstrelasOn()) triggerSeloEstrelasAbilityFx(player.x,player.y); /* animacao propria 🕊️ Selo das Estrelas (teste) */
  return true;
 }
 function updateAbilityEffects(dt,now){
@@ -7475,6 +7947,22 @@ function update(dt,now){
    } else if(ferraoRealOn()){ /* rastro do Ferrao: favos hexagonais dourados caindo + brilho lima */
      if(particles.length<520){ particles.push({x:player.x+(Math.random()*18-9),y:player.y+38,vx:(Math.random()-0.5)*0.5,vy:1.6+Math.random()*0.8,life:0.95,decay:0.04,color:Math.random()<0.7?'#facc15':'#a6ff00',size:5+Math.random()*3.5,hex:true,rot:Math.random()*3,vr:(Math.random()-0.5)*0.1});
        [-13,13].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+26,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:Math.random()<0.6?'#fde047':'#a6ff00',size:3.4,glow:true}); }); }
+   } else if(ecoEspectralOn()){ /* rastro lendario 👻 Eco Espectral */
+     if(particles.length<520){ var tc=['#a78bfa','#22d3ee','#e0e7ff'];
+       particles.push({x:player.x+(Math.random()*18-9),y:player.y+34,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.8,life:0.9,decay:0.045,color:tc[Math.floor(Math.random()*3)],size:4.2,glow:true});
+       [-12,12].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+28,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:tc[Math.floor(Math.random()*3)],size:3.2,glow:true}); }); }
+   } else if(coroaSupernovaOn()){ /* rastro lendario 🌟 Coroa de Supernova */
+     if(particles.length<520){ var tc=['#fbbf24','#f97316','#fff7ed'];
+       particles.push({x:player.x+(Math.random()*18-9),y:player.y+34,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.8,life:0.9,decay:0.045,color:tc[Math.floor(Math.random()*3)],size:4.2,glow:true});
+       [-12,12].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+28,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:tc[Math.floor(Math.random()*3)],size:3.2,glow:true}); }); }
+   } else if(tecelaBorealOn()){ /* rastro lendario 🌅 Tecelã Boreal */
+     if(particles.length<520){ var tc=['#34d399','#22d3ee','#f472b6'];
+       particles.push({x:player.x+(Math.random()*18-9),y:player.y+34,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.8,life:0.9,decay:0.045,color:tc[Math.floor(Math.random()*3)],size:4.2,glow:true});
+       [-12,12].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+28,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:tc[Math.floor(Math.random()*3)],size:3.2,glow:true}); }); }
+   } else if(seloEstrelasOn()){ /* rastro lendario 🕊️ Selo das Estrelas */
+     if(particles.length<520){ var tc=['#f59e0b','#60a5fa','#fffbeb'];
+       particles.push({x:player.x+(Math.random()*18-9),y:player.y+34,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.8,life:0.9,decay:0.045,color:tc[Math.floor(Math.random()*3)],size:4.2,glow:true});
+       [-12,12].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+28,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:tc[Math.floor(Math.random()*3)],size:3.2,glow:true}); }); }
    } else if(particles.length<520) particles.push({x:player.x+(Math.random()*12-6),y:player.y+30,vx:(Math.random()-0.5)*0.4,vy:1.4+Math.random()*0.9,life:0.7,decay:0.05,color:Math.random()<0.5?colorHex():'#ff9f1a',size:2.2+Math.random()*1.6});
  }
  /* rastro fantasma da Fenix: silhuetas da nave ficando pra tras */
@@ -7501,14 +7989,22 @@ function update(dt,now){
    var singShot=singularidadeOn();
    var olhoShot=olhoEclipseOn();
    var ferraoShot=ferraoRealOn();
-   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,ferrao:ferraoShot,trail:(fenixShot||singShot||olhoShot||ferraoShot)?[]:null,phase:Math.random()*6.28}); }
+   var ecoespectralShot=ecoEspectralOn();
+   var coroasupernovaShot=coroaSupernovaOn();
+   var tecelaborealShot=tecelaBorealOn();
+   var seloestrelasShot=seloEstrelasOn();
+   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,ferrao:ferraoShot,ecoespectral:ecoespectralShot,coroasupernova:coroasupernovaShot,tecelaboreal:tecelaborealShot,seloestrelas:seloestrelasShot,trail:(fenixShot||singShot||olhoShot||ferraoShot||ecoespectralShot||coroasupernovaShot||tecelaborealShot||seloestrelasShot)?[]:null,phase:Math.random()*6.28}); }
    /* clarao do cano a cada disparo; na Fenix, estouro de plasma
       dourado/violeta saindo pros lados do cano */
-   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':(ferraoShot?'#facc15':colorHex())))),size:5});
+   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':(ferraoShot?'#facc15':(ecoespectralShot?'#a78bfa':(coroasupernovaShot?'#fbbf24':(tecelaborealShot?'#34d399':(seloestrelasShot?'#93c5fd':colorHex())))))))),size:5});
      if(fenixShot){ for(var mp=0;mp<5;mp++){ var ma=-Math.PI/2+(mp-2)*0.42; particles.push({x:player.x,y:player.y-30,vx:Math.cos(ma)*1.7,vy:Math.sin(ma)*1.7,life:0.5,decay:0.07,color:mp%2?'#ffd60a':'#c084fc',size:4.2,glow:true}); } }
      if(singShot){ for(var mq=0;mq<6;mq++){ var mb=-Math.PI/2+(mq-2.5)*0.36; particles.push({x:player.x,y:player.y-34,vx:Math.cos(mb)*1.9,vy:Math.sin(mb)*1.9,life:0.5,decay:0.07,color:mq%2?'#f97316':'#dc2626',size:4.4,glow:true}); } }
      if(olhoShot){ for(var mr=0;mr<6;mr++){ var mc=-Math.PI/2+(mr-2.5)*0.34; particles.push({x:player.x,y:player.y-36,vx:Math.cos(mc)*1.8,vy:Math.sin(mc)*1.8,life:0.5,decay:0.07,color:mr%3===0?'#facc15':'#e5e7eb',size:4,glow:true}); } }
      if(ferraoShot){ for(var mf=0;mf<6;mf++){ var md=-Math.PI/2+(mf-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(md)*1.9,vy:Math.sin(md)*1.9,life:0.5,decay:0.07,color:mf%3===0?'#a6ff00':'#facc15',size:4,glow:true}); } } }
+     if(ecoespectralShot){ for(var mz=0;mz<6;mz++){ var ma=-Math.PI/2+(mz-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(ma)*1.9,vy:Math.sin(ma)*1.9,life:0.5,decay:0.07,color:mz%3===0?'#22d3ee':'#a78bfa',size:4,glow:true}); } }
+     if(coroasupernovaShot){ for(var mz=0;mz<6;mz++){ var ma=-Math.PI/2+(mz-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(ma)*1.9,vy:Math.sin(ma)*1.9,life:0.5,decay:0.07,color:mz%3===0?'#f97316':'#fbbf24',size:4,glow:true}); } }
+     if(tecelaborealShot){ for(var mz=0;mz<6;mz++){ var ma=-Math.PI/2+(mz-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(ma)*1.9,vy:Math.sin(ma)*1.9,life:0.5,decay:0.07,color:mz%3===0?'#22d3ee':'#34d399',size:4,glow:true}); } }
+     if(seloestrelasShot){ for(var mz=0;mz<6;mz++){ var ma=-Math.PI/2+(mz-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(ma)*1.9,vy:Math.sin(ma)*1.9,life:0.5,decay:0.07,color:mz%3===0?'#60a5fa':'#f59e0b',size:4,glow:true}); } }
    beep(fused?980:760,0.03,'square',0.015);
    /* RAIO ELETRICO da arma (nv. 3+): entre os disparos, um arco de eletricidade fere o inimigo mais proximo */
    if((player.weaponLevel||0)>=3 && enemies.length){ var ze=null, zd=1e9; enemies.forEach(function(en){ var dd=Math.hypot(en.x-player.x,en.y-player.y); if(dd<zd){ zd=dd; ze=en; } }); if(ze && zd<320){ var zdmg=player.damage*(0.55+0.15*(player.weaponLevel-3))*(fused?1.5:1); ze.hp-=bossShieldGate(ze,zdmg); ze.flash=50; arcs.push({x1:player.x,y1:player.y-18,x2:ze.x,y2:ze.y,life:1}); addDmgFloat(ze.x,ze.y-ze.r-14,zdmg,'#7dd3fc'); if(ze.hp<=0){ score+=ze.score*combo; addFloat(ze.x,ze.y,'+'+Math.round(ze.score*combo),'#ffd60a'); explode(ze.x,ze.y,ze.color,16); dropPowerup(ze.x,ze.y,ze); gainCoins(ze.type==='boss'?60:3); enemies=enemies.filter(function(en){return en!==ze;}); } } }
@@ -7568,6 +8064,18 @@ function update(dt,now){
      if(particles.length<560){ var fa3=performance.now()/55+(b.phase||0);
        particles.push({x:b.x+Math.cos(fa3)*5.5,y:b.y+10,vx:-Math.cos(fa3)*0.3,vy:1,life:0.34,decay:0.085,color:'#a6ff00',size:3,glow:true});
        if(Math.random()<0.4) particles.push({x:b.x+(Math.random()*8-4),y:b.y+12,vx:(Math.random()-0.5)*0.5,vy:0.9,life:0.6,decay:0.06,color:'#facc15',size:3.6,hex:true,rot:Math.random()*3,vr:0.08}); } }
+   if(b.ecoespectral){ if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560) particles.push({x:b.x+(Math.random()*8-4),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:1,life:0.38,decay:0.08,color:'#a78bfa',size:3,glow:true}); }
+   if(b.coroasupernova){ if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560) particles.push({x:b.x+(Math.random()*8-4),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:1,life:0.38,decay:0.08,color:'#fbbf24',size:3,glow:true}); }
+   if(b.tecelaboreal){ if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560) particles.push({x:b.x+(Math.random()*8-4),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:1,life:0.38,decay:0.08,color:'#34d399',size:3,glow:true}); }
+   if(b.seloestrelas){ if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560) particles.push({x:b.x+(Math.random()*8-4),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:1,life:0.38,decay:0.08,color:'#f59e0b',size:3,glow:true}); }
    return b.y>-20 && b.x>-20 && b.x<W+20; });
  ebullets.forEach(function(b){ if(b.kind==='antishield'){ b.life=(b.life||4200)-dt; var tgtA=nearestVisibleHolder(b.x,b.y); if(tgtA && now>=(b.noHomeUntil||0)){ var wa2=Math.atan2(tgtA.y-b.y,tgtA.x-b.x), ca2=Math.atan2(b.vy,b.vx), da2=wa2-ca2; while(da2>Math.PI)da2-=Math.PI*2; while(da2<-Math.PI)da2+=Math.PI*2; var tn2=0.045*(dt/16); ca2+=Math.max(-tn2,Math.min(tn2,da2)); b.vx=Math.cos(ca2)*2.9; b.vy=Math.sin(ca2)*2.9; } if(b.life<=0) b.dead=true; } });
  ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return !b.dead && b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
@@ -7792,11 +8300,11 @@ function update(dt,now){
        if(critHit && !b.forceCrit && Math.random()<(e.critDef||0)){ critDefended=true; critHit=false; dmg=b.dmg; }
        if(e.type==='boss' && e.weakAngle!==undefined && !(e.shieldHp>0)){ var wp=bossWeakPos(e); /* ponto fraco PROTEGIDO enquanto o escudo estiver de pe: sem x3 no escudo */ var wRad=(gameMode==='diario'&&dailySeed()%4===2)?20:14; if(Math.hypot(b.x-wp.x,b.y-wp.y)<wRad+b.r){ dmg*=3; weakHit=true; } }
        if(((e.type==='boss'||e.type==='sentinela') && (e.shieldHp||0)>0)){ weakHit=false; critHit=false; dmg=bossShieldGate(e,dmg); if((e.shieldHp||0)>0 && Math.random()<0.25) addFloat(e.x+(Math.random()*20-10),e.y-e.r-14,'🛡️','#7dd3fc'); }
-       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else if(b.olho) olhoEclipseHitFx(b.x,b.y,e,critHit||weakHit); /* sombra do eclipse + coroa prateada */ else if(b.ferrao) ferraoRealHitFx(b.x,b.y,e,critHit||weakHit); /* favo rachando + veneno lima */ else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
+       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else if(b.olho) olhoEclipseHitFx(b.x,b.y,e,critHit||weakHit); /* sombra do eclipse + coroa prateada */ else if(b.ferrao) ferraoRealHitFx(b.x,b.y,e,critHit||weakHit); /* favo rachando + veneno lima */ else if(b.ecoespectral) ecoespectralHitFx(b.x,b.y,e,critHit||weakHit); else if(b.coroasupernova) coroasupernovaHitFx(b.x,b.y,e,critHit||weakHit); else if(b.tecelaboreal) tecelaborealHitFx(b.x,b.y,e,critHit||weakHit); else if(b.seloestrelas) seloestrelasHitFx(b.x,b.y,e,critHit||weakHit); else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
        /* numero de dano discreto no inimigo (limitado por inimigo pra nao poluir a tela);
           critico fura o limite e aparece maior, em laranja */
-       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':(b.olho?'#e5e7eb':(b.ferrao?'#fde047':'#e8ecf8')))); /* dano lendario sai na cor da skin */ }
-       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ if(b.olho) olhoEclipseHitFx(e.x,e.y,null,true); /* finalizacao: a sombra engole o inimigo */ if(b.ferrao) ferraoRealHitFx(e.x,e.y,null,true); /* finalizacao: o favo estoura */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } }
+       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':(b.olho?'#e5e7eb':(b.ferrao?'#fde047':(b.ecoespectral?'#a78bfa':(b.coroasupernova?'#fbbf24':(b.tecelaboreal?'#34d399':(b.seloestrelas?'#93c5fd':'#e8ecf8')))))))); /* dano lendario sai na cor da skin */ }
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ if(b.olho) olhoEclipseHitFx(e.x,e.y,null,true); /* finalizacao: a sombra engole o inimigo */ if(b.ferrao) ferraoRealHitFx(e.x,e.y,null,true); /* finalizacao: o favo estoura */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } } if(b.ecoespectral) ecoespectralHitFx(e.x,e.y,null,true); if(b.coroasupernova) coroasupernovaHitFx(e.x,e.y,null,true); if(b.tecelaboreal) tecelaborealHitFx(e.x,e.y,null,true); if(b.seloestrelas) seloestrelasHitFx(e.x,e.y,null,true);
      }
    });
  });
@@ -8412,6 +8920,73 @@ function draw(){
      ctx.fillStyle='#a6ff00'; ctx.beginPath(); ctx.arc(0,0,3.4,0,7); ctx.fill();
      ctx.fillStyle='#ecfccb'; ctx.beginPath(); ctx.arc(-1,-1.2,1.2,0,7); ctx.fill();
      ctx.restore(); }
+   /* MARCA LENDARIA 👻 Eco Espectral */
+   if(e.ecoespectralMarkUntil && e.ecoespectralMarkUntil>performance.now()){ var fNow=performance.now(), fA=Math.min(1,(e.ecoespectralMarkUntil-fNow)/260), fR=e.r+7+Math.sin(fNow/78)*1.4;
+     ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(fNow/1700);
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=fA*0.95;
+     ctx.strokeStyle='#a78bfa'; ctx.lineWidth=2.3; ctx.lineJoin='round';
+     ctx.shadowColor='#a78bfa'; ctx.shadowBlur=9;
+     ctx.setLineDash([11,7]); ctx.lineDashOffset=-fNow/20;
+     ctx.beginPath(); ctx.arc(0,0,fR,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+
+     ctx.strokeStyle='rgba(34,211,238,.9)'; ctx.lineWidth=1.6;
+     ctx.beginPath(); ctx.arc(0,0,fR*0.55,0,7); ctx.stroke();
+     ctx.fillStyle='#22d3ee'; ctx.beginPath(); ctx.ellipse(0,0,3.2,5.2,0,0,7); ctx.fill();
+     ctx.fillStyle='#083344'; ctx.beginPath(); ctx.ellipse(0,0,1.3,3.2,0,0,7); ctx.fill();
+     ctx.restore(); }
+   /* MARCA LENDARIA 🌟 Coroa de Supernova */
+   if(e.coroasupernovaMarkUntil && e.coroasupernovaMarkUntil>performance.now()){ var fNow=performance.now(), fA=Math.min(1,(e.coroasupernovaMarkUntil-fNow)/260), fR=e.r+7+Math.sin(fNow/78)*1.4;
+     ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(fNow/1700);
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=fA*0.95;
+     ctx.strokeStyle='#fbbf24'; ctx.lineWidth=2.3; ctx.lineJoin='round';
+     ctx.shadowColor='#fbbf24'; ctx.shadowBlur=9;
+     ctx.setLineDash([11,7]); ctx.lineDashOffset=-fNow/20;
+     ctx.beginPath(); ctx.arc(0,0,fR,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+
+     for(var fc=0;fc<8;fc++){ var fca=fc*Math.PI/4;
+       ctx.strokeStyle=fc%2?'rgba(249,115,22,.9)':'rgba(253,230,138,.95)'; ctx.lineWidth=1.8; ctx.lineCap='round';
+       ctx.beginPath(); ctx.moveTo(Math.cos(fca)*fR*0.55,Math.sin(fca)*fR*0.55);
+       ctx.lineTo(Math.cos(fca)*fR*0.92,Math.sin(fca)*fR*0.92); ctx.stroke(); }
+     ctx.fillStyle='#fde68a'; ctx.beginPath(); ctx.arc(0,0,4.6,0,7); ctx.fill();
+     ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(-1.4,-1.6,1.6,0,7); ctx.fill();
+     ctx.restore(); }
+   /* MARCA LENDARIA 🌅 Tecelã Boreal */
+   if(e.tecelaborealMarkUntil && e.tecelaborealMarkUntil>performance.now()){ var fNow=performance.now(), fA=Math.min(1,(e.tecelaborealMarkUntil-fNow)/260), fR=e.r+7+Math.sin(fNow/78)*1.4;
+     ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(fNow/1700);
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=fA*0.95;
+     ctx.strokeStyle='#34d399'; ctx.lineWidth=2.3; ctx.lineJoin='round';
+     ctx.shadowColor='#34d399'; ctx.shadowBlur=9;
+     ctx.setLineDash([11,7]); ctx.lineDashOffset=-fNow/20;
+     ctx.beginPath(); ctx.arc(0,0,fR,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+
+     for(var fc=0;fc<6;fc++){ var fca=fc*Math.PI/3;
+       ctx.save(); ctx.rotate(fca);
+       ctx.fillStyle=['#6ee7b7','#67e8f9','#f9a8d4'][fc%3]; ctx.globalAlpha=fA*0.85;
+       ctx.beginPath(); ctx.moveTo(fR*0.42,0);
+       ctx.quadraticCurveTo(fR*0.68,-fR*0.18,fR*0.92,0);
+       ctx.quadraticCurveTo(fR*0.68,fR*0.18,fR*0.42,0); ctx.closePath(); ctx.fill();
+       ctx.restore(); }
+     ctx.fillStyle='#6ee7b7'; ctx.beginPath(); ctx.arc(0,0,4.2,0,7); ctx.fill();
+     ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(-1.3,-1.5,1.5,0,7); ctx.fill();
+     ctx.restore(); }
+   /* MARCA LENDARIA 🕊️ Selo das Estrelas */
+   if(e.seloestrelasMarkUntil && e.seloestrelasMarkUntil>performance.now()){ var fNow=performance.now(), fA=Math.min(1,(e.seloestrelasMarkUntil-fNow)/260), fR=e.r+7+Math.sin(fNow/78)*1.4;
+     ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(fNow/1700);
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=fA*0.95;
+     ctx.strokeStyle='#f59e0b'; ctx.lineWidth=2.3; ctx.lineJoin='round';
+     ctx.shadowColor='#f59e0b'; ctx.shadowBlur=9;
+     ctx.setLineDash([11,7]); ctx.lineDashOffset=-fNow/20;
+     ctx.beginPath(); ctx.arc(0,0,fR,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+
+     ctx.strokeStyle='rgba(245,158,11,.95)'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+     ctx.beginPath(); ctx.arc(0,0,fR*0.68,0,7); ctx.stroke(); ctx.setLineDash([]);
+     ctx.fillStyle='#fffbeb';
+     ctx.beginPath();
+     for(var fc=0;fc<10;fc++){ var fca=-Math.PI/2+fc*Math.PI/5, fcr=fc%2?fR*0.2:fR*0.46;
+       var fpx=Math.cos(fca)*fcr, fpy=Math.sin(fca)*fcr;
+       if(fc===0) ctx.moveTo(fpx,fpy); else ctx.lineTo(fpx,fpy); }
+     ctx.closePath(); ctx.fill();
+     ctx.restore(); }
    // hp bar
    if(e.type!=='boss' && e.hp<e.maxHp){ var hpf=Math.max(0,e.hp/e.maxHp);
      ctx.fillStyle='rgba(3,5,18,.72)'; rr(ctx,e.x-e.r-1,e.y-e.r-13,e.r*2+2,7,3.5); ctx.fill();
@@ -8559,6 +9134,124 @@ function draw(){
      ctx.fillRect(-3.4,-1,6.8,2.2); ctx.fillRect(-3,3.4,6,2);
      ctx.fillStyle='#a6ff00'; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=8;
      ctx.beginPath(); ctx.moveTo(-1.8,-8); ctx.lineTo(0,-15.5); ctx.lineTo(1.8,-8); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.ecoespectral){ /* tiro lendario 👻 Eco Espectral */
+     var fNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp4=0;tp4<2;tp4++){
+         for(var ti4=0;ti4<b.trail.length-1;ti4++){ var tA4=b.trail[ti4], tB4=b.trail[ti4+1], tF4=1-ti4/(b.trail.length-1);
+           ctx.globalAlpha=(tp4?0.55:0.26)*tF4;
+           ctx.strokeStyle=tp4?'#67e8f9':'#a78bfa';
+           ctx.lineWidth=(tp4?2.2:6)*tF4+0.5;
+           ctx.beginPath(); ctx.moveTo(tA4.x,tA4.y); ctx.lineTo(tB4.x,tB4.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#a78bfa'),b.x-16,b.y-16,32,32); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+
+     ctx.save(); ctx.rotate(Math.sin(fNow2/90)*0.22);
+     var bgd=ctx.createLinearGradient(0,-15,0,12);
+     bgd.addColorStop(0,'#ecfeff'); bgd.addColorStop(0.5,'#a78bfa'); bgd.addColorStop(1,'#4c1d95');
+     ctx.fillStyle=bgd; ctx.shadowColor='#a78bfa'; ctx.shadowBlur=10;
+     ctx.beginPath(); ctx.moveTo(0,-15); ctx.quadraticCurveTo(5,-4,3.4,7); ctx.lineTo(0,12);
+     ctx.lineTo(-3.4,7); ctx.quadraticCurveTo(-5,-4,0,-15); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+     ctx.strokeStyle='rgba(224,231,255,.95)'; ctx.lineWidth=1.3; ctx.stroke();
+     ctx.fillStyle='#22d3ee'; ctx.beginPath(); ctx.ellipse(0,-3,1.9,4.6,0,0,7); ctx.fill();
+     ctx.restore();
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.coroasupernova){ /* tiro lendario 🌟 Coroa de Supernova */
+     var fNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp4=0;tp4<2;tp4++){
+         for(var ti4=0;ti4<b.trail.length-1;ti4++){ var tA4=b.trail[ti4], tB4=b.trail[ti4+1], tF4=1-ti4/(b.trail.length-1);
+           ctx.globalAlpha=(tp4?0.55:0.26)*tF4;
+           ctx.strokeStyle=tp4?'#fff7ed':'#fbbf24';
+           ctx.lineWidth=(tp4?2.2:6)*tF4+0.5;
+           ctx.beginPath(); ctx.moveTo(tA4.x,tA4.y); ctx.lineTo(tB4.x,tB4.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#fbbf24'),b.x-16,b.y-16,32,32); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+
+     var bgd=ctx.createRadialGradient(-2,-4,1,0,0,10);
+     bgd.addColorStop(0,'#ffffff'); bgd.addColorStop(0.45,'#fde68a'); bgd.addColorStop(0.8,'#f59e0b'); bgd.addColorStop(1,'#ea580c');
+     ctx.save(); ctx.rotate(fNow2/650); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
+     for(var orr=0;orr<8;orr++){ var ora=orr*Math.PI/4;
+       ctx.strokeStyle=orr%2?'rgba(249,115,22,.85)':'rgba(253,230,138,.95)'; ctx.lineWidth=1.7;
+       ctx.beginPath(); ctx.moveTo(Math.cos(ora)*8,Math.sin(ora)*8);
+       ctx.lineTo(Math.cos(ora)*(12+(orr%2?0:3.5)),Math.sin(ora)*(12+(orr%2?0:3.5))); ctx.stroke(); }
+     ctx.restore();
+     ctx.fillStyle=bgd; ctx.shadowColor='#fbbf24'; ctx.shadowBlur=12;
+     ctx.beginPath(); ctx.arc(0,0,7.6,0,7); ctx.fill(); ctx.shadowBlur=0;
+     ctx.fillStyle='rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(-2.4,-3,2,0,7); ctx.fill();
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.tecelaboreal){ /* tiro lendario 🌅 Tecelã Boreal */
+     var fNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp4=0;tp4<2;tp4++){
+         for(var ti4=0;ti4<b.trail.length-1;ti4++){ var tA4=b.trail[ti4], tB4=b.trail[ti4+1], tF4=1-ti4/(b.trail.length-1);
+           ctx.globalAlpha=(tp4?0.55:0.26)*tF4;
+           ctx.strokeStyle=tp4?'#f472b6':'#34d399';
+           ctx.lineWidth=(tp4?2.2:6)*tF4+0.5;
+           ctx.beginPath(); ctx.moveTo(tA4.x,tA4.y); ctx.lineTo(tB4.x,tB4.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#34d399'),b.x-16,b.y-16,32,32); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+
+     ctx.save(); ctx.rotate(Math.sin(fNow2/120)*0.35);
+     var bgd=ctx.createLinearGradient(0,-14,0,12);
+     bgd.addColorStop(0,'#ffffff'); bgd.addColorStop(0.45,'#6ee7b7'); bgd.addColorStop(0.78,'#22d3ee'); bgd.addColorStop(1,'#f472b6');
+     ctx.fillStyle=bgd; ctx.shadowColor='#34d399'; ctx.shadowBlur=11;
+     ctx.beginPath(); ctx.moveTo(0,-14);
+     ctx.quadraticCurveTo(6.5,-4,4.6,6); ctx.quadraticCurveTo(2.6,11,0,12);
+     ctx.quadraticCurveTo(-2.6,11,-4.6,6); ctx.quadraticCurveTo(-6.5,-4,0,-14);
+     ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+     ctx.strokeStyle='rgba(236,253,245,.95)'; ctx.lineWidth=1.3; ctx.stroke();
+     ctx.fillStyle='rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(-1.8,-6,1.7,0,7); ctx.fill();
+     ctx.restore();
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.seloestrelas){ /* tiro lendario 🕊️ Selo das Estrelas */
+     var fNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp4=0;tp4<2;tp4++){
+         for(var ti4=0;ti4<b.trail.length-1;ti4++){ var tA4=b.trail[ti4], tB4=b.trail[ti4+1], tF4=1-ti4/(b.trail.length-1);
+           ctx.globalAlpha=(tp4?0.55:0.26)*tF4;
+           ctx.strokeStyle=tp4?'#fffbeb':'#f59e0b';
+           ctx.lineWidth=(tp4?2.2:6)*tF4+0.5;
+           ctx.beginPath(); ctx.moveTo(tA4.x,tA4.y); ctx.lineTo(tB4.x,tB4.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#f59e0b'),b.x-16,b.y-16,32,32); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+
+     ctx.save(); ctx.rotate(fNow2/800);
+     ctx.strokeStyle='rgba(245,158,11,.95)'; ctx.lineWidth=2; ctx.setLineDash([7,5]);
+     ctx.shadowColor='#f59e0b'; ctx.shadowBlur=8;
+     ctx.beginPath(); ctx.arc(0,0,10.5,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+     ctx.restore();
+     var bgd=ctx.createRadialGradient(-2,-4,1,0,0,9);
+     bgd.addColorStop(0,'#eff6ff'); bgd.addColorStop(0.5,'#60a5fa'); bgd.addColorStop(1,'#1e3a8a');
+     ctx.fillStyle=bgd; ctx.shadowColor='#60a5fa'; ctx.shadowBlur=11;
+     ctx.beginPath(); ctx.arc(0,0,7.4,0,7); ctx.fill(); ctx.shadowBlur=0;
+     ctx.fillStyle='#fffbeb';
+     ctx.beginPath();
+     for(var spi=0;spi<10;spi++){ var spa=-Math.PI/2+spi*Math.PI/5, spr=spi%2?2:4.6;
+       var spx=Math.cos(spa)*spr, spy=Math.sin(spa)*spr;
+       if(spi===0) ctx.moveTo(spx,spy); else ctx.lineTo(spx,spy); }
+     ctx.closePath(); ctx.fill();
      ctx.restore(); ctx.globalAlpha=1; return;
    }
    var bc=b.kind==='veyra'?'#e879f9':(b.forceCrit?'#ff9f1a':(b.reflected?'#c7d2fe':(b.fused?'#ffd60a':(b.drone?(b.droneRemote?'#ff8fb3':'#b388ff'):colorHex()))));
@@ -8736,6 +9429,10 @@ function draw(){
    else if(singularidadeOn()){ ctx.save(); ctx.scale(SING_MATCH_SCALE,SING_MATCH_SCALE); drawSingularidadeShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else if(olhoEclipseOn()){ ctx.save(); ctx.scale(OLHO_MATCH_SCALE,OLHO_MATCH_SCALE); drawOlhoEclipseShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else if(ferraoRealOn()){ ctx.save(); ctx.scale(FERRAO_MATCH_SCALE,FERRAO_MATCH_SCALE); drawFerraoRealShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(ecoEspectralOn()){ ctx.save(); ctx.scale(ECO_MATCH_SCALE,ECO_MATCH_SCALE); drawEcoEspectralShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(coroaSupernovaOn()){ ctx.save(); ctx.scale(COROA_MATCH_SCALE,COROA_MATCH_SCALE); drawCoroaSupernovaShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(tecelaBorealOn()){ ctx.save(); ctx.scale(TECELA_MATCH_SCALE,TECELA_MATCH_SCALE); drawTecelaBorealShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(seloEstrelasOn()){ ctx.save(); ctx.scale(SELO_MATCH_SCALE,SELO_MATCH_SCALE); drawSeloEstrelasShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else {
      drawEngineFlame(ctx,performance.now(),1,0);
      ctx.fillStyle= invFlash?'#ffffff':hullGradient(ctx,colorHex()); ctx.shadowColor=colorHex(); ctx.shadowBlur=14;
@@ -8970,9 +9667,10 @@ function loop(now){ var rawDt=now-last; var dt=Math.min(40,rawDt); last=now;
     se sobrar folga por um tempo, volta a subir pra imagem ficar nitida */
  if(state==='playing' && rawDt>0 && rawDt<250){ perfFrames++; perfTime+=rawDt;
    if(perfFrames>=90){ var avg=perfTime/perfFrames; perfFrames=0; perfTime=0;
-     if(avg>21 && renderDprCap>1.1){ renderDprCap=Math.max(1.1,Math.round((renderDprCap-0.35)*100)/100); perfGoodStreak=0; resize(); }
-     else if(avg<17.4 && renderDprCap<2){ perfGoodStreak++; if(perfGoodStreak>=3){ renderDprCap=Math.min(2,Math.round((renderDprCap+0.2)*100)/100); perfGoodStreak=0; resize(); } }
+     if(avg>21){ if(renderDprCap>1.1){ renderDprCap=Math.max(1.1,Math.round((renderDprCap-0.35)*100)/100); resize(); } if(perfParticleScale>0.35) perfParticleScale=perfParticleScale>0.6?0.6:0.35; perfGoodStreak=0; }
+     else if(avg<17.4 && (renderDprCap<2||perfParticleScale<1)){ perfGoodStreak++; if(perfGoodStreak>=3){ if(renderDprCap<2){ renderDprCap=Math.min(2,Math.round((renderDprCap+0.2)*100)/100); resize(); } if(perfParticleScale<1) perfParticleScale=perfParticleScale<0.6?0.6:1; perfGoodStreak=0; } }
      else perfGoodStreak=0; } }
+ if(state==='playing'&&perfParticleScale<1){ var pCap=Math.floor(560*perfParticleScale); if(particles.length>pCap) particles.splice(0,particles.length-pCap); }
  update(dt,now); draw(); if(touchControlsEl){ var onNow=state==='playing'; if(touchControlsEl.classList.contains('on')!==onNow) touchControlsEl.classList.toggle('on',onNow); } requestAnimationFrame(loop); }
 resize(); setTimeout(resize,60); requestAnimationFrame(loop);
 
@@ -9081,6 +9779,18 @@ function drawShipPreview(cv,id,owned,forcedColorId){
  }
  if(owned && id==='vespa' && (forcedColorId==='ferraoreal' || (!forcedColorId && shipColorId(id)==='ferraoreal'))){
    c.scale(0.74,0.74); drawFerraoRealShip(c,performance.now(),false); c.restore(); return;
+ }
+ if(owned && id==='phantom' && (forcedColorId==='ecoespectral' || (!forcedColorId && shipColorId(id)==='ecoespectral'))){
+   c.scale(0.74,0.74); drawEcoEspectralShip(c,performance.now(),false); c.restore(); return;
+ }
+ if(owned && id==='nova' && (forcedColorId==='coroasupernova' || (!forcedColorId && shipColorId(id)==='coroasupernova'))){
+   c.scale(0.74,0.74); drawCoroaSupernovaShip(c,performance.now(),false); c.restore(); return;
+ }
+ if(owned && id==='aurora' && (forcedColorId==='tecelaboreal' || (!forcedColorId && shipColorId(id)==='tecelaboreal'))){
+   c.scale(0.74,0.74); drawTecelaBorealShip(c,performance.now(),false); c.restore(); return;
+ }
+ if(owned && id==='mensageira' && (forcedColorId==='seloestrelas' || (!forcedColorId && shipColorId(id)==='seloestrelas'))){
+   c.scale(0.74,0.74); drawSeloEstrelasShip(c,performance.now(),false); c.restore(); return;
  }
  // chama do motor em camadas (cinza quando bloqueada)
  if(owned) drawEngineFlame(c,performance.now(),0.92,1.1);
@@ -9262,7 +9972,7 @@ function renderSkins(){
  var keepScroll=list.scrollTop;
  var shipName=shipDef().name, current=shipColorId(save.ship), unlockedCount=0;
  var sub=document.getElementById('skinsShipLabel');
- if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse) e 🐝 <b>Ferrão Real</b> (🐝 Vespa).';
+ if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse) e 🐝 <b>Ferrão Real</b> (🐝 Vespa) e 👻 Eco Espectral (👻 Phantom) e 🌟 Coroa de Super🌟 Nova (🌟 Nova) e 🌅 Tecelã Boreal (🌅 Aurora) e 🕊️ Selo das Estrelas (🕊️ Mensageira).';
  list.innerHTML='';
  var legendPreviewCanvas=null, legendPreviewId=null, visibleSkins=0;
  SHIP_COLORS.forEach(function(c){
@@ -10794,7 +11504,9 @@ function tutorialSteps(){
  return [
   {icon:'👆',title:'Mova a nave',target:null,text:touchMode?'Arraste o dedo pra mover — a nave voa acima dele. O tiro é automático!':'WASD, setas ou arraste o mouse. O tiro é automático!'},
   {icon:def.icon,title:'Habilidade: '+def.name,target:touchMode?'touchWarp':'warpBtnIn',text:def.hint+(touchMode?' — botão grande embaixo.':' — tecla Shift.')},
-  {icon:'🚀',title:'Míssil',target:touchMode?'touchBomb':'bombBtnIn',text:(touchMode?'Toque no botão 🚀':'Tecla E')+': míssil teleguiado que explode em área. Guarde pros chefões!'}
+  {icon:'🚀',title:'Míssil',target:touchMode?'touchBomb':'bombBtnIn',text:(touchMode?'Toque no botão 🚀':'Tecla E')+': míssil teleguiado que explode em área. Guarde pros chefões!'},
+  {icon:'❤️',title:'Vida e escudo',target:null,text:'As barrinhas no topo são sua vida ❤️ e seu escudo 🛡️. Pegue corações e escudos que os inimigos derrubam pra se recuperar.'},
+  {icon:'🪙',title:'Moedas e Hangar',target:null,text:'Destrua invasores pra ganhar moedas 🪙 e cristais. Entre as partidas, gaste no 🛠️ Hangar: naves novas, cores e melhorias permanentes. Boa sorte, piloto!'}
  ];
 }
 function maybeStartTutorial(){
@@ -10853,6 +11565,8 @@ function endTutorial(silent){
  if(wasActive){ if(!save.tutorialDone){ save.tutorialDone=true; persistSave(); } if(!silent) showToast('🚀 Boa sorte, piloto! Destrua os invasores!'); }
 }
 var tutNext=document.getElementById('tutNextBtn'); if(tutNext) tutNext.onclick=nextTutStep;
+var tutReplay=document.getElementById('replayTutorialBtn');
+if(tutReplay) tutReplay.onclick=function(){ save.tutorialDone=false; persistSave(); showToast('🎓 Tutorial ligado: ele aparece na próxima partida!'); beep(760,0.07,'sine',0.035); };
 var tutSkip=document.getElementById('tutSkipBtn'); if(tutSkip) tutSkip.onclick=function(){ endTutorial(false); };
 window.addEventListener('resize',function(){ if(tutStep>=0) positionTutRing(tutorialSteps()[tutStep].target); });
 
