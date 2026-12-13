@@ -467,6 +467,9 @@ html.standalone .footer-note{display:none}
 .skin-card.legendary-olhoeclipse{border-color:#e5e7eb;background:linear-gradient(160deg,rgba(31,41,55,.97),rgba(3,4,10,.97) 78%);box-shadow:0 0 24px rgba(229,231,235,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 .skin-card.legendary-olhoeclipse .skin-legend-badge{color:#111827;background:linear-gradient(90deg,#e5e7eb,#facc15);box-shadow:0 0 12px rgba(250,204,21,.5)}
 .skin-card.legendary-olhoeclipse .skin-desc{color:#e5e7eb}
+.skin-card.legendary-ferraoreal{border-color:#facc15;background:linear-gradient(160deg,rgba(66,46,4,.97),rgba(10,8,2,.97) 78%);box-shadow:0 0 24px rgba(250,204,21,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-ferraoreal .skin-legend-badge{color:#1a1400;background:linear-gradient(90deg,#facc15,#a6ff00);box-shadow:0 0 12px rgba(250,204,21,.55)}
+.skin-card.legendary-ferraoreal .skin-desc{color:#fef3c7}
 .skin-legend-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:.04em;color:#2a1a00;background:linear-gradient(90deg,#ffd60a,#ffb703);box-shadow:0 0 12px rgba(255,214,10,.55);vertical-align:middle}
 .skin-desc{color:#e9d5ff;font-size:13px;line-height:1.35;font-weight:600;margin-top:4px;display:block}
 .skins-foot{margin-top:10px;text-align:center;flex-shrink:0}
@@ -3104,7 +3107,13 @@ var SHIP_COLORS=[
     eclipse com coroa brilhante e olho dourado que pisca no centro,
     rastro de sombra com cinza lunar, tiros de mini eclipse e
     animacao propria no Eclipse Total. So visual. */
- {id:'olhoeclipse',name:'👁️ Olho do Eclipse',hex:'#e5e7eb',cost:0,legendary:true,ship:'eclipse',swatch:'linear-gradient(135deg,#030712,#9ca3af 55%,#facc15)',legendDesc:'Casco preto fosco com asas de lua crescente prateadas, disco de eclipse com coroa brilhante e olho dourado que pisca, rastro de sombra com cinza lunar, tiros de mini eclipse com marca de sombra e animação própria ao usar a habilidade. <b>Só pra 🌑 Eclipse.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
+ {id:'olhoeclipse',name:'👁️ Olho do Eclipse',hex:'#e5e7eb',cost:0,legendary:true,ship:'eclipse',swatch:'linear-gradient(135deg,#030712,#9ca3af 55%,#facc15)',legendDesc:'Casco preto fosco com asas de lua crescente prateadas, disco de eclipse com coroa brilhante e olho dourado que pisca, rastro de sombra com cinza lunar, tiros de mini eclipse com marca de sombra e animação própria ao usar a habilidade. <b>Só pra 🌑 Eclipse.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ /* SKIN LENDARIA DA VESPA EM TESTE (conceito "Ferrao Real"):
+    vespa rainha mecanica de quitina preta e ouro, coroa, olhos
+    compostos verde-lima, quatro asas translucidas batendo rapido,
+    rastro de favos hexagonais, tiros-ferrao e animacao propria
+    no Enxame. So visual. */
+ {id:'ferraoreal',name:'🐝 Ferrão Real',hex:'#facc15',cost:0,legendary:true,ship:'vespa',swatch:'linear-gradient(135deg,#111827,#facc15 55%,#a6ff00)',legendDesc:'Vespa rainha de quitina preta e ouro com coroa, olhos compostos verde-lima, quatro asas translúcidas batendo rápido, rastro de favos hexagonais dourados, tiros-ferrão com marca de favo rachando e animação própria ao usar a habilidade. <b>Só pra 🐝 Vespa.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
 ];
 /* Skin lendaria pertence a UMA nave (campo ship): vale so nela. */
 function legendarySkinShip(colorId){ for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===colorId&&SHIP_COLORS[i].legendary) return SHIP_COLORS[i].ship||null; return null; }
@@ -3200,7 +3209,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3222,6 +3231,7 @@ function applySaveObject(p){
  if(save.unlockedColors.indexOf('fenix')<0) save.unlockedColors.push('fenix'); /* TESTE: skin lendaria Fenix Astral liberada pra experimentar */
  if(save.unlockedColors.indexOf('singularidade')<0) save.unlockedColors.push('singularidade'); /* TESTE: skin lendaria Singularidade Carmesim (Tita) liberada pra experimentar */
  if(save.unlockedColors.indexOf('olhoeclipse')<0) save.unlockedColors.push('olhoeclipse'); /* TESTE: skin lendaria Olho do Eclipse liberada pra experimentar */
+ if(save.unlockedColors.indexOf('ferraoreal')<0) save.unlockedColors.push('ferraoreal'); /* TESTE: skin lendaria Ferrao Real (Vespa) liberada pra experimentar */
  if(save.unlockedColors.indexOf(save.color)<0) save.color='cyan';
  /* COR INDIVIDUAL POR NAVE (pedido do Wesley): save.shipColors[nave]
     guarda a cor de cada nave; trocar a cor de uma nao muda as outras.
@@ -4066,6 +4076,17 @@ function colorHex(id){ var wanted=id||shipColorId(); for(var i=0;i<SHIP_COLORS.l
 function legendarySkinOn(){ return save.ship==='interceptor'&&shipColorId(save.ship)==='fenix'; } /* SO na nave principal, a Interceptor */
 function singularidadeOn(){ return save.ship==='titan'&&shipColorId(save.ship)==='singularidade'; } /* SO na Tita */
 function olhoEclipseOn(){ return save.ship==='eclipse'&&shipColorId(save.ship)==='olhoeclipse'; } /* SO na Eclipse */
+function ferraoRealOn(){ return save.ship==='vespa'&&shipColorId(save.ship)==='ferraoreal'; } /* SO na Vespa */
+var ferraoFxUntil=0;    /* fim da animacao de habilidade do Ferrao Real */
+var FERRAO_MATCH_SCALE=0.72; /* tamanho contido em partida, igual as outras lendarias novas */
+function triggerFerraoRealAbilityFx(x,y){
+ ferraoFxUntil=performance.now()+1250;
+ addRing(x,y,'#facc15',132,3.5); addRing(x,y,'#a6ff00',92,2.5);
+ explode(x,y,'#facc15',16); explode(x,y,'#a6ff00',10);
+ for(var hi=0;hi<10;hi++){ var ha=hi/10*6.283; particles.push({x:x+Math.cos(ha)*26,y:y+Math.sin(ha)*26,vx:Math.cos(ha)*2.6,vy:Math.sin(ha)*2.6-0.4,life:0.95,decay:0.045,color:hi%2?'#facc15':'#a6ff00',size:6.5,hex:true,rot:ha,vr:0.06}); }
+ addFloat(x,y-86,'🐝 FERRÃO REAL','#fde047',{size:16});
+ sweep(880,1760,0.45,'sawtooth',0.022); beep(1318,0.18,'triangle',0.03);
+}
 var olhoFxUntil=0;      /* fim da animacao de habilidade do Olho do Eclipse */
 var OLHO_MATCH_SCALE=0.72; /* tamanho contido em partida (licao da Tita, que nasceu grande demais) */
 function triggerOlhoEclipseAbilityFx(x,y){
@@ -4770,6 +4791,173 @@ function drawOlhoEclipseShip(c,now,invFlash){
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
   c.beginPath(); c.moveTo(0,-50); c.lineTo(14,-6); c.lineTo(50,20); c.lineTo(12,16);
   c.lineTo(0,42); c.lineTo(-12,16); c.lineTo(-50,20); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
+}
+/* ===== CASCO DA SKIN LENDARIA FERRAO REAL (TESTE) =====
+   A partir do conceito gerado: vespa rainha mecanica — abdomen
+   segmentado de quitina preta com faixas de ouro terminando num
+   ferrao dourado, torax blindado, cabeca com olhos compostos
+   verde-lima, coroa de rainha, antenas curvas e quatro asas de
+   inseto translucidas batendo rapido. Na habilidade (ferraoFxUntil)
+   as asas abrem, a coroa brilha e favos orbitam a rainha. ctx ja
+   transladado pra nave; invFlash = piscada de invencibilidade. */
+function drawFerraoRealShip(c,now,invFlash){
+ var fxP=ferraoFxUntil>now?1-(ferraoFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/340);
+ var flap=Math.sin(now/24)*0.5+flare*0.35;
+ /* halo dourado + toque verde-lima dos olhos */
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.30+0.12*pulse+0.30*flare; c.drawImage(glowSprite('#facc15'),-82,-82,164,164);
+ c.globalAlpha=0.12+0.07*pulse+0.24*flare; c.drawImage(glowSprite('#a6ff00'),-44,-72,88,88);
+ c.restore();
+ /* favos hexagonais flutuando ao redor (mais e maiores na habilidade) */
+ for(var fi=0;fi<5;fi++){ var fa=now/1900+fi*1.257, fr=52+flare*14+Math.sin(now/620+fi*2)*4;
+  var fx2=Math.cos(fa)*fr, fy2=Math.sin(fa)*fr*0.82+Math.sin(now/480+fi)*3;
+  c.save(); c.translate(fx2,fy2); c.rotate(fa+now/2600);
+  c.globalAlpha=0.4+0.4*pulse+0.3*flare; c.strokeStyle=fi%2?'#facc15':'#a6ff00';
+  c.lineWidth=1.6; c.shadowColor='#facc15'; c.shadowBlur=7;
+  var fs=6+flare*3+(fi%2)*2;
+  c.beginPath();
+  for(var fh=0;fh<6;fh++){ var fha=fh*Math.PI/3; if(fh===0) c.moveTo(Math.cos(fha)*fs,Math.sin(fha)*fs); else c.lineTo(Math.cos(fha)*fs,Math.sin(fha)*fs); }
+  c.closePath(); c.stroke(); c.restore(); }
+ /* QUATRO ASAS translucidas iridescentes, batendo rapido */
+ [-1,1].forEach(function(sg){
+  [[1,0.62,54,17,-14],[0.72,0.95,42,13,8]].forEach(function(wg2,wi){
+   c.save(); c.scale(sg,1); c.translate(8,wg2[4]);
+   c.rotate((-0.5+wi*0.55)*wg2[0] - flap*wg2[1]*0.55 - flare*0.22);
+   var wgrad=c.createLinearGradient(0,0,wg2[2],0);
+   wgrad.addColorStop(0,'rgba(254,249,195,.55)');
+   wgrad.addColorStop(0.5,'rgba(186,230,253,.34)');
+   wgrad.addColorStop(1,'rgba(196,181,253,.16)');
+   c.fillStyle=wgrad; c.strokeStyle='rgba(250,204,21,.85)'; c.lineWidth=1.4;
+   c.shadowColor='#facc15'; c.shadowBlur=6+10*flare;
+   c.beginPath();
+   c.moveTo(0,0);
+   c.quadraticCurveTo(wg2[2]*0.55,-wg2[3],wg2[2],-wg2[3]*0.25);
+   c.quadraticCurveTo(wg2[2]*0.6,wg2[3]*0.75,0,wg2[3]*0.35);
+   c.closePath(); c.fill(); c.stroke(); c.shadowBlur=0;
+   /* veios da asa */
+   c.strokeStyle='rgba(250,204,21,.5)'; c.lineWidth=1; c.lineCap='round';
+   c.beginPath(); c.moveTo(2,0); c.quadraticCurveTo(wg2[2]*0.5,-wg2[3]*0.3,wg2[2]*0.94,-wg2[3]*0.2); c.stroke();
+   c.beginPath(); c.moveTo(2,1); c.quadraticCurveTo(wg2[2]*0.45,wg2[3]*0.25,wg2[2]*0.7,wg2[3]*0.3); c.stroke();
+   c.restore();
+  });
+ });
+ /* patinhas mecanicas dobradas */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.strokeStyle='#854d0e'; c.lineWidth=3.2; c.lineCap='round'; c.lineJoin='round';
+  [[-8,20,10],[2,26,14],[14,24,16]].forEach(function(lg,li){
+   var sway=Math.sin(now/300+li*1.7+sg)*2;
+   c.beginPath(); c.moveTo(10,lg[0]); c.lineTo(20,lg[0]+8+sway*0.4); c.lineTo(17,lg[0]+lg[1]+sway); c.stroke();
+  });
+  c.strokeStyle='rgba(250,204,21,.8)'; c.lineWidth=1.2;
+  c.beginPath(); c.moveTo(10,-8); c.lineTo(20,0); c.stroke();
+  c.restore();
+ });
+ /* ABDOMEN segmentado: quitina preta com faixas de ouro, afunilando
+    ate o ferrao */
+ var segs=[[4,15.5,13],[14,16.5,13],[24,14.5,12],[33,11.5,11],[41,8,10]];
+ segs.forEach(function(sg2,si){
+  var ag=c.createLinearGradient(-sg2[1],0,sg2[1],0);
+  ag.addColorStop(0,'#030712'); ag.addColorStop(0.35,'#1f2937'); ag.addColorStop(0.55,'#374151'); ag.addColorStop(1,'#030712');
+  c.fillStyle=ag; c.shadowColor='#facc15'; c.shadowBlur=si===0?10+12*flare:4;
+  c.beginPath(); c.ellipse(0,sg2[0]+sg2[2]/2,sg2[1],sg2[2]/2+2.5,0,0,7); c.fill(); c.shadowBlur=0;
+  c.strokeStyle='rgba(250,204,21,.9)'; c.lineWidth=1.8;
+  c.beginPath(); c.ellipse(0,sg2[0]+sg2[2]/2,sg2[1],sg2[2]/2+2.5,0,0.15*Math.PI,0.85*Math.PI); c.stroke();
+  /* circuito dourado brilhando no segmento */
+  c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+  c.strokeStyle='rgba(250,204,21,'+(0.35+0.4*pulse)+')'; c.lineWidth=1.3;
+  var cw=sg2[1]*0.55;
+  c.beginPath(); c.moveTo(-cw,sg2[0]+3); c.lineTo(-cw*0.4,sg2[0]+3); c.lineTo(-cw*0.4,sg2[0]+7); c.lineTo(cw*0.4,sg2[0]+7); c.lineTo(cw*0.4,sg2[0]+3); c.lineTo(cw,sg2[0]+3); c.stroke();
+  c.restore();
+ });
+ /* FERRAO dourado na ponta do abdomen, pulsando com veneno lima */
+ var sting=13+Math.sin(now/260)*1.6+flare*7;
+ var stg=c.createLinearGradient(0,46,0,46+sting);
+ stg.addColorStop(0,'#facc15'); stg.addColorStop(0.6,'#d97706'); stg.addColorStop(1,'#a6ff00');
+ c.fillStyle=stg; c.shadowColor='#a6ff00'; c.shadowBlur=10+16*flare;
+ c.beginPath(); c.moveTo(-5.5,45); c.quadraticCurveTo(-2,46+sting*0.6,0,46+sting);
+ c.quadraticCurveTo(2,46+sting*0.6,5.5,45); c.closePath(); c.fill(); c.shadowBlur=0;
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.35+0.3*pulse+0.3*flare; c.drawImage(glowSprite('#a6ff00'),-13,42+sting-13,26,26);
+ c.restore();
+ /* TORAX blindado preto/dourado com nucleo lima */
+ var tg=c.createLinearGradient(0,-22,0,10);
+ tg.addColorStop(0,'#374151'); tg.addColorStop(0.45,'#111827'); tg.addColorStop(1,'#030712');
+ c.fillStyle=tg; c.shadowColor='#facc15'; c.shadowBlur=12+16*flare;
+ c.beginPath();
+ c.moveTo(0,-24);
+ c.quadraticCurveTo(15,-20,16,-6); c.quadraticCurveTo(16,6,9,12); c.lineTo(-9,12);
+ c.quadraticCurveTo(-16,6,-16,-6); c.quadraticCurveTo(-15,-20,0,-24);
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(250,204,21,.95)'; c.lineWidth=1.9; c.stroke();
+ [-1,1].forEach(function(sg){
+  c.save(); c.globalCompositeOperation='lighter';
+  c.globalAlpha=0.5+0.4*pulse; c.drawImage(glowSprite('#a6ff00'),sg*10-9,-13,18,18);
+  c.restore();
+  c.fillStyle='#a6ff00'; c.beginPath(); c.arc(sg*10,-4,3,0,7); c.fill();
+  c.fillStyle='#ecfccb'; c.beginPath(); c.arc(sg*10-1,-5,1.2,0,7); c.fill();
+ });
+ c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ c.strokeStyle='rgba(250,204,21,'+(0.5+0.4*pulse)+')'; c.lineWidth=1.7;
+ c.beginPath(); c.moveTo(0,-20); c.lineTo(0,-10); c.stroke();
+ c.beginPath(); c.moveTo(0,2); c.lineTo(0,10); c.stroke();
+ c.restore();
+ /* CABECA com olhos compostos verde-lima e antenas */
+ var hg2=c.createLinearGradient(0,-46,0,-20);
+ hg2.addColorStop(0,'#1f2937'); hg2.addColorStop(1,'#030712');
+ c.fillStyle=hg2; c.shadowColor='#a6ff00'; c.shadowBlur=8+12*flare;
+ c.beginPath(); c.ellipse(0,-33,13.5,12,0,0,7); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(250,204,21,.9)'; c.lineWidth=1.7; c.stroke();
+ [-1,1].forEach(function(sg){
+  /* antena curva com ponta brilhante */
+  c.strokeStyle='#854d0e'; c.lineWidth=2.4; c.lineCap='round';
+  c.beginPath(); c.moveTo(sg*5,-43);
+  c.quadraticCurveTo(sg*17,-56,sg*27,-52+Math.sin(now/380+sg*2)*2.5); c.stroke();
+  c.fillStyle='#a6ff00'; c.shadowColor='#a6ff00'; c.shadowBlur=8;
+  c.beginPath(); c.arc(sg*27,-52+Math.sin(now/380+sg*2)*2.5,2.4,0,7); c.fill(); c.shadowBlur=0;
+  /* olho composto: elipse lima com favinhos dentro */
+  var eg2=c.createRadialGradient(sg*6-2,-38,1,sg*6,-34,9);
+  eg2.addColorStop(0,'#ecfccb'); eg2.addColorStop(0.45,'#a6ff00'); eg2.addColorStop(1,'#3f6212');
+  c.fillStyle=eg2; c.shadowColor='#a6ff00'; c.shadowBlur=10+12*flare;
+  c.beginPath(); c.ellipse(sg*6.2,-34,5.6,8.2,sg*0.18,0,7); c.fill(); c.shadowBlur=0;
+  c.save(); c.beginPath(); c.ellipse(sg*6.2,-34,5.6,8.2,sg*0.18,0,7); c.clip();
+  c.strokeStyle='rgba(54,83,20,.65)'; c.lineWidth=0.9;
+  for(var ey=-42;ey<=-26;ey+=3.4){ c.beginPath(); c.moveTo(sg*6.2-6,ey); c.lineTo(sg*6.2+6,ey); c.stroke(); }
+  for(var ex=-4;ex<=4;ex+=3.2){ c.beginPath(); c.moveTo(sg*6.2+ex,-43); c.lineTo(sg*6.2+ex,-25); c.stroke(); }
+  c.restore();
+  c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.arc(sg*6.2-1.8,-38.5,1.5,0,7); c.fill();
+ });
+ /* COROA DE RAINHA dourada entre a cabeca e o torax */
+ c.save(); c.translate(0,-21.5+Math.sin(now/520)*0.8);
+ var cg=c.createLinearGradient(0,-9,0,4);
+ cg.addColorStop(0,'#fef08a'); cg.addColorStop(0.55,'#facc15'); cg.addColorStop(1,'#b45309');
+ c.fillStyle=cg; c.shadowColor='#facc15'; c.shadowBlur=10+18*flare;
+ c.beginPath();
+ c.moveTo(-11,3); c.lineTo(-11,-3); c.lineTo(-7.5,1); c.lineTo(-4,-6.5); c.lineTo(-1.5,0);
+ c.lineTo(0,-8.5); c.lineTo(1.5,0); c.lineTo(4,-6.5); c.lineTo(7.5,1); c.lineTo(11,-3);
+ c.lineTo(11,3); c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(146,64,14,.9)'; c.lineWidth=1.1; c.stroke();
+ c.fillStyle='#a6ff00'; c.beginPath(); c.arc(0,0.5,2.1,0,7); c.fill();
+ c.fillStyle='#fff7d6'; c.beginPath(); c.arc(-0.7,-0.2,0.8,0,7); c.fill();
+ [-7,7].forEach(function(gx){ c.fillStyle='#f59e0b'; c.beginPath(); c.arc(gx,1,1.4,0,7); c.fill(); });
+ c.restore();
+ /* vespinhas orbitando a rainha */
+ for(var vi=0;vi<3;vi++){ var va=now/1050+vi*2.094;
+  var vx=Math.cos(va)*46, vy=Math.sin(va)*38-4+Math.sin(now/300+vi*2.4)*3;
+  c.save(); c.translate(vx,vy); c.rotate(va+Math.PI/2);
+  var vflap=Math.sin(now/22+vi*3)*0.6;
+  c.fillStyle='rgba(224,242,254,.8)';
+  c.save(); c.rotate(-0.7-vflap*0.3); c.beginPath(); c.ellipse(-5,-2,5.5,2.2,-0.5,0,7); c.fill(); c.restore();
+  c.save(); c.rotate(0.7+vflap*0.3); c.beginPath(); c.ellipse(5,-2,5.5,2.2,0.5,0,7); c.fill(); c.restore();
+  c.fillStyle='#facc15'; c.shadowColor='#facc15'; c.shadowBlur=6;
+  c.beginPath(); c.ellipse(0,0,3.8,6,0,0,7); c.fill(); c.shadowBlur=0;
+  c.fillStyle='#111827'; c.fillRect(-3.4,-1,6.8,1.8); c.fillRect(-3,2.4,6,1.6);
+  c.fillStyle='#a6ff00'; c.beginPath(); c.arc(0,-5,2.2,0,7); c.fill();
+  c.restore(); }
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-46); c.lineTo(16,-10); c.lineTo(52,14); c.lineTo(14,12);
+  c.lineTo(0,58); c.lineTo(-14,12); c.lineTo(-52,14); c.lineTo(-16,-10); c.closePath(); c.fill(); c.restore(); }
 }
 /* A peça caindo: módulo de metal com o símbolo do próximo nível, anel
    magnético tracejado girando e plaquinha "ARMA Nv.X" — dá pra ver de
@@ -5635,6 +5823,24 @@ function olhoEclipseHitFx(x,y,e,big){
  particles.push({x:x,y:y,vx:0,vy:0,life:0.38,decay:0.17,color:'#facc15',size:big?8:5.5,glow:true});
  addRing(x,y,'#e5e7eb',big?66:45,2.4);
  if(big){ addRing(x,y,'#facc15',42,2); shake=Math.max(shake,2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO do Ferrao Real (so visual, dano igual): favo
+   dourado rachando no inimigo (marca), faiscas de veneno lima e
+   hexagono estourando. Critico/ponto fraco = versao maior. */
+function ferraoRealHitFx(x,y,e,big){
+ if(e) e.ferraoMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.4:4.0)+(i%2?0:1.1);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#a6ff00':(i%2?'#facc15':'#f59e0b'),size:1.8,streak:true,drag:0.88}); }
+ for(var f=0;f<(big?6:4);f++){ /* favinhos voando do impacto */
+  var fa2=Math.random()*6.28, fsp=1.2+Math.random()*1.8;
+  particles.push({x:x,y:y,vx:Math.cos(fa2)*fsp,vy:Math.sin(fa2)*fsp-0.5,life:0.95,decay:0.045,color:f%2?'#facc15':'#a6ff00',size:4.5+Math.random()*3,hex:true,rot:Math.random()*3,vr:(Math.random()-0.5)*0.16}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.5,decay:0.13,color:'#facc15',size:big?17:12,hex:true,rot:Math.random()*3,vr:0.05});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#facc15',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.4,decay:0.16,color:'#a6ff00',size:big?9:6,glow:true});
+ addRing(x,y,'#facc15',big?66:45,2.4);
+ if(big){ addRing(x,y,'#a6ff00',42,2); shake=Math.max(shake,2); }
  if(particles.length>560) particles.splice(0,particles.length-560);
 }
 /* Onda de choque: anel que expande e some — explosao, escudo, coleta, dobra */
@@ -6661,6 +6867,7 @@ function useShipAbility(){
  if(legendarySkinOn()) triggerFenixAbilityFx(player.x,player.y); /* animacao propria da skin lendaria (teste) */
  if(singularidadeOn()) triggerSingularidadeAbilityFx(player.x,player.y); /* animacao propria da Singularidade (teste) */
  if(olhoEclipseOn()) triggerOlhoEclipseAbilityFx(player.x,player.y); /* animacao propria do Olho do Eclipse (teste) */
+ if(ferraoRealOn()) triggerFerraoRealAbilityFx(player.x,player.y); /* animacao propria do Ferrao Real (teste) */
  return true;
 }
 function updateAbilityEffects(dt,now){
@@ -6772,6 +6979,10 @@ function drawAbilityWasps(){
    ctx.fillStyle='#fef9c3'; ctx.beginPath(); ctx.arc(0,-8,4.4,0,7); ctx.fill();
    ctx.fillStyle='#111827'; ctx.beginPath(); ctx.arc(-1.8,-9,1.2,0,7); ctx.arc(1.8,-9,1.2,0,7); ctx.fill();
    ctx.strokeStyle='#fef9c3'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(0,16); ctx.stroke();
+   if(ferraoRealOn()){ /* vespinhas da rainha: coroinha dourada + olho lima */
+     ctx.fillStyle='#facc15'; ctx.shadowColor='#facc15'; ctx.shadowBlur=6;
+     ctx.beginPath(); ctx.moveTo(-4,-11); ctx.lineTo(-4,-15); ctx.lineTo(-1.8,-12.4); ctx.lineTo(0,-16.4); ctx.lineTo(1.8,-12.4); ctx.lineTo(4,-15); ctx.lineTo(4,-11); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+     ctx.fillStyle='#a6ff00'; ctx.beginPath(); ctx.arc(-1.8,-9,1.35,0,7); ctx.arc(1.8,-9,1.35,0,7); ctx.fill(); }
    ctx.restore();
  });
 }
@@ -7221,6 +7432,9 @@ function update(dt,now){
      if(particles.length<520){ particles.push({x:player.x+(Math.random()*16-8),y:player.y+30,vx:(Math.random()-0.5)*0.3,vy:1.1+Math.random()*0.6,life:0.95,decay:0.03,color:'#0f172a',size:10,smoke:true});
        [-9,9].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+30,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.9,life:0.8,decay:0.045,color:Math.random()<0.75?'#cbd5e1':'#facc15',size:3.6,glow:true}); });
        if(Math.random()<0.5) particles.push({x:player.x+(Math.random()*30-15),y:player.y+26,vx:(Math.random()-0.5)*0.4,vy:0.7+Math.random()*0.5,life:1,decay:0.026,color:'#94a3b8',size:2.4,smoke:true}); }
+   } else if(ferraoRealOn()){ /* rastro do Ferrao: favos hexagonais dourados caindo + brilho lima */
+     if(particles.length<520){ particles.push({x:player.x+(Math.random()*18-9),y:player.y+38,vx:(Math.random()-0.5)*0.5,vy:1.6+Math.random()*0.8,life:0.95,decay:0.04,color:Math.random()<0.7?'#facc15':'#a6ff00',size:5+Math.random()*3.5,hex:true,rot:Math.random()*3,vr:(Math.random()-0.5)*0.1});
+       [-13,13].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+26,vx:(Math.random()-0.5)*0.6,vy:2+Math.random()*1,life:0.7,decay:0.055,color:Math.random()<0.6?'#fde047':'#a6ff00',size:3.4,glow:true}); }); }
    } else if(particles.length<520) particles.push({x:player.x+(Math.random()*12-6),y:player.y+30,vx:(Math.random()-0.5)*0.4,vy:1.4+Math.random()*0.9,life:0.7,decay:0.05,color:Math.random()<0.5?colorHex():'#ff9f1a',size:2.2+Math.random()*1.6});
  }
  /* rastro fantasma da Fenix: silhuetas da nave ficando pra tras */
@@ -7246,13 +7460,15 @@ function update(dt,now){
    var fenixShot=legendarySkinOn();
    var singShot=singularidadeOn();
    var olhoShot=olhoEclipseOn();
-   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,trail:(fenixShot||singShot||olhoShot)?[]:null,phase:Math.random()*6.28}); }
+   var ferraoShot=ferraoRealOn();
+   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,ferrao:ferraoShot,trail:(fenixShot||singShot||olhoShot||ferraoShot)?[]:null,phase:Math.random()*6.28}); }
    /* clarao do cano a cada disparo; na Fenix, estouro de plasma
       dourado/violeta saindo pros lados do cano */
-   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':colorHex()))),size:5});
+   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':(ferraoShot?'#facc15':colorHex())))),size:5});
      if(fenixShot){ for(var mp=0;mp<5;mp++){ var ma=-Math.PI/2+(mp-2)*0.42; particles.push({x:player.x,y:player.y-30,vx:Math.cos(ma)*1.7,vy:Math.sin(ma)*1.7,life:0.5,decay:0.07,color:mp%2?'#ffd60a':'#c084fc',size:4.2,glow:true}); } }
      if(singShot){ for(var mq=0;mq<6;mq++){ var mb=-Math.PI/2+(mq-2.5)*0.36; particles.push({x:player.x,y:player.y-34,vx:Math.cos(mb)*1.9,vy:Math.sin(mb)*1.9,life:0.5,decay:0.07,color:mq%2?'#f97316':'#dc2626',size:4.4,glow:true}); } }
-     if(olhoShot){ for(var mr=0;mr<6;mr++){ var mc=-Math.PI/2+(mr-2.5)*0.34; particles.push({x:player.x,y:player.y-36,vx:Math.cos(mc)*1.8,vy:Math.sin(mc)*1.8,life:0.5,decay:0.07,color:mr%3===0?'#facc15':'#e5e7eb',size:4,glow:true}); } } }
+     if(olhoShot){ for(var mr=0;mr<6;mr++){ var mc=-Math.PI/2+(mr-2.5)*0.34; particles.push({x:player.x,y:player.y-36,vx:Math.cos(mc)*1.8,vy:Math.sin(mc)*1.8,life:0.5,decay:0.07,color:mr%3===0?'#facc15':'#e5e7eb',size:4,glow:true}); } }
+     if(ferraoShot){ for(var mf=0;mf<6;mf++){ var md=-Math.PI/2+(mf-2.5)*0.34; particles.push({x:player.x,y:player.y-38,vx:Math.cos(md)*1.9,vy:Math.sin(md)*1.9,life:0.5,decay:0.07,color:mf%3===0?'#a6ff00':'#facc15',size:4,glow:true}); } } }
    beep(fused?980:760,0.03,'square',0.015);
    /* RAIO ELETRICO da arma (nv. 3+): entre os disparos, um arco de eletricidade fere o inimigo mais proximo */
    if((player.weaponLevel||0)>=3 && enemies.length){ var ze=null, zd=1e9; enemies.forEach(function(en){ var dd=Math.hypot(en.x-player.x,en.y-player.y); if(dd<zd){ zd=dd; ze=en; } }); if(ze && zd<320){ var zdmg=player.damage*(0.55+0.15*(player.weaponLevel-3))*(fused?1.5:1); ze.hp-=bossShieldGate(ze,zdmg); ze.flash=50; arcs.push({x1:player.x,y1:player.y-18,x2:ze.x,y2:ze.y,life:1}); addDmgFloat(ze.x,ze.y-ze.r-14,zdmg,'#7dd3fc'); if(ze.hp<=0){ score+=ze.score*combo; addFloat(ze.x,ze.y,'+'+Math.round(ze.score*combo),'#ffd60a'); explode(ze.x,ze.y,ze.color,16); dropPowerup(ze.x,ze.y,ze); gainCoins(ze.type==='boss'?60:3); enemies=enemies.filter(function(en){return en!==ze;}); } } }
@@ -7306,6 +7522,12 @@ function update(dt,now){
        particles.push({x:b.x+Math.cos(oa2)*6,y:b.y+8,vx:-Math.cos(oa2)*0.3,vy:0.9,life:0.34,decay:0.085,color:'#cbd5e1',size:3,glow:true});
        if(Math.random()<0.45) particles.push({x:b.x+(Math.random()*10-5),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:0.8,life:0.55,decay:0.06,color:'#64748b',size:3.4,smoke:true});
        if(Math.random()<0.22) particles.push({x:b.x+(Math.random()*8-4),y:b.y+9,vx:(Math.random()-0.5)*0.6,vy:1.1,life:0.4,decay:0.08,color:'#facc15',size:1.9,glow:true}); } }
+   if(b.ferrao){ /* gotas de veneno lima soltando do ferrao em voo */
+     if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560){ var fa3=performance.now()/55+(b.phase||0);
+       particles.push({x:b.x+Math.cos(fa3)*5.5,y:b.y+10,vx:-Math.cos(fa3)*0.3,vy:1,life:0.34,decay:0.085,color:'#a6ff00',size:3,glow:true});
+       if(Math.random()<0.4) particles.push({x:b.x+(Math.random()*8-4),y:b.y+12,vx:(Math.random()-0.5)*0.5,vy:0.9,life:0.6,decay:0.06,color:'#facc15',size:3.6,hex:true,rot:Math.random()*3,vr:0.08}); } }
    return b.y>-20 && b.x>-20 && b.x<W+20; });
  ebullets.forEach(function(b){ if(b.kind==='antishield'){ b.life=(b.life||4200)-dt; var tgtA=nearestVisibleHolder(b.x,b.y); if(tgtA && now>=(b.noHomeUntil||0)){ var wa2=Math.atan2(tgtA.y-b.y,tgtA.x-b.x), ca2=Math.atan2(b.vy,b.vx), da2=wa2-ca2; while(da2>Math.PI)da2-=Math.PI*2; while(da2<-Math.PI)da2+=Math.PI*2; var tn2=0.045*(dt/16); ca2+=Math.max(-tn2,Math.min(tn2,da2)); b.vx=Math.cos(ca2)*2.9; b.vy=Math.sin(ca2)*2.9; } if(b.life<=0) b.dead=true; } });
  ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return !b.dead && b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
@@ -7530,11 +7752,11 @@ function update(dt,now){
        if(critHit && !b.forceCrit && Math.random()<(e.critDef||0)){ critDefended=true; critHit=false; dmg=b.dmg; }
        if(e.type==='boss' && e.weakAngle!==undefined && !(e.shieldHp>0)){ var wp=bossWeakPos(e); /* ponto fraco PROTEGIDO enquanto o escudo estiver de pe: sem x3 no escudo */ var wRad=(gameMode==='diario'&&dailySeed()%4===2)?20:14; if(Math.hypot(b.x-wp.x,b.y-wp.y)<wRad+b.r){ dmg*=3; weakHit=true; } }
        if(((e.type==='boss'||e.type==='sentinela') && (e.shieldHp||0)>0)){ weakHit=false; critHit=false; dmg=bossShieldGate(e,dmg); if((e.shieldHp||0)>0 && Math.random()<0.25) addFloat(e.x+(Math.random()*20-10),e.y-e.r-14,'🛡️','#7dd3fc'); }
-       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else if(b.olho) olhoEclipseHitFx(b.x,b.y,e,critHit||weakHit); /* sombra do eclipse + coroa prateada */ else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
+       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else if(b.olho) olhoEclipseHitFx(b.x,b.y,e,critHit||weakHit); /* sombra do eclipse + coroa prateada */ else if(b.ferrao) ferraoRealHitFx(b.x,b.y,e,critHit||weakHit); /* favo rachando + veneno lima */ else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
        /* numero de dano discreto no inimigo (limitado por inimigo pra nao poluir a tela);
           critico fura o limite e aparece maior, em laranja */
-       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':(b.olho?'#e5e7eb':'#e8ecf8'))); /* dano lendario sai na cor da skin */ }
-       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ if(b.olho) olhoEclipseHitFx(e.x,e.y,null,true); /* finalizacao: a sombra engole o inimigo */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } }
+       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':(b.olho?'#e5e7eb':(b.ferrao?'#fde047':'#e8ecf8')))); /* dano lendario sai na cor da skin */ }
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ if(b.olho) olhoEclipseHitFx(e.x,e.y,null,true); /* finalizacao: a sombra engole o inimigo */ if(b.ferrao) ferraoRealHitFx(e.x,e.y,null,true); /* finalizacao: o favo estoura */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } }
      }
    });
  });
@@ -8132,6 +8354,24 @@ function draw(){
      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.ellipse(e.x,e.y,5.2,3.4,0,0,7); ctx.fill();
      ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(e.x,e.y,1.1,2.6,0,0,7); ctx.fill();
      ctx.restore(); }
+   /* MARCA DO FERRAO REAL: favo hexagonal dourado rachando sobre o
+      inimigo, com veneno lima escorrendo das rachaduras */
+   if(e.ferraoMarkUntil && e.ferraoMarkUntil>performance.now()){ var fNow=performance.now(), fA=Math.min(1,(e.ferraoMarkUntil-fNow)/260), fR=e.r+7+Math.sin(fNow/75)*1.4;
+     ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(fNow/1600);
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=fA*0.95;
+     ctx.strokeStyle='#facc15'; ctx.lineWidth=2.4; ctx.lineJoin='round';
+     ctx.shadowColor='#facc15'; ctx.shadowBlur=9;
+     ctx.beginPath();
+     for(var fh2=0;fh2<6;fh2++){ var fha2=fh2*Math.PI/3; if(fh2===0) ctx.moveTo(Math.cos(fha2)*fR,Math.sin(fha2)*fR); else ctx.lineTo(Math.cos(fha2)*fR,Math.sin(fha2)*fR); }
+     ctx.closePath(); ctx.stroke(); ctx.shadowBlur=0;
+     ctx.strokeStyle='rgba(166,255,0,.9)'; ctx.lineWidth=1.6; ctx.lineCap='round';
+     for(var fc=0;fc<6;fc++){ var fca=fc*Math.PI/3+0.5;
+       ctx.beginPath(); ctx.moveTo(Math.cos(fca)*fR*0.35,Math.sin(fca)*fR*0.35);
+       ctx.lineTo(Math.cos(fca+0.22)*fR*0.68,Math.sin(fca+0.22)*fR*0.68);
+       ctx.lineTo(Math.cos(fca)*fR*0.97,Math.sin(fca)*fR*0.97); ctx.stroke(); }
+     ctx.fillStyle='#a6ff00'; ctx.beginPath(); ctx.arc(0,0,3.4,0,7); ctx.fill();
+     ctx.fillStyle='#ecfccb'; ctx.beginPath(); ctx.arc(-1,-1.2,1.2,0,7); ctx.fill();
+     ctx.restore(); }
    // hp bar
    if(e.type!=='boss' && e.hp<e.maxHp){ var hpf=Math.max(0,e.hp/e.maxHp);
      ctx.fillStyle='rgba(3,5,18,.72)'; rr(ctx,e.x-e.r-1,e.y-e.r-13,e.r*2+2,7,3.5); ctx.fill();
@@ -8247,6 +8487,38 @@ function draw(){
      ctx.beginPath(); ctx.arc(0,0,7.1,0,7); ctx.stroke(); ctx.shadowBlur=0;
      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.ellipse(0,0,3.6,2.3,0,0,7); ctx.fill();
      ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(0,0,0.9,1.9,0,0,7); ctx.fill();
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.ferrao){ /* tiro-ferrao: agulha dourada com ponta de veneno
+      lima, asinhas batendo e fita dourada atras */
+     var fNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp4=0;tp4<2;tp4++){
+         for(var ti4=0;ti4<b.trail.length-1;ti4++){ var tA4=b.trail[ti4], tB4=b.trail[ti4+1], tF4=1-ti4/(b.trail.length-1);
+           ctx.globalAlpha=(tp4?0.55:0.26)*tF4;
+           ctx.strokeStyle=tp4?'#fde047':'#b45309';
+           ctx.lineWidth=(tp4?2.2:6)*tF4+0.5;
+           ctx.beginPath(); ctx.moveTo(tA4.x,tA4.y); ctx.lineTo(tB4.x,tB4.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#facc15'),b.x-16,b.y-16,32,32); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+     var bflap=Math.sin(fNow2/24+(b.phase||0))*0.6;
+     ctx.fillStyle='rgba(224,242,254,.85)';
+     ctx.save(); ctx.rotate(-0.8-bflap*0.3); ctx.beginPath(); ctx.ellipse(-6.5,3,6.5,2.6,-0.5,0,7); ctx.fill(); ctx.restore();
+     ctx.save(); ctx.rotate(0.8+bflap*0.3); ctx.beginPath(); ctx.ellipse(6.5,3,6.5,2.6,0.5,0,7); ctx.fill(); ctx.restore();
+     var bgd=ctx.createLinearGradient(0,-13,0,12); bgd.addColorStop(0,'#fef08a'); bgd.addColorStop(0.55,'#facc15'); bgd.addColorStop(1,'#b45309');
+     ctx.fillStyle=bgd; ctx.shadowColor='#facc15'; ctx.shadowBlur=9;
+     ctx.beginPath();
+     ctx.moveTo(0,-13); ctx.quadraticCurveTo(4.2,-4,3.6,4); ctx.quadraticCurveTo(2.6,9,0,12);
+     ctx.quadraticCurveTo(-2.6,9,-3.6,4); ctx.quadraticCurveTo(-4.2,-4,0,-13);
+     ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
+     ctx.fillStyle='#111827';
+     ctx.fillRect(-3.4,-1,6.8,2.2); ctx.fillRect(-3,3.4,6,2);
+     ctx.fillStyle='#a6ff00'; ctx.shadowColor='#a6ff00'; ctx.shadowBlur=8;
+     ctx.beginPath(); ctx.moveTo(-1.8,-8); ctx.lineTo(0,-15.5); ctx.lineTo(1.8,-8); ctx.closePath(); ctx.fill(); ctx.shadowBlur=0;
      ctx.restore(); ctx.globalAlpha=1; return;
    }
    var bc=b.kind==='veyra'?'#e879f9':(b.forceCrit?'#ff9f1a':(b.reflected?'#c7d2fe':(b.fused?'#ffd60a':(b.drone?(b.droneRemote?'#ff8fb3':'#b388ff'):colorHex()))));
@@ -8423,6 +8695,7 @@ function draw(){
    if(legendarySkinOn()){ ctx.save(); ctx.scale(FENIX_MATCH_SCALE,FENIX_MATCH_SCALE); drawLegendaryShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else if(singularidadeOn()){ ctx.save(); ctx.scale(SING_MATCH_SCALE,SING_MATCH_SCALE); drawSingularidadeShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else if(olhoEclipseOn()){ ctx.save(); ctx.scale(OLHO_MATCH_SCALE,OLHO_MATCH_SCALE); drawOlhoEclipseShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(ferraoRealOn()){ ctx.save(); ctx.scale(FERRAO_MATCH_SCALE,FERRAO_MATCH_SCALE); drawFerraoRealShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else {
      drawEngineFlame(ctx,performance.now(),1,0);
      ctx.fillStyle= invFlash?'#ffffff':hullGradient(ctx,colorHex()); ctx.shadowColor=colorHex(); ctx.shadowBlur=14;
@@ -8624,6 +8897,10 @@ function draw(){
      ctx.beginPath(); ctx.arc(p.x,p.y,p.size*(1.9-la*0.9),0,7); ctx.fill();
    } else if(p.streak){ /* faisca: risco de luz na direcao do voo */
      ctx.globalAlpha=la; ctx.strokeStyle=p.color; ctx.lineWidth=Math.max(0.7,p.size*la); ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*2.6,p.y-p.vy*2.6); ctx.stroke();
+   } else if(p.hex){ /* favo hexagonal girando (rastro/marca do Ferrao Real) */
+     ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.globalAlpha=la*0.95; ctx.strokeStyle=p.color; ctx.lineWidth=1.7; ctx.shadowColor=p.color; ctx.shadowBlur=6; ctx.beginPath();
+     for(var hx=0;hx<6;hx++){ var ha2=hx*Math.PI/3; if(hx===0) ctx.moveTo(Math.cos(ha2)*p.size,Math.sin(ha2)*p.size); else ctx.lineTo(Math.cos(ha2)*p.size,Math.sin(ha2)*p.size); }
+     ctx.closePath(); ctx.stroke(); ctx.restore();
    } else if(p.shard){ /* destroco: pedacinho irregular girando */
      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot||0); ctx.globalAlpha=la; ctx.fillStyle=p.color; var sz=p.size; ctx.beginPath(); ctx.moveTo(-sz,sz*0.6); ctx.lineTo(0,-sz); ctx.lineTo(sz,sz*0.5); ctx.lineTo(sz*0.2,sz); ctx.closePath(); ctx.fill(); ctx.restore();
    } else { ctx.globalAlpha=la; ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); }
@@ -8761,6 +9038,9 @@ function drawShipPreview(cv,id,owned,forcedColorId){
  }
  if(owned && id==='eclipse' && (forcedColorId==='olhoeclipse' || (!forcedColorId && shipColorId(id)==='olhoeclipse'))){
    c.scale(0.74,0.74); drawOlhoEclipseShip(c,performance.now(),false); c.restore(); return;
+ }
+ if(owned && id==='vespa' && (forcedColorId==='ferraoreal' || (!forcedColorId && shipColorId(id)==='ferraoreal'))){
+   c.scale(0.74,0.74); drawFerraoRealShip(c,performance.now(),false); c.restore(); return;
  }
  // chama do motor em camadas (cinza quando bloqueada)
  if(owned) drawEngineFlame(c,performance.now(),0.92,1.1);
@@ -8942,7 +9222,7 @@ function renderSkins(){
  var keepScroll=list.scrollTop;
  var shipName=shipDef().name, current=shipColorId(save.ship), unlockedCount=0;
  var sub=document.getElementById('skinsShipLabel');
- if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) e 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse).';
+ if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse) e 🐝 <b>Ferrão Real</b> (🐝 Vespa).';
  list.innerHTML='';
  var legendPreviewCanvas=null, legendPreviewId=null, visibleSkins=0;
  SHIP_COLORS.forEach(function(c){
