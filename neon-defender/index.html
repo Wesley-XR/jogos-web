@@ -1809,7 +1809,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
             <div class="upg-row"><div class="perm-main"><b>🤖 Drone companheiro</b><span class="perm-desc" id="droneDesc">Segue você, atira junto e recolhe itens próximos.</span></div><button class="buy-btn" id="droneBuyBtn" type="button">Comprar</button></div>
             <p class="hangar-sec-sub" id="dronePermHint" style="margin-top:10px">Desbloqueie o drone companheiro pra comprar estas melhorias. Elas só funcionam com o drone ativo.</p>
             <div id="dronePermList"></div>
-            <p class="hangar-sec-sub" style="margin-top:12px">🤖 Habilidades do drone — Cristais Neon • só uma equipada por vez</p>
+            <p class="hangar-sec-sub" style="margin-top:12px">🤖 Habilidades do drone — uma por vez</p>
             <div id="permListHangarDroneCrystals"></div>
           </section>
 
@@ -3302,9 +3302,9 @@ var PERM_DEFS=[
     na Loja, nao com moedas no Hangar. Niveis ja comprados com moedas
     continuam valendo (mesmos ids em save.perm, sem cobrar de novo);
     so os proximos niveis custam cristais. */
- {id:'dgrenade',name:'💣 Lança-granada do drone',desc:'Habilidade: granada em área contra grupos',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneGrenadeRadius(l)+' • a cada '+secTxt(droneGrenadeCd(l));}},
- {id:'dtesla',name:'⚡ Tesla do drone',desc:'Habilidade: raio que salta entre inimigos próximos',base:45,max:5,drone:true,currency:'crystals',cur:function(l){return 'acerta '+droneTeslaTargets(l)+' inimigos • a cada '+secTxt(droneTeslaCd(l));}},
- {id:'demp',name:'📡 EMP do drone',desc:'Habilidade: pulso desativa tiros/minas e trava inimigos perto',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneEmpRadius(l)+' • trava '+secTxt(droneEmpStun(l));}},
+ {id:'dgrenade',name:'💣 Lança-granada',desc:'Granada em área contra grupos',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneGrenadeRadius(l)+' • a cada '+secTxt(droneGrenadeCd(l));}},
+ {id:'dtesla',name:'⚡ Tesla',desc:'Raio que salta entre inimigos',base:45,max:5,drone:true,currency:'crystals',cur:function(l){return 'acerta '+droneTeslaTargets(l)+' inimigos • a cada '+secTxt(droneTeslaCd(l));}},
+ {id:'demp',name:'📡 EMP',desc:'Desativa tiros/minas e trava inimigos',base:40,max:5,drone:true,currency:'crystals',cur:function(l){return 'raio '+droneEmpRadius(l)+' • trava '+secTxt(droneEmpStun(l));}},
  {id:'drate',name:'🔥 Cadência do drone',desc:'Passiva: tiros do drone 12% mais rápidos/nível',base:550,max:5,drone:true,cur:function(l){return 'tiro a cada '+secTxt(droneShotInterval(l));}},
  {id:'dshield',name:'🛡️ Escudo do drone',desc:'Passiva: o drone regenera o seu escudo',base:700,max:5,drone:true,cur:function(l){return 'escudo até '+droneShieldCap(l);}},
  /* Melhorias Neon: pagas com CRISTAIS NEON (pedido do Wesley), bonus
@@ -10174,7 +10174,7 @@ function renderPermList(elId,currency,droneOnly){
   var pips=''; for(var i=0;i<max;i++) pips+=(i<lvl?'●':'○');
   var droneLocked=!!def.drone&&!save.drone;
   var skillEq=isDroneSkill(def.id)&&equippedDroneSkill()===def.id;
-  var skillState=isDroneSkill(def.id)?(skillEq?' • <span class="perm-equipped">✓ equipada</span>':(lvl>0?' • guardada — toque em Equipar pra usar':' • só uma equipada por vez')):'';
+  var skillState=isDroneSkill(def.id)?(skillEq?' • <span class="perm-equipped">✓ equipada</span>':(lvl>0?' • guardada':'')):'';
   var row=document.createElement('div'); row.className='upg-row'+(droneLocked?' drone-locked':'')+(skillEq?' skill-equipped':'');
   /* Resumido: nome sem repetir "permanente" (o título da seção já diz),
      bolinhas do nível ao lado e uma linha só de efeito — o bônus atual
