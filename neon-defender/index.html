@@ -3961,7 +3961,7 @@ function colorHex(id){ var wanted=id||shipColorId(); for(var i=0;i<SHIP_COLORS.l
 function legendarySkinOn(){ return save.ship==='interceptor'&&shipColorId(save.ship)==='fenix'; } /* SO na nave principal, a Interceptor */
 function singularidadeOn(){ return save.ship==='titan'&&shipColorId(save.ship)==='singularidade'; } /* SO na Tita */
 var singFxUntil=0;      /* fim da animacao de habilidade da Singularidade */
-var SING_MATCH_SCALE=0.82; /* na partida um pouco menor, igual ao cuidado com a Fenix; previa continua grandona */
+var SING_MATCH_SCALE=0.68; /* na partida menor (pedido do Wesley: ficou muito grande); previa nas Skins um pouco menor tambem */
 function triggerSingularidadeAbilityFx(x,y){
  singFxUntil=performance.now()+1100;
  addRing(x,y,'#dc2626',150,5); addRing(x,y,'#f97316',104,3.5); addRing(x,y,'#450a0a',70,7);
@@ -8437,7 +8437,7 @@ function drawShipPreview(cv,id,owned,forcedColorId){
    c.scale(0.8,0.8); drawLegendaryShip(c,performance.now(),false); c.restore(); return;
  }
  if(owned && id==='titan' && (forcedColorId==='singularidade' || (!forcedColorId && shipColorId(id)==='singularidade'))){
-   c.scale(0.8,0.8); drawSingularidadeShip(c,performance.now(),false); c.restore(); return;
+   c.scale(0.72,0.72); drawSingularidadeShip(c,performance.now(),false); c.restore(); return;
  }
  // chama do motor em camadas (cinza quando bloqueada)
  if(owned) drawEngineFlame(c,performance.now(),0.92,1.1);
