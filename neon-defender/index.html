@@ -1353,7 +1353,9 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 #mainMenuPanel .tap-hint{font-size:12px;color:#8496c4;margin-top:12px !important}
 
 /* Menu principal sem rolagem: tudo cabe na tela */
-#mainMenuPanel{max-height:calc(100dvh - 16px);overflow:hidden;padding-top:8px;padding-bottom:8px}
+#mainMenuPanel{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);overflow:hidden;padding-top:14px;padding-bottom:14px;display:flex;flex-direction:column;justify-content:space-between}
+#mainMenuPanel .mode-grid{flex:1;display:grid;grid-template-rows:1fr 1fr 1fr;align-content:stretch;margin:8px 0}
+#mainMenuPanel .mode-card{align-content:center}
 #mainMenuPanel .game-title{font-size:clamp(30px,8.6vw,44px) !important}
 #mainMenuPanel .hero-sub{font-size:12.5px;margin:4px auto 6px !important;line-height:1.3}
 #mainMenuPanel .mode-grid{gap:6px}
@@ -1616,7 +1618,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   function hideSplash(){
     if(done) return; done=true;
     try{ var de=document.documentElement; if(de.requestFullscreen && !document.fullscreenElement){ var pr=de.requestFullscreen({navigationUI:'hide'}); if(pr&&pr.catch) pr.catch(function(){ try{de.requestFullscreen().catch(function(){});}catch(e){} }); } }catch(e){}
-    sp.classList.add('hide'); var sv=sp.querySelector('.splash-video'); if(sv){ try{sv.pause();}catch(e){} }
+    sp.classList.add('hide'); var sv=sp.querySelector('.splash-video'); if(sv){ try{sv.pause(); sv.removeAttribute('src'); sv.load();}catch(e){} }
     setTimeout(function(){ sp.classList.add('gone'); },700);
   }
   sp.addEventListener('click',hideSplash);
@@ -2204,7 +2206,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 "use strict";
 var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
 var W=900,H=620;
-var renderDprCap=2, perfFrames=0, perfTime=0, perfGoodStreak=0;
+var renderDprCap=(window.innerWidth<700?1.5:2), perfFrames=0, perfTime=0, perfGoodStreak=0;
 var perfParticleScale=1; /* qualidade adaptativa de particulas: 1 cheio, 0.6 medio, 0.35 leve (celular fraco) */ /* resolucao adaptativa: comeca nitida e se ajusta ao aparelho durante a partida */
 /* O mundo (W x H) acompanha a proporcao REAL da arena na tela.
    Antes W/H eram fixos e o canvas era esticado para 100% x 100%,
@@ -9801,11 +9803,11 @@ function loop(now){ var rawDt=now-last; var dt=Math.min(40,rawDt); last=now;
     interna em degraus (2 -> 1.6 -> 1.3 -> 1.1) pra manter a fluidez;
     se sobrar folga por um tempo, volta a subir pra imagem ficar nitida */
  if(state==='playing' && rawDt>0 && rawDt<250){ perfFrames++; perfTime+=rawDt;
-   if(perfFrames>=90){ var avg=perfTime/perfFrames; perfFrames=0; perfTime=0;
+   if(perfFrames>=45){ var avg=perfTime/perfFrames; perfFrames=0; perfTime=0;
      if(avg>21){ if(renderDprCap>1.1){ renderDprCap=Math.max(1.1,Math.round((renderDprCap-0.35)*100)/100); resize(); } if(perfParticleScale>0.35) perfParticleScale=perfParticleScale>0.6?0.6:0.35; perfGoodStreak=0; }
      else if(avg<17.4 && (renderDprCap<2||perfParticleScale<1)){ perfGoodStreak++; if(perfGoodStreak>=3){ if(renderDprCap<2){ renderDprCap=Math.min(2,Math.round((renderDprCap+0.2)*100)/100); resize(); } if(perfParticleScale<1) perfParticleScale=perfParticleScale<0.6?0.6:1; perfGoodStreak=0; } }
      else perfGoodStreak=0; } }
- if(state==='playing'&&perfParticleScale<1){ var pCap=Math.floor(560*perfParticleScale); if(particles.length>pCap) particles.splice(0,particles.length-pCap); }
+ if(state==='playing'&&perfParticleScale<1){ var pCap=Math.floor(420*perfParticleScale); if(particles.length>pCap) particles.splice(0,particles.length-pCap); }
  update(dt,now); draw(); if(touchControlsEl){ var onNow=state==='playing'; if(touchControlsEl.classList.contains('on')!==onNow) touchControlsEl.classList.toggle('on',onNow); } requestAnimationFrame(loop); }
 resize(); setTimeout(resize,60); requestAnimationFrame(loop);
 
