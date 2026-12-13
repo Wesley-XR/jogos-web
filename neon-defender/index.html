@@ -9943,7 +9943,7 @@ function updateMenuUI(){
  if(sb){ sb.classList.toggle('selected',!isCoop); sb.setAttribute('aria-pressed',String(!isCoop)); }
  if(cb){ cb.classList.toggle('selected',isCoop); cb.setAttribute('aria-pressed',String(isCoop)); }
  if(box) box.hidden=!isCoop;
- if(start) start.style.display=isCoop?'none':'';
+ if(start) start.style.display=(isCoop&&!coop.bot)?'none':'';
  if(start) start.textContent='▶ Começar — '+(isC?'Modo Campanha':isD?'Desafio do Dia':'Modo Principal');
  if(sum) sum.innerHTML='<b>'+(isC?'🌌 Campanha':isD?'📅 Desafio do Dia':'♾️ Principal')+'</b> • <b>'+(isCoop?'👥 Duo':'👤 Solo')+'</b> • <b>'+shipDef().name+'</b> ('+shipColorName(shipColorId())+')';
  refreshCampaignUI(); refreshExtraMenu();
@@ -11452,7 +11452,7 @@ var botBtn=document.getElementById('botRoomBtn'); if(botBtn) botBtn.onclick=func
   coop.enabled=true; coop.isHost=true; coop.connected=true; coop.bot=true; coop.conn=null;
   remote.active=true; remote.ship='titan'; remote.downed=false; remote.hp=100; remote.maxHp=100;
   var st=document.getElementById('coopStatus'); if(st){ st.textContent='🤖 Bot conectado! Escolha a nave e toque em Jogar pra testar a dupla.'; st.className='coop-status ok'; }
-  beep(880,0.1,'sine',0.05);
+  beep(880,0.1,'sine',0.05); updateMenuUI();
 };
 var jrb=document.getElementById('joinRoomBtn'); if(jrb) jrb.onclick=joinRoom;
 var jci=document.getElementById('joinCodeInput'); if(jci) jci.addEventListener('input',function(){ jci.value=jci.value.toUpperCase(); });
@@ -11946,7 +11946,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v49';
+      var APP_VER='v50';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
