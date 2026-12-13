@@ -4,7 +4,7 @@
    oferecer a instalacao do PWA e pra servir o jogo do cache offline.
    Guarda a pagina, o manifesto e os icones em cache pra abertura
    rapida e jogo offline onde o navegador permite. */
-var CACHE = 'neon-defender-v4';
+var CACHE = 'neon-defender-v5';
 var CORE = [
   './',
   './index.html',

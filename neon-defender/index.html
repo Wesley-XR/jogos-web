@@ -464,6 +464,9 @@ html.standalone .footer-note{display:none}
 .skin-card.legendary-singularidade{border-color:#ef4444;background:linear-gradient(160deg,rgba(69,10,10,.97),rgba(12,4,8,.97) 78%);box-shadow:0 0 24px rgba(220,38,38,.45),inset 0 1px 0 rgba(255,255,255,.14)}
 .skin-card.legendary-singularidade .skin-legend-badge{color:#fff1f2;background:linear-gradient(90deg,#991b1b,#f97316);box-shadow:0 0 12px rgba(249,115,22,.6)}
 .skin-card.legendary-singularidade .skin-desc{color:#fecaca}
+.skin-card.legendary-olhoeclipse{border-color:#e5e7eb;background:linear-gradient(160deg,rgba(31,41,55,.97),rgba(3,4,10,.97) 78%);box-shadow:0 0 24px rgba(229,231,235,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.skin-card.legendary-olhoeclipse .skin-legend-badge{color:#111827;background:linear-gradient(90deg,#e5e7eb,#facc15);box-shadow:0 0 12px rgba(250,204,21,.5)}
+.skin-card.legendary-olhoeclipse .skin-desc{color:#e5e7eb}
 .skin-legend-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:.04em;color:#2a1a00;background:linear-gradient(90deg,#ffd60a,#ffb703);box-shadow:0 0 12px rgba(255,214,10,.55);vertical-align:middle}
 .skin-desc{color:#e9d5ff;font-size:13px;line-height:1.35;font-weight:600;margin-top:4px;display:block}
 .skins-foot{margin-top:10px;text-align:center;flex-shrink:0}
@@ -3000,7 +3003,13 @@ var SHIP_COLORS=[
     de obsidiana flutuando, nucleo gravitacional, anel de acrecao
     vermelho/laranja, rastro de poeira estelar em espiral, tiros de
     nucleo denso e animacao propria no Pulso Gravitacional. So visual. */
- {id:'singularidade',name:'🕳️ Singularidade Carmesim',hex:'#dc2626',cost:0,legendary:true,ship:'titan',swatch:'linear-gradient(135deg,#450a0a,#dc2626 55%,#f97316)',legendDesc:'Placas de obsidiana flutuando ao redor de um núcleo gravitacional, anel de acreção vermelho e laranja girando, rastro de poeira estelar em espiral, tiros de núcleo denso com marca de acreção e animação própria ao usar a habilidade. <b>Só pra 🛡️ Titã.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
+ {id:'singularidade',name:'🕳️ Singularidade Carmesim',hex:'#dc2626',cost:0,legendary:true,ship:'titan',swatch:'linear-gradient(135deg,#450a0a,#dc2626 55%,#f97316)',legendDesc:'Placas de obsidiana flutuando ao redor de um núcleo gravitacional, anel de acreção vermelho e laranja girando, rastro de poeira estelar em espiral, tiros de núcleo denso com marca de acreção e animação própria ao usar a habilidade. <b>Só pra 🛡️ Titã.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'},
+ /* SKIN LENDARIA DA ECLIPSE EM TESTE (conceito "Olho do Eclipse"):
+    casco preto fosco com asas de lua crescente prateadas, disco de
+    eclipse com coroa brilhante e olho dourado que pisca no centro,
+    rastro de sombra com cinza lunar, tiros de mini eclipse e
+    animacao propria no Eclipse Total. So visual. */
+ {id:'olhoeclipse',name:'👁️ Olho do Eclipse',hex:'#e5e7eb',cost:0,legendary:true,ship:'eclipse',swatch:'linear-gradient(135deg,#030712,#9ca3af 55%,#facc15)',legendDesc:'Casco preto fosco com asas de lua crescente prateadas, disco de eclipse com coroa brilhante e olho dourado que pisca, rastro de sombra com cinza lunar, tiros de mini eclipse com marca de sombra e animação própria ao usar a habilidade. <b>Só pra 🌑 Eclipse.</b> Em teste — ainda não é oficial.',unlock:'Skin lendária em TESTE — liberada pra você experimentar.'}
 ];
 /* Skin lendaria pertence a UMA nave (campo ship): vale so nela. */
 function legendarySkinShip(colorId){ for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===colorId&&SHIP_COLORS[i].legendary) return SHIP_COLORS[i].ship||null; return null; }
@@ -3096,7 +3105,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3117,6 +3126,7 @@ function applySaveObject(p){
  if(save.unlockedColors.indexOf('cyan')<0) save.unlockedColors.unshift('cyan');
  if(save.unlockedColors.indexOf('fenix')<0) save.unlockedColors.push('fenix'); /* TESTE: skin lendaria Fenix Astral liberada pra experimentar */
  if(save.unlockedColors.indexOf('singularidade')<0) save.unlockedColors.push('singularidade'); /* TESTE: skin lendaria Singularidade Carmesim (Tita) liberada pra experimentar */
+ if(save.unlockedColors.indexOf('olhoeclipse')<0) save.unlockedColors.push('olhoeclipse'); /* TESTE: skin lendaria Olho do Eclipse liberada pra experimentar */
  if(save.unlockedColors.indexOf(save.color)<0) save.color='cyan';
  /* COR INDIVIDUAL POR NAVE (pedido do Wesley): save.shipColors[nave]
     guarda a cor de cada nave; trocar a cor de uma nao muda as outras.
@@ -3960,6 +3970,16 @@ function colorHex(id){ var wanted=id||shipColorId(); for(var i=0;i<SHIP_COLORS.l
    habilidade. So visual: dano, vida e recargas nao mudam. */
 function legendarySkinOn(){ return save.ship==='interceptor'&&shipColorId(save.ship)==='fenix'; } /* SO na nave principal, a Interceptor */
 function singularidadeOn(){ return save.ship==='titan'&&shipColorId(save.ship)==='singularidade'; } /* SO na Tita */
+function olhoEclipseOn(){ return save.ship==='eclipse'&&shipColorId(save.ship)==='olhoeclipse'; } /* SO na Eclipse */
+var olhoFxUntil=0;      /* fim da animacao de habilidade do Olho do Eclipse */
+var OLHO_MATCH_SCALE=0.72; /* tamanho contido em partida (licao da Tita, que nasceu grande demais) */
+function triggerOlhoEclipseAbilityFx(x,y){
+ olhoFxUntil=performance.now()+1250;
+ addRing(x,y,'#e5e7eb',140,3.5); addRing(x,y,'#facc15',96,2.5); addRing(x,y,'#111827',64,8);
+ explode(x,y,'#e5e7eb',16); explode(x,y,'#facc15',10);
+ addFloat(x,y-86,'👁️ OLHO DO ECLIPSE','#fde68a',{size:16});
+ sweep(1180,220,0.5,'sine',0.04); beep(1568,0.2,'sine',0.028);
+}
 var singFxUntil=0;      /* fim da animacao de habilidade da Singularidade */
 var SING_MATCH_SCALE=0.68; /* na partida menor (pedido do Wesley: ficou muito grande); previa nas Skins um pouco menor tambem */
 function triggerSingularidadeAbilityFx(x,y){
@@ -4529,6 +4549,132 @@ function drawSingularidadeShip(c,now,invFlash){
  if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
   c.beginPath(); c.moveTo(0,-48); c.lineTo(30,-14); c.lineTo(52,14); c.lineTo(30,34);
   c.lineTo(0,31); c.lineTo(-30,34); c.lineTo(-52,14); c.lineTo(-30,-14); c.closePath(); c.fill(); c.restore(); }
+}
+/* ===== CASCO DA SKIN LENDARIA OLHO DO ECLIPSE (TESTE) =====
+   A partir do conceito gerado: casco preto fosco afiado com bordas
+   prateadas, asas de lua crescente dos dois lados, disco de eclipse
+   no centro com coroa prateada girando e um olho dourado que pisca
+   de tempos em tempos. Ao usar a habilidade (olhoFxUntil) a coroa
+   expande, o olho abre de vez e as asas se abrem. ctx ja transladado
+   pra nave; invFlash = piscada branca de invencibilidade. */
+function drawOlhoEclipseShip(c,now,invFlash){
+ var fxP=olhoFxUntil>now?1-(olhoFxUntil-now)/1250:0;
+ var flare=Math.sin(Math.max(0,Math.min(1,fxP))*Math.PI);
+ var pulse=0.5+0.5*Math.sin(now/380);
+ /* halo frio prateado + toque dourado do olho */
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.30+0.12*pulse+0.30*flare; c.drawImage(glowSprite('#cbd5e1'),-80,-80,160,160);
+ c.globalAlpha=0.14+0.08*pulse+0.28*flare; c.drawImage(glowSprite('#facc15'),-46,-46,92,92);
+ c.restore();
+ /* sombra atras da nave: mancha escura que apaga as estrelas */
+ c.save();
+ var shg=c.createRadialGradient(0,26,4,0,26,52);
+ shg.addColorStop(0,'rgba(0,0,0,.55)'); shg.addColorStop(1,'rgba(0,0,0,0)');
+ c.fillStyle=shg; c.beginPath(); c.ellipse(0,28,34,50,0,0,7); c.fill();
+ c.restore();
+ /* jatos prateados curtos e silenciosos dos motores */
+ [-1,1].forEach(function(sg){
+  var ex=sg*13, fl2=24+Math.sin(now/52+sg*2.2)*3+Math.random()*4+flare*16;
+  c.save(); c.globalCompositeOperation='lighter';
+  c.globalAlpha=0.34; c.drawImage(glowSprite('#e5e7eb'),ex-17,24,34,42);
+  c.restore();
+  c.fillStyle='rgba(148,163,184,.9)';
+  c.beginPath(); c.moveTo(ex-5.5,30); c.quadraticCurveTo(ex-3,30+fl2*0.7,ex,30+fl2); c.quadraticCurveTo(ex+3,30+fl2*0.7,ex+5.5,30); c.closePath(); c.fill();
+  c.fillStyle='rgba(229,231,235,.95)';
+  c.beginPath(); c.moveTo(ex-3.2,30); c.quadraticCurveTo(ex,30+fl2*0.6,ex+3.2,30); c.closePath(); c.fill();
+  c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(ex-1.5,30); c.quadraticCurveTo(ex,30+fl2*0.34,ex+1.5,30); c.closePath(); c.fill();
+ });
+ /* ASAS DE LUA CRESCENTE prateadas, abrindo na habilidade */
+ [-1,1].forEach(function(sg){
+  c.save(); c.scale(sg,1); c.translate(7,2); c.rotate(-flare*0.14+Math.sin(now/820+sg)*0.02);
+  var wg=c.createLinearGradient(0,-34,52,30);
+  wg.addColorStop(0,'#111827'); wg.addColorStop(0.55,'#030712'); wg.addColorStop(1,'#1f2937');
+  c.fillStyle=wg; c.shadowColor='#e5e7eb'; c.shadowBlur=8+14*flare;
+  /* crescente: arco externo grande menos arco interno (evenodd) */
+  c.beginPath();
+  c.arc(14,0,40,-1.25,1.45,false);
+  c.arc(30,0,31,1.25,-1.45,true);
+  c.closePath(); c.fill('evenodd');
+  c.shadowBlur=0;
+  c.strokeStyle='rgba(243,244,246,.95)'; c.lineWidth=1.7; c.stroke();
+  /* fio de luz correndo na borda interna da crescente */
+  c.save(); c.globalCompositeOperation='lighter';
+  c.strokeStyle='rgba(255,255,255,'+(0.35+0.45*pulse)+')'; c.lineWidth=1.2; c.lineCap='round';
+  c.beginPath(); c.arc(30,0,31,-0.9+((now/900)%1.8),-0.25+((now/900)%1.8)); c.stroke();
+  c.restore();
+  /* ponta inferior da crescente com gema prateada */
+  c.fillStyle='#e5e7eb'; c.beginPath(); c.arc(40,31,2.2,0,7); c.fill();
+  c.restore();
+ });
+ /* casco central afiado, preto fosco com espinha prateada */
+ var hg=c.createLinearGradient(0,-50,0,42);
+ hg.addColorStop(0,'#1f2937'); hg.addColorStop(0.4,'#0b0f1a'); hg.addColorStop(1,'#030712');
+ c.fillStyle=hg; c.shadowColor='#cbd5e1'; c.shadowBlur=12+16*flare;
+ c.beginPath();
+ c.moveTo(0,-50);
+ c.quadraticCurveTo(8,-32,12,-14); c.quadraticCurveTo(14,8,8,28); c.lineTo(0,42);
+ c.lineTo(-8,28); c.quadraticCurveTo(-14,8,-12,-14); c.quadraticCurveTo(-8,-32,0,-50);
+ c.closePath(); c.fill(); c.shadowBlur=0;
+ c.strokeStyle='rgba(229,231,235,.9)'; c.lineWidth=1.8; c.stroke();
+ c.save(); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ c.strokeStyle='rgba(243,244,246,'+(0.45+0.4*pulse)+')'; c.lineWidth=1.6;
+ c.beginPath(); c.moveTo(0,-46); c.lineTo(0,-24); c.stroke();
+ c.beginPath(); c.moveTo(0,22); c.lineTo(0,38); c.stroke();
+ c.restore();
+ /* DISCO DE ECLIPSE central: coroa prateada girando + raios */
+ var discR=17+flare*3;
+ c.save(); c.translate(0,0);
+ c.save(); c.globalCompositeOperation='lighter';
+ c.globalAlpha=0.5+0.35*pulse+0.3*flare; c.drawImage(glowSprite('#f8fafc'),-42,-42,84,84);
+ c.restore();
+ /* raios da coroa */
+ c.save(); c.rotate(now/3400); c.globalCompositeOperation='lighter'; c.lineCap='round';
+ for(var ri=0;ri<16;ri++){ var ra=ri*Math.PI/8, rl=discR+5+((ri%2)?3:8)*(0.7+0.5*pulse)+flare*7;
+  c.strokeStyle=ri%2?'rgba(203,213,225,.75)':'rgba(255,255,255,.95)';
+  c.lineWidth=ri%2?1.3:2;
+  c.beginPath(); c.moveTo(Math.cos(ra)*(discR+1),Math.sin(ra)*(discR+1));
+  c.lineTo(Math.cos(ra)*rl,Math.sin(ra)*rl); c.stroke(); }
+ c.restore();
+ /* anel tracejado da coroa girando ao contrario */
+ c.save(); c.rotate(-now/2400);
+ c.strokeStyle='rgba(229,231,235,.85)'; c.lineWidth=2; c.setLineDash([9,7]);
+ c.beginPath(); c.arc(0,0,discR+4.5+flare*3,0,7); c.stroke(); c.setLineDash([]);
+ c.restore();
+ /* disco negro */
+ c.fillStyle='#000000'; c.beginPath(); c.arc(0,0,discR,0,7); c.fill();
+ c.strokeStyle='#f8fafc'; c.lineWidth=2; c.shadowColor='#e5e7eb'; c.shadowBlur=12;
+ c.beginPath(); c.arc(0,0,discR,0,7); c.stroke(); c.shadowBlur=0;
+ /* OLHO DOURADO que pisca (fecha rapidinho a cada ~3,4s; na
+    habilidade fica bem aberto) */
+ var blinkPh=(now%3400)/3400;
+ var lid=flare>0.05?1:(blinkPh>0.94?Math.max(0.08,1-(blinkPh-0.94)/0.06*0.92):1);
+ if(blinkPh>0.97&&flare<=0.05) lid=Math.max(0.08,(blinkPh-0.97)/0.03);
+ c.save(); c.scale(1,Math.max(0.08,lid));
+ var eg=c.createRadialGradient(-1.5,-2,1,0,0,9);
+ eg.addColorStop(0,'#fffbeb'); eg.addColorStop(0.4,'#facc15'); eg.addColorStop(0.8,'#b45309'); eg.addColorStop(1,'#451a03');
+ c.fillStyle=eg;
+ c.beginPath();
+ c.moveTo(-10.5,0); c.quadraticCurveTo(0,-7.5,10.5,0); c.quadraticCurveTo(0,7.5,-10.5,0);
+ c.closePath(); c.fill();
+ c.strokeStyle='rgba(253,230,138,.95)'; c.lineWidth=1.2; c.stroke();
+ /* iris + pupila vertical */
+ c.fillStyle='#78350f'; c.beginPath(); c.arc(0,0,4.6,0,7); c.fill();
+ c.fillStyle='#facc15'; c.beginPath(); c.arc(0,0,3.4,0,7); c.fill();
+ c.fillStyle='#000000'; c.beginPath(); c.ellipse(0,0,1.3,3.1,0,0,7); c.fill();
+ c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.arc(-1.6,-1.8,1.1,0,7); c.fill();
+ c.restore();
+ c.restore();
+ /* fragmentos de cinza lunar orbitando devagar */
+ for(var oi=0;oi<3;oi++){ var oa=now/1500+oi*2.094;
+  var ox=Math.cos(oa)*50, oy=Math.sin(oa)*42+Math.sin(now/520+oi*2)*2.5;
+  c.save(); c.translate(ox,oy); c.rotate(oa);
+  c.fillStyle='rgba(203,213,225,.9)'; c.shadowColor='#e5e7eb'; c.shadowBlur=6;
+  c.beginPath(); c.moveTo(0,-4.5); c.lineTo(2.4,0); c.lineTo(0,4.5); c.lineTo(-2.4,0); c.closePath(); c.fill();
+  c.restore(); }
+ if(invFlash){ c.save(); c.globalAlpha=0.7; c.fillStyle='#ffffff';
+  c.beginPath(); c.moveTo(0,-50); c.lineTo(14,-6); c.lineTo(50,20); c.lineTo(12,16);
+  c.lineTo(0,42); c.lineTo(-12,16); c.lineTo(-50,20); c.lineTo(-14,-6); c.closePath(); c.fill(); c.restore(); }
 }
 /* A peça caindo: módulo de metal com o símbolo do próximo nível, anel
    magnético tracejado girando e plaquinha "ARMA Nv.X" — dá pra ver de
@@ -5376,6 +5522,24 @@ function singularidadeHitFx(x,y,e,big){
  particles.push({x:x,y:y,vx:0,vy:0,life:0.38,decay:0.17,color:'#fff7ed',size:big?8.5:6});
  addRing(x,y,'#dc2626',big?70:47,2.6);
  if(big){ addRing(x,y,'#f97316',45,2); shake=Math.max(shake,2.2); }
+ if(particles.length>560) particles.splice(0,particles.length-560);
+}
+/* IMPACTO LENDARIO do Olho do Eclipse (so visual, dano igual): a
+   sombra do eclipse cobre o inimigo por um instante (marca), com
+   coroa prateada na borda, cinza lunar caindo e faiscas douradas do
+   olho. Critico/ponto fraco = versao maior, com tremidinha. */
+function olhoEclipseHitFx(x,y,e,big){
+ if(e) e.olhoMarkUntil=performance.now()+(big?750:480);
+ var rays=big?10:8, baseA=Math.random()*6.28;
+ for(var i=0;i<rays;i++){ var a=baseA+i/rays*6.283, sp=(big?5.2:3.8)+(i%2?0:1.0);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.72,decay:0.06,color:i%3===0?'#facc15':(i%2?'#e5e7eb':'#94a3b8'),size:1.7,streak:true,drag:0.88}); }
+ for(var f=0;f<(big?8:5);f++){ /* cinza lunar caindo devagar */
+  particles.push({x:x+(Math.random()*22-11),y:y-6+(Math.random()*8-4),vx:(Math.random()-0.5)*0.7,vy:0.5+Math.random()*0.8,life:1,decay:0.02+Math.random()*0.012,color:f%2?'#cbd5e1':'#64748b',size:2.4+Math.random()*2,smoke:true,drag:0.98}); }
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.5,decay:0.14,color:'#000000',size:big?16:11.5});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.55,decay:0.12,color:'#e5e7eb',size:big?30:21,glow:true});
+ particles.push({x:x,y:y,vx:0,vy:0,life:0.38,decay:0.17,color:'#facc15',size:big?8:5.5,glow:true});
+ addRing(x,y,'#e5e7eb',big?66:45,2.4);
+ if(big){ addRing(x,y,'#facc15',42,2); shake=Math.max(shake,2); }
  if(particles.length>560) particles.splice(0,particles.length-560);
 }
 /* Onda de choque: anel que expande e some — explosao, escudo, coleta, dobra */
@@ -6401,6 +6565,7 @@ function useShipAbility(){
  }
  if(legendarySkinOn()) triggerFenixAbilityFx(player.x,player.y); /* animacao propria da skin lendaria (teste) */
  if(singularidadeOn()) triggerSingularidadeAbilityFx(player.x,player.y); /* animacao propria da Singularidade (teste) */
+ if(olhoEclipseOn()) triggerOlhoEclipseAbilityFx(player.x,player.y); /* animacao propria do Olho do Eclipse (teste) */
  return true;
 }
 function updateAbilityEffects(dt,now){
@@ -6957,6 +7122,10 @@ function update(dt,now){
        [-1,1].forEach(function(sg){ particles.push({x:player.x+sg*19+Math.cos(swA+sg*2.4)*7,y:player.y+30,vx:Math.sin(swA+sg*2.4)*0.9,vy:2.0+Math.random()*1.0,life:0.8,decay:0.042,color:Math.random()<0.5?'#dc2626':'#f97316',size:5.2,glow:true}); });
        if(Math.random()<0.65) particles.push({x:player.x+(Math.random()*30-15),y:player.y+26,vx:(Math.random()-0.5)*0.4,vy:0.8+Math.random()*0.6,life:0.95,decay:0.028,color:'#450a0a',size:8.5,smoke:true});
        if(Math.random()<0.4) particles.push({x:player.x+(Math.random()*36-18),y:player.y+24,vx:(Math.random()-0.5)*0.6,vy:1.2+Math.random()*0.7,life:0.7,decay:0.05,color:'#fdba74',size:2.1,glow:true}); }
+   } else if(olhoEclipseOn()){ /* rastro do Olho: sombra escura + cinza lunar prateada caindo */
+     if(particles.length<520){ particles.push({x:player.x+(Math.random()*16-8),y:player.y+30,vx:(Math.random()-0.5)*0.3,vy:1.1+Math.random()*0.6,life:0.95,decay:0.03,color:'#0f172a',size:10,smoke:true});
+       [-9,9].forEach(function(off){ particles.push({x:player.x+off+(Math.random()*6-3),y:player.y+30,vx:(Math.random()-0.5)*0.5,vy:1.7+Math.random()*0.9,life:0.8,decay:0.045,color:Math.random()<0.75?'#cbd5e1':'#facc15',size:3.6,glow:true}); });
+       if(Math.random()<0.5) particles.push({x:player.x+(Math.random()*30-15),y:player.y+26,vx:(Math.random()-0.5)*0.4,vy:0.7+Math.random()*0.5,life:1,decay:0.026,color:'#94a3b8',size:2.4,smoke:true}); }
    } else if(particles.length<520) particles.push({x:player.x+(Math.random()*12-6),y:player.y+30,vx:(Math.random()-0.5)*0.4,vy:1.4+Math.random()*0.9,life:0.7,decay:0.05,color:Math.random()<0.5?colorHex():'#ff9f1a',size:2.2+Math.random()*1.6});
  }
  /* rastro fantasma da Fenix: silhuetas da nave ficando pra tras */
@@ -6981,12 +7150,14 @@ function update(dt,now){
    var forceCritShot=!!player.nextCrit; if(forceCritShot) player.nextCrit=false;
    var fenixShot=legendarySkinOn();
    var singShot=singularidadeOn();
-   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,trail:(fenixShot||singShot)?[]:null,phase:Math.random()*6.28}); }
+   var olhoShot=olhoEclipseOn();
+   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,trail:(fenixShot||singShot||olhoShot)?[]:null,phase:Math.random()*6.28}); }
    /* clarao do cano a cada disparo; na Fenix, estouro de plasma
       dourado/violeta saindo pros lados do cano */
-   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':colorHex())),size:5});
+   if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':colorHex()))),size:5});
      if(fenixShot){ for(var mp=0;mp<5;mp++){ var ma=-Math.PI/2+(mp-2)*0.42; particles.push({x:player.x,y:player.y-30,vx:Math.cos(ma)*1.7,vy:Math.sin(ma)*1.7,life:0.5,decay:0.07,color:mp%2?'#ffd60a':'#c084fc',size:4.2,glow:true}); } }
-     if(singShot){ for(var mq=0;mq<6;mq++){ var mb=-Math.PI/2+(mq-2.5)*0.36; particles.push({x:player.x,y:player.y-34,vx:Math.cos(mb)*1.9,vy:Math.sin(mb)*1.9,life:0.5,decay:0.07,color:mq%2?'#f97316':'#dc2626',size:4.4,glow:true}); } } }
+     if(singShot){ for(var mq=0;mq<6;mq++){ var mb=-Math.PI/2+(mq-2.5)*0.36; particles.push({x:player.x,y:player.y-34,vx:Math.cos(mb)*1.9,vy:Math.sin(mb)*1.9,life:0.5,decay:0.07,color:mq%2?'#f97316':'#dc2626',size:4.4,glow:true}); } }
+     if(olhoShot){ for(var mr=0;mr<6;mr++){ var mc=-Math.PI/2+(mr-2.5)*0.34; particles.push({x:player.x,y:player.y-36,vx:Math.cos(mc)*1.8,vy:Math.sin(mc)*1.8,life:0.5,decay:0.07,color:mr%3===0?'#facc15':'#e5e7eb',size:4,glow:true}); } } }
    beep(fused?980:760,0.03,'square',0.015);
    /* RAIO ELETRICO da arma (nv. 3+): entre os disparos, um arco de eletricidade fere o inimigo mais proximo */
    if((player.weaponLevel||0)>=3 && enemies.length){ var ze=null, zd=1e9; enemies.forEach(function(en){ var dd=Math.hypot(en.x-player.x,en.y-player.y); if(dd<zd){ zd=dd; ze=en; } }); if(ze && zd<320){ var zdmg=player.damage*(0.55+0.15*(player.weaponLevel-3))*(fused?1.5:1); ze.hp-=bossShieldGate(ze,zdmg); ze.flash=50; arcs.push({x1:player.x,y1:player.y-18,x2:ze.x,y2:ze.y,life:1}); addDmgFloat(ze.x,ze.y-ze.r-14,zdmg,'#7dd3fc'); if(ze.hp<=0){ score+=ze.score*combo; addFloat(ze.x,ze.y,'+'+Math.round(ze.score*combo),'#ffd60a'); explode(ze.x,ze.y,ze.color,16); dropPowerup(ze.x,ze.y,ze); gainCoins(ze.type==='boss'?60:3); enemies=enemies.filter(function(en){return en!==ze;}); } } }
@@ -7033,6 +7204,13 @@ function update(dt,now){
        particles.push({x:b.x+Math.cos(sa2)*7,y:b.y+Math.sin(sa2)*3+6,vx:-Math.cos(sa2)*0.35,vy:0.9,life:0.34,decay:0.085,color:'#f97316',size:3.2,glow:true});
        particles.push({x:b.x-Math.cos(sa2)*7,y:b.y-Math.sin(sa2)*3+8,vx:Math.cos(sa2)*0.35,vy:1.0,life:0.32,decay:0.09,color:'#ef4444',size:2.9,glow:true});
        if(Math.random()<0.3) particles.push({x:b.x+(Math.random()*8-4),y:b.y+11,vx:(Math.random()-0.5)*0.7,vy:1.3,life:0.4,decay:0.08,color:'#fdba74',size:2,glow:true}); } }
+   if(b.olho){ /* cinza lunar soltando do mini eclipse em voo */
+     if(!b.trail) b.trail=[];
+     b.trail.unshift({x:b.x,y:b.y}); if(b.trail.length>6) b.trail.length=6;
+     if(particles.length<560){ var oa2=performance.now()/60+(b.phase||0);
+       particles.push({x:b.x+Math.cos(oa2)*6,y:b.y+8,vx:-Math.cos(oa2)*0.3,vy:0.9,life:0.34,decay:0.085,color:'#cbd5e1',size:3,glow:true});
+       if(Math.random()<0.45) particles.push({x:b.x+(Math.random()*10-5),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:0.8,life:0.55,decay:0.06,color:'#64748b',size:3.4,smoke:true});
+       if(Math.random()<0.22) particles.push({x:b.x+(Math.random()*8-4),y:b.y+9,vx:(Math.random()-0.5)*0.6,vy:1.1,life:0.4,decay:0.08,color:'#facc15',size:1.9,glow:true}); } }
    return b.y>-20 && b.x>-20 && b.x<W+20; });
  ebullets.forEach(function(b){ if(b.kind==='antishield'){ b.life=(b.life||4200)-dt; var tgtA=nearestVisibleHolder(b.x,b.y); if(tgtA && now>=(b.noHomeUntil||0)){ var wa2=Math.atan2(tgtA.y-b.y,tgtA.x-b.x), ca2=Math.atan2(b.vy,b.vx), da2=wa2-ca2; while(da2>Math.PI)da2-=Math.PI*2; while(da2<-Math.PI)da2+=Math.PI*2; var tn2=0.045*(dt/16); ca2+=Math.max(-tn2,Math.min(tn2,da2)); b.vx=Math.cos(ca2)*2.9; b.vy=Math.sin(ca2)*2.9; } if(b.life<=0) b.dead=true; } });
  ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return !b.dead && b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
@@ -7257,11 +7435,11 @@ function update(dt,now){
        if(critHit && !b.forceCrit && Math.random()<(e.critDef||0)){ critDefended=true; critHit=false; dmg=b.dmg; }
        if(e.type==='boss' && e.weakAngle!==undefined && !(e.shieldHp>0)){ var wp=bossWeakPos(e); /* ponto fraco PROTEGIDO enquanto o escudo estiver de pe: sem x3 no escudo */ var wRad=(gameMode==='diario'&&dailySeed()%4===2)?20:14; if(Math.hypot(b.x-wp.x,b.y-wp.y)<wRad+b.r){ dmg*=3; weakHit=true; } }
        if(((e.type==='boss'||e.type==='sentinela') && (e.shieldHp||0)>0)){ weakHit=false; critHit=false; dmg=bossShieldGate(e,dmg); if((e.shieldHp||0)>0 && Math.random()<0.25) addFloat(e.x+(Math.random()*20-10),e.y-e.r-14,'🛡️','#7dd3fc'); }
-       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
+       e.hp-=dmg; e.flash=70; if(b.fenix) fenixHitFx(b.x,b.y,e,critHit||weakHit); /* dano lendario da Fenix: estrela de plasma + penas + marca */ else if(b.singularidade) singularidadeHitFx(b.x,b.y,e,critHit||weakHit); /* colapso carmesim + marca de acrecao */ else if(b.olho) olhoEclipseHitFx(b.x,b.y,e,critHit||weakHit); /* sombra do eclipse + coroa prateada */ else explode(b.x,b.y,critHit?'#ff9f1a':(weakHit?'#ffd60a':e.color),critHit?14:(weakHit?10:3)); if(weakHit&&critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO NO PONTO FRACO!','#ff9f1a'); else if(weakHit) addFloat(b.x,b.y-8,'PONTO FRACO x3!','#ffd60a'); else if(critHit) addFloat(b.x,b.y-10,'💥 CRÍTICO!','#ff9f1a'); else if(critDefended){ var cdNow=performance.now(); if(!e.lastCritDefFloat || cdNow-e.lastCritDefFloat>700){ e.lastCritDefFloat=cdNow; addFloat(e.x,e.y-e.r-16,'🛡️ DEFESA CRÍTICA!','#7dd3fc',{size:14}); } }
        /* numero de dano discreto no inimigo (limitado por inimigo pra nao poluir a tela);
           critico fura o limite e aparece maior, em laranja */
-       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':'#e8ecf8')); /* dano lendario sai na cor da skin */ }
-       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } }
+       var dmgNow=performance.now(); if(dmg>0 && (critHit || !e.lastDmgFloat || dmgNow-e.lastDmgFloat>130)){ e.lastDmgFloat=dmgNow; if(critHit) addFloat(e.x+(Math.random()*14-7), e.y-e.r-6, '-'+Math.round(dmg), '#ff9f1a', {size:19,alpha:1,rise:0.8}); else addDmgFloat(e.x, e.y-e.r-4, dmg, weakHit||b.fenix?'#ffd60a':(b.singularidade?'#fca5a5':(b.olho?'#e5e7eb':'#e8ecf8'))); /* dano lendario sai na cor da skin */ }
+       if(e.hp<=0){ var pts=e.score*combo; score+=pts; combo=Math.min(8,combo+ (e.type==='boss'?0:0.15)); comboTimer=2600; addFloat(e.x,e.y,'+'+Math.round(pts), e.type==='boss'?'#ffd60a':'#fff'); explode(e.x,e.y,e.color,e.type==='boss'?60:18); if(b.fenix) fenixHitFx(e.x,e.y,null,true); /* finalizacao lendaria da Fenix */ if(b.singularidade) singularidadeHitFx(e.x,e.y,null,true); /* finalizacao: implosao carmesim */ if(b.olho) olhoEclipseHitFx(e.x,e.y,null,true); /* finalizacao: a sombra engole o inimigo */ dropPowerup(e.x,e.y,e); gainCoins(e.type==='boss'?60:(e.type==='tank'?8:e.type==='shooter'?5:(e.type==='miner'?5:(e.type==='piercer'?6:3)))); beep(e.type==='boss'?90:180,0.09,'triangle',0.05); if(e.type==='boss'){ var gotMissile=addMissiles(1)>0; showToast(gameMode==='campanha' ? (gotMissile?'👑 Chefão da galáxia destruído! +1 míssil':'👑 Chefão da galáxia destruído! (mísseis no máximo)') : (gotMissile?'Chefão destruído! +1 míssil':'Chefão destruído! (mísseis no máximo)')); } }
      }
    });
  });
@@ -7842,6 +8020,23 @@ function draw(){
      for(var so=0;so<5;so++){ var soa=sNow/230+so*1.257; ctx.fillStyle=so%2?'#fdba74':'#ef4444';
        ctx.beginPath(); ctx.arc(Math.cos(soa)*sR,Math.sin(soa)*sR,2.4,0,7); ctx.fill(); }
      ctx.restore(); }
+   /* MARCA DO OLHO DO ECLIPSE: sombra circular cobrindo o inimigo,
+      coroa prateada na borda e um olhinho dourado no centro */
+   if(e.olhoMarkUntil && e.olhoMarkUntil>performance.now()){ var oNow=performance.now(), oA=Math.min(1,(e.olhoMarkUntil-oNow)/260), oR=e.r+6+Math.sin(oNow/80)*1.3;
+     ctx.save();
+     ctx.globalAlpha=oA*0.55; ctx.fillStyle='#000000';
+     ctx.beginPath(); ctx.arc(e.x,e.y,oR-2,0,7); ctx.fill();
+     ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=oA*0.95;
+     ctx.strokeStyle='#f8fafc'; ctx.lineWidth=2.2; ctx.lineCap='round';
+     ctx.setLineDash([10,7]); ctx.lineDashOffset=-oNow/18;
+     ctx.beginPath(); ctx.arc(e.x,e.y,oR,0,7); ctx.stroke(); ctx.setLineDash([]);
+     for(var oo=0;oo<8;oo++){ var ooa=oNow/900+oo*Math.PI/4;
+       ctx.strokeStyle=oo%2?'rgba(203,213,225,.8)':'rgba(255,255,255,.95)'; ctx.lineWidth=1.4;
+       ctx.beginPath(); ctx.moveTo(e.x+Math.cos(ooa)*(oR+1),e.y+Math.sin(ooa)*(oR+1));
+       ctx.lineTo(e.x+Math.cos(ooa)*(oR+5+(oo%2?0:3)),e.y+Math.sin(ooa)*(oR+5+(oo%2?0:3))); ctx.stroke(); }
+     ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.ellipse(e.x,e.y,5.2,3.4,0,0,7); ctx.fill();
+     ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(e.x,e.y,1.1,2.6,0,0,7); ctx.fill();
+     ctx.restore(); }
    // hp bar
    if(e.type!=='boss' && e.hp<e.maxHp){ var hpf=Math.max(0,e.hp/e.maxHp);
      ctx.fillStyle='rgba(3,5,18,.72)'; rr(ctx,e.x-e.r-1,e.y-e.r-13,e.r*2+2,7,3.5); ctx.fill();
@@ -7928,6 +8123,35 @@ function draw(){
      ctx.strokeStyle='#fdba74'; ctx.lineWidth=1.7; ctx.shadowColor='#f97316'; ctx.shadowBlur=9;
      ctx.beginPath(); ctx.arc(0,0,6.9,0,7); ctx.stroke(); ctx.shadowBlur=0;
      ctx.fillStyle='rgba(255,247,237,.95)'; ctx.beginPath(); ctx.arc(-2,-2.4,1.5,0,7); ctx.fill();
+     ctx.restore(); ctx.globalAlpha=1; return;
+   }
+   if(b.olho){ /* mini eclipse: disco negro com coroa prateada girando,
+      olhinho dourado no centro e fita de cinza atras */
+     var oNow2=performance.now();
+     if(b.trail&&b.trail.length>1){
+       ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; ctx.lineJoin='round';
+       for(var tp3=0;tp3<2;tp3++){
+         for(var ti3=0;ti3<b.trail.length-1;ti3++){ var tA3=b.trail[ti3], tB3=b.trail[ti3+1], tF3=1-ti3/(b.trail.length-1);
+           ctx.globalAlpha=(tp3?0.55:0.26)*tF3;
+           ctx.strokeStyle=tp3?'#e5e7eb':'#475569';
+           ctx.lineWidth=(tp3?2.2:6)*tF3+0.5;
+           ctx.beginPath(); ctx.moveTo(tA3.x,tA3.y); ctx.lineTo(tB3.x,tB3.y); ctx.stroke(); } }
+       ctx.restore();
+     }
+     ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=0.45;
+     ctx.drawImage(glowSprite('#e5e7eb'),b.x-17,b.y-17,34,34); ctx.restore();
+     ctx.save(); ctx.translate(b.x,b.y);
+     ctx.save(); ctx.rotate(oNow2/700); ctx.globalCompositeOperation='lighter'; ctx.lineCap='round';
+     for(var orr=0;orr<10;orr++){ var ora=orr*Math.PI/5;
+       ctx.strokeStyle=orr%2?'rgba(203,213,225,.8)':'rgba(255,255,255,.95)'; ctx.lineWidth=1.4;
+       ctx.beginPath(); ctx.moveTo(Math.cos(ora)*7.5,Math.sin(ora)*7.5);
+       ctx.lineTo(Math.cos(ora)*(11+(orr%2?0:3)),Math.sin(ora)*(11+(orr%2?0:3))); ctx.stroke(); }
+     ctx.restore();
+     ctx.fillStyle='#000000'; ctx.beginPath(); ctx.arc(0,0,6.6,0,7); ctx.fill();
+     ctx.strokeStyle='#f8fafc'; ctx.lineWidth=1.8; ctx.shadowColor='#e5e7eb'; ctx.shadowBlur=9;
+     ctx.beginPath(); ctx.arc(0,0,7.1,0,7); ctx.stroke(); ctx.shadowBlur=0;
+     ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.ellipse(0,0,3.6,2.3,0,0,7); ctx.fill();
+     ctx.fillStyle='#000000'; ctx.beginPath(); ctx.ellipse(0,0,0.9,1.9,0,0,7); ctx.fill();
      ctx.restore(); ctx.globalAlpha=1; return;
    }
    var bc=b.kind==='veyra'?'#e879f9':(b.forceCrit?'#ff9f1a':(b.reflected?'#c7d2fe':(b.fused?'#ffd60a':(b.drone?(b.droneRemote?'#ff8fb3':'#b388ff'):colorHex()))));
@@ -8103,6 +8327,7 @@ function draw(){
    var invFlash=performance.now()<player.invUntil;
    if(legendarySkinOn()){ ctx.save(); ctx.scale(FENIX_MATCH_SCALE,FENIX_MATCH_SCALE); drawLegendaryShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else if(singularidadeOn()){ ctx.save(); ctx.scale(SING_MATCH_SCALE,SING_MATCH_SCALE); drawSingularidadeShip(ctx,performance.now(),invFlash); ctx.restore(); }
+   else if(olhoEclipseOn()){ ctx.save(); ctx.scale(OLHO_MATCH_SCALE,OLHO_MATCH_SCALE); drawOlhoEclipseShip(ctx,performance.now(),invFlash); ctx.restore(); }
    else {
      drawEngineFlame(ctx,performance.now(),1,0);
      ctx.fillStyle= invFlash?'#ffffff':hullGradient(ctx,colorHex()); ctx.shadowColor=colorHex(); ctx.shadowBlur=14;
@@ -8439,6 +8664,9 @@ function drawShipPreview(cv,id,owned,forcedColorId){
  if(owned && id==='titan' && (forcedColorId==='singularidade' || (!forcedColorId && shipColorId(id)==='singularidade'))){
    c.scale(0.72,0.72); drawSingularidadeShip(c,performance.now(),false); c.restore(); return;
  }
+ if(owned && id==='eclipse' && (forcedColorId==='olhoeclipse' || (!forcedColorId && shipColorId(id)==='olhoeclipse'))){
+   c.scale(0.74,0.74); drawOlhoEclipseShip(c,performance.now(),false); c.restore(); return;
+ }
  // chama do motor em camadas (cinza quando bloqueada)
  if(owned) drawEngineFlame(c,performance.now(),0.92,1.1);
  else { c.fillStyle='#5d6280'; c.beginPath(); c.moveTo(-9,25); c.lineTo(0,40); c.lineTo(9,25); c.closePath(); c.fill(); }
@@ -8619,7 +8847,7 @@ function renderSkins(){
  var keepScroll=list.scrollTop;
  var shipName=shipDef().name, current=shipColorId(save.ship), unlockedCount=0;
  var sub=document.getElementById('skinsShipLabel');
- if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar.'+(save.ship==='interceptor'?' A lendária 🕳️ <b>Singularidade Carmesim</b> ⭐ é <b>só da 🛡️ Titã</b>.':(save.ship==='titan'?' A lendária 🔥 <b>Fênix Astral</b> ⭐ é <b>só da ⚡ Interceptor</b>.':' As lendárias 🔥 <b>Fênix Astral</b> (⚡ Interceptor) e 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) são exclusivas das naves delas.'));
+ if(sub) sub.innerHTML='Skins da nave <b>'+shipName+'</b> — a cor equipada vale <b>só pra ela</b>; as outras naves mantêm a cor delas. Toque numa skin desbloqueada pra equipar. As lendárias ⭐ são exclusivas: 🔥 <b>Fênix Astral</b> (⚡ Interceptor), 🕳️ <b>Singularidade Carmesim</b> (🛡️ Titã) e 👁️ <b>Olho do Eclipse</b> (🌑 Eclipse).';
  list.innerHTML='';
  var legendPreviewCanvas=null, legendPreviewId=null, visibleSkins=0;
  SHIP_COLORS.forEach(function(c){
