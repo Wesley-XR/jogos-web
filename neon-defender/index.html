@@ -1260,6 +1260,14 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
    Cabe numa tela so no celular, sem rolar. */
 #pauseOverlay .overlay-box{max-width:500px;padding:16px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #pauseOverlay h2{font-size:25px;margin:0 0 5px}
+.pause-settings{margin-top:8px;border:1px solid rgba(148,184,255,.24);border-radius:16px;background:linear-gradient(165deg,rgba(18,27,64,.88),rgba(7,11,30,.93) 82%);padding:12px 14px;text-align:left}
+.pause-settings h3{margin:0 0 8px;font-family:'Orbitron',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.set-row{display:flex;align-items:center;gap:10px;margin:8px 0;color:#dbe7ff;font-weight:700;font-size:14px}
+.set-row label{flex:0 0 118px}
+.set-row output{flex:0 0 42px;text-align:right;color:#8fd8ff}
+.set-row input[type=range]{flex:1;accent-color:#00e5ff;height:28px}
+.set-row .btn{flex:1}
+
 .pause-place{color:#a5f3fc;font-weight:800;font-size:13.5px;line-height:1.3}
 #pauseDots{margin-top:6px;gap:4px}
 #pauseDots i{width:16px;height:5px}
@@ -2111,8 +2119,15 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
         </div>
         <div class="pause-actions">
           <button class="btn btn-yellow" id="pauseHangarBtn">🛠️ Hangar</button>
-          <button class="btn btn-ghost" id="soundBtn">🔊 Som ligado</button>
-          <button class="btn btn-ghost" id="musicBtnPause">🎵 Música ligada</button>
+          <button class="btn btn-ghost" id="pauseSettingsBtn" type="button" aria-expanded="false">⚙️ Configurações</button>
+        </div>
+        <div class="pause-settings" id="pauseSettings" hidden>
+          <h3>🔊 Áudio</h3>
+          <div class="set-row"><label for="musicVolRange">🎵 Música</label><input type="range" id="musicVolRange" min="0" max="100" step="5" value="100"><output id="musicVolOut">100%</output></div>
+          <div class="set-row"><label for="sfxVolRange">💥 Efeitos</label><input type="range" id="sfxVolRange" min="0" max="100" step="5" value="100"><output id="sfxVolOut">100%</output></div>
+          <div class="set-row"><button class="btn btn-ghost" id="soundBtn">🔊 Som ligado</button><button class="btn btn-ghost" id="musicBtnPause">🎵 Música ligada</button></div>
+          <h3 style="margin-top:12px">🎮 Jogo</h3>
+          <div class="set-row"><button class="btn btn-ghost" id="vibrateBtn" type="button">📳 Vibração ligada</button><button class="btn btn-ghost" id="fullscreenBtn" type="button">⛶ Tela cheia</button></div>
         </div>
         <button class="btn btn-ghost" id="pauseHelpBtn" type="button" aria-expanded="false" aria-controls="pauseInfo">ℹ️ Como jogar</button>
         <button class="btn btn-ghost" id="replayTutorialBtn" type="button">🎓 Rever tutorial</button>
@@ -2223,9 +2238,9 @@ document.addEventListener('fullscreenchange',function(){ setTimeout(resize,90); 
 var hpText=document.getElementById('hpText'), shieldText=document.getElementById('shieldText'), scoreText=document.getElementById('scoreText'), comboText=document.getElementById('comboText'), enemiesText=document.getElementById('enemiesText'), bombText=document.getElementById('bombText'), warpText=document.getElementById('warpText'), hpBar=document.getElementById('hpBar'), shieldBar=document.getElementById('shieldBar'), bestScoreEl=document.getElementById('bestScore'), fpsPill=document.getElementById('fpsPill'), toast=document.getElementById('toast');
 
 var audioCtx=null, soundOn=true;
-function beep(freq,dur,type,vol){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'square'; o.frequency.value=freq; g.gain.value=vol||0.04; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.08)); o.stop(audioCtx.currentTime+(dur||0.08)); }catch(e){} }
+function beep(freq,dur,type,vol){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'square'; o.frequency.value=freq; g.gain.value=(vol||0.04)*((typeof save!=='undefined'&&typeof save.sfxVol==='number')?save.sfxVol/100:1); o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.08)); o.stop(audioCtx.currentTime+(dur||0.08)); }catch(e){} }
 /* som com a frequencia DESLIZANDO de f1 pra f2 (Dobra, campo de forca) */
-function sweep(f1,f2,dur,type,vol,delay){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var t0=audioCtx.currentTime+(delay||0); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(Math.max(30,f1),t0); o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t0+(dur||0.2)); g.gain.setValueAtTime(vol||0.04,t0); o.connect(g); g.connect(audioCtx.destination); o.start(t0); g.gain.exponentialRampToValueAtTime(0.001,t0+(dur||0.2)); o.stop(t0+(dur||0.2)); }catch(e){} }
+function sweep(f1,f2,dur,type,vol,delay){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var t0=audioCtx.currentTime+(delay||0); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(Math.max(30,f1),t0); o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t0+(dur||0.2)); g.gain.setValueAtTime((vol||0.04)*((typeof save!=='undefined'&&typeof save.sfxVol==='number')?save.sfxVol/100:1),t0); o.connect(g); g.connect(audioCtx.destination); o.start(t0); g.gain.exponentialRampToValueAtTime(0.001,t0+(dur||0.2)); o.stop(t0+(dur||0.2)); }catch(e){} }
 
 var state='menu'; // menu, playing, upgrade, paused, over
 /* offX/offY: deslocamento do dedo de movimento. Normalmente 0 (a nave voa
@@ -3381,7 +3396,7 @@ function equipDroneSkill(id){
  return true;
 }
 var SAVE_KEY='neonDefenderSaveV2';
-var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal','ecoespectral','coroasupernova','tecelaboreal','seloestrelas'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
+var save={coins:0,crystals:0,best:0,bestName:'',playerName:'',records:[],ship:'interceptor',color:'cyan',shipColors:{},unlockedShips:['interceptor'],unlockedColors:['cyan','fenix','singularidade','olhoeclipse','ferraoreal','ecoespectral','coroasupernova','tecelaboreal','seloestrelas'],perm:{dmg:0,hp:0,rate:0,speed:0,shield:0,crit:0,heal:0,warp:0,magnet:0,missiles:0,coins:0,nreflect:0,ncritdmg:0,nemp:0,npieces:0,nmissile:0,nheals:0,dgrenade:0,dtesla:0,demp:0,drate:0,dshield:0},coinBank:0,drone:false,droneSkill:'',daily:{},pendingGlobal:[],campaignDone:false,campaign:{wave:0},tutorialDone:false,musicOn:true,musicVol:100,sfxVol:100,vibrateOn:true,achievements:{},stats:{kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0},proto:{xp:0,premium:false,claimedFree:[],claimedPrem:[],day:'',stats:{waves:0,bosses:0,coins:0},claimedMissions:[],starter:false}};
 /* Aplica um objeto de save (da leitura inicial ou de um arquivo .TXT
    importado) sobre o save atual, validando campo a campo. Retorna true
    se o objeto era um save reconhecível. */
@@ -3440,7 +3455,7 @@ function applySaveObject(p){
     nada do progresso antigo se perde; tudo vai junto no backup .TXT) */
  save.campaign={wave:(p.campaign&&typeof p.campaign==='object')?Math.min(CAMPAIGN_WAVES,Math.max(0,parseInt(p.campaign.wave,10)||0)):0}; /* fase salva pra continuar a campanha */
  save.tutorialDone=!!p.tutorialDone;
- save.musicOn=p.musicOn!==false; /* musica ligada por padrao; so desliga se o jogador desligou */
+ save.musicOn=p.musicOn!==false; save.musicVol=(typeof p.musicVol==='number')?Math.max(0,Math.min(100,p.musicVol)):100; save.sfxVol=(typeof p.sfxVol==='number')?Math.max(0,Math.min(100,p.sfxVol)):100; save.vibrateOn=p.vibrateOn!==false; /* musica ligada por padrao; so desliga se o jogador desligou */
  save.achievements={};
  if(p.achievements&&typeof p.achievements==='object'&&!Array.isArray(p.achievements)){ Object.keys(p.achievements).slice(0,40).forEach(function(k){ if(/^[a-z0-9_]{1,30}$/.test(k)) save.achievements[k]=(typeof p.achievements[k]==='string')?p.achievements[k].slice(0,10):true; }); }
  save.stats={kills:0,bosses:0,playMs:0,games:0,duoGames:0,bestWave:0,bestCampaignWave:0,coinsEarned:0};
@@ -10882,7 +10897,7 @@ function disarmExit(restoreGuard){
 function armExit(){
  exitArmUntil=Date.now()+2000;
  setExitToast(true);
- try{ if(navigator.vibrate) navigator.vibrate(35); }catch(e){}
+ try{ if(navigator.vibrate&&save.vibrateOn!==false) navigator.vibrate(35); }catch(e){}
  beep(520,0.07,'sine',0.035);
  if(exitArmTimer) clearTimeout(exitArmTimer);
  exitArmTimer=setTimeout(function(){ disarmExit(true); },2000);
@@ -10953,6 +10968,22 @@ var pbIn=document.getElementById('pauseBtnIn'); if(pbIn) pbIn.onclick=togglePaus
 bindAction('healBtnIn',useHealRay); /* pointerdown: cura na hora, mesmo com o outro dedo segurando a nave */
 var bbIn=document.getElementById('bombBtnIn'); if(bbIn) bbIn.onclick=useMissile;
 document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent= soundOn?'🔊 Som ligado':'🔇 Som desligado'; refreshMusic(); if(soundOn) beep(880,0.08,'sine',0.05); };
+(function(){
+ var btn=document.getElementById('pauseSettingsBtn'), panel=document.getElementById('pauseSettings');
+ function syncSettings(){
+   var mv=document.getElementById('musicVolRange'), sv=document.getElementById('sfxVolRange');
+   if(mv){ mv.value=save.musicVol; document.getElementById('musicVolOut').textContent=save.musicVol+'%'; }
+   if(sv){ sv.value=save.sfxVol; document.getElementById('sfxVolOut').textContent=save.sfxVol+'%'; }
+   var vb=document.getElementById('vibrateBtn'); if(vb) vb.textContent=save.vibrateOn!==false?'📳 Vibração ligada':'📴 Vibração desligada';
+ }
+ if(btn&&panel) btn.onclick=function(){ panel.hidden=!panel.hidden; btn.setAttribute('aria-expanded',String(!panel.hidden)); if(!panel.hidden) syncSettings(); };
+ var mv=document.getElementById('musicVolRange'); if(mv) mv.oninput=function(){ save.musicVol=+this.value; document.getElementById('musicVolOut').textContent=this.value+'%'; if(save.musicVol>0&&save.musicOn===false){ save.musicOn=true; refreshExtraMenu(); } refreshMusic(); persistSave(); };
+ var sv=document.getElementById('sfxVolRange'); if(sv) sv.oninput=function(){ save.sfxVol=+this.value; document.getElementById('sfxVolOut').textContent=this.value+'%'; persistSave(); };
+ if(sv) sv.onchange=function(){ if(soundOn&&save.sfxVol>0) beep(880,0.08,'sine',0.06); };
+ var vb=document.getElementById('vibrateBtn'); if(vb) vb.onclick=function(){ save.vibrateOn=save.vibrateOn===false?true:false; syncSettings(); persistSave(); if(save.vibrateOn&&navigator.vibrate) navigator.vibrate(35); };
+ var fb=document.getElementById('fullscreenBtn'); if(fb) fb.onclick=function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else openFullscreen(); }catch(e){} };
+ syncSettings();
+})();
 
 // ===== controles touch (celular) =====
 var touchControlsEl=document.getElementById('touchControls');
@@ -11573,7 +11604,7 @@ function musicTick(){
    if(playing&&st%2===1) musicNote(chord[2]*4,musicNextAt,stepDur*0.5,'sine',0.010); /* brilho */
    musicStep++; musicNextAt+=stepDur;
  }
- var target=playing?0.85:1;
+ var target=(playing?0.85:1)*((typeof save.musicVol==='number')?save.musicVol/100:1);
  musicMaster.gain.setTargetAtTime(target,audioCtx.currentTime,0.4);
 }
 function refreshMusic(){
