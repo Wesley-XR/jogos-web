@@ -1785,11 +1785,6 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="menu-shop-btn shop" id="shopBtn" type="button">🛒 Loja <span><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> <b id="mainCrystals" style="color:#ff8ae2">0</b></span></button>
           <button class="menu-shop-btn pass" id="passBtn" type="button" title="Passe de Batalha">🎟️ Passe <span id="mainPassLevel">Nv. 1/10</span></button>
         </div>
-        <div class="menu-extra-row">
-          <button class="menu-extra-btn" id="achievementsBtn" type="button" title="Suas conquistas">🏅 Conquistas <span id="achCount">0/12</span></button>
-          <button class="menu-extra-btn" id="statsBtn" type="button" title="Suas estatísticas">📊 Estatísticas</button>
-          <button class="menu-extra-btn" id="musicBtn" type="button" title="Ligar ou desligar a música de fundo">🎵 Música <span id="musicState">Ligada</span></button>
-        </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="owner-entry" id="ownerEntryBtn" type="button">🔒 Área do dono</button><button class="owner-entry" id="menuSettingsBtn" type="button">⚙️ Configurações</button><button class="owner-entry" id="dailyRewardBtn" type="button">🎁 Recompensa diária</button></div>
         <p class="tap-hint">Toque em um modo para continuar</p>
       </div>
@@ -2163,6 +2158,8 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <h3 style="margin-top:12px">🎮 Jogo</h3>
           <div class="set-row"><button class="btn btn-ghost" id="vibrateBtn2" type="button">📳 Vibração ligada</button><button class="btn btn-ghost" id="fullscreenBtn2" type="button">⛶ Tela cheia</button></div>
         </div>
+        <h3 style="margin-top:14px">🏅 Seu progresso</h3>
+          <div class="set-row" style="gap:6px"><button class="btn btn-ghost" id="achievementsBtn" type="button" style="flex:1;padding:8px 4px;font-size:13.5px">🏅 Conquistas <span id="achCount">0/12</span></button><button class="btn btn-ghost" id="statsBtn" type="button" style="flex:1;padding:8px 4px;font-size:13.5px">📊 Estatísticas</button><button class="btn btn-ghost" id="musicBtn" type="button" style="flex:1;padding:8px 4px;font-size:13.5px">🎵 Música <span id="musicState">Ligada</span></button></div>
         <button class="btn btn-primary" id="settingsCloseBtn" type="button" style="margin-top:10px">Fechar</button>
       </div>
     </div>
@@ -11917,7 +11914,9 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      function checkUpd(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
+      var APP_VER='v47';
+    function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
+    function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
   }
 }catch(e){}
