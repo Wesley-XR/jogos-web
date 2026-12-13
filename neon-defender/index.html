@@ -11496,7 +11496,7 @@ function refreshCampaignUI(){
  if(cp){ var txt=campaignProgressText(); cp.textContent=txt; cp.hidden=!txt; cp.classList.toggle('done',!!save.campaignDone); }
  var choice=document.getElementById('campaignChoice');
  var hasSave=save.campaign.wave>1&&!save.campaignDone;
- if(choice) choice.hidden=!(gameMode==='campanha'&&hasSave);
+ if(choice) choice.hidden=!(gameMode==='campanha'&&hasSave&&playStyle!=='coop');
  if(!hasSave) campaignStartChoice='continue';
  var contBtn=document.getElementById('campaignContinueBtn'), restBtn=document.getElementById('campaignRestartBtn'), info=document.getElementById('campaignContinueInfo');
  if(info&&hasSave) info.textContent='Fase '+save.campaign.wave+' de '+CAMPAIGN_WAVES+' • '+campaignGalaxyName(campaignGalaxyOf(save.campaign.wave));
@@ -11946,7 +11946,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v50';
+      var APP_VER='v51';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
