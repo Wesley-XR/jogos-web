@@ -1504,6 +1504,14 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 .owner-box .btn-pink,.broadcast-box .btn-pink{background:linear-gradient(92deg,#ff2d78,#c400ff 105%);color:#fff}
 .owner-box .btn-ghost,.checkout-box .btn-ghost{border:1px solid rgba(148,184,255,.32);border-radius:16px;background:rgba(8,13,36,.78);color:#dbe7ff;font-weight:800}
 .install-banner,.install-card{border:1px solid rgba(148,184,255,.28) !important;border-radius:20px !important;background:linear-gradient(170deg,rgba(16,24,60,.96),rgba(6,9,26,.97) 78%) !important;box-shadow:0 22px 52px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09) !important}
+
+/* PASSE no mesmo visual */
+.pass-hero{border:1px solid rgba(179,136,255,.45) !important;border-radius:20px !important;background:linear-gradient(165deg,rgba(46,24,96,.92),rgba(7,11,30,.95) 82%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 34px rgba(0,0,0,.42) !important;padding:16px !important}
+.pass-hero h3{font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.pass-bar{height:12px;border-radius:999px;background:rgba(3,6,20,.85);border:1px solid rgba(148,184,255,.3);overflow:hidden}
+.pass-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(92deg,#00e5ff,#7c3aed,#ff2d78)}
+.mission-row,.tier-row,.proto-test{border:1px solid rgba(148,184,255,.22) !important;border-radius:18px !important;background:linear-gradient(165deg,rgba(20,30,70,.9),rgba(7,11,30,.94) 82%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 24px rgba(0,0,0,.32) !important}
+.claim-btn:disabled{opacity:.55}
 </style>
 
 </head>
@@ -1866,13 +1874,12 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <div class="shop-sec-title crystal-title">🤖 Habilidades do drone — Cristais Neon • só uma equipada por vez</div>
           <p style="font-size:13.5px;color:#c7cff5;font-weight:600;line-height:1.4;margin:0 2px" id="shopDronePermHint">Lança-granada, Tesla e EMP são habilidades: só UMA fica equipada por vez — equipar uma tira a outra. Comprar ou subir de nível não troca a equipada. Só funcionam com o drone companheiro desbloqueado no Hangar.</p>
           <div id="permListShopDroneCrystals"></div>
-          <p style="font-size:13px;color:var(--muted);font-weight:600;line-height:1.4;margin:14px 2px 0">Moedas 🪙 você ganha jogando; Cristais Neon <svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> servem pras naves novas, melhorias Neon, as melhores melhorias do drone e conversão em moedas.</p>
+          <p style="font-size:13px;color:var(--muted);font-weight:600;margin:14px 2px 0">🪙 Moedas: jogando. 💎 Cristais: naves novas, melhorias Neon e conversão.</p>
         </section>
 
         <section class="shop-section" id="tabPasse" hidden>
           <div class="pass-hero">
-            <h3>🎟️ Passe de Batalha — Temporada 1: Gargântua</h3>
-            <p>Jogue, vença ondas e chefões e complete as missões do dia pra ganhar <b>XP do Passe</b> e subir de nível. Cada nível tem recompensa <b>grátis</b> — e quem tiver o <b>Premium</b> resgata também a fileira dourada, com a nave exclusiva <b>🌅 Aurora</b> no nível 10. Resgatou uma <b>cor</b> ou uma <b>nave</b>? O botão vira <b>Equipar</b> — toque pra usar na hora, sem precisar ir no Hangar.</p>
+            <h3>🎟️ Passe de Batalha</h3><p>Temporada 1: Gargântua. Jogue e faça as missões pra ganhar XP. Premium libera a fileira dourada — 🌅 <b>Aurora</b> no nível 10.</p>
             <div class="pass-xp-row"><span class="lvl" id="passLevelText">Nível 1 de 10</span><span id="passXpText">0 XP</span></div>
             <div class="pass-bar"><i id="passBarFill" style="width:0%"></i></div>
             <div class="pass-premium-row" id="passPremiumRow"></div>
@@ -1883,7 +1890,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <div id="passTiers"></div>
           <div class="proto-test">
             <b>🧪 Controles de teste do protótipo</b>
-            <p>Só pra você testar rápido sem precisar jogar horas: ganhe XP na hora ou zere o protótipo (cristais, passe e naves novas) pra testar de novo do começo. Isso não existiria na versão da Play Store.</p>
+            <p>Teste rápido do protótipo — não existiria na Play Store.</p>
             <div class="row">
               <button class="btn btn-ghost" id="protoTestXpBtn" type="button">🧪 Testar: +200 XP do Passe</button>
               <button class="btn btn-ghost" id="protoResetBtn" type="button">↺ Zerar protótipo</button>
@@ -1891,8 +1898,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           </div>
         </section>
 
-        <section class="shop-section" id="tabNaves" hidden>
-          <p style="font-size:14.5px;line-height:1.45;margin:10px 2px 0;color:#c7cff5">Três naves novas pra testar de verdade na partida: compre com <b><svg class="ncry" aria-hidden="true" focusable="false"><use href="#ncryDiamond"></use></svg> Cristais Neon</b> (ou resgate no Passe), equipe e jogue. Elas também aparecem na escolha de nave e no Hangar. Na nave em uso aparecem suas <b>cores desbloqueadas</b> pra trocar a cor ali mesmo.</p>
+        <section class="shop-section" id="tabNaves" hidden><p style="font-size:14.5px;margin:10px 2px 0;color:#c7cff5">Naves novas com 💎 Cristais Neon ou pelo Passe.</p>
           <div id="protoShipList"></div>
           <div style="text-align:center;margin-top:14px"><button class="btn btn-yellow" id="shopHangarBtn" type="button" style="height:46px">🛠️ Ver todas as naves no Hangar</button></div>
         </section>
