@@ -1603,7 +1603,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
      que usa esta mesma imagem como fundo. -->
 <div id="splash" role="button" aria-label="Entrar no Neon Defender" tabindex="0">
   <img class="splash-img" src="assets/menu-bg.webp" alt="Nave aliada ciano bem grande em primeiro plano batalhando contra naves inimigas neon rosa, roxas e laranja perto do buraco negro Gargântua, com seu disco dourado brilhante">
-  <video class="splash-img splash-video" src="assets/abertura-loop.mp4" poster="assets/menu-bg.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="splashFx" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
   <div class="splash-shade"></div>
   <div class="splash-content">
     <div class="splash-title" data-text="Neon Defender">Neon Defender</div>
@@ -1619,11 +1619,38 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   function hideSplash(){
     if(done) return; done=true;
     try{ var de=document.documentElement; if(de.requestFullscreen && !document.fullscreenElement){ var pr=de.requestFullscreen({navigationUI:'hide'}); if(pr&&pr.catch) pr.catch(function(){ try{de.requestFullscreen().catch(function(){});}catch(e){} }); } }catch(e){}
-    sp.classList.add('hide'); var sv=sp.querySelector('.splash-video'); if(sv){ try{sv.pause(); sv.removeAttribute('src'); sv.load();}catch(e){} }
+    sp.classList.add('hide'); if(window.__splashFxStop) window.__splashFxStop();
     setTimeout(function(){ sp.classList.add('gone'); },700);
   }
   sp.addEventListener('click',hideSplash);
   sp.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hideSplash(); } });
+
+  /* Animacao leve sem video: parallax + estrelas cintilando + particulas subindo */
+  var img=sp.querySelector('.splash-img'), content=sp.querySelector('.splash-content');
+  var tx=0,ty=0,cx=0,cy=0;
+  function onMove(e){ var x=(e.touches?e.touches[0].clientX:e.clientX)/innerWidth-0.5, y=(e.touches?e.touches[0].clientY:e.clientY)/innerHeight-0.5; tx=x; ty=y; }
+  sp.addEventListener('pointermove',onMove,{passive:true});
+  window.addEventListener('deviceorientation',function(e){ if(e.gamma==null) return; tx=Math.max(-0.5,Math.min(0.5,e.gamma/60)); ty=Math.max(-0.5,Math.min(0.5,(e.beta-45)/60)); },{passive:true});
+  var cv=document.getElementById('splashFx'), ctx=cv.getContext('2d'), raf=0, parts=[];
+  function sizeFx(){ cv.width=Math.min(720,innerWidth); cv.height=Math.min(1280,innerHeight); }
+  sizeFx(); window.addEventListener('resize',sizeFx);
+  for(var i=0;i<70;i++) parts.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.8,s:0.008+Math.random()*0.03,tw:Math.random()*6.28,hue:Math.random()<0.7?'165,248,255':(Math.random()<0.5?'255,45,120':'255,214,10')});
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(t){
+    cx+=(tx-cx)*0.05; cy+=(ty-cy)*0.05;
+    if(img) img.style.transform='scale(1.06) translate('+(-cx*14)+'px,'+(-cy*10)+'px)';
+    if(content) content.style.transform='translate('+(cx*8)+'px,'+(cy*6)+'px)';
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(function(p){
+      p.y-=p.s/60; if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
+      var a=0.35+0.65*Math.abs(Math.sin(t/700+p.tw));
+      ctx.beginPath(); ctx.arc(p.x*cv.width+cx*20*p.r,p.y*cv.height,p.r,0,7);
+      ctx.fillStyle='rgba('+p.hue+','+a+')'; ctx.fill();
+    });
+    if(!done) raf=requestAnimationFrame(frame);
+  }
+  if(!reduced) raf=requestAnimationFrame(frame);
+  window.__splashFxStop=function(){ cancelAnimationFrame(raf); };
   /* Sem timer: a tela de abertura fica até o jogador tocar/clicar. */
 })();
 </script>
