@@ -1908,7 +1908,8 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
         <div class="shop-tabs" role="tablist" aria-label="Loja, passe de batalha e naves novas">
           <button class="shop-tab active" id="tabBtnLoja" type="button" role="tab">🛒 Loja</button>
           <button class="shop-tab" id="tabBtnPasse" type="button" role="tab">🎟️ Passe</button>
-          <button class="shop-tab" id="tabBtnNaves" type="button" role="tab">🚀 Naves novas</button>
+          <button class="shop-tab" id="tabBtnNaves" type="button" role="tab">🚀 Naves</button>
+          <button class="shop-tab" id="tabBtnLendarias" type="button" role="tab">⭐ Lendárias</button>
           <button class="shop-exit" id="shopExitBtn" type="button" aria-label="Sair da loja e voltar ao menu">✕ Sair</button>
         </div>
 
@@ -1942,6 +1943,11 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
         <section class="shop-section" id="tabNaves" hidden><p style="font-size:14.5px;margin:10px 2px 0;color:#c7cff5">Naves novas com 💎 Cristais Neon ou pelo Passe.</p>
           <div id="protoShipList"></div>
           <div style="text-align:center;margin-top:14px"><button class="btn btn-yellow" id="shopHangarBtn" type="button" style="height:46px">🛠️ Ver todas as naves no Hangar</button></div>
+        </section>
+
+        <section class="shop-section" id="tabLendarias" hidden>
+          <p style="font-size:14.5px;margin:10px 2px 0;color:#c7cff5">⭐ Skins lendárias: casco, rastro, tiro e habilidade únicos. Só visual, sem mudar dano nem vida.</p>
+          <div id="legendaryShopList"></div>
         </section>
 
         <div style="text-align:center;margin-top:18px"><button class="btn btn-primary" id="shopCloseBtn" type="button" style="height:50px;padding:0 30px">✓ Voltar ao menu</button></div>
@@ -10129,17 +10135,17 @@ function renderSkins(){
   var equipped=owned&&current===c.id;
   if(owned) unlockedCount++;
   var state=equipped?'equipped':(owned?'unlocked':'locked');
-  var stateText=equipped?('✓ Em uso nesta nave'+(c.legendary?' (teste)':'')):(owned?(c.legendary?'⭐ Lendária em TESTE — toque pra equipar':'Desbloqueada — toque pra equipar'):'🔒 Bloqueada');
+  var stateText=equipped?('✓ Em uso nesta nave'):(owned?(c.legendary?'⭐ Lendária — toque pra equipar':'Desbloqueada — toque pra equipar'):'🔒 Bloqueada');
   var card=document.createElement('div');
   card.className='skin-card '+state+(c.legendary?' legendary legendary-'+c.id:'');
   card.setAttribute('role','listitem');
   card.setAttribute('tabindex','0');
   card.setAttribute('aria-label','Skin '+c.name+', '+stateText+(owned?'':'. Como desbloquear: '+skinUnlockText(c)));
   card.innerHTML='<canvas class="skin-preview" width="156" height="114" aria-hidden="true"></canvas>'+
-   '<span class="skin-body"><span class="skin-name"><span class="skin-swatch" style="background:'+(c.legendary?(c.swatch||c.hex):c.hex)+'"></span>'+c.name+(c.legendary?' <span class="skin-legend-badge">⭐ LENDÁRIA • TESTE</span>':'')+'</span>'+
+   '<span class="skin-body"><span class="skin-name"><span class="skin-swatch" style="background:'+(c.legendary?(c.swatch||c.hex):c.hex)+'"></span>'+c.name+(c.legendary?' <span class="skin-legend-badge">⭐ LENDÁRIA</span>':'')+'</span>'+
    '<span class="skin-state '+state+'">'+stateText+'</span>'+
    (c.legendary?'<span class="skin-desc">'+(c.legendDesc||'')+'</span>':(owned?'':'<span class="skin-unlock">'+skinUnlockText(c)+'</span>'))+
-   ((!owned&&c.cost>0)?'<button type="button" class="skin-buy">Comprar por '+c.cost+' 🪙</button>':'')+
+   ((!owned&&c.cost>0&&!c.legendary)?'<button type="button" class="skin-buy">Comprar por '+c.cost+' 🪙</button>':(!owned&&c.legendary?'<span class="skin-unlock">⭐ À venda na Loja, aba Lendárias — '+c.cost.toLocaleString('pt-BR')+' 🪙</span>':''))+
    '</span>'+(owned?'':'<span class="skin-lock-badge" aria-hidden="true">🔒</span>');
   var tapSkin=function(){
    if(owned){ equipColor(c.id,skinsShipId); renderSkins(); renderHangar(); renderMenuShips(); }
@@ -10455,7 +10461,7 @@ function closeShop(){
 }
 function renderShop(){
  ensureProto(); updateProtoMenu();
- ['Loja','Passe','Naves'].forEach(function(t){
+ ['Loja','Passe','Naves','Lendarias'].forEach(function(t){
    var btn=document.getElementById('tabBtn'+t), sec=document.getElementById('tab'+t);
    var on=shopTab===t.toLowerCase();
    if(btn){ btn.classList.toggle('active',on); btn.setAttribute('aria-selected',String(on)); }
@@ -10463,7 +10469,30 @@ function renderShop(){
  });
  renderStarter(); renderPacks(); renderOffers(); /* melhorias: so no Hangar (pedido do Juan) */
  var sdh=document.getElementById('shopDronePermHint'); if(sdh) sdh.textContent=save.drone?'Só UMA habilidade equipada por vez — toque em Equipar pra trocar. Cadência e Escudo são passivas no Hangar e valem juntas.':'🔒 Travadas até desbloquear o drone companheiro no Hangar (2.000 🪙). Depois, só uma habilidade fica equipada por vez — equipar uma tira a outra.';
- renderPass(); renderProtoShips();
+ renderPass(); renderProtoShips(); renderLegendaryShop();
+}
+
+function renderLegendaryShop(){
+ var el=document.getElementById('legendaryShopList'); if(!el) return;
+ el.innerHTML='';
+ SHIP_COLORS.filter(function(c){return c.legendary;}).forEach(function(c){
+  var ship=SHIPS.find(function(x){return x.id===c.ship;});
+  var owned=save.unlockedColors.indexOf(c.id)>=0;
+  var equipped=owned&&save.shipColors&&save.shipColors[c.ship]===c.id;
+  var card=document.createElement('div'); card.className='offer-card';
+  card.innerHTML='<div class="offer-icon" style="background:'+(c.swatch||c.hex)+'">⭐</div><div class="offer-body"><b>'+c.name+'</b><span>Exclusiva da '+(ship?ship.name:c.ship)+'. '+(c.legendDesc||'')+'</span></div>';
+  var btn=document.createElement('button'); btn.type='button'; btn.className='price-btn';
+  btn.textContent=equipped?'✓ Equipada':(owned?'Equipar':('Comprar • '+c.cost.toLocaleString('pt-BR')+' 🪙'));
+  btn.onclick=function(){
+   if(equipped) return;
+   if(owned){ save.shipColors[c.ship]=c.id; persistSave(); renderLegendaryShop(); renderHangar(); updateMenuUI(); showToast('⭐ '+c.name+' equipada na '+(ship?ship.name:c.ship)+'!'); return; }
+   if(save.coins<c.cost){ showToast('🪙 Moedas insuficientes — faltam '+(c.cost-save.coins).toLocaleString('pt-BR')+' pra '+c.name); beep(420,0.08,'sine',0.04); return; }
+   save.coins-=c.cost; save.unlockedColors.push(c.id); save.shipColors[c.ship]=c.id;
+   persistSave(); renderShop(); renderHangar(); updateMenuUI();
+   showToast('⭐ Skin lendária '+c.name+' comprada e equipada!'); beep(990,0.12,'sine',0.06);
+  };
+  card.appendChild(btn); el.appendChild(card);
+ });
 }
 function renderStarter(){
  var el=document.getElementById('starterOffer'); if(!el) return;
@@ -10735,7 +10764,7 @@ var shopCloseEl=document.getElementById('shopCloseBtn'); if(shopCloseEl) shopClo
 var shopExitEl=document.getElementById('shopExitBtn'); if(shopExitEl) shopExitEl.onclick=closeShop;
 var shopOverlayEl=document.getElementById('shopOverlay');
 if(shopOverlayEl) shopOverlayEl.addEventListener('click',function(e){ if(e.target===shopOverlayEl) closeShop(); });
-['Loja','Passe','Naves'].forEach(function(t){
+['Loja','Passe','Naves','Lendarias'].forEach(function(t){
  var b=document.getElementById('tabBtn'+t);
  if(b) b.onclick=function(){ shopTab=t.toLowerCase(); protoResetArmed=false; renderShop(); beep(700,0.05,'sine',0.03); };
 });
