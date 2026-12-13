@@ -11913,11 +11913,11 @@ if(isStandalone) document.documentElement.classList.add('standalone');
    HTTPS ou sem suporte, falha em silencio. */
 try{
   if('serviceWorker' in navigator){
-    var __reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',function(){ if(__reloaded) return; __reloaded=true; location.reload(); }); navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(reg){
+    var __reloaded=false; navigator.serviceWorker.addEventListener('controllerchange',function(){ if(__reloaded) return; __reloaded=true; location.reload(); }); navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      setInterval(function(){ reg.update().catch(function(){}); },60000); reg.update().catch(function(){});
+      function checkUpd(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
   }
 }catch(e){}
