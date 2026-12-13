@@ -1281,6 +1281,98 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   #resumeBtn,#quitToMenuBtn{height:46px;font-size:14px}
   .pause-actions .btn{height:38px}
 }
+
+/* ===== REPAGINADA DO MENU (2026-12-13) =====
+   Menu principal + tela Solo/Duo com visual profissional: vidro
+   escuro consistente, bordas finas, um acento por cartão, hierarquia
+   clara (título > modos > atalhos) e indicador de passos 1-2-3.
+   Só visual: nenhum id, botão ou fluxo mudou. */
+#startOverlay .overlay-box{max-width:560px;padding-left:16px;padding-right:16px}
+#mainMenuPanel,#styleMenuPanel{width:100%}
+#mainMenuPanel .title-wrap{padding-top:2px}
+#mainMenuPanel .title-kicker{font-size:10px;letter-spacing:.42em;color:#8fd8ff}
+#mainMenuPanel .game-title{font-size:clamp(30px,8.4vw,48px) !important;letter-spacing:.03em;white-space:nowrap}
+#mainMenuPanel .hero-sub{font-size:13px;color:#b9c6ee;margin:2px auto 10px !important}
+#mainMenuPanel .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:4px}
+#mainMenuPanel .hero-pill{display:flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:6px 8px;border-radius:12px;background:rgba(8,13,36,.72);border:1px solid rgba(148,184,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);font-size:12px;color:#dbe7ff}
+#mainMenuPanel .hero-pill:last-child{grid-column:1/-1;min-height:32px}
+#mainMenuPanel .menu-step,#styleMenuPanel .menu-step{background:none;border:none;box-shadow:none;color:#8fd8ff;font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:12px 0 10px !important}
+#mainMenuPanel .menu-step::before,#mainMenuPanel .menu-step::after,#styleMenuPanel .menu-step::before,#styleMenuPanel .menu-step::after{content:'';flex:1;height:1px}
+#mainMenuPanel .menu-step::before,#styleMenuPanel .menu-step::before{background:linear-gradient(90deg,transparent,rgba(0,229,255,.55))}
+#mainMenuPanel .menu-step::after,#styleMenuPanel .menu-step::after{background:linear-gradient(90deg,rgba(0,229,255,.55),transparent)}
+#mainMenuPanel .mode-grid{gap:10px}
+#mainMenuPanel .mode-card{position:relative;grid-template-columns:48px 1fr 18px;column-gap:13px;padding:14px 14px 14px 16px;min-height:78px;border-radius:18px;border:1px solid rgba(148,184,255,.22);border-left:3px solid rgba(0,229,255,.75);background:linear-gradient(160deg,rgba(18,27,64,.88),rgba(7,11,30,.92) 80%);box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .15s,background .15s,transform .12s}
+#mainMenuPanel .mode-card::after{content:'›';grid-column:3;grid-row:1/span 2;align-self:center;font-size:26px;line-height:1;color:#7d93c9}
+#mainMenuPanel .mode-card:active{transform:scale(.988)}
+#mainMenuPanel .mode-card:nth-child(2){border-left-color:rgba(255,183,3,.8)}
+#mainMenuPanel .mode-card:nth-child(3){border-left-color:rgba(255,45,120,.8)}
+#mainMenuPanel .mode-card .mc-icon{width:48px;height:48px;border-radius:14px;font-size:21px;background:rgba(0,229,255,.13);border:1px solid rgba(0,229,255,.35);box-shadow:none}
+#mainMenuPanel .mode-card:nth-child(2) .mc-icon{background:rgba(255,183,3,.13);border-color:rgba(255,183,3,.4);box-shadow:none}
+#mainMenuPanel .mode-card:nth-child(3) .mc-icon{background:rgba(255,45,120,.13);border-color:rgba(255,45,120,.4);box-shadow:none}
+#mainMenuPanel .mode-card b{font-size:16px;letter-spacing:.01em;color:#f4f7ff}
+#mainMenuPanel .mode-card span{font-size:12.5px;line-height:1.38;color:#a9b8de}
+#mainMenuPanel .mode-card .mc-badge{display:none}
+#mainMenuPanel .mode-card.selected{border-color:rgba(0,229,255,.85);border-left-color:var(--cyan);background:linear-gradient(160deg,rgba(14,44,74,.92),rgba(7,16,38,.94) 80%);box-shadow:0 0 0 1px rgba(0,229,255,.55),0 12px 30px rgba(0,0,0,.42),0 0 24px rgba(0,229,255,.18)}
+#mainMenuPanel .mode-card.selected::after{color:var(--cyan)}
+#mainMenuPanel .mode-card.selected.campaign{border-color:rgba(255,214,10,.8);border-left-color:var(--yellow);background:linear-gradient(160deg,rgba(58,44,12,.9),rgba(14,13,36,.94) 80%);box-shadow:0 0 0 1px rgba(255,214,10,.5),0 12px 30px rgba(0,0,0,.42),0 0 24px rgba(255,214,10,.16)}
+#mainMenuPanel .mode-card.selected.campaign::after{color:var(--yellow)}
+#mainMenuPanel .mode-card .daily-note,#mainMenuPanel .mode-card .campaign-progress{background:rgba(3,6,20,.55);border:1px solid rgba(148,184,255,.18);border-radius:10px;color:#c3d2f5}
+#mainMenuPanel .menu-shop-row{gap:9px;margin-top:14px}
+#mainMenuPanel .menu-shop-btn{height:54px;padding:0 5px;gap:3px;overflow:hidden;border-radius:16px;border:1px solid rgba(148,184,255,.26);background:linear-gradient(160deg,rgba(20,30,72,.9),rgba(8,12,34,.94));color:#f4f7ff;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s,border-color .15s}
+#mainMenuPanel .menu-shop-btn.hangar{border-top:3px solid rgba(255,214,10,.85)}
+#mainMenuPanel .menu-shop-btn.shop{border-top:3px solid rgba(255,45,196,.85)}
+#mainMenuPanel .menu-shop-btn.pass{border-top:3px solid rgba(255,143,0,.85)}
+#mainMenuPanel .menu-shop-btn span{background:rgba(3,6,20,.6);border:1px solid rgba(148,184,255,.2);color:#dbe7ff;font-size:10.5px;padding:2px 6px}
+#mainMenuPanel .menu-shop-btn.hangar span{color:#ffe9a8}
+#mainMenuPanel .menu-extra-row{gap:9px;margin-top:9px}
+#mainMenuPanel .menu-extra-btn{height:44px;border-radius:14px;border:1px solid rgba(148,184,255,.2);background:rgba(8,13,36,.72);color:#c3d2f5;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#mainMenuPanel .menu-extra-btn span{color:#8fd8ff}
+#mainMenuPanel .tap-hint{font-size:12px;color:#8496c4;margin-top:12px !important}
+#mainMenuPanel .owner-entry{color:rgba(160,176,220,.5);font-size:11.5px}
+#mainMenuPanel button:focus-visible,#styleMenuPanel button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* --- Tela Solo/Duo --- */
+#styleMenuPanel{max-width:520px;margin:0 auto}
+#styleMenuPanel .ship-head{margin-bottom:6px}
+#styleMenuPanel .back-btn,#shipMenuPanel .back-btn{background:rgba(8,13,36,.78);border:1px solid rgba(148,184,255,.3);border-radius:999px;padding:8px 16px;font-size:13.5px;color:#dbe7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#styleMenuPanel .mode-badge,#shipMenuPanel .mode-badge{background:rgba(8,13,36,.78);border:1px solid rgba(148,184,255,.3);border-radius:999px;padding:8px 16px;font-size:13.5px;color:#dbe7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.step-dots{display:flex;justify-content:center;gap:6px;margin:14px 0 2px}
+.step-dots i{width:26px;height:4px;border-radius:99px;background:rgba(148,184,255,.25)}
+.step-dots i.done{background:rgba(0,229,255,.55)}
+.step-dots i.on{background:var(--cyan);box-shadow:0 0 10px rgba(0,229,255,.7)}
+#styleMenuPanel .menu-step{justify-content:center;margin:8px 0 4px !important}
+#styleMenuPanel .panel-title{font-family:'Orbitron',sans-serif;font-size:clamp(24px,6.4vw,32px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;text-align:center;margin:2px 0 6px}
+#styleMenuPanel .style-sub{text-align:center;color:#a9b8de;font-size:13.5px;line-height:1.4;margin:0 auto 18px !important;max-width:400px}
+#styleMenuPanel .style-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+#styleMenuPanel .style-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:196px;padding:22px 14px 18px;border-radius:22px;border:1px solid rgba(148,184,255,.24);border-top:3px solid rgba(0,229,255,.75);background:linear-gradient(165deg,rgba(18,27,64,.88),rgba(7,11,30,.93) 82%);box-shadow:0 14px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);color:#f4f7ff;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+#styleMenuPanel .style-btn:last-child{border-top-color:rgba(255,45,120,.8)}
+#styleMenuPanel .style-btn:active{transform:scale(.98)}
+#styleMenuPanel .style-btn.selected{transform:none;border-color:rgba(0,229,255,.9);background:linear-gradient(165deg,rgba(14,48,80,.94),rgba(7,16,38,.95) 82%);box-shadow:0 0 0 1px rgba(0,229,255,.55),0 16px 36px rgba(0,0,0,.44),0 0 28px rgba(0,229,255,.2)}
+#styleMenuPanel .style-btn:last-child.selected{border-color:rgba(255,45,120,.9);background:linear-gradient(165deg,rgba(70,16,52,.92),rgba(16,10,38,.95) 82%);box-shadow:0 0 0 1px rgba(255,45,120,.55),0 16px 36px rgba(0,0,0,.44),0 0 28px rgba(255,45,120,.2)}
+#styleMenuPanel .style-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;background:radial-gradient(circle at 50% 38%,rgba(0,229,255,.3),rgba(8,16,44,.65) 72%);border:1px solid rgba(0,229,255,.45);box-shadow:0 0 20px rgba(0,229,255,.25),inset 0 1px 0 rgba(255,255,255,.15)}
+#styleMenuPanel .style-btn:last-child .style-icon{background:radial-gradient(circle at 50% 38%,rgba(255,45,120,.32),rgba(30,8,36,.65) 72%);border-color:rgba(255,45,120,.5);box-shadow:0 0 20px rgba(255,45,120,.25),inset 0 1px 0 rgba(255,255,255,.15)}
+#styleMenuPanel .style-name{font-family:'Orbitron',sans-serif;font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+#styleMenuPanel .style-btn small{font-size:13px;line-height:1.35;color:#a9b8de;font-weight:600;min-height:35px}
+#styleMenuPanel .style-feats{font-size:11px;font-weight:800;letter-spacing:.04em;color:#8fd8ff;background:rgba(3,6,20,.55);border:1px solid rgba(0,229,255,.3);border-radius:999px;padding:3px 10px}
+#styleMenuPanel .style-btn:last-child .style-feats{color:#ffb3d1;border-color:rgba(255,45,120,.35)}
+#styleMenuPanel .style-check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#04121f;background:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.65);opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+#styleMenuPanel .style-btn:last-child .style-check{background:var(--pink);color:#fff;box-shadow:0 0 14px rgba(255,45,120,.65)}
+#styleMenuPanel .style-btn.selected .style-check{opacity:1;transform:scale(1)}
+#styleMenuPanel .style-note{margin:16px 0 0 !important;padding:14px 16px;border-radius:16px;background:rgba(8,13,36,.72);border:1px solid rgba(148,184,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:#b9c6ee;font-size:13.5px;line-height:1.5;text-align:left}
+#styleMenuPanel .style-note b{color:#f4f7ff}
+@media(max-height:740px){
+  #mainMenuPanel .game-title{font-size:clamp(29px,8vw,40px) !important}
+  #mainMenuPanel .mode-card{min-height:64px;padding:10px 12px}
+  #mainMenuPanel .mode-card .mc-icon{width:40px;height:40px;font-size:18px}
+  #mainMenuPanel .menu-shop-btn{height:46px}
+  #mainMenuPanel .tap-hint{display:none}
+  #styleMenuPanel .style-btn{min-height:168px;padding:16px 12px 14px}
+  #styleMenuPanel .style-icon{width:52px;height:52px;font-size:24px}
+}
+@media(max-width:380px){
+  #styleMenuPanel .style-btn{min-height:176px;padding:18px 10px 14px}
+  #styleMenuPanel .style-name{font-size:18px}
+  #mainMenuPanel .hero-pill{font-size:11.5px;padding:6px 6px}
+}
 </style>
 
 </head>
@@ -1431,7 +1523,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
         </div>
         <p class="hero-sub">Não deixe os invasores chegarem ao nosso planeta.</p>
         <div class="hero-stats"><button type="button" class="hero-pill rank-pill" id="rankPill" title="Toque pra ver os rankings global e deste aparelho">🏆 Local 1º: <b id="mainBest">0</b> pts<span id="mainBestName"></span> <span class="rank-more">▾</span></button><button type="button" class="hero-pill rank-pill global-pill" id="globalRankPill" title="Toque pra ver o ranking global compartilhado">🌐 Global 1º: <b id="globalBest">—</b><span id="globalBestName"></span> <span class="rank-more">▾</span></button><span class="hero-pill">🪙 <b id="mainCoins">0</b> moedas</span></div>
-        <div class="menu-step center-step">Escolha o modo de jogo</div>
+        <div class="menu-step center-step">Passo 1 de 3 · Escolha o modo</div>
         <div class="mode-grid" role="group" aria-label="Escolha o modo de jogo">
           <button class="mode-card selected" id="modePrincipalBtn" aria-pressed="true">
             <span class="mc-badge">✓ Selecionado</span>
@@ -1464,7 +1556,7 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="menu-extra-btn" id="statsBtn" type="button" title="Suas estatísticas">📊 Estatísticas</button>
           <button class="menu-extra-btn" id="musicBtn" type="button" title="Ligar ou desligar a música de fundo">🎵 Música <span id="musicState">Ligada</span></button>
         </div>
-        <p class="tap-hint">👆 Toque num modo: primeiro solo ou duo, depois sua nave</p>
+        <p class="tap-hint">Toque em um modo para continuar</p>
         <button class="owner-entry" id="ownerEntryBtn" type="button">🔒 Área do dono</button>
       </div>
       <!-- Etapa 2: solo ou duo, ANTES da nave (dica do Wesley) — tocar
@@ -1474,12 +1566,15 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="back-btn" id="backToModesBtn" aria-label="Voltar aos modos de jogo">← Modos</button>
           <div class="mode-badge" id="styleModeBadge">♾️ Modo Principal</div>
         </div>
+        <div class="step-dots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i></div>
+        <div class="menu-step center-step">Passo 2 de 3</div>
         <h2 class="panel-title">Como você quer jogar?</h2>
+        <p class="style-sub">Escolha o formato da partida. Em seguida, você seleciona sua nave.</p>
         <div class="style-row" role="group" aria-label="Jogar sozinho ou em dupla">
-          <button class="style-btn selected" id="soloBtn" aria-pressed="true">👤 Solo<small>Só você contra as ondas</small></button>
-          <button class="style-btn" id="coopBtn" aria-pressed="false">👥 Duo<small>2 jogadores online, com voz e revive</small></button>
+          <button class="style-btn selected" id="soloBtn" aria-pressed="true"><span class="style-check" aria-hidden="true">✓</span><span class="style-icon" aria-hidden="true">👤</span><span class="style-name">Solo</span><small>Só você contra as ondas</small><span class="style-feats">Começa na hora</span></button>
+          <button class="style-btn" id="coopBtn" aria-pressed="false"><span class="style-check" aria-hidden="true">✓</span><span class="style-icon" aria-hidden="true">👥</span><span class="style-name">Duo</span><small>2 jogadores online, com voz e revive</small><span class="style-feats">Sala com código de 4 letras</span></button>
         </div>
-        <p class="style-note">No <b>duo</b>, um cria a sala e passa o código de 4 letras pro outro entrar — mesma partida, com <b>chat de voz</b> 🎙️ e <b>revive</b> 🆘. Depois de escolher, você pega sua nave.</p>
+        <p class="style-note">🎙️ No <b>duo</b>, um jogador cria a sala e compartilha o código com o parceiro. Vocês jogam a mesma partida, com <b>chat de voz</b> e <b>revive</b> quando um cair.</p>
       </div>
       <!-- Etapa 3: nave, com o Começar fixo no rodapé (sem rolar) -->
       <div id="shipMenuPanel" class="menu-panel ship-panel" hidden>
