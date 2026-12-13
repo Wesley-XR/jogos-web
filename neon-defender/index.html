@@ -1480,6 +1480,30 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 .pause-info li{margin-bottom:6px;line-height:1.45}
 .skin-card{border-radius:18px}
 .proto-banner{border:1px dashed rgba(255,214,10,.45) !important;border-radius:14px;background:rgba(40,30,4,.55) !important}
+
+/* ===== REPAGINADA FINAL: LOJA, HANGAR, DONO E TODAS AS TELAS NO MESMO VISUAL ===== */
+#hangarOverlay .overlay-box,#shopOverlay .overlay-box,#skinsOverlay .overlay-box,#rankOverlay .overlay-box,#achOverlay .overlay-box,#statsOverlay .overlay-box{border:1px solid rgba(148,184,255,.26) !important;border-radius:24px;background:linear-gradient(170deg,rgba(16,24,60,.97),rgba(6,9,26,.98) 78%) !important;box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09)}
+.ship-card,.menu-ship-card,.skin-card,.proto-card,.pack-card,.offer-card,.upg-row,.perm-card,.ach-row,.stat-card,.rec-row{border:1px solid rgba(148,184,255,.22) !important;border-radius:18px !important;background:linear-gradient(165deg,rgba(20,30,70,.9),rgba(7,11,30,.94) 82%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 24px rgba(0,0,0,.32) !important}
+.ship-card.selected,.menu-ship-card.selected{border-color:rgba(34,211,238,.9) !important;box-shadow:0 0 0 1px rgba(34,211,238,.55),0 0 26px rgba(34,211,238,.22),inset 0 1px 0 rgba(255,255,255,.1) !important}
+.buy-btn,.price-btn,.claim-btn,.equip-btn,.crystal-btn{border:none !important;border-radius:999px !important;background:linear-gradient(92deg,#00c2ff,#00e5ff 40%,#7c3aed 110%) !important;color:#04121f !important;font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.02em;box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.buy-btn:disabled,.price-btn:disabled,.claim-btn:disabled{opacity:.45;box-shadow:none}
+.shop-tabs,.hangar-tabs{border:1px solid rgba(148,184,255,.24);border-radius:18px;background:rgba(7,11,30,.82);padding:5px}
+.shop-tab,.hangar-tab{border-radius:14px !important;font-weight:800}
+.shop-tab.active,.hangar-tab.active{border:1px solid rgba(34,211,238,.8) !important;background:linear-gradient(165deg,rgba(14,60,86,.9),rgba(8,20,48,.94)) !important;color:#fff !important;box-shadow:0 0 18px rgba(34,211,238,.2)}
+.wallet-pill,.coin-pill,.crystal-pill{border-radius:999px !important;background:rgba(7,11,30,.85) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hangar-sec-title,.shop-sec-title{font-family:'Orbitron',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+/* Area do dono + mensagem do dono + checkout + instalar: mesmo vidro */
+.owner-box,.broadcast-box,.checkout-box{border:1px solid rgba(148,184,255,.3) !important;border-radius:24px !important;background:linear-gradient(170deg,rgba(16,24,60,.97),rgba(6,9,26,.98) 78%) !important;box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09) !important;padding:22px 18px !important}
+.owner-box h3,.broadcast-box .bc-kicker{font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.owner-count{color:#22d3ee !important;text-shadow:0 0 26px rgba(34,211,238,.5)}
+.owner-input,.owner-msg-input,.record-name-input{border:1px solid rgba(148,184,255,.32) !important;border-radius:14px !important;background:rgba(3,6,20,.82) !important;color:#fff !important}
+.owner-input:focus,.owner-msg-input:focus,.record-name-input:focus{outline:none;border-color:#22d3ee !important;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.owner-msg,.owner-self{border-top:1px solid rgba(148,184,255,.2) !important}
+.owner-box .btn-primary,.broadcast-box .btn-pink,.checkout-box .btn-primary{border:none;border-radius:16px;font-family:'Orbitron',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.owner-box .btn-primary,.checkout-box .btn-primary{background:linear-gradient(92deg,#00c2ff,#00e5ff 38%,#7c3aed 105%);color:#04121f}
+.owner-box .btn-pink,.broadcast-box .btn-pink{background:linear-gradient(92deg,#ff2d78,#c400ff 105%);color:#fff}
+.owner-box .btn-ghost,.checkout-box .btn-ghost{border:1px solid rgba(148,184,255,.32);border-radius:16px;background:rgba(8,13,36,.78);color:#dbe7ff;font-weight:800}
+.install-banner,.install-card{border:1px solid rgba(148,184,255,.28) !important;border-radius:20px !important;background:linear-gradient(170deg,rgba(16,24,60,.96),rgba(6,9,26,.97) 78%) !important;box-shadow:0 22px 52px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09) !important}
 </style>
 
 </head>
