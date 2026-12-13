@@ -1376,6 +1376,44 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
   #styleMenuPanel .style-name{font-size:18px}
   #mainMenuPanel .hero-pill{font-size:11.5px;padding:6px 6px}
 }
+
+/* ===== REPAGINADA DA ESCOLHA DE NAVE (Passo 3) =====
+   Mesmo sistema visual do menu principal e do Solo/Duo: vidro
+   escuro, bordas finas, selecionado em ciano (sai o verde-limao),
+   resumo discreto e botao Comecar em degradê ciano-violeta. */
+#shipMenuPanel{width:100%}
+#shipMenuPanel .step-dots{margin-top:10px}
+#shipMenuPanel .menu-step{background:none;border:none;box-shadow:none;color:#8fd8ff;font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:8px 0 6px !important}
+#shipMenuPanel .menu-step::before,#shipMenuPanel .menu-step::after{content:'';flex:1;height:1px}
+#shipMenuPanel .menu-step::before{background:linear-gradient(90deg,transparent,rgba(0,229,255,.55))}
+#shipMenuPanel .menu-step::after{background:linear-gradient(90deg,rgba(0,229,255,.55),transparent)}
+#shipMenuPanel .ship-title-row{margin:2px 0 12px}
+#shipMenuPanel .ship-title-row .panel-title{font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(16.5px,4.7vw,22px)}
+#shipMenuPanel .info-btn{width:40px;height:40px;min-height:40px;border:1px solid rgba(148,184,255,.32);background:rgba(8,13,36,.78);color:#a5f3fc;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#shipMenuPanel .skins-btn{height:40px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,45,120,.65);background:linear-gradient(160deg,rgba(70,16,52,.9),rgba(16,10,38,.94));color:#ffd7e6;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.04em;box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 18px rgba(255,45,120,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+#shipMenuPanel .menu-ships{gap:9px}
+#shipMenuPanel .menu-ship-card{position:relative;border:1px solid rgba(148,184,255,.24);border-radius:18px;padding:10px 5px 11px;background:linear-gradient(165deg,rgba(18,27,64,.88),rgba(7,11,30,.93) 82%);box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .15s,background .15s,transform .12s}
+#shipMenuPanel .menu-ship-card:active{transform:scale(.98)}
+#shipMenuPanel .menu-ship-card.selected{border-color:rgba(0,229,255,.9);background:linear-gradient(165deg,rgba(14,48,80,.94),rgba(7,16,38,.95) 82%);box-shadow:0 0 0 1px rgba(0,229,255,.55),0 14px 32px rgba(0,0,0,.44),0 0 26px rgba(0,229,255,.2)}
+#shipMenuPanel .menu-ship-card.locked{opacity:.82}
+#shipMenuPanel .menu-ship-card .ship-preview-sm{border-radius:12px}
+#shipMenuPanel .menu-ship-card b{font-size:12.5px;color:#f4f7ff;letter-spacing:.01em}
+#shipMenuPanel .menu-ship-card .ship-cost{color:#ffd60a}
+#shipMenuPanel .ship-new-badge{top:8px;right:8px;background:rgba(255,45,120,.92);font-size:9px;letter-spacing:.1em;padding:2px 7px;box-shadow:0 4px 12px rgba(255,45,120,.45)}
+#shipMenuPanel .menu-ship-card .up-info{margin-top:7px;min-height:29px;border:1px solid rgba(0,229,255,.35);background:rgba(3,6,20,.55);color:#a5f3fc;font-weight:700}
+#shipMenuPanel .menu-ship-card.open .up-info{background:rgba(0,229,255,.22)}
+#shipMenuPanel .menu-summary{background:rgba(8,13,36,.78);border:1px solid rgba(148,184,255,.26);border-radius:14px;color:#dbe7ff;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+#shipMenuPanel .menu-summary b{color:#8fd8ff}
+#shipMenuPanel #startBtn{height:56px;border:none;border-radius:16px;background:linear-gradient(92deg,#00c2ff,#00e5ff 38%,#7c3aed 105%);color:#04121f;font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 28px rgba(0,229,255,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+#shipMenuPanel #startBtn:active{transform:scale(.985)}
+#shipMenuPanel .coop-box{border:1px solid rgba(148,184,255,.24);border-radius:18px;background:linear-gradient(165deg,rgba(18,27,64,.88),rgba(7,11,30,.93) 82%);box-shadow:0 12px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+#shipMenuPanel button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-height:740px){
+  #shipMenuPanel .step-dots{margin-top:6px}
+  #shipMenuPanel .ship-title-row{margin-bottom:8px}
+  #shipMenuPanel .menu-ship-card{padding:7px 4px 8px}
+  #shipMenuPanel #startBtn{height:50px}
+}
 </style>
 
 </head>
@@ -1585,6 +1623,8 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
           <button class="back-btn" id="backToStyleBtn" aria-label="Voltar pra escolha solo ou duo">← Solo/Duo</button>
           <div class="mode-badge" id="shipModeBadge">♾️ Modo Principal • 👤 Solo</div>
         </div>
+        <div class="step-dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i></div>
+        <div class="menu-step center-step">Passo 3 de 3</div>
         <div class="ship-title-row">
           <h2 class="panel-title">Escolha sua nave</h2>
           <button class="info-btn" id="shipInfoBtn" type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="Informações: como escolher a nave e as skins" title="Informações">ℹ️</button>
