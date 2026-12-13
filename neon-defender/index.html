@@ -3123,14 +3123,14 @@ function renderVignette(){
 function modeLabel(){ var st=solarStop(wave); return gameMode==='campanha' ? ('Galáxia '+galaxyOf(wave)+' de '+CAMPAIGN_GALAXIES+' • '+campaignGalaxyName(galaxyOf(wave))+(st?(' • '+st.icon+' '+st.name):'')+' • Fase '+phaseOf(wave)+' de '+phasesInGalaxyOf(wave)) : ('Onda '+wave+(st?(' • '+st.icon+' '+st.name):'')); }
 /* ===== PROGRESSO SALVO + NAVES + HANGAR + DESAFIO DO DIA ===== */
 var SHIPS=[
- {id:'interceptor',name:'⚡ Interceptor',desc:'Rápida e ágil. 🌀 Dobra: teleporte com pulso EMP na chegada.',speed:1.18,dmg:0.85,rate:0.9,shots:1,hp:0,shield:0,cost:0,ability:'🌀 Dobra (teleporte + EMP) • Velocidade + cadência'},
- {id:'titan',name:'🛡️ Titã',desc:'Pesada e forte, com escudo frontal de matéria escura que se regenera. 🪐 Pulso Gravitacional empurra tudo ao redor.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:1500,ability:'🪐 Pulso Gravitacional • Tiro forte + escudo de matéria escura'},
- {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, ímã maior. 👻 Invisibilidade: some por 4,2s e os próximos 4 disparos são críticos.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:900,ability:'👻 Invisibilidade + crítico • Ímã grande'},
- {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. ☀️ Supernova: dano pesado na tela inteira.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:3000,ability:'☀️ Supernova • Dano alto'},
- {id:'vespa',name:'🐝 Vespa',desc:'Rapidíssima, +10% de crítico e 1 míssil extra. Pouca vida. 🐝 Enxame: 8 vespinhas teleguiadas por 7s.',speed:1.28,dmg:0.75,rate:0.78,shots:1,hp:-10,shield:0,cost:120,currency:'crystals',isNew:true,ability:'🐝 Enxame • Cadência extrema + crítico'},
- {id:'eclipse',name:'🌑 Eclipse',desc:'Dano pesado, crítico x2,0 e escudo reforçado. 🌑 Eclipse Total: 5s de dano, lentidão e silêncio inimigo.',speed:0.98,dmg:1.35,rate:1.08,shots:1,hp:20,shield:25,cost:260,currency:'crystals',isNew:true,ability:'🌑 Eclipse Total • Crítico pesado + escudo'},
- {id:'aurora',name:'🌅 Aurora',desc:'Rápida, forte e equilibrada. 🌈 Aurora Boreal: cura e escudo pra você e o aliado.',speed:1.08,dmg:1.25,rate:0.92,shots:1,hp:25,shield:15,cost:0,currency:'pass',isNew:true,ability:'🌈 Aurora Boreal • Equilíbrio lendário + ímã'},
- {id:'mensageira',name:'🕊️ Mensageira',desc:'A nave dos Veyra, recompensa da Campanha. 🕳️ Salto Veyra: suga os tiros inimigos e devolve todos.',speed:1.12,dmg:1.18,rate:0.94,shots:1,hp:20,shield:20,cost:0,currency:'campaign',isNew:true,ability:'🕳️ Salto Veyra • Presente de paz dos Veyra + ímã grande'}
+ {id:'interceptor',name:'⚡ Interceptor',desc:'Rápida e ágil. 🌀 Dobra: teleporte com pulso EMP na chegada.',speed:1.18,dmg:0.85,rate:0.9,shots:1,hp:0,shield:0,cost:0,ability:'🌀 Dobra (teleporte + EMP) • Passiva Eco da Dobra: +25% cadência por 2s após teleportar'},
+ {id:'titan',name:'🛡️ Titã',desc:'Pesada e forte, com escudo frontal de matéria escura que se regenera. 🪐 Pulso Gravitacional empurra tudo ao redor.',speed:0.82,dmg:1.55,rate:1.15,shots:1,hp:40,shield:35,cost:1500,ability:'🪐 Pulso Gravitacional • Passiva Muralha Viva: inimigos perto lentos; escudo cheio = +10% dano'},
+ {id:'phantom',name:'👻 Phantom',desc:'Equilibrada, ímã maior. 👻 Intangibilidade: por 4,2s tiros e inimigos atravessam ela sem dano, e os próximos 4 disparos são críticos.',speed:1.0,dmg:1.05,rate:1.0,shots:1,hp:10,shield:0,cost:900,ability:'👻 Intangibilidade + crítico • Passiva Presença Fantasma: crítico encurta a recarga; intangível voa +20%'},
+ {id:'nova',name:'🌟 Nova',desc:'Dano alto e tiro preciso. ☀️ Supernova: dano pesado na tela inteira.',speed:0.95,dmg:1.1,rate:1.05,shots:1,hp:15,shield:10,cost:3000,ability:'☀️ Supernova • Passiva Estrela em Chamas: abates esquentam; cheia, tiros incendeiam por 4s'},
+ {id:'vespa',name:'🐝 Vespa',desc:'Rapidíssima, +10% de crítico e 1 míssil extra. Pouca vida. 🐝 Enxame venenoso: 8 vespinhas por 7s, picada envenena e desacelera.',speed:1.28,dmg:0.75,rate:0.78,shots:1,hp:-10,shield:0,cost:120,currency:'crystals',isNew:true,ability:'🐝 Enxame venenoso • Passiva Ferrão Tóxico: tiros têm 20% de chance de envenenar'},
+ {id:'eclipse',name:'🌑 Eclipse',desc:'Dano pesado, crítico x2,0 e escudo reforçado. 🌑 Eclipse Total: 5s de dano, lentidão, silêncio e +35% de dano nos inimigos.',speed:0.98,dmg:1.35,rate:1.08,shots:1,hp:20,shield:25,cost:260,currency:'crystals',isNew:true,ability:'🌑 Eclipse Total • Passiva Penumbra: inimigo lento recebe +15% de dano; crítico sobe no eclipse'},
+ {id:'aurora',name:'🌅 Aurora',desc:'Rápida, forte e equilibrada. 🌈 Aurora Boreal: cura e escudo pra você e o aliado.',speed:1.08,dmg:1.25,rate:0.92,shots:1,hp:25,shield:15,cost:0,currency:'pass',isNew:true,ability:'🌈 Aurora Boreal • Passiva Brisa Boreal: regenera escudo e cura um pouco mais'},
+ {id:'mensageira',name:'🕊️ Mensageira',desc:'A nave dos Veyra, recompensa da Campanha. 🕳️ Salto Veyra: suga os tiros inimigos e devolve todos.',speed:1.12,dmg:1.18,rate:0.94,shots:1,hp:20,shield:20,cost:0,currency:'campaign',isNew:true,ability:'🕳️ Salto Veyra • Passiva Mensagem Entregue: tiro sugado vira +dano (até +20%)'}
 ];
 
 /* ===== HABILIDADE ATIVA DE CADA NAVE (botão centralizado) =====
@@ -3144,17 +3144,17 @@ var SHIP_ABILITIES={
  titan:{icon:'🪐',name:'Pulso Gravitacional',short:'Pulso<br>Gravitacional',cd:7000,color:'#991b1b',color2:'#f97316',
   desc:'Toque pra soltar uma onda de matéria escura que empurra inimigos e tiros pra longe e causa dano em volta da Titã. Recarga de 7s.',
   hint:'Toque no botão pra empurrar inimigos e tiros pra longe'},
- phantom:{icon:'👻',name:'Invisibilidade',short:'Invisibilidade',cd:6500,color:'#a78bfa',color2:'#67e8f9',
-  desc:'Toque pra sumir por 4,2s: os inimigos param de mirar na Phantom e os próximos 4 disparos saem críticos garantidos. Recarga de 6,5s.',
-  hint:'Toque no botão pra sumir — 4 disparos críticos'},
+ phantom:{icon:'👻',name:'Intangibilidade',short:'Intangível',cd:6500,color:'#a78bfa',color2:'#67e8f9',
+  desc:'Toque pra ficar intangível por 4,2s: tiros e inimigos atravessam a Phantom sem causar dano, e os próximos 4 disparos saem críticos. Recarga de 6,5s.',
+  hint:'Toque no botão pra ficar intangível — nada te acerta'},
  nova:{icon:'☀️',name:'Supernova',short:'Supernova',cd:18000,color:'#f59e0b',color2:'#ff2d78',
   desc:'Toque pra explodir uma estrela na tela inteira: dano pesado em todos os inimigos visíveis. Recarga longa, de 18s.',
   hint:'Toque no botão pra detonar a Supernova na tela inteira'},
  vespa:{icon:'🐝',name:'Enxame',short:'Enxame',cd:7000,color:'#facc15',color2:'#a6ff00',
-  desc:'Toque pra soltar 8 vespinhas teleguiadas que perseguem e picam forte os inimigos por 7s. Recarga de 7s.',
+  desc:'Toque pra soltar 8 vespinhas teleguiadas por 7s: cada picada envenena — dano contínuo e inimigo lento por 3s. Recarga de 7s.',
   hint:'Toque no botão pra soltar o Enxame de vespinhas'},
  eclipse:{icon:'🌑',name:'Eclipse Total',short:'Eclipse<br>Total',cd:11000,color:'#312e81',color2:'#facc15',
-  desc:'Toque pra escurecer a tela por 5s: dano em todos os inimigos, eles ficam bem lentos e param de atirar. Recarga de 11s.',
+  desc:'Toque pra escurecer a tela por 5s: dano em todos, inimigos bem lentos, sem atirar e recebendo +35% de dano; os tiros deles quase param no ar. Recarga de 11s.',
   hint:'Toque no botão pra apagar a luz dos inimigos'},
  aurora:{icon:'🌈',name:'Aurora Boreal',short:'Aurora<br>Boreal',cd:12000,color:'#22c55e',color2:'#e879f9',
   desc:'Toque pra lançar uma onda de luz colorida que cura 35 de vida sua e do aliado e dá 30 de escudo temporário pros dois. Recarga de 12s.',
@@ -5902,6 +5902,8 @@ function bossWeakPos(e){ var d=e.r*0.62; return {x:e.x+Math.cos(e.weakAngle)*d, 
    projetil refletido: todos passam por aqui. Retorna o dano que pode
    ir pra vida (0 se o escudo segurou). */
 function bossShieldGate(e,dmg){
+ if(eclipseActive()) dmg*=1.35; /* Eclipse Total: inimigos vulneraveis, +35% de dano de qualquer fonte */
+ if(passiveShip()==='eclipse' && e && (eclipseActive() || (e.poisonUntil&&performance.now()<e.poisonUntil) || (e.burnUntil&&performance.now()<e.burnUntil))) dmg*=1.15; /* Penumbra */
  if(e && e.type==='fantasma' && fantasmaPhased(e)) return 0; /* Fantasma apagado: o dano atravessa ele */
  if(e && e.type==='sentinela' && (e.shieldHp||0)>0){
    e.shieldHp=Math.max(0,e.shieldHp-dmg);
@@ -6081,7 +6083,7 @@ function useSoloHeal(){
  if((player.heals||0)<=0){ showToast('💚 Sem curas guardadas — recarrega na próxima onda (ou pegue um coração ❤️ com a vida cheia)'); beep(220,0.12,'sine',0.04); return; }
  if(player.hp>=player.maxHp){ showToast('💚 Vida cheia — guarde a cura pra quando precisar'); return; }
  player.heals--; player.healCdUntil=now+1200;
- var healed=Math.min(player.healAmount||HEAL_AMOUNT,player.maxHp-player.hp); player.hp+=healed;
+ var healed=Math.min((player.healAmount||HEAL_AMOUNT)*(passiveShip()==='aurora'?1.25:1),player.maxHp-player.hp); player.hp+=healed; /* Brisa Boreal: cura +25% */
  spawnPickupFx('heart',player.x,player.y,'#39ff6a','player');
  addRing(player.x,player.y,'#39ff6a',72,3.5);
  addFloat(player.x,player.y-64,'+'+Math.round(healed)+' 💚 CURA','#39ff6a',{size:18});
@@ -6470,6 +6472,8 @@ function titanNote(holder,why){
    pra quem chamou poder avisar "anti-escudo bloqueado" quando for o caso. */
 /* pierce=true (disparo perfurante do Perfurador): atravessa TUDO — escudo normal ciano E materia escura da Tita — e acerta direto a vida (quebrando peca de arma, como todo dano na vida) */
 function damagePlayer(dmg,bypassShield,srcX,srcY,pierce){
+ if(holderInvisible(player)) return {hp:0,titan:0,intangible:true};
+ player.lastDamageAt=performance.now(); /* Phantom INTANGIVEL: o dano atravessa, sem tocar vida/escudo/combo */
  dmg*=ENEMY_DMG_MUL;
  if(player.downed) return {hp:0,titan:0};
  /* CAMPO DE FORCA da dupla: absorve QUALQUER dano (perfurante e
@@ -6508,6 +6512,7 @@ function damagePlayer(dmg,bypassShield,srcX,srcY,pierce){
 }
 function damageRemote(dmg,bypassShield,srcX,srcY,pierce){
  /* So o anfitriao chama: dano na nave do amigo (convidado) */
+ if(holderInvisible(remote)) return {hp:0,titan:0,intangible:true}; /* amigo Phantom intangivel */
  dmg*=ENEMY_DMG_MUL;
  if(!remote.active || remote.downed) return {hp:0,titan:0};
  if(forceField.want && coop.enabled){ ffAbsorb(srcX!==undefined?srcX:remote.x,srcY!==undefined?srcY:remote.y-40); return {hp:0,titan:0,ff:true}; }
@@ -7188,6 +7193,7 @@ function drawCompanionDrones(){
    mostra a prévia visual na hora e recebe o estado sincronizado
    (invisibilidade, escudo temporário, Eclipse, vespinhas e tiros). */
 function holderInvisible(h){ return !!(h && performance.now()<(h.invisibleUntil||0)); }
+function passiveShip(){ return (typeof save!=='undefined' && save.ship) || 'interceptor'; } /* passiva da nave equipada (solo/anfitriao) */
 function eclipseActive(){ return performance.now()<eclipseUntil; }
 function visibleHolders(){
  var arr=[];
@@ -7240,7 +7246,7 @@ function pruneAbilityKills(){ enemies=enemies.filter(function(e){ return e.hp>0;
 function spawnAbilityFx(shipId,caster,ally,opts){
  opts=opts||{};
  var def=abilityDef(shipId), now=performance.now();
- var dur=shipId==='eclipse'?3500:(shipId==='phantom'?2800:(shipId==='aurora'?2600:(shipId==='mensageira'?950:(shipId==='nova'?900:750))));
+ var dur=shipId==='eclipse'?5000:(shipId==='phantom'?4200:(shipId==='aurora'?2600:(shipId==='mensageira'?950:(shipId==='nova'?900:750))));
  var fx={kind:shipId,x:caster.x,y:caster.y,caster:caster,ally:ally||null,t:0,dur:dur,color:def.color,color2:def.color2,seed:Math.random()*6.28,points:[]};
  if(shipId==='mensageira'){
    ebullets.slice(0,24).forEach(function(b){ fx.points.push({x:b.x,y:b.y}); });
@@ -7320,7 +7326,7 @@ function applyShipAbility(caster,shipId,opts){
  } else if(shipId==='phantom'){
    caster.invisibleUntil=now+4200;
    caster.nextCrit=true; caster.critShots=4;
-   addFloat(caster.x,caster.y+52,'👻 SUMIU! 4 disparos críticos','#c4b5fd',{size:14});
+   addFloat(caster.x,caster.y+52,'👻 INTANGÍVEL! Nada te acerta — 4 críticos','#c4b5fd',{size:14});
  } else if(shipId==='nova'){
    var hit=0;
    enemies.slice().forEach(function(e){
@@ -7357,6 +7363,7 @@ function applyShipAbility(caster,shipId,opts){
    });
  } else if(shipId==='mensageira'){
    var sucked=ebullets.slice();
+   if(passiveShip()==='mensageira' && sucked.length){ player.msgStacks=Math.min(10,sucked.length); player.msgUntil=performance.now()+5000; } /* Mensagem Entregue: +2% dano por tiro sugado */
    ebullets=[];
    var shots=sucked.map(function(b){
      return {dmg:Math.max(18,Math.min(72,(b.dmg||12)*1.8+dmgBase*0.45)),r:Math.max(4.5,Math.min(8,(b.r||5)+0.8))};
@@ -7494,8 +7501,9 @@ function updateAbilityEffects(dt,now){
    if(w.target && dist<w.target.r+13 && w.stingCd<=0){
      w.stingCd=750;
      var sting=w.stingDmg*(w.target.type==='boss'?0.55:1);
-     explode(w.target.x,w.target.y,'#facc15',7);
-     if(!w.visualOnly && !guestVisual) abilityDamageEnemy(w.target,sting,'#fde047',abilityDef('vespa'));
+     explode(w.target.x,w.target.y,'#a6ff00',9);
+     if(!w.visualOnly && !guestVisual){ abilityDamageEnemy(w.target,sting,'#fde047',abilityDef('vespa'));
+       w.target.poisonUntil=performance.now()+3000; w.target.poisonDps=Math.max(w.target.poisonDps||0,sting*0.9); }
      addFloat(w.x,w.y-18,'🐝','#fde047',{size:13});
      beep(1320,0.05,'square',0.018);
      w.vx=-dx/dist*5.2+(Math.random()-0.5)*2;
@@ -7504,7 +7512,23 @@ function updateAbilityEffects(dt,now){
    }
  });
  abilityWasps=abilityWasps.filter(function(w){ return w.life>0; });
- if(!guestVisual) pruneAbilityKills();
+ if(passiveShip()==='aurora' && !player.downed && performance.now()-(player.lastDamageAt||0)>3000 && player.shield<100)
+     player.shield=Math.min(100,player.shield+dt/1000); /* Brisa Boreal: +1 escudo/s */
+   /* VENENO do Enxame: dano continuo por 3s depois da picada */
+ if(!guestVisual){ var nowP=performance.now();
+   enemies.slice().forEach(function(e){
+     if(e.hp>0 && e.poisonUntil && nowP<e.poisonUntil){
+       e.poisonTick=(e.poisonTick||0)-dt;
+       if(particles.length<540 && Math.random()<0.3) particles.push({x:e.x+(Math.random()*e.r-e.r/2),y:e.y,vx:0,vy:-0.8,life:0.5,decay:0.06,color:'#a6ff00',size:2.6,glow:true});
+       if(e.poisonTick<=0){ e.poisonTick=500; abilityDamageEnemy(e,(e.poisonDps||8)*0.5,'#a6ff00',abilityDef('vespa')); }
+     } else if(e.poisonUntil && nowP>=e.poisonUntil){ e.poisonUntil=0; e.poisonDps=0; }
+     if(e.hp>0 && e.burnUntil && nowP<e.burnUntil){
+       e.burnTick=(e.burnTick||0)-dt;
+       if(particles.length<540 && Math.random()<0.35) particles.push({x:e.x+(Math.random()*e.r-e.r/2),y:e.y,vx:0,vy:-1.1,life:0.45,decay:0.07,color:'#ff9f1a',size:2.8,glow:true});
+       if(e.burnTick<=0){ e.burnTick=500; abilityDamageEnemy(e,(e.burnDps||8)*0.5,'#ffb703',abilityDef('nova')); }
+     } else if(e.burnUntil && nowP>=e.burnUntil){ e.burnUntil=0; e.burnDps=0; }
+   });
+   pruneAbilityKills(); }
 }
 function drawAbilityWasps(){
  abilityWasps.forEach(function(w){
@@ -7679,7 +7703,7 @@ function finishWarpAim(){
     Dobra. Reancora o dedo: o alvo do arrasto passa a ser o destino, e
     mover o dedo a partir dai controla a nave de onde ela parou. */
  if(touch.active){ var yOffW = W<900?88:34; touch.offX=tx-touch.x; touch.offY=(ty+yOffW)-touch.y; }
- player.warpCd=warpCooldownMax();
+ player.warpCd=warpCooldownMax(); player.echoUntil=performance.now()+2000; /* passiva Eco da Dobra */
  player.warpFxUntil=performance.now()+420;
  warpTransit={sx:sx,sy:sy,start:performance.now(),dur:420}; /* nave sugada em espiral e saindo do outro lado */
  player.invUntil=Math.max(player.invUntil||0,performance.now()+460); /* protecao durante toda a travessia */
@@ -7945,7 +7969,7 @@ function update(dt,now){
    dx=0; dy=0;
  }
  if(player.downed){ dx=0; dy=0; if(warpAim.active) cancelWarpAim(); } /* caido: nao se move nem dobra, espera o resgate */
- var sp=player.speed*((player.slowUntil&&performance.now()<player.slowUntil)?0.55:1); /* fragmento de gelo do chefe da Galaxia 1 deixa a nave lenta por 1,2s */
+ var sp=player.speed*((player.slowUntil&&performance.now()<player.slowUntil)?0.55:1)*((passiveShip()==='phantom'&&holderInvisible(player))?1.2:1); /* Presenca Fantasma: +20% intangivel */ /* fragmento de gelo do chefe da Galaxia 1 deixa a nave lenta por 1,2s */
  if(touch.active && !player.downed){
    var yOff = W<900?88:34;
    var tx=(touch.x+touch.offX)-player.x, ty=(touch.y+touch.offY-yOff)-player.y, td=Math.hypot(tx,ty);
@@ -8009,11 +8033,13 @@ function update(dt,now){
  if(comboTimer>0){ comboTimer-=dt; if(comboTimer<=0) combo=1; }
  // shooting — com FUSÃO: laser + tiro triplo/rápido vira arma especial por 3s
  var fused = now<(player.fusionUntil||0);
- var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate; if(fused) rate*=0.6;
+ var rate = now<player.rapidUntil ? player.fireRate*0.45 : player.fireRate; if(fused) rate*=0.6; if(passiveShip()==='interceptor' && now<(player.echoUntil||0)) rate*=0.8; /* Eco da Dobra: +25% cadencia */
  if(now-player.lastShot>rate && !player.downed && !(coop.enabled && !coop.isHost)){
    player.lastShot=now;
    var shots = fused ? Math.max(3,player.multishot) : player.multishot;
    var bdmg = fused ? player.damage*1.9 : player.damage;
+   if(passiveShip()==='titan' && player.titanShield>=player.titanShieldMax-0.5) bdmg*=1.10; /* Muralha Viva: escudo cheio +10% dano */
+   if(passiveShip()==='mensageira' && now<(player.msgUntil||0)) bdmg*=1+Math.min(0.20,(player.msgStacks||0)*0.02); /* Mensagem Entregue */
    var brad = fused ? 6 : 4;
    var forceCritShot=!!player.nextCrit||(player.critShots||0)>0; if(forceCritShot){ player.nextCrit=false; if(player.critShots>0) player.critShots--; if(player.critShots>0) player.nextCrit=true; }
    var fenixShot=legendarySkinOn();
@@ -8024,7 +8050,7 @@ function update(dt,now){
    var coroasupernovaShot=coroaSupernovaOn();
    var tecelaborealShot=tecelaBorealOn();
    var seloestrelasShot=seloEstrelasOn();
-   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance,critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,ferrao:ferraoShot,ecoespectral:ecoespectralShot,coroasupernova:coroasupernovaShot,tecelaboreal:tecelaborealShot,seloestrelas:seloestrelasShot,trail:(fenixShot||singShot||olhoShot||ferraoShot||ecoespectralShot||coroasupernovaShot||tecelaborealShot||seloestrelasShot)?[]:null,phase:Math.random()*6.28}); }
+   for(var i=0;i<shots;i++){ var off=(i-(shots-1)/2)*13; bullets.push({x:player.x+off,y:player.y-26,vx:off*0.05,vy:-9.2,r:brad,dmg:bdmg,fused:fused,forceCrit:forceCritShot,critChance:player.critChance+((passiveShip()==='eclipse'&&eclipseActive())?0.20:0),critMult:player.critMult,fenix:fenixShot,singularidade:singShot,olho:olhoShot,ferrao:ferraoShot,ecoespectral:ecoespectralShot,coroasupernova:coroasupernovaShot,tecelaboreal:tecelaborealShot,seloestrelas:seloestrelasShot,trail:(fenixShot||singShot||olhoShot||ferraoShot||ecoespectralShot||coroasupernovaShot||tecelaborealShot||seloestrelasShot)?[]:null,phase:Math.random()*6.28}); }
    /* clarao do cano a cada disparo; na Fenix, estouro de plasma
       dourado/violeta saindo pros lados do cano */
    if(particles.length<520){ particles.push({x:player.x,y:player.y-36,vx:0,vy:-0.6,life:0.35,decay:0.12,color:'#ffffff',size:3.4}); particles.push({x:player.x,y:player.y-33,vx:0,vy:-0.4,life:0.4,decay:0.1,color:fused?'#ffd60a':(fenixShot?'#c084fc':(singShot?'#ef4444':(olhoShot?'#e5e7eb':(ferraoShot?'#facc15':(ecoespectralShot?'#a78bfa':(coroasupernovaShot?'#fbbf24':(tecelaborealShot?'#34d399':(seloestrelasShot?'#93c5fd':colorHex())))))))),size:5});
@@ -8109,18 +8135,19 @@ function update(dt,now){
      if(particles.length<560) particles.push({x:b.x+(Math.random()*8-4),y:b.y+10,vx:(Math.random()-0.5)*0.5,vy:1,life:0.38,decay:0.08,color:'#f59e0b',size:3,glow:true}); }
    return b.y>-20 && b.x>-20 && b.x<W+20; });
  ebullets.forEach(function(b){ if(b.kind==='antishield'){ b.life=(b.life||4200)-dt; var tgtA=nearestVisibleHolder(b.x,b.y); if(tgtA && now>=(b.noHomeUntil||0)){ var wa2=Math.atan2(tgtA.y-b.y,tgtA.x-b.x), ca2=Math.atan2(b.vy,b.vx), da2=wa2-ca2; while(da2>Math.PI)da2-=Math.PI*2; while(da2<-Math.PI)da2+=Math.PI*2; var tn2=0.045*(dt/16); ca2+=Math.max(-tn2,Math.min(tn2,da2)); b.vx=Math.cos(ca2)*2.9; b.vy=Math.sin(ca2)*2.9; } if(b.life<=0) b.dead=true; } });
- ebullets=ebullets.filter(function(b){ b.x+=b.vx*(dt/16); b.y+=b.vy*(dt/16); return !b.dead && b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
+ var ebulSlow=eclipseActive()?0.3:1; /* Eclipse: tiros inimigos quase param no ar */
+ ebullets=ebullets.filter(function(b){ b.x+=b.vx*ebulSlow*(dt/16); b.y+=b.vy*ebulSlow*(dt/16); return !b.dead && b.y<H+20 && b.y>-20 && b.x>-20 && b.x<W+20; });
  // enemies
  enemies.forEach(function(e){
    if(coop.enabled && !coop.isHost) return; /* convidado: posicoes vem do anfitriao */
    if(e.flash>0)e.flash-=dt;
    if(e.kbx||e.kby){ e.x+=e.kbx*(dt/16); e.y+=e.kby*(dt/16); var kbDecay=Math.pow(0.86,dt/16); e.kbx*=kbDecay; e.kby*=kbDecay; if(Math.abs(e.kbx)<0.05)e.kbx=0; if(Math.abs(e.kby)<0.05)e.kby=0; }
-   var eclipseSlow=eclipseActive()?0.22:1; /* Eclipse Total: inimigos lentos */
+   var eclipseSlow=(eclipseActive()?0.22:1)*((e.poisonUntil&&now<e.poisonUntil)?0.62:1)*((passiveShip()==='titan'&&Math.hypot(e.x-player.x,e.y-player.y)<200)?0.85:1); /* Eclipse + veneno + Muralha Viva da Tita */
    if(e.stunUntil&&now<e.stunUntil){
      /* EMP do drone: inimigo travado nao anda nem atira; encostar nele
         continua perigoso, igual ao contato normal */
-     if(!player.downed&&Math.hypot(e.x-player.x,e.y-player.y)<e.r+player.r-4){ var ccS=enemyCritDmg(e,e.contactDmg||16); damagePlayer(ccS.dmg,false,e.x,e.y); if(e.type==='boss') bossContactPush(player,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
-     else if(coop.enabled&&remote.active&&!remote.downed&&e.hp>0&&Math.hypot(e.x-remote.x,e.y-remote.y)<e.r+remote.r-4){ var ccS2=enemyCritDmg(e,e.contactDmg||16); damageRemote(ccS2.dmg,false,e.x,e.y); if(e.type==='boss') bossContactPush(remote,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
+     if(!player.downed&&!holderInvisible(player)&&Math.hypot(e.x-player.x,e.y-player.y)<e.r+player.r-4){ var ccS=enemyCritDmg(e,e.contactDmg||16); damagePlayer(ccS.dmg,false,e.x,e.y); if(e.type==='boss') bossContactPush(player,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
+     else if(coop.enabled&&remote.active&&!remote.downed&&!holderInvisible(remote)&&e.hp>0&&Math.hypot(e.x-remote.x,e.y-remote.y)<e.r+remote.r-4){ var ccS2=enemyCritDmg(e,e.contactDmg||16); damageRemote(ccS2.dmg,false,e.x,e.y); if(e.type==='boss') bossContactPush(remote,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
      return;
    }
    e.t+=dt;
@@ -8308,11 +8335,11 @@ function update(dt,now){
    }
    // collision with player
    var d=Math.hypot(e.x-player.x,e.y-player.y);
-   if(d<e.r+player.r-4&&!(e.type==='fantasma'&&fantasmaPhased(e))){ var cc1=enemyCritDmg(e,e.contactDmg||16); damagePlayer(cc1.dmg,false,e.x,e.y); if(cc1.crit) addFloat(player.x,player.y-72,'💥 CRÍTICO INIMIGO!','#ff9f1a',{size:16}); if(e.type==='boss') bossContactPush(player,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
+   if(d<e.r+player.r-4&&!holderInvisible(player)&&!(e.type==='fantasma'&&fantasmaPhased(e))){ var cc1=enemyCritDmg(e,e.contactDmg||16); damagePlayer(cc1.dmg,false,e.x,e.y); if(cc1.crit) addFloat(player.x,player.y-72,'💥 CRÍTICO INIMIGO!','#ff9f1a',{size:16}); if(e.type==='boss') bossContactPush(player,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
    // collision with remote player (co-op, so no anfitriao)
    if(coop.enabled && remote.active && !remote.downed && e.hp>0){
      var d2=Math.hypot(e.x-remote.x,e.y-remote.y);
-     if(d2<e.r+remote.r-4&&!(e.type==='fantasma'&&fantasmaPhased(e))){ var cc2=enemyCritDmg(e,e.contactDmg||16); damageRemote(cc2.dmg,false,e.x,e.y); if(cc2.crit) addFloat(remote.x,remote.y-72,'💥 CRÍTICO INIMIGO!','#ff9f1a',{size:16}); if(e.type==='boss') bossContactPush(remote,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
+     if(d2<e.r+remote.r-4&&!holderInvisible(remote)&&!(e.type==='fantasma'&&fantasmaPhased(e))){ var cc2=enemyCritDmg(e,e.contactDmg||16); damageRemote(cc2.dmg,false,e.x,e.y); if(cc2.crit) addFloat(remote.x,remote.y-72,'💥 CRÍTICO INIMIGO!','#ff9f1a',{size:16}); if(e.type==='boss') bossContactPush(remote,e); else { explode(e.x,e.y,e.color,14); e.hp=0; } }
    }
  });
  /* So sai da lista quem foi destruido (hp<=0). Quem passou por baixo ja
@@ -8326,6 +8353,9 @@ function update(dt,now){
    enemies.forEach(function(e){
      if(b.dead) return; if(e.type==='fantasma'&&fantasmaPhased(e)) return; /* tiro passa reto pelo Fantasma apagado */ var d=Math.hypot(b.x-e.x,b.y-e.y);
      if(d<e.r+b.r){ b.dead=true; var critRoll=rollCrit(b.dmg,b); var dmg=critRoll.dmg; var critHit=critRoll.crit; var weakHit=false; var critDefended=false;
+      if(critHit && passiveShip()==='phantom' && player.warpCd>0) player.warpCd=Math.max(0,player.warpCd-400); /* Presenca Fantasma */
+      if(passiveShip()==='vespa' && Math.random()<0.20){ e.poisonUntil=performance.now()+3000; e.poisonDps=Math.max(e.poisonDps||0,b.dmg*0.35); } /* Ferrao Toxico */
+      if(passiveShip()==='nova' && performance.now()<(player.novaFireUntil||0)){ e.burnUntil=performance.now()+2500; e.burnDps=Math.max(e.burnDps||0,b.dmg*0.6); } /* Estrela em Chamas */
        /* DEFESA CRITICA do inimigo: chance de anular o bonus do seu critico */
        if(critHit && !b.forceCrit && Math.random()<(e.critDef||0)){ critDefended=true; critHit=false; dmg=b.dmg; }
        if(e.type==='boss' && e.weakAngle!==undefined && !(e.shieldHp>0)){ var wp=bossWeakPos(e); /* ponto fraco PROTEGIDO enquanto o escudo estiver de pe: sem x3 no escudo */ var wRad=(gameMode==='diario'&&dailySeed()%4===2)?20:14; if(Math.hypot(b.x-wp.x,b.y-wp.y)<wRad+b.r){ dmg*=3; weakHit=true; } }
@@ -8348,7 +8378,7 @@ function update(dt,now){
       (perfurante e anti-escudo inclusos) — absorve qualquer dano */
    if(forceField.want && coop.enabled && Math.hypot(b.x-forceField.cx,b.y-forceField.cy)<forceField.vr+b.r){ b.dead=true; ffAbsorb(b.x,b.y); return; }
    var isPierce=b.kind==='pierce'; /* PERFURANTE: nao morre ao acertar — atravessa a nave e segue reto; hitP/hitR garantem 1 acerto por nave (no co-op pode furar os dois alinhados) */
-   if(!b.hitP && !player.downed){ var d=Math.hypot(b.x-player.x,b.y-player.y);
+   if(!b.hitP && !player.downed && !holderInvisible(player)){ var d=Math.hypot(b.x-player.x,b.y-player.y);
      if(d<b.r+player.r-3){ if(isPierce) b.hitP=true; else b.dead=true;
        if(tryReflect(b,player)){ b.dead=true; /* refletido: sem dano, nem perfurante */ }
        else { if(b.kind==='ice' && performance.now()>=(player.invUntil||0)){ var wasSlow=player.slowUntil&&performance.now()<player.slowUntil; player.slowUntil=performance.now()+1200; if(!wasSlow) addFloat(player.x,player.y-56,'❄ LENTO!','#a5f3fc'); }
@@ -8358,7 +8388,7 @@ function update(dt,now){
          if(isPierce && hitP.hp>0) addFloat(player.x,player.y-58,'🗡️ PERFUROU O ESCUDO!','#f0abfc',{size:16});
          if(b.kind==='antishield') addFloat(player.x,player.y-58, hitP.titan>0&&hitP.hp<=0?'🔴🛡️ ANTI-ESCUDO BLOQUEADO!':(hitP.titan>0?'🔴 MATÉRIA ESCURA SEGUROU PARTE!':'🛡️➜❤️ ANTI-ESCUDO!'), hitP.titan>0?'#ff6b6b':'#ff5252');
        } } }
-   if(!b.dead && !b.hitR && coop.enabled && remote.active && !remote.downed){ var d3=Math.hypot(b.x-remote.x,b.y-remote.y);
+   if(!b.dead && !b.hitR && coop.enabled && remote.active && !remote.downed && !holderInvisible(remote)){ var d3=Math.hypot(b.x-remote.x,b.y-remote.y);
      if(d3<b.r+remote.r-3){ if(isPierce) b.hitR=true; else b.dead=true;
        if(tryReflect(b,remote)){ b.dead=true; /* refletido pelo amigo: sem dano */ }
        else { var hitR=damageRemote(b.dmg, b.kind==='antishield', remote.x-(b.vx||0)*12, remote.y-(b.vy||0)*12, isPierce);
@@ -8625,7 +8655,7 @@ function update(dt,now){
  var critSub=document.getElementById('critSubText'); if(critSub) critSub.textContent='dano '+critMultTxt(player.critMult);
  var reflEl=document.getElementById('reflectText'); if(reflEl) reflEl.textContent=pctTxt(player.reflectChance);
  var defEl=document.getElementById('defenseText'); if(defEl) defEl.textContent=pctTxt(player.defense);
- warpText.textContent= warpAim.active ? 'Mirando…' : (holderInvisible(player) ? '👻 Invisível '+Math.max(0,(player.invisibleUntil-now)/1000).toFixed(1)+'s' : (eclipseActive() ? '🌑 Eclipse '+Math.max(0,(eclipseUntil-now)/1000).toFixed(1)+'s' : (player.warpCd>0 ? (player.warpCd/1000).toFixed(1)+'s' : 'Pronta')));
+ warpText.textContent= warpAim.active ? 'Mirando…' : (holderInvisible(player) ? '👻 Intangível '+Math.max(0,(player.invisibleUntil-now)/1000).toFixed(1)+'s' : (eclipseActive() ? '🌑 Eclipse '+Math.max(0,(eclipseUntil-now)/1000).toFixed(1)+'s' : (player.warpCd>0 ? (player.warpCd/1000).toFixed(1)+'s' : 'Pronta')));
  var pHud=document.getElementById('partnerHud');
  if(pHud){ var showP = coop.enabled && remote.active; if(pHud.classList.contains('show')!==showP) pHud.classList.toggle('show',showP); pHud.classList.toggle('sos',!!(showP&&remote.downed));
    if(showP){ var pb=document.getElementById('partnerHpBar'), pt=document.getElementById('partnerHpText'), pl=document.getElementById('partnerLabel');
@@ -9478,7 +9508,7 @@ function draw(){
      ctx.lineDashOffset=-performance.now()/30;
      ctx.beginPath(); ctx.arc(0,0,48,0,7); ctx.stroke(); ctx.setLineDash([]);
      ctx.fillStyle='#ddd6fe'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center';
-     ctx.fillText('👻 INVISÍVEL '+Math.max(0,(player.invisibleUntil-performance.now())/1000).toFixed(1)+'s',0,-60);
+     ctx.fillText('👻 INTANGÍVEL '+Math.max(0,(player.invisibleUntil-performance.now())/1000).toFixed(1)+'s',0,-60);
    } else if(player.nextCrit && state==='playing'){
      ctx.globalAlpha=1; ctx.fillStyle='#ff9f1a'; ctx.font='bold 12px Rajdhani'; ctx.textAlign='center';
      ctx.fillText('💥 CRÍTICO PRONTO',0,-58);
@@ -9586,7 +9616,7 @@ function draw(){
      if(holderInvisible(remote)){
        ctx.save(); ctx.globalAlpha=0.95; ctx.strokeStyle='rgba(167,139,250,.9)'; ctx.lineWidth=2; ctx.setLineDash([7,6]);
        ctx.beginPath(); ctx.arc(0,0,48,0,7); ctx.stroke(); ctx.setLineDash([]);
-       ctx.fillStyle='#ddd6fe'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('👻 INVISÍVEL',0,-66);
+       ctx.fillStyle='#ddd6fe'; ctx.font='bold 11px Rajdhani'; ctx.textAlign='center'; ctx.fillText('👻 INTANGÍVEL',0,-66);
        ctx.restore();
      }
      if((remote.titanShield||0)>0 && !rPose){ var rArc=51+Math.sin(performance.now()/200)*2.5; ctx.beginPath(); ctx.arc(0,0,rArc,-Math.PI/2-1.22,-Math.PI/2+1.22); ctx.strokeStyle='rgba(153,27,27,.96)'; ctx.lineWidth=4.5; ctx.shadowColor='#dc2626'; ctx.shadowBlur=20; ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,rArc,-Math.PI/2-1.22,-Math.PI/2+1.22); ctx.strokeStyle='rgba(248,113,113,.9)'; ctx.lineWidth=1.4; ctx.shadowBlur=12; ctx.stroke(); ctx.shadowBlur=0; }
@@ -11051,8 +11081,8 @@ function onCoopData(data){
     revive.progress=(data.rev||0)*3000; revive.target=(data.revT==='host'||data.revT==='guest')?data.revT:null;
     if(typeof data.hship==='string' && SHIPS.some(function(sh){return sh.id===data.hship;})) remote.ship=data.hship;
     var syncNow=performance.now();
-    remote.invisibleUntil=syncNow+Math.max(0,Math.min(4000,parseFloat(data.hinv)||0));
-    var ginvMs=Math.max(0,Math.min(4000,parseFloat(data.ginv)||0));
+    remote.invisibleUntil=syncNow+Math.max(0,Math.min(4600,parseFloat(data.hinv)||0));
+    var ginvMs=Math.max(0,Math.min(4600,parseFloat(data.ginv)||0));
     if(ginvMs>0 || syncNow>abilityPreviewGraceUntil) player.invisibleUntil=syncNow+ginvMs;
     remote.nextCrit=!!data.hnc;
     if(data.gnc || syncNow>abilityPreviewGraceUntil) player.nextCrit=!!data.gnc;
@@ -11346,6 +11376,8 @@ function showNextAchievement(){
 function onEnemyKilled(e){
  if(!e||e.counted||isGuest()) return;
  e.counted=true;
+ if(passiveShip()==='nova' && performance.now()>=(player.novaFireUntil||0)){ player.novaHeat=(player.novaHeat||0)+1;
+   if(player.novaHeat>=10){ player.novaHeat=0; player.novaFireUntil=performance.now()+4000; addFloat(player.x,player.y-58,'🔥 ESTRELA EM CHAMAS! Tiros incendeiam','#ffb703',{size:15}); } }
  ensureStats();
  save.stats.kills++;
  if(e.type==='boss'){
