@@ -549,9 +549,12 @@ button.hero-pill{font:inherit;color:inherit}
 #mainMenuPanel .mode-card{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;padding:7px 10px;border-radius:14px;background:linear-gradient(155deg,rgba(24,38,92,.88) 0%,rgba(12,19,50,.88) 78%);border:2px solid #2a377a;transition:border-color .15s,box-shadow .15s}
 #mainMenuPanel .mode-card .mc-icon{grid-row:1 / span 2;width:36px;height:36px;margin:0;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35);border-radius:11px}
 #mainMenuPanel .mode-card.campaign .mc-icon{background:rgba(179,136,255,.13);border-color:rgba(179,136,255,.4)}
-#mainMenuPanel .mode-card b{font-size:14px}
+#mainMenuPanel .mode-card b{font-size:13px}
 #mainMenuPanel .mode-card span{margin-top:1px;font-size:11.5px;line-height:1.28}
 #mainMenuPanel .mode-card .daily-note{grid-column:1 / -1;margin-top:5px;padding:4px 7px;font-size:11px}
+#mainMenuPanel .mode-card .campaign-progress{grid-column:1 / -1;margin-top:5px;padding:4px 9px;font-size:11.5px;line-height:1.25;text-align:left}
+/* negrito dentro da descricao/nota: mesmo tamanho do texto (antes herdava o titulo Orbitron gigante) */
+#mainMenuPanel .mode-card span b{font-family:inherit;font-size:inherit;letter-spacing:inherit;color:#eef2ff}
 /* Pílula "Selecionado" no fluxo do cartão (linha própria, à direita):
    absoluta ela cobria o título nos cartões compactos */
 #mainMenuPanel .mode-card .mc-badge{position:static;grid-column:1 / -1;grid-row:3;justify-self:end;margin-top:4px}
@@ -1049,18 +1052,18 @@ button.hero-pill:active{transform:scale(.96);filter:brightness(1.15)}
 #achToast .ach-name{font-weight:800;font-size:17px;line-height:1.2;color:#fff7d6}
 #achToast .ach-desc{font-size:13px;font-weight:600;color:#fde68a;line-height:1.3}
 /* tutorial da primeira partida: balaozinho que nao trava o jogo */
-#tutorialBox{position:fixed;left:50%;bottom:calc(215px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,14px);z-index:95;width:min(92vw,400px);background:linear-gradient(165deg,rgba(22,32,82,.97),rgba(8,11,30,.97));border:1.5px solid rgba(0,229,255,.7);border-radius:18px;padding:12px 14px 10px;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.7),0 0 26px rgba(0,229,255,.3);display:none;pointer-events:none}
+#tutorialBox{position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,10px);z-index:95;width:min(84vw,292px);background:linear-gradient(165deg,rgba(22,32,82,.9),rgba(8,11,30,.9));border:1px solid rgba(0,229,255,.55);border-radius:14px;padding:8px 11px 7px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 16px rgba(0,229,255,.22);display:none;pointer-events:none}
 #tutorialBox.show{display:block;transform:translate(-50%,0);animation:tutIn .3s ease}
 @keyframes tutIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 #tutorialBox .tut-actions button{pointer-events:auto}
-#tutorialBox .tut-icon{font-size:26px;line-height:1.1}
-#tutorialBox .tut-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;color:#a5f3fc;margin:2px 0}
-#tutorialBox .tut-text{font-size:14.5px;font-weight:600;line-height:1.35;color:#eef2ff}
-#tutorialBox .tut-dots{display:flex;gap:5px;justify-content:center;margin:8px 0 6px}
-#tutorialBox .tut-dots i{width:8px;height:8px;border-radius:50%;background:rgba(154,166,214,.4)}
+#tutorialBox .tut-icon{display:inline;font-size:14px;line-height:1.2;vertical-align:-1px}
+#tutorialBox .tut-title{display:inline;font-family:'Orbitron',sans-serif;font-weight:800;font-size:12.5px;color:#a5f3fc;margin-left:4px}
+#tutorialBox .tut-text{font-size:12.5px;font-weight:600;line-height:1.3;color:#eef2ff;margin-top:2px}
+#tutorialBox .tut-dots{display:flex;gap:4px;justify-content:center;margin:5px 0 5px}
+#tutorialBox .tut-dots i{width:6px;height:6px;border-radius:50%;background:rgba(154,166,214,.4)}
 #tutorialBox .tut-dots i.on{background:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,.9)}
-#tutorialBox .tut-actions{display:flex;gap:8px;justify-content:center}
-#tutorialBox .tut-actions button{min-height:40px;padding:0 18px;border-radius:999px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:14px;cursor:pointer}
+#tutorialBox .tut-actions{display:flex;gap:6px;justify-content:center}
+#tutorialBox .tut-actions button{min-height:31px;padding:0 14px;border-radius:999px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:12.5px;cursor:pointer}
 #tutNextBtn{background:linear-gradient(180deg,#7df3ff,var(--cyan));border:0;color:#04121f}
 #tutSkipBtn{background:transparent;border:1.5px solid rgba(154,166,214,.55);color:#c7cff5}
 #tutRing{position:fixed;z-index:94;border:3px solid var(--yellow);border-radius:50%;box-shadow:0 0 0 4px rgba(255,214,10,.25),0 0 22px rgba(255,214,10,.8);pointer-events:none;display:none;animation:tutPulse 1s ease-in-out infinite alternate}
@@ -1085,6 +1088,106 @@ button.hero-pill:active{transform:scale(.96);filter:brightness(1.15)}
 .stats-grid .hud-card{min-height:0}
 .stats-grid .hud-card strong{font-size:17px}
 @media(max-width:380px){.stats-grid{grid-template-columns:1fr 1fr;gap:6px}}
+
+/* ===== MENUS NOVOS: fundo espacial animado + Gargantua (pedido do Wesley) =====
+   O fundo dos menus NAO e mais a imagem parada: e um canvas leve
+   (#menuSpace, desenhado no script no fim da pagina) com estrelas em
+   movimento, nebulosas, galaxias espirais ao longe e o Gargantua com
+   seu disco dourado la no fundo, atras do titulo. So aparece com menu
+   aberto (body.menu-open); na partida some e a animacao para, pra nao
+   pesar no celular. Os paineis viraram vidro translucido pra esse
+   fundo aparecer de verdade, e os cartoes ganharam cor propria por
+   modo, icone em medalhao e brilho — repaginada pra ser NOTADA. */
+#menuSpace{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;transition:opacity .55s ease}
+body.menu-open #menuSpace{opacity:1}
+/* Telas de menu transparentes: quem pinta o fundo e o canvas espacial.
+   Sem backdrop-filter (borrar canvas animado pesa no celular). */
+.overlay:not(.hidden){background:radial-gradient(ellipse 120% 90% at 50% 42%,transparent 55%,rgba(1,2,8,.5) 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
+#startOverlay:not(.hidden){background:linear-gradient(180deg,rgba(1,2,8,.22) 0%,transparent 26%,transparent 60%,rgba(1,2,8,.5) 100%);box-shadow:inset 0 0 140px rgba(0,0,0,.5)}
+#storyOverlay:not(.hidden),#victoryOverlay:not(.hidden){background:radial-gradient(ellipse 120% 90% at 50% 42%,transparent 50%,rgba(1,2,8,.55) 100%)}
+#endingOverlay:not(.hidden){background:rgba(2,4,14,.95)}
+#ownerOverlay:not([hidden]),#checkoutOverlay:not([hidden]){background:rgba(1,2,8,.45);backdrop-filter:none;-webkit-backdrop-filter:none}
+#broadcastOverlay:not([hidden]){backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Caixas de vidro espacial em todas as telas */
+.hangar-box,.shop-box,.skins-box,.story-box,.owner-box,
+#rankOverlay .overlay-box,#overOverlay .overlay-box,#victoryOverlay .overlay-box,#pauseOverlay .overlay-box,
+#achOverlay .overlay-box,#statsOverlay .overlay-box{
+  background:linear-gradient(165deg,rgba(26,38,96,.84),rgba(7,10,28,.9) 72%);
+  border:1.5px solid rgba(125,211,252,.5);border-radius:24px;
+  box-shadow:0 26px 64px rgba(0,0,0,.66),0 0 42px rgba(0,229,255,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.shop-box{border-color:rgba(255,45,196,.5);box-shadow:0 26px 64px rgba(0,0,0,.66),0 0 42px rgba(255,0,200,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.broadcast-box{background:linear-gradient(160deg,rgba(52,16,58,.9),rgba(10,16,48,.92) 70%)}
+/* Tela aberta por cima do menu principal: o menu de tras some pra nao
+   aparecer fantasma atraves do vidro — so o espaco atravessa. */
+body:has(#hangarOverlay:not(.hidden)) #startOverlay,
+body:has(#shopOverlay:not(.hidden)) #startOverlay,
+body:has(#skinsOverlay:not(.hidden)) #startOverlay,
+body:has(#rankOverlay:not(.hidden)) #startOverlay,
+body:has(#achOverlay:not(.hidden)) #startOverlay,
+body:has(#statsOverlay:not(.hidden)) #startOverlay,
+body:has(#ownerOverlay:not([hidden])) #startOverlay,
+body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
+/* Cartoes translucidos: o brilho do fundo atravessa de leve */
+.mode-card,.style-btn,.menu-ship-card,.ship-card,.skin-card,.pack-card,.proto-ship-card,.mission-row,.tier-cell,.upg-row,.offer-card,.coop-box,.record-panel,.backup-box,.card,.hud-card,.ach-item{
+  background:linear-gradient(160deg,rgba(32,45,110,.82),rgba(9,13,36,.88) 78%);
+  border-color:rgba(140,170,255,.42)}
+/* --- Menu principal --- */
+/* A nave flutua livre sobre o Gargantua, sem o circulo de antes */
+#mainMenuPanel .hero-orb{background:none;border:0;box-shadow:none;width:104px;height:88px;margin-bottom:0}
+#mainMenuPanel .hero-ship-img{filter:drop-shadow(0 0 18px rgba(0,229,255,.75)) drop-shadow(0 10px 22px rgba(0,0,0,.7))}
+#mainMenuPanel .game-title{font-size:clamp(34px,8.6vw,52px) !important}
+#mainMenuPanel .hero-sub{color:#dbe7ff;text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 14px rgba(0,229,255,.35)}
+.hero-pill{background:rgba(4,7,22,.78);border:1px solid rgba(125,211,252,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.45)}
+/* Rotulo da etapa com fio de luz dos dois lados */
+#mainMenuPanel .menu-step{background:rgba(4,7,22,.66);border-color:rgba(125,211,252,.5);color:#a5f3fc}
+#mainMenuPanel .menu-step::before,#mainMenuPanel .menu-step::after{content:'';width:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.8))}
+#mainMenuPanel .menu-step::after{background:linear-gradient(90deg,rgba(0,229,255,.8),transparent)}
+/* Cartoes de modo: medalhao a esquerda (grade que ja existia), cor
+   propria por modo e fio de luz no topo */
+.mode-grid{gap:9px;width:100%}
+#mainMenuPanel .mode-card{border-radius:18px;border-top:3px solid rgba(0,229,255,.8);padding:9px 12px;grid-template-columns:43px 1fr;column-gap:11px;min-height:66px}
+#mainMenuPanel .mode-card .mc-icon{width:43px;height:43px;font-size:20px;border-radius:14px;background:linear-gradient(155deg,rgba(0,229,255,.42),rgba(0,90,140,.38));border:1px solid rgba(125,211,252,.7);box-shadow:0 0 18px rgba(0,229,255,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+#mainMenuPanel .mode-card:nth-child(2){border-top-color:rgba(255,183,3,.85)}
+#mainMenuPanel .mode-card:nth-child(2) .mc-icon{background:linear-gradient(155deg,rgba(255,183,3,.48),rgba(124,58,237,.42));border-color:rgba(255,214,10,.75);box-shadow:0 0 18px rgba(255,183,3,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#mainMenuPanel .mode-card:nth-child(3){border-top-color:rgba(255,45,120,.85)}
+#mainMenuPanel .mode-card:nth-child(3) .mc-icon{background:linear-gradient(155deg,rgba(255,45,120,.48),rgba(124,58,237,.38));border-color:rgba(255,143,179,.75);box-shadow:0 0 18px rgba(255,45,120,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#mainMenuPanel .mode-card b{font-size:15px}
+#mainMenuPanel .mode-card span{font-size:12.5px;line-height:1.32}
+#mainMenuPanel .mode-card.selected{border-color:var(--lime);background:linear-gradient(160deg,rgba(38,64,40,.88),rgba(10,20,36,.92) 78%);box-shadow:0 0 0 1px var(--lime),0 0 30px rgba(166,255,0,.35),0 14px 30px rgba(0,0,0,.45)}
+#mainMenuPanel .mode-card.selected.campaign{border-color:var(--yellow);background:linear-gradient(160deg,rgba(70,52,10,.88),rgba(16,14,40,.92) 78%);box-shadow:0 0 0 1px var(--yellow),0 0 30px rgba(255,214,10,.35),0 14px 30px rgba(0,0,0,.45)}
+.mode-card.selected.campaign .mc-badge{background:var(--yellow);color:#241a00}
+.mode-card .mc-badge{top:8px;right:9px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+/* Hangar / Loja / Passe viram blocos grandes de canto vivo */
+.menu-shop-row{gap:8px;margin-top:9px}
+.menu-shop-btn{height:47px;border-radius:16px;font-size:14.5px}
+.menu-extra-btn{height:40px;border-radius:14px;background:linear-gradient(160deg,rgba(26,38,96,.82),rgba(7,10,28,.88));border-color:rgba(125,211,252,.5)}
+#mainMenuPanel .tap-hint{color:#c7cff5;text-shadow:0 1px 8px rgba(0,0,0,.95)}
+/* --- Solo/Duo e escolha de nave --- */
+.panel-title{background:linear-gradient(92deg,#a5f8ff,#00e5ff 40%,#b388ff 75%,#ff8fb3);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+.style-btn{border-radius:20px;padding:20px 12px;font-size:19px;border-top:3px solid rgba(0,229,255,.7)}
+.style-btn:last-child{border-top-color:rgba(255,45,120,.75)}
+.style-btn small{font-size:13px}
+.style-btn.selected{transform:scale(1.02)}
+.menu-ship-card{border-radius:16px}
+.menu-ship-card.selected{border-color:var(--lime);background:linear-gradient(160deg,rgba(38,64,40,.88),rgba(10,20,36,.92) 78%);box-shadow:0 0 0 1px var(--lime),0 0 26px rgba(166,255,0,.35)}
+.back-btn{background:rgba(4,7,22,.72);border-color:rgba(125,211,252,.5)}
+.mode-badge{background:rgba(20,34,8,.78)}
+/* Botoes dos menus com canto vivo, combinando com os cartoes */
+.overlay .btn{border-radius:14px}
+.shop-tabs{background:rgba(4,7,22,.82)}
+/* Telas baixinhas: encolhe o enfeite, nunca o botao */
+@media(max-height:740px){
+  #mainMenuPanel .hero-orb{width:86px;height:70px}
+  #mainMenuPanel .game-title{font-size:clamp(28px,7vw,38px) !important}
+  #mainMenuPanel .mode-card{min-height:56px;padding:7px 10px;grid-template-columns:36px 1fr}
+  #mainMenuPanel .mode-card .mc-icon{width:36px;height:36px;font-size:17px}
+  .menu-shop-btn{height:42px}
+  .style-btn{padding:15px 10px}
+}
+@media(min-width:760px){
+  #mainMenuPanel .mode-card{padding:14px;min-height:118px}
+}
+@media(prefers-reduced-motion:reduce){#menuSpace{transition:none}.style-btn.selected{transform:none}}
 </style>
 
 </head>
@@ -1213,7 +1316,7 @@ button.hero-pill:active{transform:scale(.96);filter:brightness(1.15)}
       <div class="tut-title" id="tutTitle">Mova a nave</div>
       <div class="tut-text" id="tutText"></div>
       <div class="tut-dots" id="tutDots" aria-hidden="true"></div>
-      <div class="tut-actions"><button id="tutSkipBtn" type="button">Pular tutorial</button><button id="tutNextBtn" type="button">Próximo ▶</button></div>
+      <div class="tut-actions"><button id="tutSkipBtn" type="button">Pular</button><button id="tutNextBtn" type="button">Próximo ▶</button></div>
     </div>
     <div class="exit-toast" id="exitToast" role="status" aria-live="polite"></div>
     <div id="stageBanner" aria-hidden="true"><div class="sb-galaxy" id="sbGalaxy">Galáxia 1</div><div class="sb-name" id="sbName">Nebulosa Azul</div><div class="sb-phase" id="sbPhase">Fase 1 de 5</div></div>
@@ -1235,20 +1338,20 @@ button.hero-pill:active{transform:scale(.96);filter:brightness(1.15)}
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">♾️</div>
             <b>Modo Principal</b>
-            <span>Ondas infinitas: saia do Sistema Solar planeta a planeta — 12 paradas, 1 onda em cada uma, com mais inimigos por parada — e depois encare as galáxias sem fim. Chefão a cada 5 ondas.</span>
+            <span>Ondas infinitas pelo Sistema Solar e pelas galáxias. Chefão a cada 5 ondas — aguente o máximo que puder!</span>
           </button>
           <button class="mode-card campaign" id="modeCampanhaBtn" aria-pressed="false">
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">🌌</div>
             <b>Modo Campanha</b>
-            <span>História com começo, meio e fim: a <b>Galáxia 1 é a Via Láctea</b> — 12 ondas atravessando o Sistema Solar, uma parada por onda — e depois vêm as outras galáxias até o <b>Núcleo Dourado</b>. Vença o Imperador Dourado na fase 37 e salve o Sol! 📡 O infinito é o Modo Principal.</span>
+            <span>História em 37 fases: atravesse o Sistema Solar e 6 galáxias, vença o Imperador Dourado e salve o Sol.</span>
             <span class="campaign-progress" id="campaignProgress" hidden></span>
           </button>
           <button class="mode-card" id="modeDiarioBtn" aria-pressed="false">
             <span class="mc-badge">✓ Selecionado</span>
             <div class="mc-icon">📅</div>
             <b>Desafio do Dia</b>
-            <span id="dailyDesc">Uma galáxia diferente todo dia, igual pra todo mundo.</span>
+            <span id="dailyDesc">Uma galáxia nova todo dia, igual pra todo mundo.</span>
             <span class="daily-note" id="dailyInfo">Carregando desafio de hoje…</span>
           </button>
         </div>
@@ -1640,12 +1743,8 @@ button.hero-pill:active{transform:scale(.96);filter:brightness(1.15)}
         <button class="btn btn-primary" id="resumeBtn" style="height:52px;padding:0 28px">▶ Continuar</button>
         <div style="margin-top:8px"><button class="btn btn-pink" id="quitToMenuBtn" style="height:46px;padding:0 22px">🏠 Salvar e voltar ao menu</button></div>
         <div class="pause-actions">
-          <button class="btn btn-ghost" id="warpBtn">🌀 Dobra</button>
-          <button class="btn btn-yellow" id="bombBtn">🚀 Míssil</button>
-          <button class="btn btn-ghost" id="pauseBtn">⏸ Pausar</button>
           <button class="btn btn-yellow" id="pauseHangarBtn">🛠️ Naves / Hangar</button>
           <button class="btn btn-ghost" id="soundBtn">🔊 Som: Ligado</button>
-          <button class="btn btn-ghost" id="fsBtn">⛶ Tela cheia</button>
           <button class="btn btn-ghost" id="musicBtnPause">🎵 Música: Ligada</button>
         </div>
         <p style="font-size:13.5px;color:#c7cff5;margin:8px auto 0;max-width:520px">No <b>Modo Principal</b> também dá pra trocar de nave: é só abrir <b>Naves / Hangar</b> aqui na pausa ou, no menu inicial, tocar no modo e escolher a nave na tela seguinte. A troca vale a partir da próxima partida.</p>
@@ -2768,7 +2867,6 @@ function refreshAbilityUI(){
  var knob=document.getElementById('warpKnob'); if(knob) knob.textContent=def.icon;
  var ct=document.getElementById('warpCardTitle'); if(ct) ct.textContent=def.icon+' '+def.name;
  var cdsc=document.getElementById('warpCardDesc'); if(cdsc) cdsc.textContent=def.desc;
- var pb=document.getElementById('warpBtn'); if(pb) pb.textContent=def.icon+' '+def.name;
 }
 /* SKINS (cores da nave): pra adicionar uma skin nova no futuro, basta
    acrescentar uma entrada aqui — id unico, name, hex, cost (preco em
@@ -3733,7 +3831,7 @@ function setShipColor(colorId,shipId){ if(!save.shipColors) save.shipColors={}; 
 function colorHex(id){ var wanted=id||shipColorId(); for(var i=0;i<SHIP_COLORS.length;i++) if(SHIP_COLORS[i].id===wanted) return SHIP_COLORS[i].hex; return '#00e5ff'; }
 function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function dailySeed(){ var k=todayKey(),h=0; for(var i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0; return h; }
-function dailyInfo(){ var s=dailySeed(); var th=GALAXY_THEMES[s%GALAXY_THEMES.length]; var mods=['Inimigos 15% mais rápidos, moedas em dobro!','Muitos Dardos hoje — reflexo em dia!','Chefão com ponto fraco maior hoje. Aproveite!','Escudo inicial +30 no Desafio de hoje.']; return {theme:th,mod:mods[s%mods.length],speedMul:(s%4===0?1.15:1),doubleCoins:(s%4===0)}; }
+function dailyInfo(){ var s=dailySeed(); var th=GALAXY_THEMES[s%GALAXY_THEMES.length]; var mods=['Inimigos 15% mais rápidos, moedas em dobro!','Muitos Dardos hoje — reflexo em dia!','Chefão com ponto fraco maior. Aproveite!','Escudo inicial +30.']; return {theme:th,mod:mods[s%mods.length],speedMul:(s%4===0?1.15:1),doubleCoins:(s%4===0)}; }
 var runCoins=0, healCd=0, healBeam=0, linkShieldT=0;
 /* Drones companheiros: `drone` e o do anfitriao/solo (dono = player) e
    `remoteDrone` o do convidado (dono = remote). Quem simula os dois e
@@ -7567,7 +7665,7 @@ function updateMenuUI(){
  var mp=document.getElementById('modePrincipalBtn'), mc=document.getElementById('modeCampanhaBtn'), md=document.getElementById('modeDiarioBtn'), sb=document.getElementById('soloBtn'), cb=document.getElementById('coopBtn'), sum=document.getElementById('menuSummary'), start=document.getElementById('startBtn'), box=document.getElementById('coopBox');
  if(mp){ mp.classList.toggle('selected',gameMode==='principal'); mp.setAttribute('aria-pressed',String(gameMode==='principal')); }
  if(mc){ mc.classList.toggle('selected',isC); mc.setAttribute('aria-pressed',String(isC)); }
- if(md){ md.classList.toggle('selected',isD); md.setAttribute('aria-pressed',String(isD)); var di=dailyInfo(); var dInfo=document.getElementById('dailyInfo'); if(dInfo) dInfo.innerHTML='📅 Hoje ('+todayKey()+'): <b>'+di.theme.name+'</b> — '+di.mod+'<br>Seu melhor hoje: <b>'+(save.daily[todayKey()]||0)+' pts</b>'; }
+ if(md){ md.classList.toggle('selected',isD); md.setAttribute('aria-pressed',String(isD)); var di=dailyInfo(); var dInfo=document.getElementById('dailyInfo'); if(dInfo) dInfo.innerHTML='📅 Hoje: <b>'+di.theme.name+'</b> — '+di.mod+'<br>Seu melhor hoje: <b>'+(save.daily[todayKey()]||0)+' pts</b>'; }
  var mCoins=document.getElementById('menuCoins'); if(mCoins) mCoins.textContent=save.coins;
  var mnB=document.getElementById('mainBest'); if(mnB) mnB.textContent=save.best;
  var mnN=document.getElementById('mainBestName'); if(mnN) mnN.textContent=save.bestName?(' • '+save.bestName):'';
@@ -8636,12 +8734,9 @@ document.addEventListener('fullscreenchange',function(){
  if(!document.fullscreenElement&&state==='playing') togglePause();
 });
 pushBackGuard();
-document.getElementById('pauseBtn').onclick=togglePause;
 var pbIn=document.getElementById('pauseBtnIn'); if(pbIn) pbIn.onclick=togglePause;
 bindAction('healBtnIn',useHealRay); /* pointerdown: cura na hora, mesmo com o outro dedo segurando a nave */
 var bbIn=document.getElementById('bombBtnIn'); if(bbIn) bbIn.onclick=useMissile;
-document.getElementById('warpBtn').onclick=function(){ var def=currentAbilityDef(); togglePause(); showToast(def.icon+' '+def.name+': '+def.hint); };
-document.getElementById('bombBtn').onclick=function(){ togglePause(); useMissile(); };
 document.getElementById('soundBtn').onclick=function(){ soundOn=!soundOn; this.textContent= soundOn?'🔊 Som: Ligado':'🔇 Som: Desligado'; refreshMusic(); if(soundOn) beep(880,0.08,'sine',0.05); };
 
 // ===== controles touch (celular) =====
@@ -8693,8 +8788,6 @@ function bindWarpControl(el,source){
 bindWarpControl(touchWarpEl,'touch');
 bindWarpControl(document.getElementById('warpBtnIn'),'inside');
 bindAction('touchBomb',useMissile);
-function toggleFs(){ var el=document.getElementById('shell'); try{ if(document.fullscreenElement){ document.exitFullscreen(); } else if(el.requestFullscreen){ el.requestFullscreen(); } else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); } }catch(err){} setTimeout(resize,140); }
-document.getElementById('fsBtn').onclick=toggleFs;
 
 /* =====================================================================
    MULTIPLAYER CO-OP — 2 jogadores online + chat de voz + revive
@@ -9010,8 +9103,8 @@ function campaignStartWave(){
 }
 function campaignProgressText(){
  ensureCampaign();
- if(save.campaignDone) return '🏁 Campanha concluída — o Sol está salvo! Jogue de novo quando quiser.';
- if(save.campaign.wave>1) return '💾 Progresso salvo: continue da fase '+save.campaign.wave+' de '+CAMPAIGN_WAVES+' — Galáxia '+campaignGalaxyOf(save.campaign.wave)+' de '+CAMPAIGN_GALAXIES+' ('+campaignGalaxyName(campaignGalaxyOf(save.campaign.wave))+')';
+ if(save.campaignDone) return '🏁 Campanha concluída — Sol salvo! Jogue de novo quando quiser.';
+ if(save.campaign.wave>1) return '💾 Progresso salvo — fase '+save.campaign.wave+' de '+CAMPAIGN_WAVES+' • '+campaignGalaxyName(campaignGalaxyOf(save.campaign.wave))+' (galáxia '+campaignGalaxyOf(save.campaign.wave)+' de '+CAMPAIGN_GALAXIES+')';
  return '';
 }
 function refreshCampaignUI(){
@@ -9317,9 +9410,9 @@ function tutorialSteps(){
  var def=currentAbilityDef();
  var touchMode=document.body.classList.contains('has-touch')||window.innerWidth<=760;
  return [
-  {icon:'👆',title:'Mova a nave',target:null,text:touchMode?'Arraste o dedo na tela pra mover a nave — ela voa um pouquinho acima do dedo, pra você enxergar onde ela está. O tiro é automático!':'Use WASD ou as setas pra mover a nave (ou arraste com o mouse). O tiro é automático!'},
-  {icon:def.icon,title:'Habilidade da nave: '+def.name,target:touchMode?'touchWarp':'warpBtnIn',text:def.hint+(touchMode?' É o botão grande no meio, embaixo.':' No teclado, segure Shift.')},
-  {icon:'🚀',title:'Míssil',target:touchMode?'touchBomb':'bombBtnIn',text:(touchMode?'Toque no botão do míssil, no canto de baixo,':'Aperte E (ou o botão Míssil)')+' pra lançar um míssil que persegue o inimigo mais perto e explode em área. Guarde pros grupos e chefões!'}
+  {icon:'👆',title:'Mova a nave',target:null,text:touchMode?'Arraste o dedo pra mover — a nave voa acima dele. O tiro é automático!':'WASD, setas ou arraste o mouse. O tiro é automático!'},
+  {icon:def.icon,title:'Habilidade: '+def.name,target:touchMode?'touchWarp':'warpBtnIn',text:def.hint+(touchMode?' — botão grande embaixo.':' — tecla Shift.')},
+  {icon:'🚀',title:'Míssil',target:touchMode?'touchBomb':'bombBtnIn',text:(touchMode?'Toque no botão 🚀':'Tecla E')+': míssil teleguiado que explode em área. Guarde pros chefões!'}
  ];
 }
 function maybeStartTutorial(){
@@ -9337,16 +9430,17 @@ function showTutStep(){
  var steps=tutorialSteps(), box=document.getElementById('tutorialBox');
  if(!box||tutStep<0||tutStep>=steps.length){ endTutorial(false); return; }
  var st=steps[tutStep];
+ if(!save.tutorialDone){ save.tutorialDone=true; persistSave(); }
  document.getElementById('tutIcon').textContent=st.icon;
  document.getElementById('tutTitle').textContent=st.title;
  document.getElementById('tutText').textContent=st.text;
  document.getElementById('tutDots').innerHTML=steps.map(function(_,i){ return '<i class="'+(i===tutStep?'on':'')+'"></i>'; }).join('');
- document.getElementById('tutNextBtn').textContent=tutStep===steps.length-1?'Entendi, bora! ▶':'Próximo ▶';
+ document.getElementById('tutNextBtn').textContent=tutStep===steps.length-1?'Bora! ▶':'Próximo ▶';
  box.classList.add('show');
  positionTutRing(st.target);
  beep(760,0.07,'sine',0.035);
  if(tutTimer) clearTimeout(tutTimer);
- tutTimer=setTimeout(nextTutStep,6500); /* avanca sozinho se o jogador so jogar */
+ tutTimer=setTimeout(nextTutStep,5200); /* avanca sozinho se o jogador so jogar */
 }
 function positionTutRing(targetId){
  var ring=document.getElementById('tutRing');
@@ -9374,7 +9468,7 @@ function endTutorial(silent){
  tutStep=-1;
  var box=document.getElementById('tutorialBox'); if(box) box.classList.remove('show');
  var ring=document.getElementById('tutRing'); if(ring) ring.style.display='none';
- if(wasActive&&!save.tutorialDone){ save.tutorialDone=true; persistSave(); if(!silent) showToast('🚀 Boa sorte, piloto! Destrua os invasores!'); }
+ if(wasActive){ if(!save.tutorialDone){ save.tutorialDone=true; persistSave(); } if(!silent) showToast('🚀 Boa sorte, piloto! Destrua os invasores!'); }
 }
 var tutNext=document.getElementById('tutNextBtn'); if(tutNext) tutNext.onclick=nextTutStep;
 var tutSkip=document.getElementById('tutSkipBtn'); if(tutSkip) tutSkip.onclick=function(){ endTutorial(false); };
@@ -9844,6 +9938,263 @@ if(sendBtn) sendBtn.addEventListener('click',function(){ send(false); });
 if(longBtn) longBtn.addEventListener('click',function(){ send(true); });
 if(clearBtn) clearBtn.addEventListener('click',clearLong);
 connect();
+})();
+</script>
+
+<script>
+/* ===== Fundo espacial dos menus: estrelas em movimento, galaxias e o
+   Gargantua la no fundo. Canvas leve: nebulosa+galaxias pre-desenhadas
+   num quadro parado, o buraco negro e um sprite pronto, e por quadro
+   so estrelas (3 camadas), um brilho pulsante e estrela cadente de vez
+   em quando. Roda a ~30fps, so com menu aberto e aba visivel; na
+   partida para de vez. Quem prefere menos movimento ve o quadro parado. */
+(function(){
+  var cv=document.createElement('canvas');
+  cv.id='menuSpace'; cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');
+  if(!ctx) return;
+  var MENUS=['startOverlay','hangarOverlay','shopOverlay','skinsOverlay','rankOverlay','achOverlay','statsOverlay','overOverlay','storyOverlay','victoryOverlay','pauseOverlay','ownerOverlay','checkoutOverlay'];
+  var els=MENUS.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var splash=document.getElementById('splash');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1,stars=[],nebula=null,hole=null,shoot=null,nextShoot=0;
+  var raf=0,last=0,running=false,open=false;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  /* Galaxia espiral distante: dois bracos de pontinhos + nucleo quente */
+  function galaxySprite(c1,c2){
+    var c=document.createElement('canvas'); c.width=c.height=256;
+    var g=c.getContext('2d'), cx=128, cy=128;
+    var core=g.createRadialGradient(cx,cy,0,cx,cy,60);
+    core.addColorStop(0,'rgba(255,244,214,.95)');
+    core.addColorStop(.35,c1); core.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=core; g.beginPath(); g.arc(cx,cy,60,0,7); g.fill();
+    for(var arm=0;arm<2;arm++){
+      for(var i=0;i<420;i++){
+        var t=Math.pow(Math.random(),.72), ang=arm*Math.PI+t*3.4+rnd(-.16,.16)*(1-t*.6);
+        var r=8+t*112, x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r*.62;
+        var s=rnd(.5,1.9)*(1-t*.55);
+        g.fillStyle=Math.random()<.72?c2:'rgba(255,255,255,.9)';
+        g.globalAlpha=(1-t)*rnd(.25,.85);
+        g.beginPath(); g.arc(x,y,s,0,7); g.fill();
+      }
+    }
+    g.globalAlpha=1;
+    return c;
+  }
+  /* Gargantua: disco de acrecao dourado achatado, anel de fotons e o
+     halo da luz dobrada por cima e por baixo do buraco negro. */
+  function holeSprite(){
+    var w=880,h=560,c=document.createElement('canvas'); c.width=w; c.height=h;
+    var g=c.getContext('2d'), cx=w/2, cy=h/2, R=104;
+    var glow=g.createRadialGradient(cx,cy,R*.4,cx,cy,w*.5);
+    glow.addColorStop(0,'rgba(255,190,90,.5)');
+    glow.addColorStop(.45,'rgba(255,130,40,.18)');
+    glow.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=glow; g.fillRect(0,0,w,h);
+    function disk(front){
+      g.save();
+      if(front){ g.beginPath(); g.rect(0,cy-6,w,h-cy+6); g.clip(); }
+      g.translate(cx,cy); g.scale(1,.30);
+      for(var i=0;i<340;i++){
+        var r=R*1.18+Math.pow(Math.random(),1.35)*R*2.9;
+        var a0=rnd(0,Math.PI*2), len=rnd(.5,2.4);
+        var heat=1-(r-R*1.18)/(R*2.9);
+        var col=heat>.72?'255,246,220':(heat>.45?'255,205,120':(heat>.22?'255,150,60':'200,90,35'));
+        g.strokeStyle='rgba('+col+','+(0.1+heat*0.55*rnd(.5,1)).toFixed(3)+')';
+        g.lineWidth=rnd(1.2,4.6)*(0.5+heat);
+        g.beginPath(); g.arc(0,0,r,a0,a0+len); g.stroke();
+      }
+      /* faixa brilhante principal do disco */
+      for(var k=0;k<26;k++){
+        var rr=R*(1.55+k*.045);
+        g.strokeStyle='rgba(255,224,160,'+(0.16-k*0.005).toFixed(3)+')';
+        g.lineWidth=5;
+        g.beginPath(); g.arc(0,0,rr,0,Math.PI*2); g.stroke();
+      }
+      g.restore();
+    }
+    disk(false);
+    /* halo da luz dobrada (arco por cima e por baixo da sombra) */
+    for(var s2=-1;s2<=1;s2+=2){
+      g.save(); g.translate(cx,cy); g.scale(1,.94);
+      for(var j=0;j<16;j++){
+        var hr=R*(1.12+j*.035);
+        g.strokeStyle='rgba(255,205,130,'+(0.34-j*0.02).toFixed(3)+')';
+        g.lineWidth=4.5;
+        g.beginPath();
+        if(s2<0) g.arc(0,0,hr,Math.PI*1.06,Math.PI*1.94);
+        else g.arc(0,0,hr,Math.PI*0.06,Math.PI*0.94);
+        g.stroke();
+      }
+      g.restore();
+    }
+    /* sombra do buraco negro + anel de fotons */
+    var sh=g.createRadialGradient(cx,cy,R*.55,cx,cy,R*1.06);
+    sh.addColorStop(0,'#000'); sh.addColorStop(.86,'#000');
+    sh.addColorStop(.97,'rgba(20,10,2,.92)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=sh; g.beginPath(); g.arc(cx,cy,R*1.06,0,7); g.fill();
+    g.strokeStyle='rgba(255,240,205,.95)'; g.lineWidth=3;
+    g.beginPath(); g.arc(cx,cy,R*1.02,0,7); g.stroke();
+    g.strokeStyle='rgba(255,180,90,.55)'; g.lineWidth=7;
+    g.beginPath(); g.arc(cx,cy,R*1.09,0,7); g.stroke();
+    disk(true); /* frente do disco passa na frente da sombra */
+    return c;
+  }
+  function buildNebula(){
+    var sc=.5, c=document.createElement('canvas');
+    c.width=Math.max(2,W*sc); c.height=Math.max(2,H*sc);
+    var g=c.getContext('2d'); g.scale(sc,sc);
+    var base=g.createLinearGradient(0,0,0,H);
+    base.addColorStop(0,'#04061a'); base.addColorStop(.5,'#03040f'); base.addColorStop(1,'#070318');
+    g.fillStyle=base; g.fillRect(0,0,W,H);
+    var blobs=[
+      [W*.12,H*.2,W*.62,'rgba(0,150,220,.20)'],
+      [W*.9,H*.12,W*.55,'rgba(124,58,237,.22)'],
+      [W*.85,H*.82,W*.66,'rgba(255,45,120,.15)'],
+      [W*.08,H*.9,W*.58,'rgba(0,229,255,.13)'],
+      [W*.5,H*.55,W*.7,'rgba(60,40,160,.16)']
+    ];
+    blobs.forEach(function(b){
+      var rg=g.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);
+      rg.addColorStop(0,b[3]); rg.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=rg; g.fillRect(0,0,W,H);
+    });
+    /* galaxias ao longe, nos cantos, sem brigar com os botoes */
+    var gal=[
+      [galaxySprite('rgba(165,216,255,.8)','rgba(125,190,255,.9)'),W*.1,H*.3,Math.min(W,H)*.34,-.5],
+      [galaxySprite('rgba(255,205,160,.8)','rgba(255,170,120,.9)'),W*.92,H*.62,Math.min(W,H)*.4,.45],
+      [galaxySprite('rgba(230,190,255,.8)','rgba(190,140,255,.9)'),W*.14,H*.86,Math.min(W,H)*.3,.9],
+      [galaxySprite('rgba(190,255,235,.75)','rgba(120,240,220,.9)'),W*.88,H*.06,Math.min(W,H)*.24,-.9]
+    ];
+    gal.forEach(function(o){
+      g.save(); g.translate(o[1],o[2]); g.rotate(o[4]); g.globalAlpha=.8;
+      g.drawImage(o[0],-o[3]/2,-o[3]/2,o[3],o[3]); g.restore();
+    });
+    g.globalAlpha=1;
+    /* poeira estelar parada bem fraquinha */
+    for(var i=0;i<260;i++){
+      g.fillStyle='rgba(255,255,255,'+rnd(.08,.4).toFixed(2)+')';
+      g.fillRect(rnd(0,W),rnd(0,H),rnd(.6,1.6),rnd(.6,1.6));
+    }
+    nebula=c;
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    buildNebula();
+    var n=Math.min(175,Math.round(W*H/7500));
+    stars=[];
+    for(var i=0;i<n;i++){
+      var layer=i%3;
+      stars.push({x:rnd(0,W),y:rnd(0,H),layer:layer,
+        r:[.7,1.15,1.8][layer]*rnd(.7,1.25),
+        sp:[7,15,26][layer]*rnd(.7,1.3),
+        tw:rnd(0,6.28),tws:rnd(.6,1.8),
+        col:['255,255,255','165,232,255','255,224,178','255,196,230'][i%4]});
+    }
+    if(open) draw(performance.now());
+  }
+  function draw(now){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    if(nebula){
+      var dx=reduced?0:Math.sin(now*.000021)*10, dy=reduced?0:Math.cos(now*.000017)*8;
+      ctx.drawImage(nebula,dx-12,dy-12,W+24,H+24);
+    }
+    /* Gargantua la no fundo, atras do titulo dos menus */
+    if(!hole) hole=holeSprite();
+    var hw=Math.min(W*1.42,880), hh=hw*560/880;
+    var hx=W/2, hy=Math.max(hh*.36,H*.14);
+    var pulse=reduced?1:1+Math.sin(now*.00045)*.012;
+    ctx.save();
+    ctx.globalAlpha=.96;
+    ctx.drawImage(hole,hx-hw*pulse/2,hy-hh*pulse/2,hw*pulse,hh*pulse);
+    ctx.restore();
+    /* faiscas orbitando o disco */
+    if(!reduced){
+      for(var k=0;k<14;k++){
+        var ang=now*.00016*(1+k*.06)+k*2.4;
+        var rr=hw*(.17+ (k%5)*.045);
+        var x=hx+Math.cos(ang)*rr, y=hy+Math.sin(ang)*rr*.30;
+        ctx.fillStyle='rgba(255,232,190,'+(.35+.3*Math.sin(now*.003+k)).toFixed(2)+')';
+        ctx.beginPath(); ctx.arc(x,y,1.5,0,7); ctx.fill();
+      }
+    }
+    /* estrelas em movimento (descem devagar, 3 camadas) */
+    var dt=draw._dt||0;
+    for(var i=0;i<stars.length;i++){
+      var st=stars[i];
+      if(!reduced){
+        st.y+=st.sp*dt; st.x-=st.sp*dt*.22;
+        if(st.y>H+3){st.y=-3;st.x=rnd(0,W);}
+        if(st.x<-3){st.x=W+3;}
+      }
+      var a=.45+.55*Math.abs(Math.sin(st.tw+now*.001*st.tws));
+      ctx.fillStyle='rgba('+st.col+','+(a*(.5+st.layer*.25)).toFixed(2)+')';
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,7); ctx.fill();
+      if(st.layer===2){ /* brilho em cruz nas mais proximas */
+        ctx.strokeStyle='rgba('+st.col+','+(a*.35).toFixed(2)+')';
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(st.x-st.r*4,st.y); ctx.lineTo(st.x+st.r*4,st.y);
+        ctx.moveTo(st.x,st.y-st.r*4); ctx.lineTo(st.x,st.y+st.r*4);
+        ctx.stroke();
+      }
+    }
+    /* estrela cadente de vez em quando */
+    if(!reduced){
+      if(!shoot&&now>nextShoot){
+        shoot={x:rnd(W*.15,W*.85),y:rnd(0,H*.3),vx:rnd(260,420)*(Math.random()<.5?-1:1),vy:rnd(150,230),life:0};
+      }
+      if(shoot){
+        shoot.life+=dt; shoot.x+=shoot.vx*dt; shoot.y+=shoot.vy*dt;
+        var fade=Math.max(0,1-shoot.life/1.1);
+        var tx=shoot.x-shoot.vx*.16, ty=shoot.y-shoot.vy*.16;
+        var lg=ctx.createLinearGradient(shoot.x,shoot.y,tx,ty);
+        lg.addColorStop(0,'rgba(255,255,255,'+(.9*fade).toFixed(2)+')');
+        lg.addColorStop(1,'rgba(140,220,255,0)');
+        ctx.strokeStyle=lg; ctx.lineWidth=2; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(shoot.x,shoot.y); ctx.lineTo(tx,ty); ctx.stroke();
+        if(fade<=0){shoot=null; nextShoot=now+rnd(2600,7000);}
+      }
+    }
+    /* vinheta pra focar no meio e nao esconder botao nenhum */
+    var vg=ctx.createRadialGradient(W/2,H*.44,Math.min(W,H)*.42,W/2,H*.5,Math.max(W,H)*.78);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(1,2,8,.55)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  }
+  function frame(now){
+    if(!running) return;
+    raf=requestAnimationFrame(frame);
+    if(now-last<33) return; /* ~30fps: bonito sem pesar */
+    draw._dt=Math.min(.05,(now-last)/1000)||0.033;
+    last=now;
+    draw(now);
+  }
+  function setRunning(on){
+    if(on===running) return;
+    running=on;
+    if(on){ last=0; if(reduced){draw(performance.now());} else raf=requestAnimationFrame(frame); }
+    else if(raf) cancelAnimationFrame(raf);
+  }
+  function check(){
+    var splashUp=splash&&!splash.classList.contains('hide')&&!splash.classList.contains('gone');
+    open=!splashUp&&els.some(function(el){
+      return !el.classList.contains('hidden')&&!el.hasAttribute('hidden');
+    });
+    document.body.classList.toggle('menu-open',open);
+    setRunning(open&&!document.hidden);
+    if(open&&reduced) draw(performance.now());
+  }
+  var mo=new MutationObserver(check);
+  els.forEach(function(el){mo.observe(el,{attributes:true,attributeFilter:['class','hidden']});});
+  if(splash) mo.observe(splash,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',check);
+  var rz=0;
+  window.addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(resize,120);});
+  resize(); check();
 })();
 </script>
 </body>
