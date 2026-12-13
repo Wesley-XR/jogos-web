@@ -8710,7 +8710,7 @@ function update(dt,now){
      if(coop.bot && !remote.downed){
        var btx=player.downed?player.x:Math.max(50,Math.min(W-50,player.x-110+Math.sin(now/900)*55));
        var bty=player.downed?player.y:Math.max(H*0.45,Math.min(H-90,player.y+Math.cos(now/1100)*35));
-       enemyBullets.forEach(function(b){ if(Math.hypot(b.x-remote.x,b.y-remote.y)<85) btx+=remote.x<b.x?-90:90; });
+       ebullets.forEach(function(b){ if(Math.hypot(b.x-remote.x,b.y-remote.y)<85) btx+=remote.x<b.x?-90:90; });
        remote.x+=(btx-remote.x)*Math.min(1,dt/260);
        remote.y+=(bty-remote.y)*Math.min(1,dt/260);
      }
@@ -11946,7 +11946,7 @@ try{
       function showUpdate(){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }; } }
       if(reg.waiting&&navigator.serviceWorker.controller) showUpdate();
       reg.addEventListener('updatefound',function(){ var nw=reg.installing; if(!nw) return; nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) showUpdate(); }); });
-      var APP_VER='v51';
+      var APP_VER='v52';
     function checkVer(){ fetch('sw.js?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/neon-defender-(v\d+)/); if(m&&m[1]!==APP_VER){ var b=document.getElementById('updateBanner'); if(b){ b.hidden=false; b.onclick=function(){ location.reload(); }; } } }).catch(function(){}); }
     function checkUpd(){ checkVer(); if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); reg.update().then(function(){ if(reg.waiting&&navigator.serviceWorker.controller) showUpdate(); }).catch(function(){}); } setInterval(checkUpd,30000); checkUpd(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpd(); }); window.addEventListener('focus',checkUpd);
     }).catch(function(){});
