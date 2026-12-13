@@ -1512,6 +1512,19 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
 .pass-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(92deg,#00e5ff,#7c3aed,#ff2d78)}
 .mission-row,.tier-row,.proto-test{border:1px solid rgba(148,184,255,.22) !important;border-radius:18px !important;background:linear-gradient(165deg,rgba(20,30,70,.9),rgba(7,11,30,.94) 82%) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 24px rgba(0,0,0,.32) !important}
 .claim-btn:disabled{opacity:.55}
+
+/* botoes de cor: orbes de vidro, nao bolotas chapadas */
+.ship-color-dots{gap:8px !important;padding:2px 0}
+.ship-color-dot,.color-dot{position:relative;width:30px !important;height:30px !important;min-width:30px !important;min-height:30px !important;border-radius:50% !important;border:1px solid rgba(255,255,255,.28) !important;box-shadow:inset 0 -7px 12px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.45) !important;color:#fff !important;font-size:13px !important;text-shadow:0 1px 3px rgba(0,0,0,.8);transition:transform .13s ease,box-shadow .18s ease}
+.ship-color-dot::after,.color-dot::after{content:'';position:absolute;left:18%;top:10%;width:42%;height:30%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);pointer-events:none}
+.ship-color-dot.selected,.color-dot.selected{border-color:#fff !important;transform:scale(1.12);box-shadow:0 0 0 2px #22d3ee,0 0 16px rgba(34,211,238,.65),inset 0 -7px 12px rgba(0,0,0,.45),inset 0 5px 8px rgba(255,255,255,.35) !important}
+.ship-color-dot:active,.color-dot:active{transform:scale(.94)}
+.color-chip{border:1px solid rgba(148,184,255,.26) !important;border-radius:999px !important;background:linear-gradient(165deg,rgba(20,30,70,.9),rgba(7,11,30,.94)) !important}
+.color-chip .chip-dot{position:relative;box-shadow:inset 0 -5px 8px rgba(0,0,0,.45),inset 0 4px 6px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.4) !important;border:1px solid rgba(255,255,255,.3) !important}
+.color-chip.selected{border-color:rgba(34,211,238,.9) !important;box-shadow:0 0 0 1px rgba(34,211,238,.5),0 0 16px rgba(34,211,238,.2) !important}
+
+/* cores so na aba Skins: sem bolinhas nos cartoes */
+.ship-color-picker{display:none !important}
 </style>
 
 </head>
@@ -1789,12 +1802,6 @@ body:has(#checkoutOverlay:not([hidden])) #startOverlay{visibility:hidden}
             <h3 class="hangar-sec-title">🚀 Suas naves</h3>
             <p class="hangar-sec-sub">Toque numa nave pra equipar ou desbloquear.</p>
             <div class="hangar-grid" id="shipList"></div>
-          </section>
-
-          <section class="hangar-sec" aria-label="Cor da nave selecionada">
-            <h3 class="hangar-sec-title">🎨 Cor da nave selecionada</h3>
-            <p class="hangar-sec-sub">Cada nave tem a sua cor.</p>
-            <div class="color-row" id="colorList"></div>
           </section>
 
           <section class="hangar-sec" aria-label="Melhorias permanentes pagas com moedas">
