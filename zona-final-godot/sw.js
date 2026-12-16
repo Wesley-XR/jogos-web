@@ -1,4 +1,4 @@
-// Zona Final PWA service worker.
+// Battle Zone PWA service worker.
 // Estrategia: rede primeiro (atualiza ao reabrir quando ha versao nova),
 // cache como reserva para abrir offline. A versao e carimbada a cada
 // build; trocar a versao limpa o cache antigo.
@@ -7,8 +7,8 @@
 // de upload do GitHub. A pagina remonta as partes ao carregar; aqui as
 // partes entram no cache (rede primeiro) para o jogo abrir offline, e
 // um pedido direto de index.wasm tambem e remontado das partes.
-const VERSION = "20261216123100-split1";
-const CACHE = "zona-final-" + VERSION;
+const VERSION = "20261216131350";
+const CACHE = "battle-zone-" + VERSION;
 const WASM_PARTS = [
   "./index.wasm.part1",
   "./index.wasm.part2",
