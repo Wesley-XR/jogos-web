@@ -583,18 +583,18 @@
 
     <aside class="lobbyLeft">
       <div class="newsCard glass">
-        <div class="cardHeadRow"><span class="cardHead">NOVIDADES</span><span class="packBadge">PACOTE 6</span></div>
+        <div class="cardHeadRow"><span class="cardHead">NOVIDADES</span><span class="packBadge">PACOTE 7</span></div>
         <button class="newsItem" data-news="how">
           <span class="newsIc" style="--ac1:#38bdf8;--ac2:#0369a1">✈️</span>
-          <span class="newsTx"><b>Avião e paraquedas</b><span>Cruze a ilha e pule onde quiser cair</span></span>
+          <span class="newsTx"><b>Parede protege de verdade</b><span>Tiro para em parede, telhado e objeto</span></span>
         </button>
         <button class="newsItem" data-news="skin">
           <span class="newsIc" style="--ac1:#2ee6a8;--ac2:#047857">🏃</span>
-          <span class="newsTx"><b>Personagens animados</b><span>Correr, agachar, mirar e recarregar</span></span>
+          <span class="newsTx"><b>Bots mais espertos</b><span>Cobertura, flanco, cura e rotação pra zona</span></span>
         </button>
         <button class="newsItem" data-news="arsenal">
           <span class="newsIc" style="--ac1:#ffb02e;--ac2:#c6530a">🔫</span>
-          <span class="newsTx"><b>Arsenal completo</b><span>7 armas, granadas e acessórios</span></span>
+          <span class="newsTx"><b>Movimentação nova</b><span>Passada, giro e balanço sem deslizar</span></span>
         </button>
         <div class="hotRow">
           <div class="hotLbl">🔥 LUGARES QUENTES — LOOT MELHOR</div>
@@ -954,16 +954,24 @@ var AudioSys={ctx:null,master:null,muted:false,
   lose:function(){var s=this;[392,330,262].forEach(function(f,i){setTimeout(function(){s.tone(f,f*0.97,0.36,"triangle",0.26);},i*210);});}
 };
 
-/* som direcional: volume/pan/abafamento conforme direção e distância até o jogador */
-function spatialAt(x,z){
+/* som direcional: volume/pan/abafamento conforme direção e distância até o jogador.
+   Parede/prédio entre a fonte e o jogador abafa e abaixa o som de verdade. */
+function spatialAt(x,z,y){
   if(!player)return{vol:0,pan:0,muffle:1,d:999,rel:0};
   var dx=x-player.x,dz=z-player.z;
   var d=Math.sqrt(dx*dx+dz*dz);
   var rel=angDiff(Math.atan2(dx,dz),camYaw);
   var v=clamp(1.12-d/72,0,1);
   v=v*v*(3-2*v);
+  var muffle=clamp((d-14)/55,0,1);
+  if(d>2.5&&d<75&&typeof losClear==="function"&&typeof obstacleGrid!=="undefined"&&obstacleGrid){
+    var sy=(y==null?player.y+1.35:y);
+    if(!losClear(player.x,player.y+1.5,player.z,x,sy,z)){
+      v*=0.42;muffle=Math.min(1,muffle+0.58);
+    }
+  }
   return{vol:v,pan:-Math.sin(rel)*clamp(d/6,0.2,1)*0.85,
-    muffle:clamp((d-14)/55,0,1),d:d,rel:rel};
+    muffle:muffle,d:d,rel:rel};
 }
 
 /* ================= constantes do jogo ================= */
@@ -1647,8 +1655,9 @@ function buildHouse(b,cx,cz,ry,palette,baseY){
   xf.box(b,palette.trim,0.22,2.5,0.44,-0.86,1.25,D);
   xf.box(b,palette.trim,0.22,2.5,0.44,0.86,1.25,D);
   xf.box(b,palette.trim,1.95,0.24,0.44,0,2.48,D);
-  /* porta aberta encostada */
+  /* porta aberta encostada (sólida: tiro e corpo param nela) */
   xf.box(b,0x7c4a21,1.35,2.3,0.09,1.55,1.15,D-0.55);
+  xf.obs(0.88,D-0.62,2.22,D-0.48,0,2.3,"wall");
   /* laje do 2º andar (com vão da escada no lado leste) */
   xf.box(b,0xcbb99b,8.1,0.22,D*2,-0.95,3.0,0);
   xf.obs(-5,-D,3.1,D,2.89,3.11,"floor");
@@ -1861,10 +1870,16 @@ function genMap(){
     addObstacle(x-1.5,z-1.05,x+1.5,z+1.05,y,y+1.35,"dumpster");
   }
   function bench(x,z,ry){
-    placements.push({model:"bench",x:x,z:z,ry:ry||0,scale:4.2,shadow:true,yOff:terrainHeight(x,z)});
+    var y=terrainHeight(x,z);
+    placements.push({model:"bench",x:x,z:z,ry:ry||0,scale:4.2,shadow:true,yOff:y});
+    var vert=Math.abs(Math.sin(ry||0))>0.5;
+    if(vert)addObstacle(x-0.42,z-1.05,x+0.42,z+1.05,y,y+0.88,"crate");
+    else addObstacle(x-1.05,z-0.42,x+1.05,z+0.42,y,y+0.88,"crate");
   }
   function streetlight(x,z,ry){
-    placements.push({model:"streetlight",x:x,z:z,ry:ry||0,scale:4.6,shadow:true,yOff:terrainHeight(x,z)});
+    var y=terrainHeight(x,z);
+    placements.push({model:"streetlight",x:x,z:z,ry:ry||0,scale:4.6,shadow:true,yOff:y});
+    addObstacle(x-0.17,z-0.17,x+0.17,z+0.17,y,y+4.8,"pole");
   }
   function watertower(x,z){
     var y=terrainHeight(x,z);
@@ -1978,6 +1993,7 @@ function genMap(){
     if(coastDist(ux,uz)<1.5||roadDist(ux,uz)<5)continue;
     var uy=terrainHeight(ux,uz);
     b.cyl(0xf8fafc,0.05,2.3,ux,uy+1.15,uz,0,0.16,0);
+    addObstacle(ux-0.14,uz-0.14,ux+0.14,uz+0.14,uy,uy+2.3,"pole");
     b.cone(pick(PACK_COLORS),1.9,0.75,ux+0.35,uy+2.45,uz);
     b.box(pick(PACK_COLORS),1.1,0.06,2.1,ux+rand(-1.6,1.6),uy+0.06,uz+rand(-1,1),rand(0,3));
     spot(ux+2.4,uz,2);
@@ -2074,8 +2090,10 @@ function genMap(){
     if(nearStage(sx,sz))continue;
     var sy2=terrainHeight(sx,sz),roll=Math.random();
     if(roll<0.45)placements.push({model:"bush",x:sx,z:sz,ry:rand(0,3),scale:rand(3.6,4.8),shadow:true,yOff:sy2});
-    else if(roll<0.65)placements.push({model:"trash_A",x:sx,z:sz,ry:rand(0,3),scale:4.2,shadow:true,yOff:sy2});
-    else if(roll<0.82)placements.push({model:"firehydrant",x:sx,z:sz,ry:rand(0,3),scale:4.2,shadow:true,yOff:sy2});
+    else if(roll<0.65){placements.push({model:"trash_A",x:sx,z:sz,ry:rand(0,3),scale:4.2,shadow:true,yOff:sy2});
+      addObstacle(sx-0.42,sz-0.42,sx+0.42,sz+0.42,sy2,sy2+1.0,"crate");}
+    else if(roll<0.82){placements.push({model:"firehydrant",x:sx,z:sz,ry:rand(0,3),scale:4.2,shadow:true,yOff:sy2});
+      addObstacle(sx-0.3,sz-0.3,sx+0.3,sz+0.3,sy2,sy2+0.85,"crate");}
     else crate(sx,sz,4.2,false);
     if(bi%3===0)spot(sx,sz,1);
   }
@@ -2096,6 +2114,9 @@ function genMap(){
       new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9,flatShading:true,side:THREE.DoubleSide}));
     sail.position.set(0,2.3,0.95);sail.scale.set(0.16,1,1);sail.rotation.y=Math.PI/4;g.add(sail);
     g.position.set(bd[0],0.05,bd[1]);g.rotation.y=bd[2];
+    var bhx=Math.abs(Math.cos(bd[2]))*0.95+Math.abs(Math.sin(bd[2]))*2.35;
+    var bhz=Math.abs(Math.sin(bd[2]))*0.95+Math.abs(Math.cos(bd[2]))*2.35;
+    addObstacle(bd[0]-bhx,bd[1]-bhz,bd[0]+bhx,bd[1]+bhz,-0.4,1.0,"crate");
     scene.add(g);
     boats.push({group:g,x:bd[0],z:bd[1],ry:bd[2],phase:rand(0,6.3)});
   });
@@ -2140,11 +2161,14 @@ function insideInterior(x,z){
   }
   return false;
 }
-function pointBlocked(x,z,pad,avoidInterior){
+function pointBlocked(x,z,pad,avoidInterior,y){
   if(avoidInterior&&insideInterior(x,z))return true;
   var near=queryObstacles(x-pad,z-pad,x+pad,z+pad);
   for(var i=0;i<near.length;i++){
     var o=near[i];
+    /* com altura informada: laje/telhado acima da cabeça e degrau baixo
+       não bloqueiam o corpo (bot dentro de prédio anda normal) */
+    if(y!=null&&((o.y0||0)>y+1.7||o.h<y+0.55))continue;
     if(x>o.x0-pad&&x<o.x1+pad&&z>o.z0-pad&&z<o.z1+pad)return true;
   }
   return false;
@@ -2200,6 +2224,52 @@ function rayObstacleDist(ox,oy,oz,dx,dy,dz,maxD){
     if(t>=0&&t*maxD<best)best=t*maxD;
   }
   return best;
+}
+/* algum ponto do corpo visível daqui? (cabeça, peito ou quadril — janela e
+   porta aberta contam, parede não) */
+function bodyVisible(ax,ay,az,t){
+  var headY=t.y+(t.crouch?1.18:1.58),chestY=t.y+(t.crouch?0.82:1.18),
+      hipY=t.y+(t.crouch?0.45:0.68);
+  return losClear(ax,ay,az,t.x,chestY,t.z)||
+         losClear(ax,ay,az,t.x,headY,t.z)||
+         losClear(ax,ay,az,t.x,hipY,t.z);
+}
+/* raio x personagens: esfera da cabeça + esfera do corpo (agachado é mais baixo).
+   Só acerta quem estiver ANTES do obstáculo — parede sempre ganha do tiro. */
+function rayHitEntity(ox,oy,oz,dx,dy,dz,maxD,exclude){
+  var best=null,bestD=maxD,bestHead=false;
+  for(var i=0;i<entities.length;i++){
+    var t=entities[i];
+    if(t===exclude||t.dead||t.dropping)continue;
+    var cx=t.x-ox,cz=t.z-oz;
+    var projXZ=cx*dx+cz*dz;
+    if(projXZ<-1||projXZ>bestD+1)continue;
+    var bodyY=t.y+(t.crouch?0.78:1.02),headY=t.y+(t.crouch?1.16:1.58);
+    var cy=bodyY-oy;
+    var proj=cx*dx+cy*dy+cz*dz;
+    if(proj<0.4||proj>bestD)continue;
+    var px=ox+dx*proj,py=oy+dy*proj,pz=oz+dz*proj;
+    var dHead=Math.sqrt(dist2(px,pz,t.x,t.z)+Math.pow(py-headY,2));
+    var dBody=Math.sqrt(dist2(px,pz,t.x,t.z)+Math.pow(py-bodyY,2));
+    /* pernas: ponto baixo do corpo, raio menor */
+    var legY=t.y+(t.crouch?0.38:0.45);
+    var dLeg=Math.sqrt(dist2(px,pz,t.x,t.z)+Math.pow(py-legY,2));
+    if(dHead<0.3){best=t;bestD=proj;bestHead=true;}
+    else if(dBody<0.55||dLeg<0.42){best=t;bestD=proj;bestHead=false;}
+  }
+  return best?{ent:best,dist:bestD,head:bestHead}:null;
+}
+/* impacto em parede/objeto: poeira + estalo seco se estiver perto do jogador */
+var impactSndCd=0;
+function impactFx(x,y,z,nearPlayer){
+  spawnParticles(x,y,z,"#d8cfc0",5,1.5,0.42,0.3,4.5);
+  spawnParticles(x,y,z,"#8a8d90",3,0.9,0.5,0.36,3);
+  if(nearPlayer&&impactSndCd<=0){
+    impactSndCd=0.07;
+    var sp=spatialAt(x,z,y);
+    if(sp.d<34)AudioSys.noise(0.05,clamp(0.34*(1-sp.d/34),0.02,0.34),
+      "bandpass",1500,sp.pan);
+  }
 }
 
 /* carregamento dos modelos da cidade (instanciados) */
@@ -2969,7 +3039,7 @@ function makeRig(look){
     flashT:0,walkPhase:rand(0,6),shadowMeshes:[],shadowOn:true,look:look,
     scale:1,heightK:look.height||1,buildK:look.build||1,
     crouchK:0,aimK:0,recoil:0,recoilV:0,landT:0,landAmt:0,lean:0,leanF:0,
-    yawPrev:0,speedPrev:0,bobPhase:rand(0,6),phase:rand(0,20),deadT:0};
+    yawPrev:0,yawVis:null,speedPrev:0,bobPhase:rand(0,6),phase:rand(0,20),deadT:0};
   var modelName=look.char,src=charModels[modelName];
   if(src&&THREE.SkeletonUtils){
     var model=THREE.SkeletonUtils.clone(src.scene);
@@ -3202,7 +3272,17 @@ function syncRig(e,dt){
   rig.speedPrev=speed;
   var leanFTarget=e.dead?0:sprintK*0.09+clamp(accel*0.006,-0.05,0.09)+landK*0.16;
   rig.leanF=lerp(rig.leanF,leanFTarget,Math.min(1,dt*6));
-  rig.bobPhase+=dt*(1.2+speed*1.5);
+  /* passada pela distância: um ciclo por passada completa, sincronizado
+     com os pés e com o som dos passos */
+  var strideLen=clamp(speed*0.26,1.5,3.4)*(e.crouch?0.75:1);
+  if(e.grounded&&speed>0.4)rig.bobPhase+=speed*dt/strideLen*Math.PI;
+  else rig.bobPhase+=dt*1.1;
+  var stepK=e.grounded?smooth01Range(speed,0.7,4.2)*(1-rig.aimK*0.55):0;
+  /* corpo gira com um atraso curto atrás da mira (peso, sem tranco);
+     mirando o atraso quase some pra arma acompanhar a câmera */
+  if(rig.yawVis==null||e.dead||e.dropping)rig.yawVis=e.yaw;
+  var yawVisRate=lerp(7.5,22,rig.aimK)+(speed>4?3:0);
+  rig.yawVis+=angDiff(e.yaw,rig.yawVis)*(1-Math.exp(-yawVisRate*dt));
   /* --- posição / orientação do corpo --- */
   if(drivingMoto){
     var v=e.driving;
@@ -3210,8 +3290,9 @@ function syncRig(e,dt){
     rig.group.position.set(v.x+sox,v.y+0.3,v.z+soz);
     rig.group.rotation.y=v.yaw;
   }else{
-    rig.group.position.set(e.x,e.y,e.z);
-    rig.group.rotation.y=e.yaw;
+    rig.group.position.set(e.x,
+      e.y+Math.abs(Math.sin(rig.bobPhase))*0.045*stepK-landK*0.07,e.z);
+    rig.group.rotation.y=rig.yawVis;
   }
   if(e.emoteT>0&&!e.dead){
     var et=G.time*7;
@@ -3221,7 +3302,7 @@ function syncRig(e,dt){
     rig.group.rotation.x=0;
   }else{
     var sway=e.dropping&&e.dropPhase==="chute"?Math.sin(G.time*1.6+rig.phase)*0.07:0;
-    rig.group.rotation.z=rig.lean+sway;
+    rig.group.rotation.z=rig.lean+sway+Math.sin(rig.bobPhase)*0.022*stepK;
     rig.group.rotation.x=rig.leanF+(e.dropping?
       (e.dropPhase==="free"?0.52+Math.sin(G.time*2.3+rig.phase)*0.05:
        Math.sin(G.time*1.25+rig.phase)*0.05):0);
@@ -3292,7 +3373,10 @@ function syncRig(e,dt){
       var runW=smooth01Range(speed,3.9,6.1);
       var idleW=1-smooth01Range(speed,0.35,1.7);
       var walkW=Math.max(0,1-idleW-runW);
-      var duckW=rig.crouchK*(speed<0.7?0.94:0.6);
+      /* girando parado, os pés acompanham com passinhos curtos */
+      if(speed<0.7&&rig.crouchK<0.4)
+        walkW=Math.max(walkW,clamp(Math.abs(yawRate)*0.14,0,0.4));
+      var duckW=rig.crouchK*(speed<0.7?0.94:0.8);
       want.Idle_Gun=idleW*(1-duckW);
       want.Walk_Gun=walkW*(1-duckW);
       want.Run_Gun=runW*(1-duckW);
@@ -3325,7 +3409,7 @@ function syncRig(e,dt){
         var ts=1;
         if(name==="Walk_Gun")ts=clamp(speed/2.9,0.62,1.9);
         else if(name==="Run_Gun")ts=clamp(speed/4.6,0.8,1.78);
-        else if(name==="Duck")ts=0.65;
+        else if(name==="Duck")ts=clamp(0.55+speed/2.2,0.55,1.7);
         else if(name==="Jump")ts=e.emoteT>0?1.5:(e.dropping?0.55:1.12);
         else if(name==="Death")ts=1.05;
         act.setEffectiveTimeScale(ts);
@@ -3357,7 +3441,7 @@ function syncRig(e,dt){
       /* pernas apontam pra onde anda; tronco continua mirando */
       var legYaw=0;
       if(speed>0.8&&e.grounded&&!drivingMoto)
-        legYaw=clamp(angDiff(e.moveYaw!=null?e.moveYaw:e.yaw,e.yaw),-1.15,1.15);
+        legYaw=clamp(angDiff(e.moveYaw!=null?e.moveYaw:e.yaw,rig.yawVis),-1.15,1.15);
       boneRot(rig,"Hips",0,legYaw*0.55,0);
       boneRot(rig,"Abdomen",
         pitchAim*0.32+sprintK*0.1+rig.crouchK*0.14+healK*0.2-rig.recoil*0.05+breathe,
@@ -3366,20 +3450,27 @@ function syncRig(e,dt){
         pitchAim*0.38+sprintK*0.08+rig.crouchK*0.12+healK*0.16-rig.recoil*0.07,
         -legYaw*0.18+throwSwing*0.35,rig.lean*0.35);
       boneRot(rig,"Neck",pitchAim*0.32-healK*0.12,0,0);
+      var headLook=(1-rig.aimK)*clamp(legYaw*0.55,-0.6,0.6);
       boneRot(rig,"Head",
-        pitchAim*0.3-rig.crouchK*0.08+healK*0.22-rig.recoil*0.04,
-        clamp(yawRate*-0.06,-0.3,0.3),rig.lean*0.2);
+        pitchAim*0.3-rig.crouchK*0.08+healK*0.22-rig.recoil*0.04+
+          sprintK*0.07+landK*0.12,
+        clamp(yawRate*-0.06,-0.3,0.3)+headLook,rig.lean*0.2);
+      /* balanço natural dos braços com a passada (some ao mirar) */
+      var armSwing=Math.sin(rig.bobPhase)*0.34*stepK*(1-rig.aimK)*
+        (e.weapon==="pistol"?1:0.55);
       /* braço da arma (esquerdo): sobe pra mirar, desce correndo/recarregando */
       var freeK=e.dropping&&e.dropPhase==="free"?1:0;
       var chuteK=e.dropping&&e.dropPhase==="chute"?1:0;
       boneRot(rig,"UpperArm.L",
         -rig.aimK*0.5-(e.fireT>0?0.14:0)+sprintK*0.24+reloadK*0.3+healK*0.34+
-          swapK*0.4-chuteK*0.55-freeK*0.25+(drivingMoto?-0.35:0),
+          swapK*0.4-chuteK*0.55-freeK*0.25+(drivingMoto?-0.35:0)+armSwing,
         0,-rig.aimK*0.14+chuteK*0.85+freeK*1.25);
-      boneRot(rig,"LowerArm.L",-rig.aimK*0.28+reloadK*0.2,0,0);
+      boneRot(rig,"LowerArm.L",
+        -rig.aimK*0.28+reloadK*0.2-Math.max(0,-armSwing)*0.5,0,0);
       /* braço livre (direito): apoio na arma, recarga, arremesso, guidão */
       var rArmX=-rig.aimK*0.88*twoHand-reloadK*0.95-healK*0.72-
-        (drivingMoto?1.02:0)-throwWind*1.5+throwSwing*0.9-chuteK*0.55-freeK*0.25;
+        (drivingMoto?1.02:0)-throwWind*1.5+throwSwing*0.9-chuteK*0.55-freeK*0.25-
+        armSwing*(1-twoHand*0.65);
       var rArmZ=rig.aimK*0.52*twoHand+reloadK*0.55+healK*0.42-
         chuteK*0.85-freeK*1.25-throwSwing*0.3;
       boneRot(rig,"UpperArm.R",rArmX,0,rArmZ);
@@ -3408,12 +3499,13 @@ function syncRig(e,dt){
         }
       }else if(!e.grounded){
         var fallK=smooth01Range(-(e.vy||0),2,9);
-        boneRot(rig,"UpperLeg.L",-0.3-fallK*0.25,0,0.08);
-        boneRot(rig,"UpperLeg.R",0.18+fallK*0.3,0,-0.08);
-        boneRot(rig,"LowerLeg.L",0.55,0,0);
-        boneRot(rig,"LowerLeg.R",0.3,0,0);
-        boneRot(rig,"UpperArm.L",0,0,fallK*0.55);
-        boneRot(rig,"UpperArm.R",0,0,-fallK*0.55);
+        var riseK=smooth01Range(e.vy||0,1.5,6);
+        boneRot(rig,"UpperLeg.L",-0.3-fallK*0.25+riseK*0.22,0,0.08);
+        boneRot(rig,"UpperLeg.R",0.18+fallK*0.3+riseK*0.3,0,-0.08);
+        boneRot(rig,"LowerLeg.L",0.55-riseK*0.35,0,0);
+        boneRot(rig,"LowerLeg.R",0.3+riseK*0.25,0,0);
+        boneRot(rig,"UpperArm.L",riseK*0.5,0,fallK*0.55+riseK*0.3);
+        boneRot(rig,"UpperArm.R",riseK*0.5,0,-fallK*0.55-riseK*0.3);
       }
       if(landK>0.01){
         boneRot(rig,"UpperLeg.L",-landK*0.5,0,0);
@@ -3435,17 +3527,19 @@ function syncRig(e,dt){
     my=lerp(my,adsY,rig.aimK);
     mz=lerp(mz,0.42,rig.aimK);
     var bobK=smooth01Range(speed,0.6,4)*(1-rig.aimK*0.75);
-    my+=Math.sin(rig.bobPhase*2)*0.02*bobK;
-    mx+=Math.sin(rig.bobPhase)*0.014*bobK;
-    my-=reloadK*0.15+healK*0.24+swapK*0.36+sprintK*0.05;
+    my+=Math.abs(Math.sin(rig.bobPhase))*0.028*bobK;
+    mx+=Math.sin(rig.bobPhase)*0.02*bobK;
+    my-=reloadK*0.15+healK*0.24+swapK*0.36+sprintK*0.05+landK*0.09;
     mz-=rig.recoil*0.1;
     my+=rig.recoil*0.035;
     rig.weaponMount.position.set(mx,my,mz);
     rig.weaponMount.rotation.set(
       -(e.pitch||0)*(0.55+0.45*rig.aimK)+sprintK*0.4+reloadK*0.45+
         healK*0.55+swapK*0.75-rig.recoil*0.17,
-      rig.aimK*-0.04+reloadK*0.2,
-      sprintK*0.1+reloadK*0.55+swapK*0.3+rig.lean*0.4);
+      rig.aimK*-0.04+reloadK*0.2+
+        clamp(angDiff(e.yaw,rig.yawVis)*0.35,-0.22,0.22)*(1-rig.aimK*0.6),
+      sprintK*0.1+reloadK*0.55+swapK*0.3+rig.lean*0.4+
+        Math.sin(rig.bobPhase)*0.045*bobK);
     /* granada na mão direita enquanto mira o arremesso */
     var showGrenade=!e.dead&&!drivingMoto&&
       ((e.isPlayer&&grenadeCharge.active)||e.throwT>0.3);
@@ -3542,6 +3636,7 @@ function spawnParticles(x,y,z,color,n,speed,life,size,grav){
   }
 }
 function updateFx(dt){
+  if(impactSndCd>0)impactSndCd-=dt;
   for(var i=0;i<tracers.length;i++){
     var tr=tracers[i];
     if(tr.t>0){tr.t-=dt;tr.mesh.material.opacity=Math.max(0,tr.t/0.07)*0.95;
@@ -3837,7 +3932,10 @@ function explodeVehicle(v){
   entities.forEach(function(e){
     if(e.dead||e.dropping)return;
     var d=Math.sqrt(dist2(e.x,e.z,v.x,v.z));
-    if(d<7)damage(e,Math.round(72*(1-d/8)),null,"explosão");
+    if(d>=7)return;
+    /* parede entre a explosão e o personagem protege de verdade */
+    if(d>1.8&&!losClear(v.x,v.y+0.9,v.z,e.x,e.y+0.95,e.z))return;
+    damage(e,Math.round(72*(1-d/8)),null,"explosão");
   });
   showBanner("💥 O veículo explodiu!","",2,true);
 }
@@ -4059,7 +4157,11 @@ function newEntity(isPlayer,name,x,z){
     skill:rand(0.38,0.78),aggro:rand(0.3,0.9),state:"loot",target:null,tx:x,tz:z,
     thinkT:rand(0,0.3),perceptT:rand(0,0.2),enemy:null,enemySeenT:0,alertX:0,alertZ:0,alertT:0,
     strafeDir:1,strafeT:0,burst:0,burstPause:0,lootTarget:null,wanderT:0,healCd:0,stuckT:0,lastX:x,lastZ:z,
-    coverPt:null,coverT:0,coverCd:rand(0,2),swapCd:0,jumpCd:rand(1,3),retreatT:0,alertFresh:0};
+    coverPt:null,coverT:0,coverCd:rand(0,2),swapCd:0,jumpCd:rand(1,3),retreatT:0,alertFresh:0,
+    /* mira com erro humano + memória do alvo (última posição vista) */
+    aimYaw:0,aimPitch:0,aimSettle:0,reactT:0,bloom:0,
+    knownX:x,knownZ:z,knownY:0,knownT:0,flankDir:Math.random()<0.5?-1:1,
+    flankT:0,peekDir:1,suppressT:0,unstickT:0,unstickDir:1,unstickCount:0,avoidDir:0,lootScanT:0};
   return e;
 }
 function curWeapon(e){return WEAPONS[e.weapon];}
@@ -4508,9 +4610,23 @@ function damage(e,amount,attacker,cause,headshot){
     AudioSys.hurt();G.shake=Math.min(0.5,G.shake+0.22);
     if(attacker)showDmgArc(Math.atan2(attacker.x-e.x,attacker.z-e.z));
   }else if(attacker&&attacker!==e){
-    e.alertX=attacker.x;e.alertZ=attacker.z;e.alertT=3;
-    if(!e.enemy||dist2(e.x,e.z,attacker.x,attacker.z)<dist2(e.x,e.z,e.enemy.x,e.enemy.z))e.enemy=attacker;
-    e.enemySeenT=2.5;
+    /* tomou tiro: sabe a direção aproximada; posição exata só se enxergar
+       o atirador (nada de rastrear quem está atrás da parede) */
+    var seesAttacker=bodyVisible(e.x,e.y+1.52,e.z,attacker);
+    var noiseR=seesAttacker?0:clamp(Math.sqrt(dist2(e.x,e.z,attacker.x,attacker.z))*0.14,1.5,6);
+    e.alertX=attacker.x+rand(-noiseR,noiseR);
+    e.alertZ=attacker.z+rand(-noiseR,noiseR);
+    e.alertT=3.2;e.alertFresh=0.9;
+    if(!e.enemy||dist2(e.x,e.z,attacker.x,attacker.z)<dist2(e.x,e.z,e.enemy.x,e.enemy.z)){
+      if(e.enemy!==attacker){e.reactT=Math.max(e.reactT,rand(0.18,0.4));e.aimSettle=0;}
+      e.enemy=attacker;
+    }
+    if(seesAttacker){
+      e.enemySeenT=2.2;e.knownX=attacker.x;e.knownZ=attacker.z;
+      e.knownY=attacker.y;e.knownT=0;
+    }else if(e.enemy===attacker&&e.knownT>1.2){
+      e.knownX=e.alertX;e.knownZ=e.alertZ;e.knownY=attacker.y;e.knownT=0.6;
+    }
   }
   if(e.hp<=0)kill(e,attacker,cause);
 }
@@ -4600,7 +4716,13 @@ function hearShot(shooter){
     if(e===shooter||e.dead||e.isPlayer)return;
     var d2=dist2(e.x,e.z,shooter.x,shooter.z);
     if(d2<radius*radius){
-      e.alertX=shooter.x;e.alertZ=shooter.z;e.alertT=suppressed?1.6:3.2;
+      /* ouve a direção, não o GPS: longe ou com silenciador, a posição
+         investigada é aproximada */
+      var dH=Math.sqrt(d2);
+      var noiseR=suppressed?clamp(dH*0.3,2,9):clamp((dH-12)*0.16,0,7);
+      e.alertX=shooter.x+rand(-noiseR,noiseR);
+      e.alertZ=shooter.z+rand(-noiseR,noiseR);
+      e.alertT=suppressed?1.6:3.2;
       e.alertFresh=suppressed?0.35:0.9;
     }
   });
@@ -5138,19 +5260,21 @@ function playerShoot(){
     var ox=camera.position.x,oy=camera.position.y,oz=camera.position.z;
     var maxD=w.range*(suppressed?0.96:1);
     var obsD=rayObstacleDist(ox,oy,oz,dx,dy,dz,maxD);
-    var bestD=obsD,bestEnt=null,head=false;
-    entities.forEach(function(t){
-      if(t===e||t.dead||t.dropping)return;
-      var cx=t.x-ox,cy=(t.y+1.02)-oy,cz=t.z-oz;
-      var proj=cx*dx+cy*dy+cz*dz;
-      if(proj<0.5||proj>bestD)return;
-      var px=ox+dx*proj,py=oy+dy*proj,pz=oz+dz*proj;
-      var dBody=Math.sqrt(dist2(px,pz,t.x,t.z)+Math.pow(py-(t.y+1.02),2));
-      var dHead=Math.sqrt(dist2(px,pz,t.x,t.z)+Math.pow(py-(t.y+1.6),2));
-      if(dHead<0.3){bestD=proj;bestEnt=t;head=true;}
-      else if(dBody<0.55){bestD=proj;bestEnt=t;head=false;}
-    });
+    var hit=rayHitEntity(ox,oy,oz,dx,dy,dz,obsD,e);
+    var bestD=hit?hit.dist:obsD,bestEnt=hit?hit.ent:null,head=hit?hit.head:false;
     var hx=ox+dx*bestD,hy=Math.max(0.05,oy+dy*bestD),hz=oz+dz*bestD;
+    /* a câmera pode estar do outro lado da quina: o tiro só vale se o caminho
+       dos olhos do personagem até o alvo também estiver livre */
+    var eyeY=e.y+(e.crouch?1.18:1.52);
+    var segLen=Math.sqrt(dist2(e.x,e.z,hx,hz)+Math.pow(hy-eyeY,2));
+    if(segLen>0.6){
+      var sdx=(hx-e.x)/segLen,sdy=(hy-eyeY)/segLen,sdz=(hz-e.z)/segLen;
+      var eyeObs=rayObstacleDist(e.x,eyeY,e.z,sdx,sdy,sdz,segLen);
+      if(eyeObs<segLen-0.35){
+        hx=e.x+sdx*eyeObs;hy=Math.max(0.05,eyeY+sdy*eyeObs);hz=e.z+sdz*eyeObs;
+        bestD=eyeObs;bestEnt=null;head=false;
+      }
+    }
     var mz=muzzlePos(e);
     spawnTracer(mz.x,mz.y,mz.z,hx,hy,hz,
       suppressed?0x9fb3c8:e.weapon==="sniper"||e.weapon==="dmr"?0xffd23e:0xffe6a3);
@@ -5159,53 +5283,83 @@ function playerShoot(){
       damage(bestEnt,dmg,e,"tiro",head);
       spawnParticles(hx,hy,hz,head?"#ffd23e":"#ff8a5c",5,1.6,0.35,0.3,5);
     }else if(bestD<maxD){
-      spawnParticles(hx,hy,hz,"#cfd8dc",4,1.3,0.4,0.26,4);
+      impactFx(hx,hy,hz,true);
     }
   }
   if(e.mag[e.weapon]===0)setTimeout(function(){if(!player.dead)tryReload(player);},260);
   updateHUD(true);
 }
-/* tiro de bot: chance de acerto justa, sem aimbot */
+/* tiro de bot: raio físico de verdade, igual ao do jogador.
+   A mira tem erro humano (habilidade, distância, alvo se mexendo, rajada
+   esquentando, mira ainda assentando) e o projétil para na primeira parede,
+   telhado, porta ou objeto sólido — dano só entra se o raio chegar no corpo. */
 function botShoot(e,target){
   var w=curWeapon(e);
   if(e.mag[e.weapon]<=0){tryReload(e);return;}
-  e.mag[e.weapon]--;e.fireCd=w.rate*rand(1.05,1.5);e.healT=0;
+  e.mag[e.weapon]--;e.fireCd=w.rate*rand(1.05,1.45);e.healT=0;
   e.rig.flashT=0.05;
   triggerRecoil(e,weaponKick(e,e.weapon)*4.2);
-  var spB=spatialAt(e.x,e.z);
   var suppressed=attOf(e,e.weapon).suppressor;
+  var spB=spatialAt(e.x,e.z,e.y+1.45);
   AudioSys.shoot(e.weapon,spB.vol*(suppressed?0.55:1),spB.pan,spB.muffle,suppressed);
   hearShot(e);
   var d=Math.sqrt(dist2(e.x,e.z,target.x,target.z));
   var mz=muzzlePos(e);
+  /* origem do raio = olhos do bot (o cano pode estar encostado na cobertura) */
+  var ox=e.x,oy=e.y+(e.crouch?1.22:1.52),oz=e.z;
+  var att=attOf(e,e.weapon);
+  /* erro angular da mira: bot bom erra menos, sniper/dmr são precisos,
+     alvo correndo/agachado/dirigindo é mais difícil, rajada longa abre a mira */
+  var err=lerp(0.088,0.047,clamp((e.skill-0.38)/0.4,0,1));
+  if(e.weapon==="sniper"||e.weapon==="dmr")err*=0.42;
+  else if(e.weapon==="smg")err*=1.22;
+  else if(e.weapon==="lmg")err*=1.18;
+  else if(e.weapon==="pistol")err*=1.08;
+  if(att.scope==="scope4")err*=0.62;
+  else if(att.scope==="scopeRed")err*=0.82;
+  if(att.stock)err*=0.9;
+  if(att.grip&&d<22)err*=0.88;
+  if(target.crouch)err*=1.18;
+  if(target.speedNow>4.5)err*=1.3;
+  else if(target.speedNow>2)err*=1.12;
+  if(target.driving)err*=1+clamp(Math.abs(target.driving.speed)/34,0,0.9);
+  if(e.speedNow>4.5)err*=1.35;
+  else if(e.speedNow>2)err*=1.15;
+  if(e.crouch)err*=0.85;
+  /* mira ainda assentando (acabou de ver o alvo) = primeiros tiros mais tortos */
+  err*=lerp(2.1,1,clamp(e.aimSettle||0,0,1));
+  err*=1+(e.bloom||0);
+  e.bloom=Math.min(0.85,(e.bloom||0)+
+    (e.weapon==="lmg"||e.weapon==="smg"?0.09:e.weapon==="rifle"?0.12:0.2));
+  var aimYaw=(e.aimYaw!=null?e.aimYaw:e.yaw);
+  var aimPitch=(e.aimPitch!=null?e.aimPitch:e.pitch);
+  var maxD=w.range*(suppressed?0.96:1);
   for(var p=0;p<w.pellets;p++){
-    var hitChance=e.skill*0.62;
-    hitChance*=clamp(1.25-d/(w.range*0.95),0.12,1);
-    if(target.crouch)hitChance*=0.74;
-    if(target.speedNow>4.5)hitChance*=0.78;
-    if(target.isPlayer)hitChance*=0.82;
-    if(target.driving)hitChance*=clamp(1-Math.abs(target.driving.speed)/46,0.45,1);
-    var att=attOf(e,e.weapon);
-    if(att.scope==="scope4")hitChance*=1.22;
-    else if(att.scope==="scopeRed")hitChance*=1.1;
-    if(att.stock)hitChance*=1.07;
-    if(att.grip&&d<22)hitChance*=1.08;
-    if(w.pellets>1)hitChance*=0.55;
-    var ty=target.y+rand(0.75,1.5);
-    if(Math.random()<hitChance){
-      spawnTracer(mz.x,mz.y,mz.z,target.x+rand(-0.15,0.15),ty,target.z+rand(-0.15,0.15),
-        suppressed?0x9fb3c8:0xffb066);
-      var dmg=w.dmg*(target.isPlayer?0.8:1)*damageFalloff(e.weapon,d)*(suppressed?0.97:1);
-      damage(target,dmg,e,"tiro",false);
-      spawnParticles(target.x,ty,target.z,"#ff8a5c",4,1.4,0.32,0.28,5);
-    }else{
-      var missA=rand(0,Math.PI*2),missR=rand(0.7,2.4)*(0.5+d/40);
-      var mx=target.x+Math.cos(missA)*missR,mz2=target.z+Math.sin(missA)*missR;
-      var my=Math.max(0.1,ty+rand(-0.7,0.7));
-      spawnTracer(mz.x,mz.y,mz.z,mx,my,mz2,0xffb066);
-      spawnParticles(mx,my,mz2,"#cfd8dc",3,1.1,0.35,0.24,4);
-      if(target.isPlayer&&p===0&&d<58&&Math.random()<0.75)
-        AudioSys.crack(clamp(1.05-d/62,0.12,0.9),spB.pan);
+    var spread=weaponSpread(e,e.weapon,true,e.speedNow>4.5,e.crouch);
+    var yaw=aimYaw+rand(-err,err)+rand(-spread,spread);
+    var pitch=aimPitch+rand(-err,err)*0.82+rand(-spread,spread);
+    var dx=Math.sin(yaw)*Math.cos(pitch),dy=Math.sin(pitch),dz=Math.cos(yaw)*Math.cos(pitch);
+    var obsD=rayObstacleDist(ox,oy,oz,dx,dy,dz,maxD);
+    var hit=rayHitEntity(ox,oy,oz,dx,dy,dz,obsD,e);
+    var bestD=hit?hit.dist:obsD;
+    var hx=ox+dx*bestD,hy=Math.max(0.05,oy+dy*bestD),hz=oz+dz*bestD;
+    spawnTracer(mz.x,mz.y,mz.z,hx,hy,hz,suppressed?0x9fb3c8:0xffb066);
+    if(hit){
+      var victim=hit.ent;
+      var dmg=w.dmg*(hit.head?1.5:1)*(victim.isPlayer?0.8:1)*
+        damageFalloff(e.weapon,bestD)*(suppressed?0.97:1);
+      damage(victim,dmg,e,"tiro",hit.head);
+      spawnParticles(hx,hy,hz,hit.head?"#ffd23e":"#ff8a5c",4,1.4,0.32,0.28,5);
+    }else if(bestD<maxD){
+      /* bateu em parede/objeto: poeira e estalo no ponto do impacto */
+      impactFx(hx,hy,hz,!!(player&&!player.dead&&
+        dist2(hx,hz,player.x,player.z)<36*36));
+      /* tiro que passa raspando no jogador faz o estalo no ouvido */
+      if(player&&!player.dead&&p===0&&d<60){
+        var passD=segSphereDist(ox,oy,oz,hx,hy,hz,player.x,player.y+1.2,player.z);
+        if(passD<2.6&&Math.random()<0.8)
+          AudioSys.crack(clamp(1.05-passD*0.28-d/90,0.12,0.9),spB.pan);
+      }
     }
   }
   if(e.mag[e.weapon]===0)tryReload(e);
@@ -5245,43 +5399,93 @@ function navTarget(e,tx,tz){
   return{x:tx,z:tz};
 }
 function botPerceive(e){
-  var best=null,bestD=58*58;
+  var best=null,bestD=62*62;
   entities.forEach(function(t){
     if(t===e||t.dead||t.dropping)return;
     var d2=dist2(e.x,e.z,t.x,t.z);
     if(d2>bestD)return;
     var d=Math.sqrt(d2);
-    var eyeY=e.y+1.55,tY=t.y+(t.crouch?0.95:1.25);
-    if(!losClear(e.x,eyeY,e.z,t.x,tY,t.z))return;
-    /* campo de visão: de costas só percebe de perto ou se já está em alerta */
+    /* só percebe com linha de visão real pra alguma parte do corpo:
+       janela e porta aberta contam, parede/prédio/telhado escondem */
+    if(!bodyVisible(e.x,e.y+1.55,e.z,t))return;
+    /* campo de visão: de costas só percebe de perto ou se já está em alerta;
+       agachado e parado de longe demora mais pra ser notado */
     var angTo=Math.atan2(t.x-e.x,t.z-e.z);
-    if(d>13&&Math.abs(angDiff(angTo,e.yaw))>1.9&&e.alertT<=0)return;
+    var fov=(e.alertT>0||e.enemy===t)?2.6:1.85;
+    if(d>12&&Math.abs(angDiff(angTo,e.yaw))>fov)return;
+    if(t.crouch&&t.speedNow<1&&d>34&&e.enemy!==t&&Math.random()<0.55)return;
     best=t;bestD=d2;
   });
-  if(best){e.enemy=best;e.enemySeenT=2.2;e.alertX=best.x;e.alertZ=best.z;}
-  else if(e.enemy&&(e.enemy.dead))e.enemy=null;
+  if(best){
+    /* alvo novo (ou reapareceu depois de sumir): tempo de reação humano
+       antes do primeiro tiro e mira ainda assentando */
+    if(e.enemy!==best||e.enemySeenT<=0){
+      e.reactT=lerp(0.62,0.26,clamp((e.skill-0.38)/0.4,0,1))*rand(0.8,1.35);
+      e.aimSettle=0;e.bloom=0;e.burst=0;e.burstPause=0;
+      e.aimYaw=e.yaw;e.aimPitch=e.pitch;e.coverPt=null;e.flankPt=null;
+      e.flankDir=Math.random()<0.5?-1:1;
+    }
+    e.enemy=best;e.enemySeenT=2.2;
+    e.knownX=best.x;e.knownZ=best.z;e.knownY=best.y;e.knownT=0;
+    e.alertX=best.x;e.alertZ=best.z;
+  }else if(e.enemy&&e.enemy.dead)e.enemy=null;
 }
 function findCover(e,enemy){
+  /* procura ponto atrás de parede/objeto que esconda cabeça E peito do
+     inimigo, perto do bot e alcançável sem atravessar prédio */
   var best=null,bestScore=1e9;
-  var near=queryObstacles(e.x-16,e.z-16,e.x+16,e.z+16);
+  var near=queryObstacles(e.x-18,e.z-18,e.x+18,e.z+18);
+  /* só os objetos mais perto entram na conta (desempenho no celular) */
+  near.sort(function(a,b){
+    return dist2(e.x,e.z,a.cx,a.cz)-dist2(e.x,e.z,b.cx,b.cz);});
+  if(near.length>16)near.length=16;
+  var ex=enemy?enemy.x:e.knownX,ez=enemy?enemy.z:e.knownZ;
+  var ey=(enemy?enemy.y:e.knownY)+1.52;
   for(var i=0;i<near.length;i++){
     var o=near[i];
     var h=o.h-(o.y0||0);
-    if(h<0.75)continue;
-    if(o.kind==="stairs"||o.kind==="floor"||o.kind==="roof")continue;
-    var dx=o.cx-enemy.x,dz=o.cz-enemy.z;
-    var dE=Math.sqrt(dx*dx+dz*dz);
-    if(dE<2.2)continue;
-    dx/=dE;dz/=dE;
-    var px=o.cx+dx*(o.rad*0.72+0.9),pz=o.cz+dz*(o.rad*0.72+0.9);
-    if(px<-HALF+2||px>HALF-2||pz<-HALF+2||pz>87)continue;
-    if(pointBlocked(px,pz,0.45,true))continue;
-    var dBot=Math.sqrt(dist2(e.x,e.z,px,pz));
-    if(dBot>17)continue;
-    /* a cobertura precisa esconder o bot do inimigo */
-    if(losClear(enemy.x,enemy.y+1.5,enemy.z,px,e.y+1.05,pz))continue;
-    var score=dBot+Math.abs(dE-16)*0.12;
-    if(score<bestScore){bestScore=score;best={x:px,z:pz,h:h};}
+    if(h<0.72)continue;
+    if(o.kind==="stairs"||o.kind==="floor"||o.kind==="roof"||o.kind==="pole")continue;
+    if(o.h<e.y+0.72)continue;                 /* cobertura abaixo do joelho não serve */
+    var dE=Math.sqrt(dist2(o.cx,o.cz,ex,ez));
+    if(dE<2.4)continue;
+    /* candidatos: encostados em cada face do objeto, em 3 posições por face */
+    var cand=[];
+    var offs=[-0.32,0,0.32];
+    for(var oi=0;oi<3;oi++){
+      var fx=lerp(o.x0,o.x1,0.5+offs[oi]),fz=lerp(o.z0,o.z1,0.5+offs[oi]);
+      cand.push([fx,o.z0-0.88]);cand.push([fx,o.z1+0.88]);
+      cand.push([o.x0-0.88,fz]);cand.push([o.x1+0.88,fz]);
+    }
+    for(var ci=0;ci<cand.length;ci++){
+      var px=cand[ci][0],pz=cand[ci][1];
+      if(px<-HALF+2||px>HALF-2||pz<-HALF+2||pz>HALF-2)continue;
+      if(inWater(px,pz))continue;
+      if(pointBlocked(px,pz,0.42,false,e.y))continue;
+      var dBot=Math.sqrt(dist2(e.x,e.z,px,pz));
+      if(dBot>17)continue;
+      /* tem que esconder do inimigo: cabeça e peito fora da linha de visão
+         (atrás de cobertura baixa o bot fica agachado, cabeça mais baixa) */
+      var coverH=o.h-e.y;
+      var headY=e.y+(coverH<1.62?1.16:1.5);
+      var chestY=e.y+(coverH<1.62?0.8:1.05);
+      if(losClear(ex,ey,ez,px,headY,pz))continue;
+      if(losClear(ex,ey,ez,px,chestY,pz))continue;
+      /* caminho até lá não pode atravessar parede/prédio */
+      var pathObs=queryObstacles(e.x,e.z,px,pz),pathBad=false;
+      for(var pi=0;pi<pathObs.length;pi++){
+        var po=pathObs[pi];
+        if(po===o)continue;
+        if(po.kind!=="building"&&po.kind!=="wall")continue;
+        if(segBoxT(e.x,e.y+0.9,e.z,px,e.y+0.9,pz,po)>=0){pathBad=true;break;}
+      }
+      if(pathBad)continue;
+      var dEnemyPt=Math.sqrt(dist2(px,pz,ex,ez));
+      var score=dBot+Math.abs(dEnemyPt-17)*0.14-(h>1.6?1.6:0);
+      /* fora da zona a cobertura vale menos */
+      if(dist2(px,pz,zone.x,zone.z)>zone.r*zone.r)score+=7;
+      if(score<bestScore){bestScore=score;best={x:px,z:pz,h:Math.min(h,o.h-e.y)};}
+    }
   }
   return best;
 }
@@ -5321,54 +5525,92 @@ function botWantsLoot(e,item){
 function botThink(e){
   var dZone=Math.sqrt(dist2(e.x,e.z,zone.x,zone.z));
   var dNext=Math.sqrt(dist2(e.x,e.z,zone.tx,zone.tz));
-  var mustRotate=dZone>zone.r-4||(zone.state==="shrink"&&dNext>zone.tr-2)||
-    (zone.state==="wait"&&zone.timer<9&&dNext>zone.tr);
+  /* rotaciona a tempo: conta quanto demora pra chegar na próxima zona
+     andando, não espera a zona morder pra sair correndo */
+  var distToSafe=Math.max(0,dNext-zone.tr*0.8);
+  var travelT=distToSafe/6.1;
+  var mustRotate=dZone>zone.r-3||
+    (zone.state==="shrink"&&dNext>zone.tr-1.5)||
+    (zone.state==="wait"&&distToSafe>4&&zone.timer<travelT+5);
   e.healCd=Math.max(0,e.healCd-0.25);
   var eDist=e.enemy?Math.sqrt(dist2(e.x,e.z,e.enemy.x,e.enemy.z)):999;
-  var enemyNear=!!(e.enemy&&e.enemySeenT>0&&!e.enemy.dead&&eDist<34);
-  var exposed=enemyNear&&losClear(e.x,e.y+1.3,e.z,e.enemy.x,e.enemy.y+1.3,e.enemy.z);
-  /* curar quando não está exposto ao inimigo (atrás de cobertura, longe ou sem contato) */
-  if(e.hp<54&&e.medkits>0&&e.healT<=0&&e.healCd<=0&&!exposed){
+  var enemyNear=!!(e.enemy&&e.enemySeenT>0&&!e.enemy.dead&&eDist<36);
+  var exposed=enemyNear&&bodyVisible(e.enemy.x,e.enemy.y+1.52,e.enemy.z,e);
+  /* curar quando não está exposto ao inimigo (atrás de cobertura, longe ou
+     sem contato); com kit sobrando e sem briga, cura mesmo com vida média */
+  if(e.medkits>0&&e.healT<=0&&e.healCd<=0&&!exposed&&
+     (e.hp<56||(e.hp<80&&e.medkits>=2&&!enemyNear&&!mustRotate))){
     if(useMedkit(e))e.healCd=7;
   }
-  if(enemyNear&&e.hp<40&&eDist<32&&(e.medkits>0||e.aggro<0.6)&&dZone<zone.r+4){
-    /* pouca vida: recua pra cobertura e cura */
-    e.state="retreat";e.retreatT=2.4;
+  if(enemyNear&&e.hp<42&&eDist<34&&(e.medkits>0||e.aggro<0.62||e.hp<28)&&
+     dZone<zone.r+6){
+    /* pouca vida: recua pra cobertura de verdade e cura */
+    e.state="retreat";e.retreatT=2.6;
     if(e.coverCd<=0){e.coverPt=findCover(e,e.enemy);e.coverCd=2;}
     if(e.coverPt){e.tx=e.coverPt.x;e.tz=e.coverPt.z;}
     else{
-      var ax=e.x-e.enemy.x,az=e.z-e.enemy.z,al=Math.sqrt(ax*ax+az*az)||1;
+      var ax=e.x-e.knownX,az=e.z-e.knownZ,al=Math.sqrt(ax*ax+az*az)||1;
       var zx=zone.tx-e.x,zz=zone.tz-e.z,zl=Math.sqrt(zx*zx+zz*zz)||1;
       e.tx=clamp(e.x+(ax/al*0.75+zx/zl*0.45)*18,-HALF+3,HALF-3);
       e.tz=clamp(e.z+(az/al*0.75+zz/zl*0.45)*18,-HALF+3,HALF-3);
     }
-  }else if(e.enemy&&e.enemySeenT>0&&!e.enemy.dead&&
-      !(mustRotate&&dZone>zone.r+8&&eDist>12)){
+  }else if(e.enemy&&!e.enemy.dead&&
+      (e.enemySeenT>0||(e.knownT<3.2&&eDist<44))&&
+      !(mustRotate&&dZone>zone.r+6&&eDist>11)){
+    /* combate: viu agora há pouco ou sabe onde o alvo se escondeu (flanqueia) */
     e.state="combat";
   }else if(mustRotate){
     e.state="rotate";
     if(!e.rotatePt||dist2(e.x,e.z,e.rotatePt.x,e.rotatePt.z)<16||
-       dist2(e.rotatePt.x,e.rotatePt.z,zone.tx,zone.tz)>zone.tr*zone.tr){
-      var a=rand(0,Math.PI*2),d=rand(0,Math.max(1,zone.tr*0.72));
-      e.rotatePt={x:clamp(zone.tx+Math.cos(a)*d,-HALF+3,HALF-3),
-                  z:clamp(zone.tz+Math.sin(a)*d,-HALF+3,HALF-3)};
-      if(pointBlocked(e.rotatePt.x,e.rotatePt.z,1.2,true)||coastDist(e.rotatePt.x,e.rotatePt.z)<2){e.rotatePt.x=zone.tx;e.rotatePt.z=zone.tz;}
+       dist2(e.rotatePt.x,e.rotatePt.z,zone.tx,zone.tz)>zone.tr*zone.tr*0.85){
+      /* ponto dentro da próxima zona, de preferência perto de cobertura/loot */
+      var bestPt=null;
+      for(var rp=0;rp<5;rp++){
+        var a=rand(0,Math.PI*2),d=rand(0,Math.max(1,zone.tr*0.72));
+        var px=clamp(zone.tx+Math.cos(a)*d,-HALF+3,HALF-3);
+        var pz=clamp(zone.tz+Math.sin(a)*d,-HALF+3,HALF-3);
+        if(pointBlocked(px,pz,1.2,true,e.y)||coastDist(px,pz)<2||inWater(px,pz))continue;
+        bestPt={x:px,z:pz};break;
+      }
+      e.rotatePt=bestPt||{x:zone.tx,z:zone.tz};
     }
     var np=navTarget(e,e.rotatePt.x,e.rotatePt.z);e.tx=np.x;e.tz=np.z;
-  }else if(e.alertT>0&&e.hp>38&&(e.aggro>0.45||
-      dist2(e.x,e.z,e.alertX,e.alertZ)<21*21)){
+  }else if(e.alertT>0&&e.hp>36&&(e.aggro>0.42||
+      dist2(e.x,e.z,e.alertX,e.alertZ)<23*23)){
+    /* ouviu tiro/dano: investiga a área (posição aproximada, não exata);
+       chegou e não achou ninguém, desiste e volta pro loot */
+    if(dist2(e.x,e.z,e.alertX,e.alertZ)<9&&e.enemySeenT<=0)e.alertT=0;
     e.state="hunt";
     var np2=navTarget(e,e.alertX,e.alertZ);e.tx=np2.x;e.tz=np2.z;
   }else{
     e.state="loot";
-    if(!e.lootTarget||e.lootTarget.taken||!botWantsLoot(e,e.lootTarget)){
-      e.lootTarget=null;
-      var bestD=46*46;
-      lootItems.forEach(function(it){
-        if(it.taken||!botWantsLoot(e,it))return;
-        var d2=dist2(e.x,e.z,it.x,it.z);
-        if(d2<bestD){bestD=d2;e.lootTarget=it;}
-      });
+    /* escolhe loot por valor x distância: arma melhor e colete valem
+       andar mais; munição só se estiver no caminho (reavalia a cada ~2s) */
+    e.lootScanT-=0.25;
+    if(e.lootTarget&&!e.lootTarget.taken&&botWantsLoot(e,e.lootTarget)&&e.lootScanT>0){
+      var npKeep=navTarget(e,e.lootTarget.x,e.lootTarget.z);e.tx=npKeep.x;e.tz=npKeep.z;
+      /* pegar loot ao passar perto */
+      for(var ki=0;ki<lootItems.length;ki++){
+        var kit=lootItems[ki];
+        if(!kit.taken&&dist2(e.x,e.z,kit.x,kit.z)<2.6&&Math.abs(e.y-kit.y)<2&&botWantsLoot(e,kit)){pickupLoot(e,kit);break;}
+      }
+      return;
+    }
+    e.lootScanT=2;
+    var bestScore=-1e9;e.lootTarget=null;
+    for(var li=0;li<lootItems.length;li++){
+      var it=lootItems[li];
+      if(it.taken||!botWantsLoot(e,it))continue;
+      var dIt=Math.sqrt(dist2(e.x,e.z,it.x,it.z));
+      if(dIt>54)continue;
+      var value=4;
+      if(it.type==="weapon")value=10+WEAPONS[it.kind].tier*7;
+      else if(it.type==="vest"||it.type==="helmet")value=8+it.level*7;
+      else if(it.type==="medkit")value=e.hp<60?19:9;
+      else if(it.type==="attachment")value=11;
+      else if(it.type==="grenade")value=8;
+      var score=value-dIt*0.52;
+      if(score>bestScore){bestScore=score;e.lootTarget=it;}
     }
     if(e.lootTarget){
       var np3=navTarget(e,e.lootTarget.x,e.lootTarget.z);e.tx=np3.x;e.tz=np3.z;
@@ -5377,6 +5619,10 @@ function botThink(e){
       if(e.wanderT<=0||dist2(e.x,e.z,e.tx,e.tz)<9){
         e.wanderT=rand(4,8);
         var s=pick(openSpots);
+        for(var wp=0;wp<4;wp++){
+          var cand=pick(openSpots);
+          if(dist2(cand.x,cand.z,zone.tx,zone.tz)<zone.tr*zone.tr){s=cand;break;}
+        }
         var wx=clamp(lerp(s.x,zone.tx,0.35)+rand(-4,4),-HALF+3,HALF-3);
         var wz=clamp(lerp(s.z,zone.tz,0.35)+rand(-4,4),-HALF+3,HALF-3);
         var np4=navTarget(e,wx,wz);e.tx=np4.x;e.tz=np4.z;
@@ -5385,33 +5631,37 @@ function botThink(e){
   }
   /* pegar loot ao passar perto */
   for(var i=0;i<lootItems.length;i++){
-    var it=lootItems[i];
-    if(!it.taken&&dist2(e.x,e.z,it.x,it.z)<2.6&&Math.abs(e.y-it.y)<2&&botWantsLoot(e,it)){pickupLoot(e,it);break;}
+    var it2=lootItems[i];
+    if(!it2.taken&&dist2(e.x,e.z,it2.x,it2.z)<2.6&&Math.abs(e.y-it2.y)<2&&botWantsLoot(e,it2)){pickupLoot(e,it2);break;}
   }
 }
 function botMaybeGrenade(e,dt){
   e.botGrenadeCd-=dt;
   if(e.botGrenadeCd>0||e.grenadeCd>0||e.dead||e.dropping||e.healT>0)return;
   var enemy=e.enemy&&!e.enemy.dead?e.enemy:null;
-  var d=enemy?Math.sqrt(dist2(e.x,e.z,enemy.x,enemy.z)):999;
+  /* mira na última posição vista, não na posição exata atrás da parede */
+  var kx=e.knownX,kz=e.knownZ;
+  var d=enemy?Math.sqrt(dist2(e.x,e.z,kx,kz)):999;
   /* fumaça pra fugir, curar ou atravessar área aberta */
   if(e.grenades.smoke>0&&enemy&&e.enemySeenT>0&&d<34&&
      (e.hp<46||e.state==="retreat")&&Math.random()<0.72){
-    var awayX=e.x+(e.x-enemy.x)*0.22,awayZ=e.z+(e.z-enemy.z)*0.22;
+    var awayX=e.x+(e.x-kx)*0.22,awayZ=e.z+(e.z-kz)*0.22;
     if(botThrowGrenadeAt(e,"smoke",awayX,groundAt(awayX,awayZ,e.y+2),awayZ))return;
   }
-  /* fragmentação em inimigo atrás de cobertura ou parado de longe */
-  if(e.grenades.frag>0&&enemy&&e.enemySeenT>0&&d>=9&&d<=30){
-    var visible=losClear(e.x,e.y+1.5,e.z,enemy.x,enemy.y+1.15,enemy.z);
+  /* fragmentação em inimigo atrás de cobertura ou parado de longe;
+     dentro de prédio só de perto (senão bate no telhado e desperdiça) */
+  if(e.grenades.frag>0&&enemy&&e.knownT<2.6&&d>=9&&d<=30&&
+     !(insideInterior(kx,kz)&&!insideInterior(e.x,e.z)&&d>17)){
+    var visible=bodyVisible(e.x,e.y+1.52,e.z,enemy);
     var clustered=entities.some(function(t){
-      return t!==e&&t!==enemy&&!t.dead&&dist2(t.x,t.z,enemy.x,enemy.z)<5.5*5.5;
+      return t!==e&&t!==enemy&&!t.dead&&dist2(t.x,t.z,kx,kz)<5.5*5.5;
     });
-    var chance=(!visible?0.82:clustered?0.68:enemy.speedNow<1.2?0.34:0.1)*(0.55+e.skill);
+    var chance=(!visible?0.8:clustered?0.66:enemy.speedNow<1.2?0.32:0.1)*(0.55+e.skill);
     if(Math.random()<chance){
-      var lead=clamp(d/13,0.75,1.65)*0.55;
-      var tx=enemy.x+Math.sin(enemy.yaw)*enemy.speedNow*lead*0.45;
-      var tz=enemy.z+Math.cos(enemy.yaw)*enemy.speedNow*lead*0.45;
-      botThrowGrenadeAt(e,"frag",tx,enemy.y+0.25,tz);
+      var lead=visible?clamp(d/13,0.75,1.65)*0.55:0;
+      var tx=kx+(visible?Math.sin(enemy.yaw)*enemy.speedNow*lead*0.45:rand(-1.2,1.2));
+      var tz=kz+(visible?Math.cos(enemy.yaw)*enemy.speedNow*lead*0.45:rand(-1.2,1.2));
+      botThrowGrenadeAt(e,"frag",tx,e.knownY+0.25,tz);
       return;
     }
   }
@@ -5439,69 +5689,144 @@ function botUpdate(e,dt){
   if(e.thinkT<=0){e.thinkT=0.25;botThink(e);}
   botMaybeGrenade(e,dt);
 
+  e.knownT+=dt;
+  e.reactT=Math.max(0,e.reactT-dt);
+  e.suppressT=Math.max(0,e.suppressT-dt);
+  e.flankT-=dt;
+  e.bloom=Math.max(0,(e.bloom||0)-dt*0.55);
   var moveX=0,moveZ=0,speed=0;
   var w=curWeapon(e);
   if(e.state==="combat"&&e.enemy&&!e.enemy.dead){
     var t=e.enemy;
     var d=Math.sqrt(dist2(e.x,e.z,t.x,t.z));
-    var angTo=Math.atan2(t.x-e.x,t.z-e.z);
-    e.yaw+=clamp(angDiff(angTo,e.yaw),-dt*5.4,dt*5.4);
-    e.pitch=lerp(e.pitch,Math.atan2((t.y+1.1)-(e.y+1.45),Math.max(1,d)),dt*6);
-    botChooseWeapon(e,d);
+    var eyeY=e.y+(e.crouch?1.22:1.52);
+    /* visível de verdade agora? (parede/prédio/telhado escondem) */
+    var visibleNow=d<w.range*1.08&&bodyVisible(e.x,eyeY,e.z,t);
+    if(visibleNow){
+      e.knownX=t.x;e.knownZ=t.z;e.knownY=t.y;e.knownT=0;
+      e.aimSettle=clamp(e.aimSettle+dt/(1.4-e.skill*0.65),0,1);
+    }else{
+      e.aimSettle=clamp(e.aimSettle-dt*0.45,0,1);
+    }
+    /* ponto de mira: alvo com um pouco de antecipação se visível,
+       senão a última posição vista (sem rastrear através da parede) */
+    var aimX,aimZ,aimY;
+    if(visibleNow){
+      var lead=clamp(d/55,0,1.1)*(0.35+e.skill*0.6);
+      aimX=t.x+(t.vx||0)*lead*0.55;aimZ=t.z+(t.vz||0)*lead*0.55;
+      aimY=t.y+(t.crouch?0.85:1.12);
+    }else{aimX=e.knownX;aimZ=e.knownZ;aimY=e.knownY+1.05;}
+    var dAim=Math.max(1,Math.sqrt(dist2(e.x,e.z,aimX,aimZ)));
+    var wantYaw=Math.atan2(aimX-e.x,aimZ-e.z);
+    var wantPitch=Math.atan2(aimY-eyeY,dAim);
+    /* a mira persegue com atraso humano, não cola no alvo */
+    var aimRate=visibleNow?3.1+e.skill*4.6:2.1;
+    var ak=1-Math.exp(-aimRate*dt);
+    e.aimYaw+=angDiff(wantYaw,e.aimYaw)*ak;
+    e.aimPitch+=(wantPitch-e.aimPitch)*ak;
+    e.yaw+=clamp(angDiff(e.aimYaw,e.yaw),-dt*5.6,dt*5.6);
+    e.pitch=lerp(e.pitch,e.aimPitch,Math.min(1,dt*7));
+    botChooseWeapon(e,visibleNow?d:dAim);
     var pref=e.weapon==="shotgun"?9:e.weapon==="smg"?13:e.weapon==="sniper"?42:
       e.weapon==="dmr"?34:e.weapon==="lmg"?24:e.weapon==="rifle"?21:15;
     pref*=0.8+e.aggro*0.45;
     e.strafeT-=dt;
     if(e.strafeT<=0){e.strafeT=rand(0.7,1.5);e.strafeDir=Math.random()<0.5?-1:1;
-      if(Math.random()<0.22)e.crouch=!e.crouch&&d>14;}
+      if(Math.random()<0.22)e.crouch=!e.crouch&&d>14&&visibleNow;}
     var fx=Math.sin(e.yaw),fz=Math.cos(e.yaw);
     var rx=-Math.cos(e.yaw)*e.strafeDir,rz=Math.sin(e.yaw)*e.strafeDir;
     /* cobertura: recarregando, curando, entre rajadas ou com pouca vida */
-    var wantCover=e.reloadT>0||e.healT>0||e.burstPause>0.35||e.hp<45;
+    var wantCover=e.reloadT>0||e.healT>0||e.burstPause>0.32||e.hp<45;
     if(wantCover&&e.coverCd<=0){
       e.coverPt=findCover(e,t);
-      e.coverCd=e.coverPt?rand(2.5,4.5):1.2;
+      e.coverCd=e.coverPt?rand(2.5,4.5):1.1;
     }
-    if(!wantCover)e.coverPt=null;
     if(e.coverPt&&wantCover){
       var cdx=e.coverPt.x-e.x,cdz=e.coverPt.z-e.z;
       var cd=Math.sqrt(cdx*cdx+cdz*cdz);
-      if(cd>0.75){
-        moveX=cdx/cd;moveZ=cdz/cd;speed=5.7;e.crouch=false;
+      if(cd>0.8){
+        moveX=cdx/cd;moveZ=cdz/cd;speed=6.1;e.crouch=false;
       }else{
         moveX=0;moveZ=0;speed=0;
         e.crouch=e.coverPt.h<1.55||e.healT>0;
       }
+    }else if(e.coverPt&&!wantCover&&visibleNow){
+      /* peek: sai de lado da cobertura pra atirar, volta na pausa da rajada */
+      var toEx=t.x-e.coverPt.x,toEz=t.z-e.coverPt.z;
+      var toEl=Math.sqrt(toEx*toEx+toEz*toEz)||1;
+      var ppx=-toEz/toEl,ppz=toEx/toEl;
+      var peekX=e.coverPt.x+ppx*e.peekDir*1.35;
+      var peekZ=e.coverPt.z+ppz*e.peekDir*1.35;
+      if(pointBlocked(peekX,peekZ,0.4,false,e.y)){
+        e.peekDir*=-1;
+        peekX=e.coverPt.x+ppx*e.peekDir*1.35;
+        peekZ=e.coverPt.z+ppz*e.peekDir*1.35;
+      }
+      var pkx=peekX-e.x,pkz=peekZ-e.z,pkd=Math.sqrt(pkx*pkx+pkz*pkz);
+      if(pkd>0.45){moveX=pkx/pkd;moveZ=pkz/pkd;speed=3.6;e.crouch=false;}
+      else speed=0;
+    }else if(!visibleNow&&e.knownT>0.3){
+      /* perdeu o alvo de vista: flanqueia a última posição em vez de
+         atirar na parede ou ficar parado esperando */
+      e.crouch=false;
+      if(e.flankT<=0||!e.flankPt){
+        e.flankT=1.4;
+        if(Math.random()<0.3)e.flankDir*=-1;
+        var baseAng=Math.atan2(e.x-e.knownX,e.z-e.knownZ);
+        var flankAng=baseAng+e.flankDir*rand(0.75,1.25);
+        var flankR=clamp(Math.max(pref*0.85,dAim*0.72),8,30);
+        var flx=clamp(e.knownX+Math.sin(flankAng)*flankR,-HALF+3,HALF-3);
+        var flz=clamp(e.knownZ+Math.cos(flankAng)*flankR,-HALF+3,HALF-3);
+        if(pointBlocked(flx,flz,0.8,false,e.y)||inWater(flx,flz)){flx=e.knownX;flz=e.knownZ;}
+        var fnp=navTarget(e,flx,flz);
+        e.flankPt={x:fnp.x,z:fnp.z};
+      }
+      var fdx=e.flankPt.x-e.x,fdz=e.flankPt.z-e.z;
+      var fdd=Math.sqrt(fdx*fdx+fdz*fdz);
+      if(fdd>1.2){moveX=fdx/fdd;moveZ=fdz/fdd;speed=e.hp<45?5.2:6.3;}
+      else{e.flankT=0;speed=0;}
     }else{
       var radial=d>pref+3?1:(d<pref-4?-0.8:0);
       if(d>w.range*0.92)radial=1;
       moveX=fx*radial+rx*0.85;moveZ=fz*radial+rz*0.85;
-      speed=e.crouch?2.1:4.6;
+      speed=e.crouch?2.1:(d>pref+9?6.1:4.6);
       /* pulo ocasional no tiroteio, mais de perto */
-      if(e.grounded&&!e.crouch&&e.jumpCd<=0&&d<30){
+      if(visibleNow&&e.grounded&&!e.crouch&&e.jumpCd<=0&&d<30){
         e.jumpCd=rand(1.7,3.6)/(0.7+e.skill);
-        if(Math.random()<0.55){e.vy=5.9;e.grounded=false;}
+        if(Math.random()<0.5){e.vy=5.9;e.grounded=false;}
       }
     }
-    /* atirar em rajadas */
-    var visible=e.enemySeenT>0.4&&d<w.range&&
-      losClear(e.x,e.y+1.5,e.z,t.x,t.y+1.15,t.z);
-    if(visible&&e.reloadT<=0&&e.healT<=0){
-      if(e.burstPause>0)e.burstPause-=dt;
-      else if(e.fireCd<=0){
+    /* atirar em rajadas: só com alvo visível (ou 2-3 tiros de supressão
+       na cobertura onde ele sumiu — esses batem na parede, sem dano) */
+    if(e.reloadT<=0&&e.healT<=0&&e.reactT<=0){
+      if(visibleNow&&d<w.range){
+        e.suppressT=0.5;
+        if(e.burstPause>0)e.burstPause-=dt;
+        else if(e.fireCd<=0){
+          botShoot(e,t);
+          e.burst++;
+          var burstMax=e.weapon==="lmg"?randi(9,16):e.weapon==="smg"?randi(6,11):
+            e.weapon==="rifle"?randi(4,8):e.weapon==="pistol"?randi(2,4):1;
+          if(e.burst>=burstMax){e.burst=0;e.burstPause=rand(0.45,1.05)/(0.6+e.skill);}
+        }
+      }else if(e.suppressT>0&&e.burst>0&&e.burstPause<=0&&e.fireCd<=0&&dAim<w.range){
         botShoot(e,t);
         e.burst++;
-        var burstMax=e.weapon==="lmg"?randi(9,16):e.weapon==="smg"?randi(6,11):
-          e.weapon==="rifle"?randi(4,8):e.weapon==="pistol"?randi(2,4):1;
-        if(e.burst>=burstMax){e.burst=0;e.burstPause=rand(0.45,1.05)/(0.6+e.skill);}
-      }
+        if(e.burst>=4){e.burst=0;e.burstPause=rand(0.5,0.9);}
+      }else if(e.burstPause>0)e.burstPause-=dt;
     }
     if(e.mag[e.weapon]===0)tryReload(e);
   }else{
+    e.aimYaw=e.yaw;e.aimPitch=e.pitch;
+    e.aimSettle=clamp(e.aimSettle-dt*0.6,0,1);
     var dx=e.tx-e.x,dz=e.tz-e.z,dd=Math.sqrt(dx*dx+dz*dz);
     if(e.state==="retreat"&&dd<=1.3){
-      e.crouch=e.healT>0;
-      if(e.enemy)e.yaw+=clamp(angDiff(Math.atan2(e.enemy.x-e.x,e.enemy.z-e.z),e.yaw),-dt*5,dt*5);
+      e.crouch=e.healT>0||e.hp<45;
+      e.yaw+=clamp(angDiff(Math.atan2(e.knownX-e.x,e.knownZ-e.z),e.yaw),-dt*5,dt*5);
+    }else if(e.state==="hunt"&&dd<=1.6){
+      /* chegou onde ouviu o tiro: olha em volta procurando */
+      e.crouch=false;
+      e.yaw+=Math.sin(G.time*0.85+e.skill*17)*dt*1.5;
     }else e.crouch=false;
     if(dd>1.1){
       moveX=dx/dd;moveZ=dz/dd;
@@ -5511,7 +5836,8 @@ function botUpdate(e,dt){
       e.yaw+=clamp(angDiff(targetYaw,e.yaw),-dt*(e.alertFresh>0.35?6.2:4.4),dt*(e.alertFresh>0.35?6.2:4.4));
       var dZone=Math.sqrt(dist2(e.x,e.z,zone.x,zone.z));
       speed=e.state==="retreat"?7.0:
-        (e.state==="rotate"&&dZone>zone.r-6)||e.state==="hunt"?6.9:5.1;
+        e.state==="rotate"?(dZone>zone.r-4?7.2:6.4):
+        e.state==="hunt"?6.4:5.1;
       if(e.healT>0&&e.state!=="retreat")speed=2.4;
     }
     e.pitch=lerp(e.pitch,0,dt*4);
@@ -5527,14 +5853,28 @@ function botUpdate(e,dt){
       }
     }
   }
-  /* anti-travamento */
+  /* anti-travamento: preso em parede/prédio, sai de lado e tenta de novo;
+     se repetir, troca de destino em vez de ficar empurrando a parede */
+  if(e.unstickT>0){
+    e.unstickT-=dt;
+    var umx=moveX,umz=moveZ;
+    if(Math.abs(umx)+Math.abs(umz)<0.01){umx=Math.sin(e.yaw);umz=Math.cos(e.yaw);}
+    var ul=Math.sqrt(umx*umx+umz*umz)||1;
+    moveX=(-umz/ul)*e.unstickDir;moveZ=(umx/ul)*e.unstickDir;
+    speed=Math.max(speed,4.8);
+  }
   e.stuckT+=dt;
-  if(e.stuckT>1.4){
-    if(speed>0&&dist2(e.x,e.z,e.lastX,e.lastZ)<0.35){
-      e.tx=e.x+rand(-16,16);e.tz=e.z+rand(-16,16);
-      e.lootTarget=null;e.rotatePt=null;
-      if(e.grounded){e.vy=5.8;e.grounded=false;}
-    }
+  if(e.stuckT>1.3){
+    if(speed>1&&dist2(e.x,e.z,e.lastX,e.lastZ)<0.3&&e.unstickT<=0){
+      e.unstickT=0.8;e.unstickDir*=-1;e.unstickCount++;
+      if(e.grounded&&Math.random()<0.6){e.vy=5.8;e.grounded=false;}
+      if(e.unstickCount>=3){
+        e.unstickCount=0;
+        e.tx=e.x+rand(-18,18);e.tz=e.z+rand(-18,18);
+        e.lootTarget=null;e.rotatePt=null;e.coverPt=null;e.flankPt=null;
+        e.alertT=0;
+      }
+    }else if(dist2(e.x,e.z,e.lastX,e.lastZ)>=0.3)e.unstickCount=0;
     e.lastX=e.x;e.lastZ=e.z;e.stuckT=0;
   }
   applyMovement(e,moveX,moveZ,speed,dt);
@@ -5561,13 +5901,26 @@ function applyMovement(e,moveX,moveZ,speed,dt){
   var wantX=0,wantZ=0;
   if(len>0.01&&speed>0){
     moveX/=len;moveZ/=len;
-    /* desvio simples de obstáculo à frente (bots) */
-    var probeX=e.x+moveX*1.5,probeZ=e.z+moveZ*1.5;
-    if(!e.isPlayer&&pointBlocked(probeX,probeZ,0.15)&&e.grounded){
-      var px=-moveZ,pz=moveX;
-      if(pointBlocked(e.x+px*1.5,e.z+pz*1.5,0.15)){px=-px;pz=-pz;}
-      moveX=moveX*0.35+px*0.9;moveZ=moveZ*0.35+pz*0.9;
-      var l2=Math.sqrt(moveX*moveX+moveZ*moveZ);moveX/=l2;moveZ/=l2;
+    /* desvio de obstáculo à frente (bots): testa dois alcances e os dois
+       lados, escolhe o lado livre e mantém a escolha pra não ficar
+       oscilando encostado na parede */
+    if(!e.isPlayer&&e.grounded){
+      var blockedNear=pointBlocked(e.x+moveX*1.15,e.z+moveZ*1.15,0.12,false,e.y);
+      var blockedFar=pointBlocked(e.x+moveX*2.3,e.z+moveZ*2.3,0.12,false,e.y);
+      if(blockedNear||blockedFar){
+        var px=-moveZ,pz=moveX;
+        var leftFree=!pointBlocked(e.x+px*1.7+moveX*0.8,e.z+pz*1.7+moveZ*0.8,0.12,false,e.y);
+        var rightFree=!pointBlocked(e.x-px*1.7+moveX*0.8,e.z-pz*1.7+moveZ*0.8,0.12,false,e.y);
+        var side=e.avoidDir||1;
+        if(leftFree&&!rightFree)side=1;
+        else if(rightFree&&!leftFree)side=-1;
+        else if(!leftFree&&!rightFree)side=e.avoidDir||(Math.random()<0.5?-1:1);
+        e.avoidDir=side;
+        var steer=blockedNear?1.05:0.55;
+        moveX=moveX*0.32+px*side*steer;
+        moveZ=moveZ*0.32+pz*side*steer;
+        var l2=Math.sqrt(moveX*moveX+moveZ*moveZ)||1;moveX/=l2;moveZ/=l2;
+      }else e.avoidDir=0;
     }
     wantX=moveX*speed;wantZ=moveZ*speed;
   }
