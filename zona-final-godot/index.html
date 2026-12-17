@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -13,7 +13,7 @@ html, body, #canvas {
 
 body {
 	color: white;
-	background-color: black;
+	background-color: #bfe8f5;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #bfe8f5;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -47,7 +47,7 @@ body {
 }
 
 #status-splash {
-	max-height: 100%;
+	max-height: 62%;
 	max-width: 100%;
 	margin: auto;
 }
@@ -66,6 +66,9 @@ body {
 	image-rendering: pixelated;
 }
 
+#status-text { color:#123a5c; font-family:'Noto Sans',Arial,sans-serif; font-size:18px; font-weight:700;
+  text-align:center; margin:0 1.5rem 1rem; z-index:1; max-width:640px; background:rgba(255,255,255,.85); border-radius:1rem; padding:.6rem 1rem; }
+#status-progress { height:22px; accent-color:#1a9e6b; }
 #status-progress, #status-notice {
 	display: none;
 }
@@ -93,7 +96,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a5c"><link rel="apple-touch-icon" href="icon-192.png"></head>
+	<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#123a5c"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"></head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -104,108 +107,71 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="icon-512.png" alt="">
+			<div id="status-text">Carregando o Battle Zone...</div>
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script>
-// Battle Zone: o index.wasm (43,7 MB) foi dividido em 3 partes para caber
-// no limite de upload do GitHub. Este trecho intercepta o pedido do
-// index.wasm feito pelo carregador do Godot e remonta as partes em
-// streaming, ja na primeira visita. Tambem registra o service worker
-// (PWA instalavel/atualizavel) e espera ele assumir a pagina antes de
-// baixar as partes, para elas entrarem no cache offline sem baixar 2x.
-(function () {
-	const PARTS = ['index.wasm.part1', 'index.wasm.part2', 'index.wasm.part3'];
-	const WASM_TOTAL = 43699190;
-	const origFetch = window.fetch.bind(window);
-	let swReady = null;
-	function ensureServiceWorker() {
-		if (!('serviceWorker' in navigator)) return Promise.resolve();
-		if (navigator.serviceWorker.controller) return Promise.resolve();
-		if (!swReady) {
-			swReady = new Promise((resolve) => {
-				const timer = setTimeout(resolve, 4000);
-				navigator.serviceWorker.addEventListener('controllerchange', () => {
-					clearTimeout(timer);
-					resolve();
-				}, { once: true });
-				navigator.serviceWorker.register('sw.js').catch(() => {
-					clearTimeout(timer);
-					resolve();
-				});
-			});
-		}
-		return swReady;
-	}
-	if ('serviceWorker' in navigator) {
-		const hadController = !!navigator.serviceWorker.controller;
-		let refreshing = false;
-		navigator.serviceWorker.addEventListener('controllerchange', () => {
-			if (hadController && !refreshing) {
-				refreshing = true;
-				window.location.reload();
-			}
-		});
-		ensureServiceWorker();
-	}
-	function isWasmRequest(input) {
-		try {
-			const url = typeof input === 'string' ? input : (input && input.url) || '';
-			return /(^|\/)index\.wasm$/.test(new URL(url, window.location.href).pathname);
-		} catch (e) {
-			return false;
-		}
-	}
-	window.fetch = function (input, init) {
-		if (!isWasmRequest(input)) return origFetch(input, init);
-		let idx = 0;
-		let reader = null;
-		let started = false;
-		const stream = new ReadableStream({
-			async pull(controller) {
-				try {
-					if (!started) {
-						started = true;
-						await ensureServiceWorker();
-					}
-					while (true) {
-						if (!reader) {
-							if (idx >= PARTS.length) {
-								controller.close();
-								return;
-							}
-							const res = await origFetch(PARTS[idx++], { credentials: 'same-origin' });
-							if (!res.ok) throw new Error('Falha ao baixar parte do jogo (' + res.status + ')');
-							reader = res.body.getReader();
-						}
-						const chunk = await reader.read();
-						if (chunk.done) {
-							reader = null;
-							continue;
-						}
-						controller.enqueue(chunk.value);
-						return;
-					}
-				} catch (err) {
-					controller.error(err);
-				}
-			},
-			cancel() {
-				if (reader) reader.cancel().catch(() => {});
-			},
-		});
-		return Promise.resolve(new Response(stream, {
-			status: 200,
-			headers: { 'Content-Type': 'application/wasm', 'Content-Length': String(WASM_TOTAL) },
-		}));
-	};
+		
+<script>
+// Battle Zone web otimizado: wasm+pck comprimidos com gzip (43,7MB->9,4MB
+// no wasm), descompactados em streaming no navegador. Cache-first via
+// service worker versionado: reabrir nao baixa o jogo de novo.
+(function(){
+ const VERSION='20261217v3';
+ const FILES={'index.wasm':['index.wasm.gz.b64',43699190,'application/wasm'],
+              'index.pck':['index.pck.gz.b64',9062768,'application/octet-stream']};
+ const origFetch=window.fetch.bind(window);
+ let downloaded=0; const totalGz=24054376;
+ window.__bzProgress=function(n){downloaded+=n;
+   var el=document.getElementById('status-text');
+   if(el){var pct=Math.min(100,Math.round(downloaded/totalGz*100));
+     el.textContent='Baixando o Battle Zone... '+pct+'% — só na primeira vez, depois abre do cache.';}};
+ let swReady=Promise.resolve();
+ if('serviceWorker' in navigator){
+   const had=!!navigator.serviceWorker.controller; let refreshing=false;
+   if(!had){swReady=new Promise(res=>{const t=setTimeout(res,4000);
+     navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);res();},{once:true});});}
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{
+     if(had&&!refreshing){refreshing=true;location.reload();}});
+   navigator.serviceWorker.register('sw.js').catch(()=>{});
+ }
+ function matchFile(input){
+   try{const url=typeof input==='string'?input:(input&&input.url)||'';
+     const base=new URL(url,location.href).pathname.split('/').pop();
+     return FILES[base]?base:null;}catch(e){return null;}
+ }
+ window.fetch=function(input,init){
+   const key=matchFile(input);
+   if(!key) return origFetch(input,init);
+   const [gz,size,mime]=FILES[key];
+   if(!('DecompressionStream' in window)){
+     return Promise.reject(new Error('Seu navegador é antigo para abrir o jogo pelo link. Atualize o Chrome ou use o APK.'));
+   }
+   return swReady.then(()=>origFetch(gz+'?v='+VERSION,{credentials:'same-origin'})).then(res=>{
+     if(!res.ok) throw new Error('Falha ao baixar o jogo ('+res.status+'). Confira a internet e recarregue.');
+     const counter=new TransformStream({transform(chunk,ctl){window.__bzProgress(chunk.byteLength);ctl.enqueue(chunk);}});
+     let leftover='';
+     const b64dec=new TransformStream({transform(chunk,ctl){
+       leftover+=new TextDecoder().decode(chunk);
+       const usable=leftover.length-(leftover.length%4);
+       if(usable>0){const bin=atob(leftover.slice(0,usable));leftover=leftover.slice(usable);
+         const bytes=new Uint8Array(bin.length);
+         for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+         ctl.enqueue(bytes);}},
+       flush(ctl){if(leftover){const bin=atob(leftover);const bytes=new Uint8Array(bin.length);
+         for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);ctl.enqueue(bytes);}}});
+     const body=res.body.pipeThrough(counter).pipeThrough(b64dec).pipeThrough(new DecompressionStream('gzip'));
+     return new Response(body,{status:200,headers:{'Content-Type':mime,'Content-Length':String(size)}});
+   });
+ };
 }());
 </script>
+
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7248112,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":9062768,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -297,6 +263,8 @@ const engine = new Engine(GODOT_CONFIG);
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
+					var st=document.getElementById('status-text');
+					if(st && current>=total) st.textContent='Download pronto! Abrindo o lobby...';
 					statusProgress.max = total;
 				} else {
 					statusProgress.removeAttribute('value');
