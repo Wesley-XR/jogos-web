@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FPS Câmera em Casa — v3 Sprites</title>
+<title>FPS Câmera em Casa — v4 Animação Fluida</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -58,6 +58,10 @@
   #btn2p{background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);border:2px dashed rgba(255,255,255,.3);cursor:not-allowed}
   #warn{background:rgba(255,80,60,.14);border:1px solid rgba(255,120,100,.6);border-radius:12px;padding:10px 16px;max-width:560px;font-size:14px;line-height:1.5}
   #camError{display:none;background:rgba(255,180,0,.15);border:1px solid #ffb400;border-radius:12px;padding:10px 16px;max-width:560px;font-size:14px;line-height:1.5}
+  #loadWrap{width:min(420px,88vw)}
+  #loadBarWrap{height:12px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+  #loadBar{height:100%;width:0%;background:linear-gradient(90deg,#2ee66b,#ffd60a);transition:width .15s}
+  #loadTxt{font-size:13px;opacity:.9;margin-top:6px;font-weight:700}
   #rotateHint{display:none;font-weight:700;color:#ffd60a}
   @media (orientation:portrait){#rotateHint{display:block}}
 </style>
@@ -94,18 +98,19 @@
   <h1>FPS <em>CÂMERA EM CASA</em></h1>
   <p class="sub">Versão com sprites detalhados: a câmera traseira do celular vira o cenário — sua casa de verdade — com arma em primeira pessoa, mira, tiro e recarga. Acerte os alvos de treino andando devagar pela casa.</p>
   <div id="rotateHint">📱 Vire o celular deitado (horizontal) pra jogar melhor</div>
-  <button class="bigbtn" id="btnCam">📷 LIGAR CÂMERA</button>
-  <button class="bigbtn" id="btnTrain">🏠 TREINAR SEM CÂMERA</button>
+  <div id="loadWrap"><div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadTxt">Carregando animações… 0/47</div></div>
+  <button class="bigbtn" id="btnCam" disabled style="opacity:.5">📷 LIGAR CÂMERA</button>
+  <button class="bigbtn" id="btnTrain" disabled style="opacity:.5">🏠 TREINAR SEM CÂMERA</button>
   <button class="bigbtn" id="btn2p" disabled>👥 2 JOGADORES (em breve)</button>
   <div id="camError"></div>
   <div id="warn">⚠️ <b>Segurança:</b> olhe por onde anda, <b>não corra</b>, cuidado com móveis, escadas, crianças e animais. É só um jogo — a arma é desenho na tela.</div>
-  <p class="sub" style="font-size:12px;opacity:.65">Versão de teste v3 (sprites) — um jogador, alvos de treino. O modo de 2 celulares (você e sua esposa) vem na próxima fase.</p>
+  <p class="sub" style="font-size:12px;opacity:.65">Versão de teste v4 (animação fluida, 47 quadros) — um jogador, alvos de treino. O modo de 2 celulares (você e sua esposa) vem na próxima fase.</p>
 </div>
 
 <script>
 "use strict";
 /* ================================================================
-   FPS CÂMERA EM CASA — protótipo v1 (1 jogador, alvos de treino)
+   FPS CÂMERA EM CASA — protótipo v4 (1 jogador, alvos de treino)
    ----------------------------------------------------------------
    FASE 2 (ainda NÃO funciona — só a estrutura pensada):
    - Sala com código: um celular cria a sala, o outro entra com o
@@ -306,37 +311,52 @@ function drawRoom(now){
   ctx.closePath(); ctx.fill();
 }
 
-/* ---------------- Arma em primeira pessoa (sprites do Wesley) ----------------
-   Quadros 1344x756 com transparencia, dimensoes originais preservadas.
-   Idle/respiracao, tiro flash->fumaca+capsula->fio de fumaca, ADS centralizado,
-   reload quadro a quadro: soltar -> carregador caindo -> novo -> inserir ->
-   encaixar -> puxar slide -> idle. */
+/* ---------------- Arma em primeira pessoa (47 quadros) ----------------
+   Quadros 1264x704 extraidos das animacoes geradas a partir dos sprites
+   do Wesley, fundo branco removido, dimensoes originais preservadas.
+   idle 6 (loop respiracao/balanco) - tiro 9 (~450ms) - ads 8 (subida+mira)
+   reload 24 (~1,9s). */
+const SEQ = {
+  idle:   [1,2,3,4,5,6].map(i=>"idle-0"+i),
+  tiro:   [1,2,3,4,5,6,7,8,9].map(i=>"tiro-0"+i),
+  ads:    [1,2,3,4,5,6,7,8].map(i=>"ads-0"+i),
+  reload: Array.from({length:24},(_,i)=>"reload-"+String(i+1).padStart(2,"0"))
+};
 const SPRITES = {};
-["idle","idle2","ads","ads2","fire-flash","fire-smoke","fire-wisp",
- "reload-1-soltar","reload-2-caindo","reload-3-novo","reload-4-inserir",
- "reload-5-encaixar","reload-6-slide"].forEach(n=>{
-  const img = new Image(); img.src = "sprites/" + n + ".webp"; SPRITES[n] = img;
+let spritesLoaded = 0;
+const ALL_SPRITES = [].concat(SEQ.idle, SEQ.tiro, SEQ.ads, SEQ.reload);
+ALL_SPRITES.forEach(n=>{
+  const img = new Image();
+  img.onload = img.onerror = ()=>{
+    spritesLoaded++;
+    const bar = $("loadBar"), txt = $("loadTxt");
+    if(bar) bar.style.width = Math.round(spritesLoaded/ALL_SPRITES.length*100) + "%";
+    if(txt) txt.textContent = spritesLoaded >= ALL_SPRITES.length
+      ? "Animações prontas ✓" : "Carregando animações… " + spritesLoaded + "/" + ALL_SPRITES.length;
+    if(spritesLoaded >= ALL_SPRITES.length){
+      ["btnCam","btnTrain"].forEach(id=>{ const b=$(id); b.disabled=false; b.style.opacity=1; });
+    }
+  };
+  img.src = "sprites/" + n + ".webp"; SPRITES[n] = img;
 });
-const RELOAD_FRAMES = ["reload-1-soltar","reload-2-caindo","reload-3-novo",
-  "reload-4-inserir","reload-5-encaixar","reload-6-slide"];
-const RELOAD_DUR = [0.28,0.30,0.32,0.30,0.28,0.38]; // total 1,86s
+const RELOAD_TOTAL = 1.9;
 function reloadFrameIndex(){
-  let t = S.reloadT * 1.86;
-  for(let i=0;i<RELOAD_DUR.length;i++){ if(t < RELOAD_DUR[i]) return i; t -= RELOAD_DUR[i]; }
-  return RELOAD_DUR.length - 1;
+  return Math.min(23, Math.floor(S.reloadT * 24));
 }
 function updateReloadSounds(){
   const i = reloadFrameIndex();
   if(i === S.reloadFrame) return;
   S.reloadFrame = i;
-  if(i === 1) noiseBurst(0.07, 1400, 0.14, "highpass");       // carregador caindo
-  if(i === 4){ tone(420,0.06,0.16,"square",260); noiseBurst(0.05,1800,0.14,"highpass"); } // encaixe
-  if(i === 5) sfx.reloadEnd();                                // slide
+  if(i === 7) noiseBurst(0.06, 1600, 0.12, "highpass");        // solta o carregador
+  if(i === 15) noiseBurst(0.07, 1200, 0.13, "highpass");       // carregador caindo
+  if(i === 19){ tone(420,0.06,0.16,"square",260); noiseBurst(0.05,1800,0.14,"highpass"); } // encaixe
+  if(i === 21) sfx.reloadEnd();                                // slide
 }
 function drawSpriteCover(img, alpha, dx, dy, scaleMul, rot){
   if(!img || !img.complete || !img.naturalWidth) return;
-  const sc = Math.max(W/1344, H/756) * 1.03 * (scaleMul||1);
-  const dw = 1344*sc, dh = 756*sc;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const sc = Math.max(W/iw, H/ih) * 0.84 * (scaleMul||1);
+  const dw = iw*sc, dh = ih*sc;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.translate(W/2 + (dx||0), H + (dy||0));
@@ -344,35 +364,46 @@ function drawSpriteCover(img, alpha, dx, dy, scaleMul, rot){
   ctx.drawImage(img, -dw/2, -dh, dw, dh);
   ctx.restore();
 }
+const TIRO_DUR = [30,40,45,55,60,60,60,55,45]; // soma 450ms
+function tiroFrameIndex(sinceShot){
+  let t = sinceShot;
+  for(let i=0;i<TIRO_DUR.length;i++){ if(t < TIRO_DUR[i]) return i; t -= TIRO_DUR[i]; }
+  return -1;
+}
 function drawGun(now){
   const ads = S.ads;
   const breathe = Math.sin(now/900);
-  const bobY = breathe * (1-ads) * 4;
+  const bobY = breathe * (1-ads) * 3;
   const swayX = S.swayX * (1-ads*0.8), swayY = S.swayY * (1-ads*0.8);
   const kick = S.recoil;
-  const dx = swayX + kick * (1-ads) * 7;
-  const dy = bobY + swayY - kick * (14 - ads*8);
-  const rot = -kick * 0.012 * (1-ads*0.6);
+  const dx = swayX + kick * (1-ads) * 5;
+  const dy = bobY + swayY - kick * (10 - ads*6);
+  const rot = -kick * 0.008 * (1-ads*0.6);
 
   if(S.reloading){
-    drawSpriteCover(SPRITES[RELOAD_FRAMES[reloadFrameIndex()]], 1, swayX*0.5, bobY*0.5, 1, 0);
+    drawSpriteCover(SPRITES[SEQ.reload[reloadFrameIndex()]], 1, swayX*0.5, bobY*0.5, 1, 0);
     return;
   }
   const sinceShot = now - S.fireStart;
-  if(sinceShot < 320 && ads < 0.5){
-    const frame = sinceShot < 75 ? "fire-flash" : (sinceShot < 185 ? "fire-smoke" : "fire-wisp");
-    drawSpriteCover(SPRITES[frame], 1, dx, dy, 1, rot);
-    return;
+  if(ads < 0.5){
+    const fi = tiroFrameIndex(sinceShot);
+    if(fi >= 0){
+      drawSpriteCover(SPRITES[SEQ.tiro[fi]], 1, dx, dy, 1, rot);
+      return;
+    }
   }
   if(ads > 0.02){
-    // transicao idle -> ADS com crossfade e leve aproximacao
-    drawSpriteCover(SPRITES.idle, 1-ads, dx - ads*W*0.03, dy + ads*H*0.03, 1, rot);
-    const adsImg = (Math.sin(now/1400) > 0) ? SPRITES.ads : SPRITES.ads2;
-    drawSpriteCover(adsImg, ads, swayX*0.3, bobY*0.3 - kick*6, 1 + ads*0.07, rot*0.4);
+    // subida em 6 quadros (ads-01..06) com crossfade entre vizinhos;
+    // mirando, respira entre ads-06/07/08
+    let pos;
+    if(ads < 1) pos = ads * 5;
+    else pos = 5 + [0,1,2,1][Math.floor(now/650) % 4];
+    const i0 = Math.min(7, Math.round(pos));
+    drawSpriteCover(SPRITES[SEQ.ads[i0]], 1, swayX*0.3 - W*0.115*ads, bobY*0.3 - kick*7, 1 + ads*0.05, rot*0.4);
     if(sinceShot < 90){ // flash pequeno na mira centralizada
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      const fx = W/2, fy = H*0.455, fr = H*0.11*(1-sinceShot/140);
+      const fx = W/2, fy = H*0.43, fr = H*0.10*(1-sinceShot/140);
       const g = ctx.createRadialGradient(fx,fy,2,fx,fy,fr);
       g.addColorStop(0,"rgba(255,250,220,.95)");
       g.addColorStop(0.4,"rgba(255,180,60,.75)");
@@ -383,10 +414,11 @@ function drawGun(now){
     }
     return;
   }
-  // idle com respiracao: alterna idle/idle2 em crossfade lento
-  const mix = 0.5 + 0.5*Math.sin(now/1600);
-  drawSpriteCover(SPRITES.idle, 1, dx, dy, 1, rot);
-  drawSpriteCover(SPRITES.idle2, mix*0.55, dx, dy + breathe*1.5, 1, rot);
+  // idle em loop ping-pong (6 quadros, ~2,4s ida e volta) com crossfade
+  const cycle = (now % 4800) / 4800;              // 0..1 ida+volta
+  const pos = (cycle < 0.5 ? cycle*2 : (1-cycle)*2) * 5;
+  const i0 = Math.min(5, Math.round(pos));
+  drawSpriteCover(SPRITES[SEQ.idle[i0]], 1, dx, dy, 1, rot);
 }
 
 /* ---------------- Tiro / recarga / dano ---------------- */
@@ -398,7 +430,7 @@ function burst(x,y,color){
 }
 function fire(now){
   if(!S.playing || S.dead || S.reloading) return;
-  if(now - S.lastShot < 190) return;
+  if(now - S.lastShot < 450) return;
   S.lastShot = now;
   if(S.ammo <= 0){ sfx.dry(); showMsg("SEM MUNIÇÃO — RECARREGUE ↻", 1100); S.firing=false; return; }
   S.ammo--; S.shots++;
@@ -458,7 +490,7 @@ function loop(now){
   ctx.clearRect(0,0,W,H);
   if(!S.playing) return;
 
-  S.ads += (S.adsTarget - S.ads) * Math.min(1, dt*11);
+  S.ads += (S.adsTarget - S.ads) * Math.min(1, dt*4.5); if(Math.abs(S.adsTarget-S.ads)<0.01) S.ads=S.adsTarget;
   S.recoil = Math.max(0, S.recoil - dt*7);
   S.muzzle = Math.max(0, S.muzzle - dt*16);
   S.shake = Math.max(0, S.shake - dt*26);
@@ -489,7 +521,7 @@ function loop(now){
   ctx.globalAlpha = 1;
 
   if(S.reloading){
-    S.reloadT += dt/1.86; updateReloadSounds();
+    S.reloadT += dt/RELOAD_TOTAL; updateReloadSounds();
     if(S.reloadT >= 1){
       const need = S.magSize - S.ammo, take = Math.min(need, S.reserve);
       S.ammo += take; S.reserve -= take;
