@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FPS Câmera em Casa — Protótipo</title>
+<title>FPS Câmera em Casa — v3 Sprites</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
   html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
@@ -81,7 +81,7 @@
     <div id="armorLine">🛡️ Colete 50</div>
   </div>
   <div class="panel" id="ammoBox">
-    <div id="ammoNum">30 <small>/ 90</small></div>
+    <div id="ammoNum">17 <small>/ 68</small></div>
     <div class="lbl">MUNIÇÃO</div>
   </div>
   <button class="btn" id="btnPause">⏸</button>
@@ -92,14 +92,14 @@
 
 <div id="start">
   <h1>FPS <em>CÂMERA EM CASA</em></h1>
-  <p class="sub">Protótipo de teste: a câmera traseira do celular vira o cenário — sua casa de verdade — com arma em primeira pessoa, mira, tiro e recarga. Acerte os alvos de treino andando devagar pela casa.</p>
+  <p class="sub">Versão com sprites detalhados: a câmera traseira do celular vira o cenário — sua casa de verdade — com arma em primeira pessoa, mira, tiro e recarga. Acerte os alvos de treino andando devagar pela casa.</p>
   <div id="rotateHint">📱 Vire o celular deitado (horizontal) pra jogar melhor</div>
   <button class="bigbtn" id="btnCam">📷 LIGAR CÂMERA</button>
   <button class="bigbtn" id="btnTrain">🏠 TREINAR SEM CÂMERA</button>
   <button class="bigbtn" id="btn2p" disabled>👥 2 JOGADORES (em breve)</button>
   <div id="camError"></div>
   <div id="warn">⚠️ <b>Segurança:</b> olhe por onde anda, <b>não corra</b>, cuidado com móveis, escadas, crianças e animais. É só um jogo — a arma é desenho na tela.</div>
-  <p class="sub" style="font-size:12px;opacity:.65">Versão de teste v1 — um jogador, alvos de treino. O modo de 2 celulares (você e sua esposa) vem na próxima fase.</p>
+  <p class="sub" style="font-size:12px;opacity:.65">Versão de teste v3 (sprites) — um jogador, alvos de treino. O modo de 2 celulares (você e sua esposa) vem na próxima fase.</p>
 </div>
 
 <script>
@@ -133,14 +133,14 @@ window.addEventListener("resize", resize); resize();
 
 const S = {
   playing:false, cameraOn:false,
-  hp:100, armor:50, ammo:30, reserve:90, magSize:30,
+  hp:100, armor:50, ammo:17, reserve:68, magSize:17,
   hits:0, shots:0,
   ads:0, adsTarget:0,
   recoil:0, muzzle:0, reloadT:0, reloading:false,
   swayX:0, swayY:0, lookX:0, lookY:0, baseGamma:null, baseBeta:null,
-  shake:0, firing:false, lastShot:0,
+  shake:0, firing:false, lastShot:-9999,
   target:null, shells:[], particles:[],
-  msgTimer:0, dead:false
+  msgTimer:0, dead:false, fireStart:-9999, reloadFrame:-1
 };
 
 /* ---------------- Áudio sintetizado ---------------- */
@@ -306,92 +306,87 @@ function drawRoom(now){
   ctx.closePath(); ctx.fill();
 }
 
-/* ---------------- Arma em primeira pessoa ---------------- */
+/* ---------------- Arma em primeira pessoa (sprites do Wesley) ----------------
+   Quadros 1344x756 com transparencia, dimensoes originais preservadas.
+   Idle/respiracao, tiro flash->fumaca+capsula->fio de fumaca, ADS centralizado,
+   reload quadro a quadro: soltar -> carregador caindo -> novo -> inserir ->
+   encaixar -> puxar slide -> idle. */
+const SPRITES = {};
+["idle","idle2","ads","ads2","fire-flash","fire-smoke","fire-wisp",
+ "reload-1-soltar","reload-2-caindo","reload-3-novo","reload-4-inserir",
+ "reload-5-encaixar","reload-6-slide"].forEach(n=>{
+  const img = new Image(); img.src = "sprites/" + n + ".webp"; SPRITES[n] = img;
+});
+const RELOAD_FRAMES = ["reload-1-soltar","reload-2-caindo","reload-3-novo",
+  "reload-4-inserir","reload-5-encaixar","reload-6-slide"];
+const RELOAD_DUR = [0.28,0.30,0.32,0.30,0.28,0.38]; // total 1,86s
+function reloadFrameIndex(){
+  let t = S.reloadT * 1.86;
+  for(let i=0;i<RELOAD_DUR.length;i++){ if(t < RELOAD_DUR[i]) return i; t -= RELOAD_DUR[i]; }
+  return RELOAD_DUR.length - 1;
+}
+function updateReloadSounds(){
+  const i = reloadFrameIndex();
+  if(i === S.reloadFrame) return;
+  S.reloadFrame = i;
+  if(i === 1) noiseBurst(0.07, 1400, 0.14, "highpass");       // carregador caindo
+  if(i === 4){ tone(420,0.06,0.16,"square",260); noiseBurst(0.05,1800,0.14,"highpass"); } // encaixe
+  if(i === 5) sfx.reloadEnd();                                // slide
+}
+function drawSpriteCover(img, alpha, dx, dy, scaleMul, rot){
+  if(!img || !img.complete || !img.naturalWidth) return;
+  const sc = Math.max(W/1344, H/756) * 1.03 * (scaleMul||1);
+  const dw = 1344*sc, dh = 756*sc;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(W/2 + (dx||0), H + (dy||0));
+  if(rot) ctx.rotate(rot);
+  ctx.drawImage(img, -dw/2, -dh, dw, dh);
+  ctx.restore();
+}
 function drawGun(now){
   const ads = S.ads;
-  const bob = Math.sin(now/280) * (1-ads) * 5;
-  const swayX = S.swayX * (1-ads*0.75), swayY = S.swayY * (1-ads*0.75);
-  const hipX = W*0.78, hipY = H*1.02;
-  const adsX = W*0.50, adsY = H*0.78;
-  let gx = hipX + (adsX-hipX)*ads + swayX;
-  let gy = hipY + (adsY-hipY)*ads + bob + swayY;
-  gx += S.recoil * (14 - ads*8); gy += S.recoil * 10;
-  let rot = -0.06 + ads*0.06 + S.recoil*0.05;
-  let magDrop = 0;
+  const breathe = Math.sin(now/900);
+  const bobY = breathe * (1-ads) * 4;
+  const swayX = S.swayX * (1-ads*0.8), swayY = S.swayY * (1-ads*0.8);
+  const kick = S.recoil;
+  const dx = swayX + kick * (1-ads) * 7;
+  const dy = bobY + swayY - kick * (14 - ads*8);
+  const rot = -kick * 0.012 * (1-ads*0.6);
+
   if(S.reloading){
-    const p = S.reloadT;
-    const dip = Math.sin(Math.min(1,p*1.15)*Math.PI);
-    gy += dip * H*0.10; rot += dip * 0.38;
-    magDrop = (p>0.18 && p<0.62) ? Math.sin((p-0.18)/0.44*Math.PI) : 0;
+    drawSpriteCover(SPRITES[RELOAD_FRAMES[reloadFrameIndex()]], 1, swayX*0.5, bobY*0.5, 1, 0);
+    return;
   }
-  const scale = (H/720) * (1 + ads*0.35);
-  ctx.save();
-  ctx.translate(gx, gy); ctx.rotate(rot); ctx.scale(scale, scale);
-
-  const dark="#23272e", mid="#333943", light="#4a525e", accent="#c8873a", grip="#1a1d22";
-  function poly(pts, fill){
-    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-    for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0], pts[i][1]);
-    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  const sinceShot = now - S.fireStart;
+  if(sinceShot < 320 && ads < 0.5){
+    const frame = sinceShot < 75 ? "fire-flash" : (sinceShot < 185 ? "fire-smoke" : "fire-wisp");
+    drawSpriteCover(SPRITES[frame], 1, dx, dy, 1, rot);
+    return;
   }
-  poly([[60,-58],[215,28],[238,96],[120,74],[40,-6]], dark);          // coronha
-  poly([[60,-58],[215,28],[222,52],[70,-18]], mid);
-  poly([[-215,-96],[95,-78],[105,-8],[-205,-24]], mid);                // corpo
-  poly([[-215,-96],[95,-78],[97,-58],[-212,-74]], light);
-  ctx.fillStyle = dark; ctx.fillRect(-225,-112,300,14);                 // trilho
-  for(let i=0;i<9;i++){ ctx.fillStyle = light; ctx.fillRect(-218+i*33,-112,12,14); }
-  poly([[-430,-88],[-212,-96],[-205,-30],[-420,-22]], dark);           // guarda-mão
-  poly([[-430,-88],[-212,-96],[-210,-78],[-426,-70]], mid);
-  for(let i=0;i<6;i++){ ctx.fillStyle="#101216"; ctx.fillRect(-408+i*34,-58,18,9); }
-  ctx.fillStyle = "#171a1f"; ctx.fillRect(-540,-80,116,17);            // cano
-  ctx.fillStyle = mid; ctx.fillRect(-566,-86,34,29);                   // freio de boca
-  ctx.fillStyle = "#0c0e11";
-  ctx.fillRect(-560,-82,7,21); ctx.fillRect(-546,-82,7,21);
-  ctx.fillStyle = dark; ctx.fillRect(-92,-152,64,42);                  // red dot
-  ctx.fillStyle = "#101216"; ctx.fillRect(-86,-146,52,30);
-  if(ads > 0.55){
-    ctx.fillStyle = "rgba(255,40,30," + Math.min(1,(ads-0.55)*2.4) + ")";
-    ctx.beginPath(); ctx.arc(-60,-131,4.5,0,Math.PI*2); ctx.fill();
-  }
-  ctx.fillStyle = light; ctx.fillRect(-80,-112,26,12);
-  ctx.fillStyle = dark; ctx.fillRect(-428,-128,10,34);                 // massa de mira
-  ctx.fillRect(-438,-128,30,8);
-  poly([[18,-14],[66,-10],[52,86],[8,80]], grip);                      // empunhadura
-  ctx.strokeStyle = dark; ctx.lineWidth = 7;
-  ctx.beginPath(); ctx.arc(-16,8,26,0.2,Math.PI*1.15); ctx.stroke();   // guarda-mato
-  ctx.save(); ctx.translate(0, magDrop*95); ctx.rotate(magDrop*0.25);  // carregador
-  poly([[-128,-16],[-66,-12],[-46,112],[-104,118]], "#2b3038");
-  ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 3;
-  for(let i=0;i<4;i++){ ctx.beginPath();
-    ctx.moveTo(-118+i*4, 18+i*26); ctx.lineTo(-60+i*4, 22+i*26); ctx.stroke(); }
-  ctx.restore();
-  poly([[-352,-34],[-272,-38],[-262,26],[-330,44],[-362,8]], "#8a6a4a"); // mão/luva
-  poly([[-352,-34],[-272,-38],[-268,-12],[-348,-6]], "#a37e56");
-  ctx.fillStyle = accent; ctx.fillRect(-205,-30,300,7);
-  ctx.fillStyle = light;
-  [[-180,-52],[-40,-48],[70,-44]].forEach(p=>{
-    ctx.beginPath(); ctx.arc(p[0],p[1],5,0,Math.PI*2); ctx.fill(); });
-  ctx.fillStyle = dark; ctx.fillRect(28,-58,34,10);
-
-  if(S.muzzle > 0){                                                     // flash de boca
-    ctx.save(); ctx.translate(-572,-72); ctx.globalAlpha = S.muzzle;
-    const fg = ctx.createRadialGradient(0,0,2,0,0,95);
-    fg.addColorStop(0,"rgba(255,255,230,1)");
-    fg.addColorStop(0.35,"rgba(255,190,60,.9)");
-    fg.addColorStop(1,"rgba(255,110,0,0)");
-    ctx.fillStyle = fg;
-    ctx.beginPath();
-    const spikes = 8;
-    for(let i=0;i<spikes*2;i++){
-      const ang = (i/(spikes*2))*Math.PI*2;
-      const rad = (i%2===0 ? 92 : 34) * (0.8+Math.random()*0.45);
-      const px = Math.cos(ang)*rad - 26, py = Math.sin(ang)*rad*0.72;
-      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  if(ads > 0.02){
+    // transicao idle -> ADS com crossfade e leve aproximacao
+    drawSpriteCover(SPRITES.idle, 1-ads, dx - ads*W*0.03, dy + ads*H*0.03, 1, rot);
+    const adsImg = (Math.sin(now/1400) > 0) ? SPRITES.ads : SPRITES.ads2;
+    drawSpriteCover(adsImg, ads, swayX*0.3, bobY*0.3 - kick*6, 1 + ads*0.07, rot*0.4);
+    if(sinceShot < 90){ // flash pequeno na mira centralizada
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const fx = W/2, fy = H*0.455, fr = H*0.11*(1-sinceShot/140);
+      const g = ctx.createRadialGradient(fx,fy,2,fx,fy,fr);
+      g.addColorStop(0,"rgba(255,250,220,.95)");
+      g.addColorStop(0.4,"rgba(255,180,60,.75)");
+      g.addColorStop(1,"rgba(255,110,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(fx,fy,fr,0,Math.PI*2); ctx.fill();
+      ctx.restore();
     }
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
+    return;
   }
-  ctx.restore();
+  // idle com respiracao: alterna idle/idle2 em crossfade lento
+  const mix = 0.5 + 0.5*Math.sin(now/1600);
+  drawSpriteCover(SPRITES.idle, 1, dx, dy, 1, rot);
+  drawSpriteCover(SPRITES.idle2, mix*0.55, dx, dy + breathe*1.5, 1, rot);
 }
 
 /* ---------------- Tiro / recarga / dano ---------------- */
@@ -403,14 +398,12 @@ function burst(x,y,color){
 }
 function fire(now){
   if(!S.playing || S.dead || S.reloading) return;
-  if(now - S.lastShot < 125) return;
+  if(now - S.lastShot < 190) return;
   S.lastShot = now;
   if(S.ammo <= 0){ sfx.dry(); showMsg("SEM MUNIÇÃO — RECARREGUE ↻", 1100); S.firing=false; return; }
   S.ammo--; S.shots++;
-  S.recoil = 1; S.muzzle = 1; S.shake = Math.max(S.shake, 3.5);
+  S.recoil = 1; S.muzzle = 1; S.fireStart = now; S.shake = Math.max(S.shake, 3.5);
   sfx.shot(); buzz(28);
-  S.shells.push({ x:W*0.66, y:H*0.72, vx:130+Math.random()*90, vy:-260-Math.random()*80,
-                  r:Math.random()*6, vr:(Math.random()-0.5)*22, born:now });
   const r = targetRect();
   if(r && S.target.fall === 0){
     const cx = W/2, cy = H/2;
@@ -434,7 +427,7 @@ function reload(){
   if(!S.playing || S.reloading || S.dead) return;
   if(S.ammo === S.magSize) { showMsg("CARREGADOR CHEIO", 900); return; }
   if(S.reserve <= 0){ showMsg("SEM MUNIÇÃO RESERVA!", 1300); sfx.dry(); return; }
-  S.reloading = true; S.reloadT = 0; sfx.reloadStart();
+  S.reloading = true; S.reloadT = 0; S.reloadFrame = 0; sfx.reloadStart();
   showMsg("RECARREGANDO…", 1500);
 }
 function hurt(dmg){
@@ -451,7 +444,7 @@ function hurt(dmg){
   }
 }
 function resetGame(){
-  S.hp=100; S.armor=50; S.ammo=30; S.reserve=90; S.hits=0; S.shots=0;
+  S.hp=100; S.armor=50; S.ammo=17; S.reserve=68; S.hits=0; S.shots=0;
   S.dead=false; S.reloading=false; S.adsTarget=0; S.ads=0;
   $("btnAim").classList.remove("on");
   spawnTarget(); hud();
@@ -496,7 +489,7 @@ function loop(now){
   ctx.globalAlpha = 1;
 
   if(S.reloading){
-    S.reloadT += dt/1.55;
+    S.reloadT += dt/1.86; updateReloadSounds();
     if(S.reloadT >= 1){
       const need = S.magSize - S.ammo, take = Math.min(need, S.reserve);
       S.ammo += take; S.reserve -= take;
@@ -630,6 +623,28 @@ $("btnCam").addEventListener("click", async ()=>{
     err.style.display = "block";
   }
 });
+
+/* Modo de verificacao (?teste=idle|ads|reload|tiro): abre direto no treino */
+window.__S = S;
+(function(){
+  const q = new URLSearchParams(location.search).get("teste");
+  if(!q) return;
+  const iv = setInterval(()=>{
+    if(!Object.values(SPRITES).every(i=>i.complete)) return;
+    clearInterval(iv);
+    startGame(false);
+    if(q === "ads"){ S.adsTarget = 1; S.ads = 1; $("btnAim").classList.add("on"); }
+    if(q === "reload"){ S.ammo = 3; reload(); S.reloadT = 0.45; }
+    if(q === "tiro"){ fire(performance.now()); }
+    if(q === "verificar"){
+      fire(performance.now());
+      const aposTiro = S.ammo;
+      S.ammo = 3; reload(); S.reloadT = 0.97;
+      setTimeout(()=>{ document.title = "VERIFICAR tiro="+aposTiro+" reload="+S.ammo+"/"+S.reserve+" recarregando="+S.reloading; }, 900);
+    }
+    hud();
+  }, 60);
+})();
 hud();
 </script>
 </body>
